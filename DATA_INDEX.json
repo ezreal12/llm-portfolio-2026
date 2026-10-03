@@ -32,7 +32,8 @@
     "P*/research_*.json  (PARTIALLY_SUPERSEDED — 각 파일 _staleness 확인)",
     "job_market_analysis/jd_backups/**  (PRIMARY_SOURCE)",
     "job_market_analysis/CORRECTIONS_2026-10-03.md + user_match_v2.json  (DERIVED_CORRECTED)",
-    "JOB_CHANGE_INSIGHTS_2026-10-03.html  (최종 인사이트 보고서)"
+    "JOB_CHANGE_INSIGHTS_2026-10-03.html  (최종 인사이트 보고서)",
+    "PORTFOLIO_PROJECTS.md  (실행 계획)"
   ],
   "modules": {
     "P1_quantization": {
@@ -567,8 +568,13 @@
     },
     "DATA_INDEX.json": {
       "trust": "CURRENT",
-      "bytes": 22130,
+      "bytes": 22296,
       "note": "이 파일."
+    },
+    "PORTFOLIO_PROJECTS.md": {
+      "trust": "DERIVED_CORRECTED",
+      "bytes": 39384,
+      "note": "근거 기반 포트폴리오 프로젝트안 8개 (Tier S 3 / A 3 / B 2) + 기각 9건 + 14주 로드맵 + 기업별 매핑."
     }
   },
   "job_market_analysis": {
