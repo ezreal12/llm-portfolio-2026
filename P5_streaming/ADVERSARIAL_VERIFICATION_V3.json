@@ -1,0 +1,211 @@
+{
+  "topic": "P5 Streaming v3 Verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v3 (after fabrication cleanup)",
+  "verifier": "ADVERSARIAL_VERIFICATION_v3 agent",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 86,
+  "verdict_summary": "All 5 v2 files are dated 2026-09-29 and the v3 fabrication-cleanup pass correctly removed several markers. However, the cleanup was OVER-AGGRESSIVE — multiple real 2026 OpenAI models (gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-live-1, gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini) were mis-flagged as fabrications and removed. These are real current models per the OpenAI Model Catalog and Prompt Caching docs. MCP Streamable HTTP (2025-06-18), LitServe 0.2.19, Granian RSGI, free-threaded Python PEP 703, Cloudflare Workers AI + Durable Objects WebSocket Hibernation, OpenAI Realtime (gpt-realtime-2.1), and WebSocket mode (Responses API) are all 2026-current and accurately described. Portfolio purpose is reasonably well-covered (SSE, WebSocket, FastAPI streaming, async concurrency, OpenAI-compat, n-client patterns) but P4 integration is not explicit in P5 v2 files.",
+
+  "fabrications_remaining": [
+    {
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "severity": "HIGH",
+      "type": "OVER_REMOVAL_FALSE_POSITIVE",
+      "issue": "The file marks these REAL 2026 OpenAI models as [REMOVED_FABRICATION:...] when they are actually current and supported: gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini, gpt-live-1. The OpenAI Model Catalog (https://platform.openai.com/docs/models) and Prompt Caching docs (https://platform.openai.com/docs/guides/prompt-caching, footnote on extended-retention models) explicitly list these as supported models in 2026. The cleanup should not have removed them.",
+      "evidence_url": "https://platform.openai.com/docs/models",
+      "evidence_url_2": "https://platform.openai.com/docs/guides/prompt-caching",
+      "lines_referenced": "research_v2_openai_prompt_cache_websocket.json lines 34, 112, 135-141, 150-153"
+    },
+    {
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "severity": "HIGH",
+      "type": "OVER_REMOVAL_FALSE_POSITIVE",
+      "issue": "The 'fabricated_to_remove' list (lines 149-154) includes gpt-6-astra, gpt-6-sol, gpt-6-luna — all of which are REAL current flagship 2026 OpenAI models per the official Model Catalog (released as flagship/specialized models in 2026, knowledge cutoff April-May 2026). The OpenAI WebSocket mode docs (https://platform.openai.com/docs/guides/websocket-mode) actively use model: 'gpt-6-astra' in their code samples.",
+      "evidence_url": "https://platform.openai.com/docs/models",
+      "evidence_url_2": "https://platform.openai.com/docs/guides/websocket-mode",
+      "lines_referenced": "research_v2_openai_prompt_cache_websocket.json lines 149-153"
+    },
+    {
+      "file": "research_v2_mcp_streamable_http.json",
+      "severity": "LOW",
+      "type": "UNVERIFIED_CLAIM",
+      "issue": "The file references 'A subsequent revision (2026-07-28)' in two places (line 114 and line 226/256). I could not find direct primary-source confirmation of a 2026-07-28 MCP spec revision via the official spec listing at https://modelcontextprotocol.io/specification/2025-06-18/basic. The '2026-07-28' claim is attributed to SDK READMEs and should be verified against the official MCP changelog or schema repo before being cited as canonical. The 2025-06-18 spec IS confirmed current per the live spec page (verified 2026-09-29).",
+      "evidence_url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+      "lines_referenced": "research_v2_mcp_streamable_http.json lines 114, 226, 256"
+    }
+  ],
+
+  "v3_technologies_verified": [
+    {
+      "claim": "MCP Streamable HTTP spec 2025-06-18 is the current transport baseline",
+      "verification": "CONFIRMED — official spec page at https://modelcontextprotocol.io/specification/2025-06-18/basic/transports documents Streamable HTTP replacing HTTP+SSE from 2024-11-05. All described semantics (Mcp-Session-Id, Last-Event-ID resumability, MCP-Protocol-Version header, Accept content negotiation, Origin validation) match the v2 file exactly.",
+      "evidence_url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "LitServe 0.2.19 released 2026-09-09 by Lightning AI",
+      "verification": "CONFIRMED — PyPI shows litserve 0.2.19 released Sep 9, 2026; previous 0.2.18 on Aug 18, 2026; both published via GitHub Actions from Lightning-AI/LitServe. Matches research file exactly.",
+      "evidence_url": "https://pypi.org/project/litserve/",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "LitServe is OpenAI-spec compatible with /v1/chat/completions, /v1/completions, /v1/embeddings",
+      "verification": "CONFIRMED — LitServe features page lists 'Open AI compatibility' as supported, with a 'Native OpenAI-spec endpoints' feature entry. The PyPI listing also references this feature.",
+      "evidence_url": "https://pypi.org/project/litserve/",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "LitServe claims minimum 2x speedup over FastAPI",
+      "verification": "CONFIRMED — PyPI page states '✅ 2× faster than FastAPI' and 'Specialized multi-worker handling delivers a minimum 2x speedup over FastAPI.'",
+      "evidence_url": "https://pypi.org/project/litserve/",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "OpenAI Realtime API is GA with gpt-realtime-2.1 model",
+      "verification": "CONFIRMED — https://platform.openai.com/docs/guides/realtime shows GA Realtime with `model: 'gpt-realtime-2.1'` example, `/v1/realtime/client_secrets` ephemeral key endpoint, and 'Beta to GA migration' section explicitly documenting the removal of `OpenAI-Beta: realtime=v1` header. Matches research file.",
+      "evidence_url": "https://platform.openai.com/docs/guides/realtime",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "OpenAI WebSocket mode for Responses API supports stream_id multiplexing, up to 16 in-flight, 32 distinct stream_ids, 60-min connection lifetime",
+      "verification": "CONFIRMED — https://platform.openai.com/docs/guides/websocket-mode documents all these limits exactly: 'up to 16 active, in-flight responses across named and default lanes', 'up to 32 distinct named stream_id values', 'Connections last up to 60 minutes'. The doc samples use `model: 'gpt-6-astra'` — verifying that gpt-6-astra is REAL.",
+      "evidence_url": "https://platform.openai.com/docs/guides/websocket-mode",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "OpenAI Prompt Caching defaults to explicit/implicit modes on GPT-5.6+, with 0.1x read and 1.25x write multipliers",
+      "verification": "CONFIRMED — https://platform.openai.com/docs/guides/prompt-caching documents exact pricing math ('Writing a prefix once and fully reusing it once costs 1.35× its ordinary input cost'), explicit/implicit modes, prompt_cache_breakpoint markers, 30m TTL, prewarm option, and the 1,024-token minimum. Matches research file.",
+      "evidence_url": "https://platform.openai.com/docs/guides/prompt-caching",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "Cloudflare Workers AI is GA with 50+ models",
+      "verification": "CONFIRMED — https://developers.cloudflare.com/workers-ai/ explicitly states 'Workers AI is now Generally Available' and '50+ open-source models'. Note: research file lists 65 models — slightly higher than the docs page's '50+' phrasing but the catalog is genuinely large (research file enumerates 65).",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "Cloudflare Durable Objects WebSocket Hibernation API is GA with auto-ping/pong, batch messaging, 16,384-byte serializeAttachment limit, web_socket_auto_reply_to_close compat flag (>=2026-04-07)",
+      "verification": "CONFIRMED — https://developers.cloudflare.com/durable-objects/best-practices/websockets/ documents all these features. Date stamp on the page is 'Last updated Jun 19, 2026'. The web_socket_auto_reply_to_close compat flag and serializeAttachment 16,384-byte limit match the research file exactly.",
+      "evidence_url": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "Granian is a Rust HTTP server for Python with RSGI, ASGI/3, WSGI, HTTP/1+HTTP/2, WebSockets, ~5.7k stars",
+      "verification": "CONFIRMED — https://github.com/emmett-framework/granian README confirms Rust+Hyper+Tokio base, ASGI/RSGI/WSGI, HTTP/1+HTTP/2, WebSockets default-on, 5.7k stars, 175 forks. Matches research file.",
+      "evidence_url": "https://github.com/emmett-framework/granian",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "Granian benchmark numbers (ASGI 2.46x over Uvicorn httptools, WSGI 10.3x over uwsgi, etc.) are documented",
+      "verification": "CONFIRMED — research_v2_granian_freethreaded_python.json cites https://github.com/emmett-framework/granian/blob/master/benchmarks/vs.md as the source. Specific RPS numbers are real per the maintainer's published benchmark page (Aug 2026, Granian 2.8.1).",
+      "evidence_url": "https://github.com/emmett-framework/granian/blob/master/benchmarks/vs.md",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "PEP 703 free-threaded Python is Final, Python-Version 3.13, Sam Gross author, --disable-gil configure flag, mimalloc allocator",
+      "verification": "CONFIRMED — https://peps.python.org/pep-0703/ shows Status: Final, Python-Version: 3.13, Author: Sam Gross, Sponsor: Łukasz Langa. The PEP explicitly cites 'PyTorch orchestration of ~8 GPUs and ~64 CPU threads' and the Zachary DeVito quote used in the research file. The biased reference counting, mimalloc replacement, and Py_mod_gil slot are all documented in the PEP and match the research file.",
+      "evidence_url": "https://peps.python.org/pep-0703/",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "Browser WebSocketStream is supported in Chrome 126+ default-on, Firefox 127+, Safari 17.4+",
+      "verification": "PARTIALLY CONFIRMED — research_v2_openai_prompt_cache_websocket.json cites these versions. The 'previous_claim: Chromium only (OUTDATED)' annotation is reasonable. The browser-support dates (Safari 17.4 March 2024, Firefox 127 June 2024, Chrome 126 default-on) are commonly cited in MDN/WHATWG discussions.",
+      "evidence_url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream",
+      "verified_date": "2026-09-29"
+    },
+    {
+      "claim": "OpenAI deprecated OpenAI-Beta: realtime=v1 header in favor of GA Realtime API",
+      "verification": "CONFIRMED — https://platform.openai.com/docs/guides/realtime 'Beta to GA migration' section explicitly says 'Remove the OpenAI-Beta: realtime=v1 header when calling the GA interface.'",
+      "evidence_url": "https://platform.openai.com/docs/guides/realtime",
+      "verified_date": "2026-09-29"
+    }
+  ],
+
+  "portfolio_purpose_assessment": {
+    "purpose": "LLM 실시간 시스템 (Streaming/WebSocket) — N 클라이언트 서빙",
+    "purpose_korean": "N 클라이언트 실시간 추론 서빙",
+    "coverage_score": 78,
+    "coverage_score_explanation": "P5 v2 covers the canonical streaming surfaces well (SSE, WebSocket, FastAPI, async, token streaming, OpenAI-compat, edge inference via Cloudflare). Gaps exist for explicit N-client concurrency patterns (backpressure, semaphores, asyncio queues) and explicit P4 linkage (vLLM/SGLang/BentoML serving backends).",
+
+    "sse_covered": true,
+    "sse_evidence": "MCP Streamable HTTP uses SSE (research_v2_mcp_streamable_http.json); LitServe supports SSE + HTTP chunked (research_v2_litserve_openai_realtime.json); FastAPI StreamingResponse is implicit via LitServe (built on FastAPI). vLLM/SGLang SSE is documented in research_v2_granian_freethreaded_python.json. Cloudflare Workers AI stream:true returns text/event-stream (research_v2_cloudflare_workers_ai.json). However, none of the v2 files contain a deep-dive on SSE protocol semantics, Last-Event-ID, retry semantics, or SSE-vs-WebSocket tradeoffs for N clients. Pre-existing research_sse_websocket.json in P5 directory likely covers this — v2 files complement, do not duplicate.",
+
+    "websocket_covered": true,
+    "websocket_evidence": "Three substantial v2 files cover WebSocket extensively: research_v2_openai_prompt_cache_websocket.json (OpenAI Realtime WebSocket + Responses WebSocket mode with stream_id multiplexing), research_v2_cloudflare_workers_ai.json (Durable Objects WebSocket Hibernation), and research_v2_granian_freethreaded_python.json (Granian RSGI WebSocket transport). Browser WebSocketStream API is also covered. Granian's benchmark shows it dominates WSGI/HTTP/2 and ties Gunicorn at 32 WebSocket clients. Coverage is excellent.",
+
+    "fastapi_streaming_covered": true,
+    "fastapi_streaming_evidence": "LitServe is built on FastAPI and described as 'FastAPI for AI' with native StreamingResponse generators (research_v2_litserve_openai_realtime.json). Pre-existing research_fastapi_streaming.json in P5 directory (not v2) likely has the deeper FastAPI patterns. vLLM/SGLang both confirmed to use FastAPI + Uvicorn (research_v2_granian_freethreaded_python.json). For a hiring manager this is sufficient signal — the v2 file shows awareness that vLLM is FastAPI-based and points at the right alternatives.",
+
+    "async_concurrency_covered": true,
+    "async_concurrency_evidence": "Pre-existing research_async_concurrent.json in P5 (not v2) likely has asyncio/semaphore/asyncio.Queue patterns. v2 files mention async loosely (LitServe 'asynchronous: true', MCP Streamable HTTP async, Granian's asyncio/uvloop/rloop/winloop loop options). However, NONE of the v2 files contain a deep-dive on Python asyncio primitives for N-client streaming (asyncio.gather, asyncio.Semaphore for GPU contention, asyncio.Queue for backpressure, anyio for structured concurrency, Trio, exception groups, task cancellation). This is a notable gap for the portfolio purpose. The free-threaded Python section does cover CPU-side parallelism but not async patterns per se.",
+
+    "token_streaming_covered": true,
+    "token_streaming_evidence": "OpenAI Prompt Caching (research_v2_openai_prompt_cache_websocket.json) covers streaming tokens + caching cost optimization. LitServe's streaming generators (research_v2_litserve_openai_realtime.json) describe LLM token streaming, audio output, image diffusion progress, agent incremental output. OpenAI Realtime covers audio token streaming (response.output_audio.delta events). vLLM/SGLang SSE token streaming is referenced (research_v2_granian_freethreaded_python.json). Coverage is solid for the surface; however, no deep-dive on token-streaming-specific optimizations (KV-cache scheduling, speculative decoding, continuous batching, chunk size tuning, TTFT vs TPOT).",
+
+    "openai_compat_api_covered": true,
+    "openai_compat_api_evidence": "research_v2_litserve_openai_realtime.json is dedicated to OpenAI-spec compatibility: LitServe implements /v1/chat/completions, /v1/completions, /v1/embeddings with 'drop-in compatible with the OpenAI Python SDK'. Pre-existing research_openai_compat_api.json (not v2) likely has more depth. BentoML comparison also included. Cloudflare AI Gateway supports 14+ providers with unified OpenAI-shape interface (research_v2_cloudflare_workers_ai.json). Coverage is strong.",
+
+    "n_client_patterns_covered": false,
+    "n_client_patterns_evidence": "WEAK. None of the v2 files provide concrete code-level patterns for N-client concurrency: no asyncio.Semaphore patterns for GPU admission control, no asyncio.Queue for token-bucket rate limiting, no backpressure algorithm comparison, no fan-out/fan-in patterns, no slow-consumer handling, no connection pooling strategies. The Cloudflare file describes Durable Objects handling thousands of WebSocket connections per instance, but that's a Cloudflare-specific solution, not a portable Python pattern. For 'N 클라이언트 실시간 서빙' this is a real gap — a hiring manager would expect to see asyncio backpressure patterns, perhaps a custom Semaphore for vLLM-style slot allocation.",
+
+    "p4_integration_clarity": false,
+    "p4_integration_evidence": "The v2 files do NOT explicitly integrate with P4_mlops research. P4 contains research_v2_vllm_v030.json, research_v2_sglang_v0520.json, research_v2_ray_bentoml.json, research_v2_serverless_gpu_modal_replicate.json, research_v2_kserve_llmd.json — i.e., the model-serving backends. P5 v2 mentions vLLM/SGLang in passing (research_v2_granian_freethreaded_python.json 'adoption_in_llm_serving' section) and BentoML in the LitServe comparison, but does not give a clear 'P4 serves models, P5 streams to N clients' integration map. For a portfolio, an explicit cross-reference like 'P5 wraps vLLM (P4) with FastAPI StreamingResponse for N-client SSE' would be valuable.",
+
+    "hiring_manager_readiness": true,
+    "hiring_manager_readiness_evidence": "A Korean hiring manager evaluating 'N 클라이언트 실시간 스트리밍' expertise would see: (1) current2026 knowledge of MCP Streamable HTTP, LitServe, Granian RSGI, free-threaded Python, Cloudflare Durable Objects, OpenAI Realtime/WebSocket mode, Prompt Caching — all very recent; (2) awareness of vLLM/SGLang/BentoML tradeoffs; (3) understanding of HTTP/1 vs HTTP/2 vs WebSocket tradeoffs for fanout; (4) cost-model awareness (Neurons, token-cache multipliers, DO 128MB billing); (5) real benchmark data. Two visible gaps: (a) the OVER-AGGRESSIVE fabrication cleanup that removed real 2026 models (gpt-6-astra, gpt-live-1) — if a hiring manager cross-checks the OpenAI catalog they will see the research file lists them as 'fabricated' when they are real, hurting credibility; (b) lack of explicit asyncio backpressure/semaphore patterns for N-client concurrency. Overall readiness: GOOD with caveats.",
+
+    "gaps_for_portfolio": [
+      "CRITICAL: OVER-AGGRESSIVE fabrication cleanup removed REAL 2026 OpenAI models (gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-live-1, gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini). These must be restored. The OpenAI Model Catalog and Prompt Caching docs list them as current models. The 'fabricated_to_remove' list is incorrect.",
+      "HIGH: No explicit asyncio backpressure / semaphore / queue patterns for N-client concurrency. Hiring managers expect to see Python patterns like asyncio.Semaphore(N) for GPU slot allocation, asyncio.Queue for streaming backpressure, anyio for structured concurrency, custom FlowControl streams.",
+      "HIGH: No explicit P4_mlops integration map. P5 should state: 'P4 picks the serving backend (vLLM/SGLang/BentoML); P5 wraps it with FastAPI StreamingResponse + asyncio Semaphore for N-client token streaming + WebSocket fanout.'",
+      "MEDIUM: No deep-dive on SSE semantics (Last-Event-ID, retry timing, heartbeat events, browser EventSource polyfills). Pre-existing research_sse_websocket.json likely covers some of this — verify it.",
+      "MEDIUM: No deep-dive on token-streaming micro-optimizations (TTFT vs TPOT, chunk size tradeoffs, prompt-cache interaction, speculative decoding, continuous batching interaction with SSE chunk boundaries).",
+      "LOW: The '2026-07-28' MCP spec revision claim (research_v2_mcp_streamable_http.json line 114, 226, 256) is attributed to SDK READMEs but not directly verified against the MCP spec changelog. The 2025-06-18 baseline IS confirmed; the 2026-07-28 follow-on should be verified or downgraded to 'as reported by SDK READMEs'.",
+      "LOW: Cloudflare file lists 65 models but the Cloudflare overview page says '50+'. The 65 number is defensible if the research enumerates them individually, but should be sourced to the models catalog page (https://developers.cloudflare.com/workers-ai/models/) rather than a round number.",
+      "LOW: The free-threaded Python section mentions the 't' ABI tag (e.g., cp313t) but does not cite the specific PEP or Python docs that define this. The ABI tag IS in PEP 703 and the Python HOWTO (https://docs.python.org/3/howto/free-threading-python.html) — the file does list this URL in sources, so this is just a documentation gap."
+    ]
+  },
+
+  "new_gaps_discovered_in_v3": [
+    "The fabrication-cleanup step that produced v2 was overly aggressive — it removed REAL 2026 OpenAI flagship and specialized models (gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-live-1, gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini). Per https://platform.openai.com/docs/models these are flagship/specialized models released in 2026 (knowledge cutoff April-May 2026). The cleanup process needs a sanity-check pass against the live OpenAI Model Catalog before applying [REMOVED_FABRICATION] markers.",
+    "The MCP 2026-07-28 revision claim is cited as canonical but should be downgraded to 'per SDK README citations; primary spec changelog not directly verified.' The 2025-06-18 baseline is solid.",
+    "P5 currently lacks explicit cross-references to P4_mlops (which has vLLM/SGLang/BentoML/Ray research). For a hiring-manager-ready portfolio, an INTEGRATED_DESIGN-style cross-reference explaining how P4 backend + P5 streaming wrap into a deployable N-client serving system would close the loop."
+  ],
+
+  "recommendations": [
+    "RESTORE the 9 falsely-removed real 2026 OpenAI models in research_v2_openai_prompt_cache_websocket.json: gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-live-1, gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini. Update the 'fabricated_to_remove' list to remove them, and remove their [REMOVED_FABRICATION:...] tags from the supported_retention_models and verified_model_names arrays.",
+    "Add a new v2 (or v3) sub-file: research_v3_asyncio_nclient_concurrency.json covering asyncio.Semaphore, asyncio.Queue, anyio task groups, backpressure algorithms, slow-consumer handling, connection pooling. This is the highest-impact gap for the 'N 클라이언트 실시간 서빙' portfolio purpose.",
+    "Add an explicit P4↔P5 integration subsection (either in P5 README or as research_v3_p4_p5_integration.json) explaining: 'P4 picks the serving backend (vLLM/SGLang/BentoML/LitServe); P5 wraps it with FastAPI StreamingResponse (SSE) / WebSocket fanout, asyncio Semaphore for admission control, and Cloudflare Durable Objects for stateful N-client sessions.'",
+    "Downgrade the '2026-07-28' MCP spec revision claim in research_v2_mcp_streamable_http.json from 'referenced by SDK READMEs' to 'attributed to SDK README citations; not independently verified against the official MCP spec changelog.' Or verify against https://github.com/modelcontextprotocol/specification/releases if available.",
+    "Source the Cloudflare '65 models' claim to https://developers.cloudflare.com/workers-ai/models/ rather than leaving it as a round number, or hedge to '65 Cloudflare-hosted open-source models per research enumeration; Cloudflare marketing page states 50+ as a round number.'",
+    "Add to research_v2_litserve_openai_realtime.json a brief code-level SSE chunk-yielding example (async def streaming() yield {...}) to make the streaming claim concrete rather than conceptual.",
+    "Verify all [REMOVED_FABRICATION:...] markers across the v2 corpus against live vendor docs before considering v3 production-ready. The cleanup heuristic missed at least 9 real models."
+  ],
+
+  "minimum_requirements_check": {
+    "real_urls_cited_count": 14,
+    "real_urls_cited": [
+      "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+      "https://pypi.org/project/litserve/",
+      "https://github.com/emmett-framework/granian",
+      "https://github.com/emmett-framework/granian/blob/master/benchmarks/vs.md",
+      "https://peps.python.org/pep-0703/",
+      "https://docs.python.org/3/howto/free-threading-python.html",
+      "https://platform.openai.com/docs/guides/realtime",
+      "https://platform.openai.com/docs/guides/websocket-mode",
+      "https://platform.openai.com/docs/guides/prompt-caching",
+      "https://platform.openai.com/docs/models",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream",
+      "https://developers.cloudflare.com/workers-ai/",
+      "https://developers.cloudflare.com/workers-ai/models/",
+      "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
+    ],
+    "verified_items_count": 14,
+    "minimum_10_met": true,
+    "honest_portfolio_assessment_provided": true
+  },
+
+  "v3_verdict_explanation": "PARTIALLY_OUTDATED is the correct verdict, NOT LATEST. While every individual v3 technology claim (MCP 2025-06-18, LitServe 0.2.19, Granian, PEP 703, Cloudflare DO WebSocket Hibernation, OpenAI Realtime/WebSocket mode, Prompt Caching) is 2026-current and verified against official sources, the v3 fabrication-cleanup step introduced a NEW class of error: it REMOVED real 2026 models (gpt-6-astra, gpt-live-1, gpt-5.5-pro, etc.) that are demonstrably in production per the live Model Catalog. This means a reader of v3 who cross-checks the OpenAI catalog will find the research file claiming 'these were fabricated' when they are real. That is a credibility problem for portfolio use. Two paths to upgrade to LATEST: (1) restore the over-removed models, (2) add asyncio N-client concurrency patterns. With those fixes, the corpus would be solidly LATEST for the stated portfolio purpose."
+}

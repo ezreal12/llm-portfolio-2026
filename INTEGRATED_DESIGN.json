@@ -1,0 +1,2403 @@
+{
+  "metadata": {
+    "generated_at": "2026-09-29T20:18:57.360821",
+    "title": "LLM Portfolio Projects - 통합 설계 문서",
+    "total_research_files": 30,
+    "total_sources": 430,
+    "projects": 6,
+    "research_method": "6 프로젝트 × 5 서브에이전트 병렬 웹 조사",
+    "note": "v1(2026-09-29 20:18) 시점 스냅샷. v2~v4 갱신 및 v4.1 정정은 반영되지 않음 — ERRATA_V4_1.md 참고."
+  },
+  "project_architecture": {
+    "P1_quantization": {
+      "description": "오픈소스 LLM 양자화 + 모델 압축 모듈",
+      "independence": true,
+      "recommended_tech_stack": {
+        "core": [
+          "llama.cpp (2026 latest, GGUF Q2_K ~ Q8_0, F16)",
+          "HuggingFace transformers (BitsAndBytesConfig, GPTQConfig, AWQ via optimum)",
+          "AutoGPTQ / AutoAWQ (2026 latest)"
+        ],
+        "quantization_methods": [
+          "GGUF Q4_K_M (메인)",
+          "GGUF Q5_K_M (품질 우선)",
+          "AWQ (vLLM용)",
+          "BitsAndBytes NF4 (transformers용)"
+        ],
+        "models_to_use": [
+          "Qwen2.5-7B-Instruct",
+          "Llama-3.1-8B-Instruct",
+          "Mistral-7B-v0.3",
+          "Gemma-2-9B",
+          "EXAONE-3.5-7.8B (한국어)"
+        ],
+        "output_format": "GGUF files + safetensors (GPTQ/AWQ)"
+      },
+      "success_metrics": [
+        "메모리 사용량 FP16 대비 70% 감소",
+        "Perplexity delta < 0.5",
+        "추론 속도 tokens/sec 30%+ 향상"
+      ]
+    },
+    "P2_gpu_optimization": {
+      "description": "GPU 저수준 최적화 (CUDA/Triton/TensorRT) 모듈",
+      "independence": true,
+      "recommended_tech_stack": {
+        "core": [
+          "PyTorch 2.5+ with CUDA 12.6+",
+          "Triton 3.x (Triton kernels)",
+          "TensorRT-LLM 0.20+ (2026 latest)",
+          "flash-attn 2.x",
+          "vLLM 0.10+"
+        ],
+        "optimizations": [
+          "Custom Triton kernels (rotary embedding, layer norm)",
+          "FlashAttention 2/3",
+          "KV cache quantization (FP8/INT4)",
+          "CUDA Graphs",
+          "torch.compile() with Triton backend"
+        ],
+        "gpu_targets": [
+          "RTX 4090 (24GB)",
+          "RTX 5090 (32GB)",
+          "H100 (80GB)"
+        ]
+      },
+      "success_metrics": [
+        "tokens/sec 30%+ 향상",
+        "GPU 메모리 사용량 20%+ 감소",
+        "TTFT (Time To First Token) 감소"
+      ]
+    },
+    "P3_evaluation": {
+      "description": "RAG/LLM 평가 시스템 (RAGAS, TruLens, LangSmith)",
+      "independence": true,
+      "recommended_tech_stack": {
+        "core": [
+          "RAGAS 0.2+ (faithfulness, context_relevancy, answer_relevancy)",
+          "TruLens 2.x",
+          "Langfuse 3.x (open source observability)",
+          "LM Evaluation Harness (EleutherAI)"
+        ],
+        "evaluation_metrics": [
+          "RAGAS: context_relevancy, faithfulness, answer_relevancy, context_recall",
+          "LM Eval Harness: MMLU, HellaSwag, Korean-HellaSwag",
+          "Custom: token latency, throughput, hallucination rate"
+        ],
+        "llm_as_judge": [
+          "OpenAI GPT-4o-judge",
+          "Claude-3.5-Sonnet-judge",
+          "Custom Prometheus 2"
+        ]
+      },
+      "success_metrics": [
+        "RAGAS 점수 0.85+",
+        "Hallucination rate < 5%",
+        "Faithfulness 0.90+"
+      ]
+    },
+    "P4_mlops": {
+      "description": "로컬 MLOps/LLMOps 시스템 (K8s + GPU)",
+      "independence": true,
+      "recommended_tech_stack": {
+        "core": [
+          "Kubernetes 1.30+ with NVIDIA GPU Operator",
+          "Karpenter / Cluster Autoscaler",
+          "Ray Serve 2.x (대안 1)",
+          "BentoML 1.4+ (대안 2)",
+          "Prometheus + Grafana + DCGM exporter",
+          "MLflow 2.x (experiment tracking)"
+        ],
+        "deployment": [
+          "vLLM on K8s (NVIDIA GPU Operator)",
+          "Triton Inference Server",
+          "OpenAI-compatible API server"
+        ],
+        "observability": [
+          "Prometheus",
+          "Grafana",
+          "NVIDIA DCGM",
+          "OpenTelemetry",
+          "Tempo",
+          "Loki"
+        ]
+      },
+      "success_metrics": [
+        "99% uptime",
+        "P95 latency < 200ms",
+        "GPU utilization > 70%"
+      ]
+    },
+    "P5_streaming": {
+      "description": "실시간 LLM 스트리밍 시스템 (SSE/WebSocket + FastAPI)",
+      "independence": true,
+      "recommended_tech_stack": {
+        "core": [
+          "FastAPI 0.115+ (StreamingResponse + async generators)",
+          "Uvicorn / Granian (ASGI server)",
+          "Pydantic v2",
+          "asyncio with semaphores for backpressure",
+          "SSE (Server-Sent Events) for one-way streaming",
+          "WebSocket for bidirectional chat"
+        ],
+        "streaming_patterns": [
+          "OpenAI-compatible API format",
+          "Token-by-token streaming from vLLM",
+          "Async queue-based batching",
+          "Backpressure handling with bounded queues"
+        ],
+        "frameworks": [
+          "FastAPI",
+          "vLLM streaming",
+          "litellm",
+          "sse-starlette"
+        ]
+      },
+      "success_metrics": [
+        "TTFT < 100ms",
+        "ITL < 50ms",
+        "Concurrent 100+ clients"
+      ]
+    },
+    "P6_integration": {
+      "description": "시스템 통합 프로젝트 (N개 클라이언트 실시간 스트리밍 서빙)",
+      "independence": false,
+      "integrates": [
+        "P1 + P2 + P3 + P4 + P5"
+      ],
+      "recommended_tech_stack": {
+        "core": [
+          "FastAPI (P5)",
+          "vLLM (P2) with GGUF quantized models (P1)",
+          "Langfuse (P3) for observability",
+          "Kubernetes (P4) deployment",
+          "asyncio (P5) for concurrent clients"
+        ],
+        "architecture": [
+          "Load balancer (Envoy/NGINX)",
+          "API gateway",
+          "vLLM inference pool (with quantized models)",
+          "Evaluation pipeline (RAGAS/Langfuse)",
+          "WebSocket/SSE streaming endpoint"
+        ],
+        "load_testing": [
+          "Locust",
+          "k6"
+        ],
+        "monitoring": [
+          "Prometheus + Grafana",
+          "OpenTelemetry",
+          "Tempo",
+          "Loki"
+        ]
+      },
+      "success_metrics": [
+        "100+ concurrent clients",
+        "P95 TTFT < 200ms",
+        "99.5% uptime",
+        "RAGAS score 0.85+"
+      ]
+    }
+  },
+  "integration_plan": {
+    "phase_1": {
+      "name": "Phase 1: 독립 모듈 개발 (P1-P5 병렬)",
+      "duration": "6-8 weeks",
+      "deliverables": [
+        "P1: GGUF 양자화 파이프라인 + 평가 스크립트",
+        "P2: Triton 커널 + TensorRT-LLM 엔진",
+        "P3: RAGAS 평가 시스템 + Langfuse 대시보드",
+        "P4: K8s 클러스터 + vLLM 배포",
+        "P5: FastAPI 스트리밍 서버"
+      ]
+    },
+    "phase_2": {
+      "name": "Phase 2: 시스템 통합 (P6)",
+      "duration": "2-3 weeks",
+      "deliverables": [
+        "P1+P2 통합: 양자화 모델 → vLLM 최적화 서빙",
+        "P4+P5 통합: K8s 배포 + FastAPI 스트리밍",
+        "P3 통합: 모든 추론 호출에 평가/관측 추가",
+        "E2E 테스트 + 부하 테스트 (100+ clients)",
+        "문서화 + README"
+      ]
+    },
+    "phase_3": {
+      "name": "Phase 3: 최적화 + 배포",
+      "duration": "2 weeks",
+      "deliverables": [
+        "GPU 메모리 프로파일링",
+        "TTFT/ITL 최적화",
+        "Auto-scaling 설정",
+        "Canary 배포"
+      ]
+    }
+  },
+  "data_sources": {
+    "total_sources": 430,
+    "by_project": {
+      "P1_quantization": [
+        {
+          "url": "https://arxiv.org/pdf/2601.14277",
+          "title": "A Unified Empirical Comparison of GGUF Quantization Formats (Llama-3.1-8B-Instruct evaluation)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/skills/blob/main/skills/huggingface-local-models/references/quantization.md",
+          "title": "Hugging Face Skills — Local Models Quantization Reference",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://tonisagrista.com/blog/2026/quantization/",
+          "title": "GGUF Quantization Guide (2026)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://marovi.ai/GGUF_Quantization_Types",
+          "title": "Marovi AI — GGUF Quantization Types",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://cloudzy.com/blog/local-llm-memory-quantization-math/",
+          "title": "GGUF, GPTQ, AWQ, EXL2: How LLM Quantization Formats Actually Use Memory",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://hivebook.wiki/wiki/gguf-llama-cpp-model-format-and-quant-types",
+          "title": "Hivebook — GGUF, llama.cpp Model Format and Quant Types",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://hanlab.mit.edu/projects/awq",
+          "title": "AWQ: Activation-aware Weight Quantization for LLM (MIT Han Lab project page)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/mit-han-lab/llm-awq",
+          "title": "AWQ GitHub Repository (llm-awq)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://arxiv.org/abs/2306.00978",
+          "title": "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (paper)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://packet.ai/blog/awq-vs-gptq-vs-fp8",
+          "title": "AWQ vs GPTQ vs FP8 Compared (2026)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://hivebook.wiki/wiki/awq-activation-aware-weight-quantization-for-llms",
+          "title": "Hivebook — AWQ Liveness Audit",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v235/tseng24a.html",
+          "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks (ICML 2024)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/Cornell-RelaxML/quip-sharp",
+          "title": "QuIP# GitHub (Cornell-RelaxML/quip-sharp)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v267/sun25l.html",
+          "title": "FlatQuant: Flatness Matters for LLM Quantization (ICML 2025)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/brain-lab-research/HARP",
+          "title": "HARP: Hadamard-Preconditioned Adaptive Rotations for Extreme LLM Quantization (EMNLP 2026)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2602.06694",
+          "title": "NanoQuant: Sub-1-bit Post-Training Quantization for LLMs (Samsung Labs)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://aclanthology.org/2026.acl-long.1767.pdf",
+          "title": "Theory-optimal Quantization Based on Flatness (BDQ, ACL 2026)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v202/xiao23c/xiao23c.pdf",
+          "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+          "title": "bitsandbytes Foundation GitHub Repository",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.50.0",
+          "title": "bitsandbytes 0.50.0 Release Notes",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://pypi.org/project/zeroquant/",
+          "title": "ZeroQuant PyPI package",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/ModelCloud/GPTQModel",
+          "title": "GPT-QModel (ModelCloud/GPTQModel) GitHub Repository",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/docs/transformers/en/quantization/overview",
+          "title": "Hugging Face Transformers Quantization Overview",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/docs/transformers/en/quantization/awq",
+          "title": "Hugging Face Transformers AWQ Documentation",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/docs/transformers/en/quantization/gptq",
+          "title": "Hugging Face Transformers GPTQ Documentation",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/docs/transformers/en/quantization/torchao",
+          "title": "Hugging Face Transformers torchao Documentation",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/docs/transformers/en/quantization/bitsandbytes",
+          "title": "Hugging Face Transformers BitsAndBytes Documentation",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://huggingface.co/docs/transformers/en/quantization/fp_quant",
+          "title": "Hugging Face Transformers FP-Quant Documentation",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/pytorch/ao",
+          "title": "PyTorch AO (TorchAO) GitHub Repository",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases",
+          "title": "llama.cpp Releases (ggml-org/llama.cpp)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://quantized.uk/formats/gguf/",
+          "title": "quantized.uk GGUF Format Guide",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://inventivehq.com/blog/gguf-quantization-quality-benchmark",
+          "title": "Inventive HQ — GGUF Quality Benchmark on Qwen2.5-Coder-7B-Instruct (RTX 5060 Ti, Blackwell)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://mbrenndoerfer.com/writing/awq-activation-aware-weight-quantization-llm",
+          "title": "AWQ: Protecting Salient Weights for Efficient LLM Inference (2026)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+          "title": "llama.cpp quantize README (referenced via Hivebook audit)",
+          "topic": "quantization_techniques"
+        },
+        {
+          "url": "https://arxiv.org/html/2601.14277v1",
+          "title": "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://arxiv.org/html/2607.08734v2",
+          "title": "The Illusion of Equivalency: Statistical Characterization of Quantization Effects in LLMs",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/discussions/2094",
+          "title": "Difference in different quantization methods (llama.cpp)",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/blob/main/examples/quantize/README.md",
+          "title": "llama.cpp quantize README - Bits Per Weight Reference",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md",
+          "title": "EleutherAI LM Evaluation Harness",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://huggingface.co/datasets/skt/kobest_v1",
+          "title": "KoBEST (Korean Balanced Evaluation of Significant Tasks)",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://aclanthology.org/2025.naacl-long.206.pdf",
+          "title": "KMMLU: Measuring Massive Multitask Language Understanding in Korean",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://aclanthology.org/2024.acl-long.177.pdf",
+          "title": "Evaluating Large Language Models in Korean with Ko-H5 Benchmark",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://arxiv.org/abs/2107.03374",
+          "title": "Evaluating Large Language Models Trained on Code (HumanEval/Codex paper)",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://turingpi.com/llm-inference-benchmarks-rk3588-gguf-quantization/",
+          "title": "RK3588 LLM Benchmarks: GGUF Quantization Compared (Turing Pi, July 2026)",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://github.com/huggingface/skills/blob/HEAD/skills/huggingface-local-models/references/quantization.md",
+          "title": "HuggingFace Skills - GGUF Quantization Reference",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.02546v2",
+          "title": "D²Quant: Accurate Low-bit Post-Training Weight Quantization for LLMs",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://arxiv.org/html/2604.04013v1",
+          "title": "RUQuant: Towards Refining Uniform Quantization for Large Language Models",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://www.greaterwrong.com/posts/qmPXQbyYA66DuJbht/comparing-quantized-performance-in-llama-models",
+          "title": "Comparing Quantized Performance in Llama Models (Llama 3 8B WikiText-2)",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s44267-026-00114-4",
+          "title": "An empirical study of Qwen3 quantization (Visual Intelligence, April 2026)",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "http://arxiv.org/abs/2609.21450v1",
+          "title": "Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.07819",
+          "title": "Joint Structural Pruning and Mixed-Precision Quantization for LLM Compression",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://www.sota2.com/research/paper/6a02b435dbc836b87d824835",
+          "title": "AAAC: Activation-Aware Adaptive Codebooks for 4-bit LLM Weight Quantization",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.489.pdf",
+          "title": "SPQ: An Ensemble Technique for LLM Compression",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://huggingface.co/datasets/openai/openai_humaneval",
+          "title": "OpenAI HumanEval Dataset",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://hivebook.wiki/wiki/gguf-llama-cpp-model-format-and-quant-types",
+          "title": "Hivebook - GGUF llama.cpp model format and quant types",
+          "topic": "quantization_metrics"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "title": "llama.cpp repository",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm",
+          "title": "vLLM",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang",
+          "title": "SGLang",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/NVIDIA/TensorRT-LLM",
+          "title": "TensorRT-LLM",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/mit-han-lab/llm-awq",
+          "title": "AWQ (mit-han-lab)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/casper-hansen/AutoAWQ",
+          "title": "AutoAWQ (casper-hansen)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/AutoGPTQ/AutoGPTQ",
+          "title": "AutoGPTQ",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/ModelCloud/GPTQModel",
+          "title": "GPTQModel (ModelCloud)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md",
+          "title": "llama.cpp perplexity README (Llama 2 vs Llama 3 quantization comparison)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://exa.ai/library/publication/r7lr2b60zmb",
+          "title": "Quantization Trade-offs on Apple Silicon (Ahmed, 2026)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://atomgradient.github.io/apple-silicon-llm-inference/paper.pdf",
+          "title": "Efficient On-Device LLM Inference on Apple Silicon (AtomGradient)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://www.alphaxiv.org/abs/2511.5502v1",
+          "title": "Production-Grade Local LLM Inference on Apple Silicon (Shrivastava)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://gigagpu.com/rtx-4090-24gb-qwen-14b-benchmark/",
+          "title": "RTX 4090 Qwen 2.5 14B Benchmark (GIGAGPU)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://gigagpu.com/rtx-4090-24gb-awq-quantization-guide/",
+          "title": "AWQ INT4 Deep Dive on RTX 4090 (GIGAGPU)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://oobabooga.github.io/blog/posts/gptq-awq-exl2-llamacpp/",
+          "title": "GPTQ vs AWQ vs EXL2 vs llama.cpp perplexity comparison (oobabooga)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://opensourcesai.com/hardware/rtx-4090-local-llm/",
+          "title": "RTX 4090 24GB tier guide",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://callsphere.ai/blog/running-llms-consumer-gpus-quantization-gptq-awq-gguf.md",
+          "title": "Consumer GPU quantization comparison (callsphere.ai)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+          "title": "Apple MLX and Neural Accelerators in M5",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://codersera.com/blog/running-llama-4-on-mac-an-installation-guide/",
+          "title": "Llama 4 on Mac guide (codersera)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://wiki.charleschen.ai/ai/processed/wiki/infrastructure/fleet/comparisons/vllm-vs-sglang-vs-llamacpp-vs-tgi",
+          "title": "vLLM vs SGLang vs llama.cpp vs TGI wiki",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://analyticslegends.ai/concepts/llm-inference-engines/",
+          "title": "LLM Inference Engines comparison (analyticslegends)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://towardsdatascience.com/quantize-llama-models-with-ggml-and-llama-cpp-3612dfbcc172/",
+          "title": "Towards Data Science: Quantize Llama with GGUF and llama.cpp (Labonne)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://www.greaterwrong.com/posts/qmPXQbyYA66DuJbht/comparing-quantized-performance-in-llama-models",
+          "title": "GreaterWrong: Comparing Quantized Performance in Llama Models",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://deploybase.ai/articles/llm-serving-framework-comparison",
+          "title": "Serving framework comparison (deploybase)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://github.com/ermolushka/vllm-benchmark",
+          "title": "vLLM benchmark repo (ermolushka)",
+          "topic": "practical_workflows"
+        },
+        {
+          "url": "https://aldricresearch.com/open-weight-llms-benchmarked-2026",
+          "title": "Open-Weight LLMs Benchmarked (2026): Llama 4 vs DeepSeek V3 vs Qwen 3 vs Mistral Large 3",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://agentbrisk.com/blog/open-source-llm-comparison-2026/",
+          "title": "Open Source LLM Comparison 2026: Llama, Qwen, Mistral, DeepSeek Benchmarked",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://modelrefs.com/models/best-open-source-llms",
+          "title": "The Best Open-Source LLMs in 2026: Llama, Mistral, Qwen & DeepSeek Ranked",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://computingforgeeks.com/open-source-llm-comparison/",
+          "title": "Open Source LLM Comparison Table (2026)",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://mljourney.com/llama-vs-mistral-vs-qwen-which-open-source-llm-should-you-use-in-2026/",
+          "title": "Llama vs Mistral vs Qwen: Which Open-Source LLM Should You Use in 2026?",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/microsoft/phi-4-gguf",
+          "title": "Microsoft Phi-4 GGUF Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/google/gemma-3-27b-it",
+          "title": "Google Gemma 3 27B IT Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+          "title": "DeepSeek-V3 Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://github.com/kakao/kanana",
+          "title": "Kakao Kanana GitHub Repository",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://github.com/LG-AI-EXAONE/K-EXAONE",
+          "title": "LG AI Research K-EXAONE GitHub Repository",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://github.com/LG-AI-EXAONE/EXAONE-Deep",
+          "title": "LG AI Research EXAONE-Deep GitHub Repository",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/01-ai/Yi-1.5-34B",
+          "title": "01.AI Yi-1.5-34B Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/openchat/openchat-3.5-0106",
+          "title": "OpenChat 3.5 0106 Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+          "title": "Mistral Mixtral 8x7B Instruct Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+          "title": "Qwen2.5-7B-Instruct Model Card",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/v0.28.0/models/hardware_supported_models/cpu/",
+          "title": "vLLM CPU Intel Xeon Supported Models",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://qwen.readthedocs.io/en/v2.5/deployment/vllm.html",
+          "title": "vLLM Qwen Deployment Documentation",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://www.myaihardware.com/tutorial/run-llama3-70b-consumer-gpu",
+          "title": "Run Llama 3 70B on a 24GB Consumer GPU With Q4 Quantization",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://huggingface.co/bartowski/phi-4-GGUF",
+          "title": "bartowski Phi-4 GGUF Quantizations",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://tech-insider.org/llama-4-vs-qwen-vs-mistral-2026/",
+          "title": "Llama 4 vs Qwen 3.5 vs Mistral: Open LLMs 2026",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://craftrigs.com/guides/every-major-llm-2026-gpu-guide/",
+          "title": "Every Major Open-Source LLM in 2026: What GPU Do You Need?",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://quantized.uk/quant-hub/phi-4/",
+          "title": "Phi-4 14B VRAM & Quant Guide",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://arxiv.org/abs/2404.01954",
+          "title": "HyperCLOVA X Technical Report",
+          "topic": "open_source_models"
+        },
+        {
+          "url": "https://arxiv.org/abs/2601.01739",
+          "title": "K-EXAONE Technical Report (Journey to Frontier-Level Performance)",
+          "topic": "open_source_models"
+        }
+      ],
+      "P2_gpu_optimization": [
+        {
+          "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/",
+          "title": "CUDA Toolkit 13.4 Update 1 Release Notes",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/data-center/h100/",
+          "title": "NVIDIA H100 Tensor Core GPU",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/data-center/h200/",
+          "title": "NVIDIA H200 Tensor Core GPU",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+          "title": "NVIDIA Blackwell Architecture",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+          "title": "NVIDIA GB200 NVL72",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/nvfp4-trains-with-precision-of-16-bit-and-speed-and-efficiency-of-4-bit/",
+          "title": "NVFP4 Trains with Precision of 16-bit and Speed and Efficiency of 4-bit (Aug 2025)",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://docs.pytorch.org/docs/2.14/cpp_extension.html",
+          "title": "torch.utils.cpp_extension (PyTorch 2.14, last updated May 2026)",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://github.com/triton-lang/triton/releases",
+          "title": "Triton 3.8.0 / 3.7.1 / 3.7.0 Release Notes",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://triton-lang.org/main/index.html",
+          "title": "Triton Documentation (Gluon + Programming Guide)",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+          "title": "CUDA C++ Best Practices Guide 13.4",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://docs.nvidia.com/nsight-systems/",
+          "title": "NVIDIA Nsight Systems (v2026.5)",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/CUDA",
+          "title": "CUDA (Wikipedia, Sep 2026)",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
+          "title": "NVIDIA Hopper Architecture",
+          "topic": "cuda_fundamentals"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/",
+          "title": "vLLM Documentation - Latest",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+          "title": "vLLM v0.30.0 Release Notes",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+          "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/features/quantization/",
+          "title": "vLLM Quantization Documentation",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
+          "title": "SGLang v0.5.20 Release Notes",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.19",
+          "title": "SGLang v0.5.19 Release Notes",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://docs.sglang.io/",
+          "title": "SGLang Documentation Home",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://lmsys.org/blog/2024-01-17-sglang/",
+          "title": "Fast and Expressive LLM Inference with RadixAttention and SGLang",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://lmsys.org/blog/2026-09-16-nvfp4-kv-cache/",
+          "title": "Accelerating Long-Context and Agentic Inference with NVFP4 KV Cache",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://arxiv.org/abs/2309.06180",
+          "title": "vLLM Paper (SOSP 2023) - PagedAttention",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.07104",
+          "title": "SGLang Paper (arXiv)",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+          "title": "How continuous batching enables 23x throughput in LLM inference",
+          "topic": "vllm_sglang"
+        },
+        {
+          "url": "https://github.com/triton-lang/triton/releases/tag/v3.8.0",
+          "title": "Triton 3.8.0 Release Notes",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://github.com/triton-lang/triton/releases/tag/v3.7.0",
+          "title": "Triton 3.7.0 Release Notes",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://triton-lang.org/main/index.html",
+          "title": "Triton Documentation - Welcome",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html",
+          "title": "Fused Attention Tutorial (Flash Attention v2 in Triton)",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://triton-lang.org/main/getting-started/tutorials/05-layer-norm.html",
+          "title": "Layer Normalization Triton Tutorial",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://blog.vllm.ai/2026/03/04/vllm-triton-backend-deep-dive/",
+          "title": "vLLM Triton Attention Backend Deep Dive",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://arxiv.org/abs/2511.11581",
+          "title": "The Anatomy of a Triton Attention Kernel (paper)",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://github.com/Dao-AILab/flash-attention",
+          "title": "FlashAttention Official Repository (Tri Dao)",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/architecture/overview.html",
+          "title": "TensorRT-LLM Architecture Overview",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://arxiv.org/abs/2505.03780",
+          "title": "GPU Performance Portability needs Autotuning (paper)",
+          "topic": "triton_programming"
+        },
+        {
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc29",
+          "title": "TensorRT-LLM v1.3.0rc29 Release Notes (29 Sep 2026)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/supported-hardware.html",
+          "title": "TensorRT-LLM Supported Hardware (last updated 26 Sep 2026)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/features/quantization.html",
+          "title": "Quantization in TensorRT-LLM (last updated 26 Sep 2026)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/features/paged-attention-ifb-scheduler.html",
+          "title": "Paged Attention, IFB, and Request Scheduling",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/features/speculative-decoding.html",
+          "title": "Speculative Decoding (last updated 26 Sep 2026)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/quick-start-guide.html",
+          "title": "Quick Start Guide (last updated 26 Sep 2026)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/installation/installation-guide.html",
+          "title": "Installation Guide",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://docs.sglang.ai/",
+          "title": "SGLang Documentation (LMSYS)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://github.com/InternLM/lmdeploy",
+          "title": "LMDeploy (InternLM, MMRazor/MMDeploy teams)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://github.com/triton-inference-server/server/blob/main/docs/user_guide/architecture.md",
+          "title": "Triton Inference Server Architecture",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases",
+          "title": "TensorRT-LLM releases page (Sept 2026)",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/features/torch_compile_and_piecewise_cuda_graph.html",
+          "title": "Torch Compile & Piecewise CUDA Graph",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H100vsA100.html",
+          "title": "H100 4.6x A100 Performance Blog",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H200launch.html",
+          "title": "H200 12,000 tok/s on Llama2-13B",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://huggingface.co/collections/nvidia/model-optimizer-66aa84f7966b3150262481a4",
+          "title": "Pre-quantized Model Optimizer checkpoints on HuggingFace",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://huggingface.co/collections/nvidia/speculative-decoding-modules",
+          "title": "NVIDIA Speculative Decoding Modules collection",
+          "topic": "tensorrt_llm"
+        },
+        {
+          "url": "https://arxiv.org/abs/2205.14135",
+          "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (paper)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://github.com/Dao-AILab/flash-attention",
+          "title": "FlashAttention GitHub Repository (official)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://tridao.me/blog/2024/flash3/",
+          "title": "FlashAttention-3 blogpost",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2407.08608",
+          "title": "FlashAttention-3 paper (arXiv)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2311.01282",
+          "title": "FlashDecoding++: Faster Large Language Model Inference on GPUs",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2309.06180",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+          "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/11/14/notes-vllm-vs-deepspeed.html",
+          "title": "Notes on vLLM v.s. DeepSpeed-FastGen",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2305.13245",
+          "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://mistral.ai/news/announcing-mistral-7b/",
+          "title": "Mistral 7B announcement",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2004.05150",
+          "title": "Longformer: The Long-Document Transformer",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.00752",
+          "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2405.21060",
+          "title": "Transformers are SSMs (Mamba-2)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://github.com/state-spaces/mamba",
+          "title": "Mamba GitHub Repository (state-spaces/mamba)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2009.14794",
+          "title": "Rethinking Attention with Performers (linear attention FAVOR+)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2402.02750",
+          "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2108.12409",
+          "title": "Train Short, Test Long: Attention with Linear Biases (ALiBi)",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2310.01889",
+          "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/",
+          "title": "Accelerating PyTorch with CUDA Graphs",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html",
+          "title": "Introduction to torch.compile tutorial",
+          "topic": "kernel_fusion"
+        },
+        {
+          "url": "https://arxiv.org/abs/2009.14794",
+          "title": "Performers (Google AI Blog)",
+          "topic": "kernel_fusion"
+        }
+      ],
+      "P3_evaluation": [
+        {
+          "url": "https://docs.smith.langchain.com/observability",
+          "title": "LangSmith Observability Documentation",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://docs.smith.langchain.com/evaluation",
+          "title": "LangSmith Evaluation Concepts",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://www.langchain.com/pricing",
+          "title": "LangSmith Plans and Pricing (2026)",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://langfuse.com/docs",
+          "title": "Langfuse Overview Documentation",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://langfuse.com/pricing",
+          "title": "Langfuse Cloud Pricing",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://langfuse.com/self-hosting",
+          "title": "Self-host Langfuse",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+          "title": "Langfuse LLM-as-a-Judge",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://langfuse.com/integrations/frameworks/ragas",
+          "title": "Run Ragas evaluations on Langfuse experiments and traces",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://github.com/langfuse/langfuse/releases",
+          "title": "Langfuse GitHub Releases (v4.x line, current v4.47.0 released 2026-09-29)",
+          "topic": "langsmith_langfuse"
+        },
+        {
+          "url": "https://www.trulens.org/",
+          "title": "TruLens: Evals and Tracing for AI Agents (homepage)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://github.com/truera/trulens",
+          "title": "truera/trulens GitHub repository",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://pypi.org/project/trulens/",
+          "title": "trulens on PyPI (2.14.0)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://www.trulens.org/getting_started/core_concepts/rag_triad/",
+          "title": "The RAG Triad (core concept)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://www.trulens.org/component_guides/evaluation/feedback_implementations/custom_feedback_functions/",
+          "title": "Custom Metrics (feedback implementations)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://www.trulens.org/getting_started/quickstarts/quickstart/",
+          "title": "TruLens Quickstart (RAG from scratch with feedback functions)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://aimultiple.com/rag-evaluation-tools",
+          "title": "RAG Evaluation Tools: Weights & Biases vs Ragas vs DeepEval (benchmark)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://www.snowflake.com/en/blog/snowflake-acquires-truera-to-bring-llm-ml-observability-to-data-cloud/",
+          "title": "Snowflake to Acquire TruEra AI Observability Platform",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://www.snowflake.com/en/engineering-blog/benchmarking-LLM-as-a-judge-RAG-triad-metrics/",
+          "title": "Benchmarking LLM-as-a-Judge on RAG Triad Metrics",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://arxiv.org/abs/2510.08847",
+          "title": "Agent GPA: trace-judge benchmark (TRAIL/GAIA)",
+          "topic": "trulens"
+        },
+        {
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+          "title": "EleutherAI/lm-evaluation-harness GitHub Repository",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/leaderboard/README.md",
+          "title": "LM Evaluation Harness — Leaderboard Tasks README",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/task_guide.md",
+          "title": "LM Evaluation Harness — Task Guide",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md",
+          "title": "LM Evaluation Harness — CLI Reference",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/spaces/open-llm-leaderboard/blog",
+          "title": "Open-LLM performances are plateauing, let's make the leaderboard steep again",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+          "title": "Open LLM Leaderboard (v2)",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://lmarena.ai/",
+          "title": "Chatbot Arena (LMArena) — Official LLM Leaderboard",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://arxiv.org/abs/2402.11548",
+          "title": "KMMLU: Measuring Massive Multitask Language Understanding in Korean",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU",
+          "title": "HAERAE-HUB/KMMLU — Hugging Face Dataset",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/datasets/klue/klue",
+          "title": "KLUE Benchmark Dataset (klue/klue)",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/papers/2311.12022",
+          "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/papers/2406.01574",
+          "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/papers/2310.16049",
+          "title": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/papers/2311.07911",
+          "title": "IFEval: Instruction-Following Evaluation for Large Language Models",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/papers/2210.09261",
+          "title": "BIG-Bench Hard (BBH) — original paper",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/papers/2103.03874",
+          "title": "MATH dataset — Hendrycks et al.",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://arxiv.org/abs/2203.11171",
+          "title": "Self-Consistency Improves Chain of Thought Prompting",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://huggingface.co/blog/leaderboard-plateauing",
+          "title": "Hugging Face Open LLM Leaderboard blog post on plateauing",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://github.com/SKTBrain/KoBEST",
+          "title": "SKTBrain/KoBEST — Korean Benchmark Suite (GitHub)",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://arxiv.org/abs/2310.12931",
+          "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+          "topic": "lm_eval_harness"
+        },
+        {
+          "url": "https://arxiv.org/abs/2411.15594",
+          "title": "A Survey on LLM-as-a-Judge",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://arxiv.org/abs/2306.05685",
+          "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://arxiv.org/abs/2310.05470",
+          "title": "Generative Judge for Evaluating Alignment (Auto-J)",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://github.com/prometheus-eval/prometheus-eval",
+          "title": "Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://arxiv.org/abs/2504.00050",
+          "title": "JudgeLRM: Large Reasoning Models as a Judge",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://arxiv.org/abs/2406.07791",
+          "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://arxiv.org/abs/2404.18796",
+          "title": "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models (PoLL)",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://arxiv.org/abs/2303.16634",
+          "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://docs.confident-ai.com/docs/metrics-llm-evals",
+          "title": "DeepEval G-Eval Documentation",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://docs.confident-ai.com/docs/metrics-hallucination",
+          "title": "DeepEval Hallucination Metric Documentation",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://docs.confident-ai.com/blog/llm-as-a-judge",
+          "title": "DeepEval LLM-as-a-Judge Guide 2026",
+          "topic": "llm_as_judge"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/",
+          "title": "Ragas Official Documentation (stable)",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://github.com/vibrantlabsai/ragas/releases",
+          "title": "vibrantlabsai/ragas GitHub Releases (v0.3.5 - v0.4.3)",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+          "title": "List of available metrics - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+          "title": "Context Precision metric - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+          "title": "Faithfulness metric - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+          "title": "Response Relevancy metric - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+          "title": "Context Recall metric - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+          "title": "Agentic or Tool use metrics - Ragas (TopicAdherence, ToolCallAccuracy, ToolCallF1, AgentGoalAccuracy)",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/howtos/integrations/",
+          "title": "Integrations - Ragas (LangChain, LlamaIndex, Haystack, Bedrock, etc.)",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/howtos/integrations/langchain/",
+          "title": "LangChain Integration - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/howtos/integrations/_llamaindex/",
+          "title": "LlamaIndex Integration - Ragas",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/experimentation/",
+          "title": "Experiments - Ragas (experiments-first paradigm)",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/",
+          "title": "Testset Generation for RAG - Ragas (synthetic data)",
+          "topic": "ragas"
+        },
+        {
+          "url": "https://docs.confident-ai.com/docs/metrics-introduction",
+          "title": "deepeval Metrics Introduction (Confident AI)",
+          "topic": "ragas"
+        }
+      ],
+      "P4_mlops": [
+        {
+          "url": "https://docs.ray.io/en/latest/serve/llm/index.html",
+          "title": "Ray Serve LLM — official documentation",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.ray.io/en/latest/serve/architecture.html",
+          "title": "Ray Serve Architecture — controller, proxies, replicas",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.ray.io/en/latest/serve/llm/architecture/overview.html",
+          "title": "Ray Serve LLM Architecture Overview",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.ray.io/en/latest/serve/llm/user-guides/index.html",
+          "title": "Ray Serve LLM User Guides",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.ray.io/en/latest/serve/autoscaling-guide.html",
+          "title": "Ray Serve Autoscaling Guide",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html",
+          "title": "Ray Serve Dynamic Request Batching",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.ray.io/en/latest/serve/production-guide/index.html",
+          "title": "Ray Serve Production Guide (Kubernetes / KubeRay)",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://github.com/ray-project/ray/releases/tag/ray-2.58.0",
+          "title": "Ray 2.58.0 release notes (Aug 23, 2026)",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/",
+          "title": "BentoML — Unified Inference Platform documentation",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/services.html",
+          "title": "BentoML Service Definitions (@bentoml.service, @bentoml.api)",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/examples/vllm.html",
+          "title": "BentoML + vLLM LLM inference example (Llama 3.1)",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/distributed-services.html",
+          "title": "BentoML Distributed Services & bentoml.depends()",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/scale-with-bentocloud/scaling/autoscaling.html",
+          "title": "BentoML Concurrency and Autoscaling on BentoCloud",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/get-started/adaptive-batching.html",
+          "title": "BentoML Adaptive Batching",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.bentoml.com/en/latest/get-started/model-composition.html",
+          "title": "BentoML Model Composition (sequential, concurrent, inference graph)",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://pypi.org/project/bentoml/",
+          "title": "BentoML on PyPI — version 1.4.39 released May 7, 2026",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://github.com/kserve/kserve",
+          "title": "KServe — CNCF incubating project for standardized GenAI/Predictive AI inference on Kubernetes",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://github.com/SeldonIO/seldon-core",
+          "title": "Seldon Core 2 — MLOps/LLMOps framework for Kubernetes",
+          "topic": "ray_bentoml"
+        },
+        {
+          "url": "https://docs.github.com/en/actions",
+          "title": "GitHub Actions Documentation",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://docs.gitlab.com/ee/ci/",
+          "title": "GitLab CI/CD Getting Started",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://dvc.org/doc",
+          "title": "DVC Documentation",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://dvc.org/doc/start",
+          "title": "DVC Get Started",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://mlflow.org/docs/latest/ml/model-registry/",
+          "title": "MLflow Model Registry",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://mlflow.org/docs/latest/ml/deployment/",
+          "title": "MLflow Serving",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://docs.dagger.io/",
+          "title": "Dagger Introduction",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://www.pulumi.com/docs/",
+          "title": "Pulumi Documentation",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://developer.hashicorp.com/terraform/intro",
+          "title": "Terraform Introduction",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://martinfowler.com/articles/cd4ml.html",
+          "title": "Continuous Delivery for Machine Learning (Martin Fowler)",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://martinfowler.com/bliki/CanaryRelease.html",
+          "title": "Canary Release (Martin Fowler)",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://ml-ops.org/content/end-to-end-ml-workflow",
+          "title": "MLOps.org End-to-End ML Workflow",
+          "topic": "mlops_cicd"
+        },
+        {
+          "url": "https://prometheus.io/docs/practices/instrumentation/",
+          "title": "Prometheus Instrumentation Best Practices",
+          "topic": "observability"
+        },
+        {
+          "url": "https://github.com/NVIDIA/dcgm-exporter",
+          "title": "NVIDIA DCGM Exporter (GitHub)",
+          "topic": "observability"
+        },
+        {
+          "url": "https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html",
+          "title": "DCGM Exporter Metrics Reference",
+          "topic": "observability"
+        },
+        {
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+          "title": "OpenTelemetry GenAI Semantic Conventions - Metrics",
+          "topic": "observability"
+        },
+        {
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md",
+          "title": "OpenTelemetry GenAI Semantic Conventions - Spans",
+          "topic": "observability"
+        },
+        {
+          "url": "https://github.com/traceloop/openllmetry",
+          "title": "OpenLLMetry - Open-source LLM observability on OpenTelemetry",
+          "topic": "observability"
+        },
+        {
+          "url": "https://mlflow.org/docs/latest/llms/index.html",
+          "title": "MLflow LLMs Documentation",
+          "topic": "observability"
+        },
+        {
+          "url": "https://docs.wandb.ai/guides/track",
+          "title": "Weights & Biases - Experiments Overview",
+          "topic": "observability"
+        },
+        {
+          "url": "https://docs.wandb.ai/guides/models",
+          "title": "Weights & Biases Models (System of Record)",
+          "topic": "observability"
+        },
+        {
+          "url": "https://arizeai-433a7140.mintlify.site/",
+          "title": "Arize Phoenix - AI Observability and Evaluation",
+          "topic": "observability"
+        },
+        {
+          "url": "https://docs.evidentlyai.com/introduction",
+          "title": "Evidently AI - Overview",
+          "topic": "observability"
+        },
+        {
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+          "title": "OpenTelemetry GenAI Semantic Conventions Repository",
+          "topic": "observability"
+        },
+        {
+          "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+          "title": "Moved: Generative AI semantic conventions (entry page)",
+          "topic": "observability"
+        },
+        {
+          "url": "https://kubernetes.io/releases/",
+          "title": "Kubernetes Releases",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/NVIDIA/gpu-operator",
+          "title": "NVIDIA GPU Operator (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html",
+          "title": "NVIDIA GPU Operator Docs",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html",
+          "title": "Time-Slicing GPUs in Kubernetes",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm",
+          "title": "vLLM Project (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/triton-inference-server/server",
+          "title": "NVIDIA Triton Inference Server (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/NVIDIA/TensorRT-LLM",
+          "title": "NVIDIA TensorRT-LLM (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/kserve/kserve",
+          "title": "KServe (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/kubernetes-sigs/karpenter",
+          "title": "Karpenter (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/ray-project/kuberay",
+          "title": "KubeRay (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/istio/istio",
+          "title": "Istio (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/linkerd/linkerd2",
+          "title": "Linkerd 2.x (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/prometheus-operator/prometheus-operator",
+          "title": "Prometheus Operator (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/NVIDIA/dcgm-exporter",
+          "title": "NVIDIA DCGM Exporter (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://docs.nvidia.com/deploy/mps/index.html",
+          "title": "NVIDIA Multi-Process Service (MPS) Documentation",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://github.com/aws/karpenter-provider-aws",
+          "title": "AWS Karpenter Provider (GitHub)",
+          "topic": "kubernetes_gpu"
+        },
+        {
+          "url": "https://docs.docker.com/engine/release-notes/",
+          "title": "Docker Engine version 29 release notes",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://github.com/NVIDIA/nvidia-docker",
+          "title": "NVIDIA/nvidia-docker (DEPRECATED, archived Jan 22 2024)",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://github.com/NVIDIA/nvidia-container-toolkit",
+          "title": "NVIDIA/nvidia-container-toolkit",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://hub.docker.com/r/nvidia/cuda/tags",
+          "title": "nvidia/cuda Docker Hub tags",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://docs.nvidia.com/deeplearning/frameworks/user-guide/index.html",
+          "title": "Containers For Deep Learning Frameworks User Guide",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://docs.docker.com/build/building/multi-stage/",
+          "title": "Docker multi-stage builds",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://docs.docker.com/build/cache/",
+          "title": "Docker build cache",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://docs.docker.com/compose/",
+          "title": "Docker Compose overview",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/deployment/docker.html",
+          "title": "vLLM Using Docker",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://dvc.org/doc/use-cases/data-and-model-files-versioning",
+          "title": "DVC Versioning Data and Models",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://mlflow.org/docs/latest/ml/deployment/",
+          "title": "MLflow Model Serving (Docker)",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://trivy.dev/docs/latest/scanner/vulnerability/",
+          "title": "Trivy Vulnerability Scanning",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://github.com/GoogleContainerTools/distroless",
+          "title": "GoogleContainerTools/distroless",
+          "topic": "docker_containers"
+        },
+        {
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "title": "Dockerfile building best practices",
+          "topic": "docker_containers"
+        }
+      ],
+      "P5_streaming": [
+        {
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "title": "Python asyncio — Coroutines and Tasks",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-queue.html",
+          "title": "Python asyncio — Queues",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-sync.html",
+          "title": "Python asyncio — Synchronization Primitives",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+          "title": "Python asyncio — Event Loop",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://anyio.readthedocs.io/en/stable/",
+          "title": "AnyIO Documentation",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://anyio.readthedocs.io/en/stable/why.html",
+          "title": "Why you should be using AnyIO APIs instead of asyncio APIs",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://anyio.readthedocs.io/en/stable/synchronization.html",
+          "title": "AnyIO Synchronization Primitives",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/advanced/custom-response/",
+          "title": "FastAPI Custom Response — HTML, Stream, File, others",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/async/",
+          "title": "FastAPI Concurrency and async / await",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/",
+          "title": "vLLM Documentation",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://github.com/benfred/py-spy",
+          "title": "py-spy: Sampling profiler for Python programs",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://github.com/plasma-umass/scalene",
+          "title": "Scalene: a high-performance CPU, GPU, and memory profiler for Python",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+          "title": "vLLM announcing blog post (PagedAttention)",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+          "title": "How continuous batching enables 23x throughput in LLM inference",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://openai.com/index/march-20-chatgpt-outage/",
+          "title": "March 20 ChatGPT outage post-mortem",
+          "topic": "async_concurrent"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+          "title": "Server-sent events (MDN)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+          "title": "HTML Living Standard §9.2 Server-sent events (WHATWG)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://websockets.spec.whatwg.org/",
+          "title": "WebSockets Standard (WHATWG Living Standard)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+          "title": "WebSocket API (MDN)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream",
+          "title": "ReadableStream (MDN)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://platform.openai.com/docs/guides/streaming-responses",
+          "title": "OpenAI Platform – Streaming API responses",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://platform.openai.com/docs/api-reference/chat/create",
+          "title": "OpenAI Platform – Create chat completion (stream + stream_options)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://platform.openai.com/docs/guides/websocket-mode",
+          "title": "OpenAI Platform – WebSocket Mode (Responses API)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://docs.anthropic.com/en/api/messages-streaming",
+          "title": "Anthropic – Streaming Messages",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Concepts#backpressure",
+          "title": "Streams API concepts – Backpressure (MDN)",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://datatracker.ietf.org/doc/html/rfc6455",
+          "title": "RFC 6455 – The WebSocket Protocol",
+          "topic": "sse_websocket"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse",
+          "title": "FastAPI Custom Response - StreamingResponse",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/server-sent-events/",
+          "title": "FastAPI Server-Sent Events (SSE) Tutorial",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/stream-json-lines/",
+          "title": "FastAPI Stream JSON Lines Tutorial",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/advanced/websockets/",
+          "title": "FastAPI WebSockets Tutorial",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/cors/",
+          "title": "FastAPI CORS Tutorial",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+          "title": "FastAPI Background Tasks Tutorial",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/deployment/server-workers/",
+          "title": "FastAPI Server Workers - Uvicorn with Workers",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://pypi.org/project/fastapi/",
+          "title": "fastapi 0.141.1 on PyPI",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://github.com/Kludex/uvicorn",
+          "title": "Uvicorn - ASGI web server for Python",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://github.com/emmett-framework/granian",
+          "title": "Granian - Rust HTTP server for Python",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://github.com/pgjones/hypercorn",
+          "title": "Hypercorn - ASGI/WSGI server based on Hyper",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://docs.pydantic.dev/latest/concepts/performance/",
+          "title": "Pydantic Performance Tips",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://github.com/laurentS/slowapi",
+          "title": "SlowAPI - Rate limiter for Starlette and FastAPI",
+          "topic": "fastapi_streaming"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+          "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+          "title": "How continuous batching enables 23x throughput in LLM inference while reducing p50 latency",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://arxiv.org/abs/2309.06180",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+          "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://lmsys.org/blog/2024-01-17-sglang/",
+          "title": "Fast and Expressive LLM Inference with RadixAttention and SGLang",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://arxiv.org/abs/2401.08671",
+          "title": "DeepSpeed-FastGen: High-throughput Text Generation for LLMs via MII and DeepSpeed-Inference",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+          "title": "Optimization and Tuning (vLLM V1 docs)",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/11/14/notes-vllm-vs-deepspeed.html",
+          "title": "Notes on vLLM v.s. DeepSpeed-FastGen",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://huggingface.co/docs/text-generation-inference/conceptual/streaming",
+          "title": "Streaming (TGI conceptual documentation)",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang",
+          "title": "SGLang GitHub Repository",
+          "topic": "token_streaming_opt"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.07104",
+          "title": "Efficiently Programming Large Language Models using SGLang (tech report)",
+          "topic": "token_streaming_opt"
+        }
+      ],
+      "P6_integration": [
+        {
+          "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+          "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/architecture.html",
+          "title": "NVIDIA Triton Inference Server - Architecture",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://istio.io/latest/docs/ops/deployment/architecture/",
+          "title": "Istio Architecture",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://linkerd.io/what-is-a-service-mesh/",
+          "title": "What is a service mesh?",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+          "title": "Horizontal Pod Autoscaling",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://keda.sh/docs/latest/scalers/",
+          "title": "KEDA Scalers",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+          "title": "Multi-tenancy in Kubernetes",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://kubernetes.io/docs/concepts/workloads/management/",
+          "title": "Managing Workloads (Deployments, StatefulSets, etc.)",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://docs.nats.io/concepts/what-is-nats",
+          "title": "What is NATS?",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://kafka.apache.org/documentation/",
+          "title": "Apache Kafka Documentation",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://grafana.com/oss/tempo/",
+          "title": "Grafana Tempo (distributed tracing backend)",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://grafana.com/oss/loki/",
+          "title": "Grafana Loki (log aggregation)",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://martinfowler.com/articles/microservices.html",
+          "title": "Microservices (Martin Fowler)",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://huggingface.co/docs/text-generation-inference/en/conceptual/streaming",
+          "title": "Streaming (HuggingFace Text Generation Inference)",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://grpc.io/docs/guides/",
+          "title": "gRPC Guides (Performance, Streaming, Retries)",
+          "topic": "architecture_patterns"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/benchmarking/cli/",
+          "title": "vLLM Benchmark CLI Documentation",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/tree/main/benchmarks",
+          "title": "vLLM benchmarks directory",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://github.com/vllm-project/guidellm",
+          "title": "GuideLLM: SLO-aware Benchmarking and Evaluation Platform",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://github.com/HPMLL/BurstGPT",
+          "title": "BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://arxiv.org/abs/2401.17644",
+          "title": "BurstGPT paper (arXiv 2401.17644, KDD '25)",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://k6.io/docs/",
+          "title": "Grafana k6 Documentation",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://docs.locust.io/en/stable/",
+          "title": "Locust Documentation",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://github.com/tsenart/vegeta",
+          "title": "Vegeta: HTTP load testing tool and library",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://jmeter.apache.org/usermanual/index.html",
+          "title": "Apache JMeter User's Manual",
+          "topic": "load_testing"
+        },
+        {
+          "url": "https://playwright.dev/docs/intro",
+          "title": "Playwright Installation / Introduction",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.cypress.io/guides/overview/why-cypress",
+          "title": "Why Cypress?",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.pytest.org/en/stable/",
+          "title": "pytest documentation (root)",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.pact.io/",
+          "title": "Pact Docs – Introduction (Contract testing)",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.smith.langchain.com/evaluation",
+          "title": "LangSmith – Evaluation concepts",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://www.deepeval.com/docs/introduction",
+          "title": "DeepEval – Introduction",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.smith.langchain.com/",
+          "title": "LangSmith – Observability quickstart",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://playwright.dev/docs/ci-intro",
+          "title": "Playwright – CI intro",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.cypress.io/guides/continuous-integration/overview",
+          "title": "Cypress – Continuous integration overview",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.pytest.org/en/stable/explanation/ci.html",
+          "title": "pytest – CI Pipelines",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.pact.io/getting_started/how_pact_works",
+          "title": "Pact – How Pact works",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://www.deepeval.com/docs/metrics-introduction",
+          "title": "DeepEval – Metrics introduction",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://playwright.dev/docs/test-snapshots",
+          "title": "Playwright – Visual comparisons / snapshot testing",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://playwright.dev/docs/mock",
+          "title": "Playwright – Mock APIs",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://docs.smith.langchain.com/manage-datasets",
+          "title": "LangSmith – Manage datasets",
+          "topic": "e2e_testing"
+        },
+        {
+          "url": "https://keda.sh/docs/2.21/scalers/",
+          "title": "KEDA Scalers (v2.21)",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://keda.sh/docs/2.21/concepts/scaling-deployments/",
+          "title": "Scaling Deployments, StatefulSets & Custom Resources",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://karpenter.sh/docs/getting-started/",
+          "title": "Karpenter Getting Started",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://karpenter.sh/docs/concepts/nodepools/",
+          "title": "Karpenter NodePools",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://karpenter.sh/docs/concepts/disruption/",
+          "title": "Karpenter Disruption (consolidation, drift, expiration, interruption)",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://karpenter.sh/docs/getting-started/migrating-from-cas/",
+          "title": "Migrating from Cluster Autoscaler to Karpenter",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html",
+          "title": "EKS Scale cluster compute with Karpenter and Cluster Autoscaler",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+          "title": "Kubernetes Horizontal Pod Autoscaling",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/README.md",
+          "title": "Vertical Pod Autoscaler (kubernetes/autoscaler)",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/http/http_connection_management",
+          "title": "Envoy HTTP connection management",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/",
+          "title": "NGINX HTTP Load Balancing",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://aws.amazon.com/ec2/spot/",
+          "title": "Amazon EC2 Spot Instances",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-multi-region-fundamentals/welcome.html",
+          "title": "AWS Multi-Region Fundamentals",
+          "topic": "autoscaling"
+        },
+        {
+          "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+          "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://docs.vllm.ai/en/latest/",
+          "title": "vLLM Documentation - Welcome to vLLM",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://github.com/triton-inference-server/server/blob/main/docs/user_guide/architecture.md",
+          "title": "Triton Inference Server Architecture",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://martinfowler.com/articles/microservices.html",
+          "title": "Microservices (Martin Fowler & James Lewis)",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity",
+          "title": "Deconstructing the Monolith: Designing Software that Maximizes Developer Productivity (Shopify Engineering)",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://opentelemetry.io/docs/specs/otel/trace/api/",
+          "title": "OpenTelemetry Tracing API specification",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://opentelemetry.io/docs/concepts/instrumentation/libraries/",
+          "title": "OpenTelemetry Instrumentation - Libraries",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://www.jaegertracing.io/docs/1.76/architecture/",
+          "title": "Jaeger Architecture",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://grafana.com/oss/loki/",
+          "title": "Grafana Loki - log aggregation system",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+          "title": "Kubernetes - Liveness, Readiness, and Startup Probes",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://12factor.net/",
+          "title": "The Twelve-Factor App",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://grpc.io/docs/guides/performance/",
+          "title": "gRPC Performance Best Practices",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://grpc.io/docs/guides/server-graceful-stop/",
+          "title": "gRPC Graceful Shutdown",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://swagger.io/specification/",
+          "title": "OpenAPI Specification v3.2.0",
+          "topic": "integrated_architecture"
+        },
+        {
+          "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0",
+          "title": "AsyncAPI Specification v3.0.0",
+          "topic": "integrated_architecture"
+        }
+      ]
+    }
+  }
+}

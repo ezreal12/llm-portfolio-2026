@@ -1,0 +1,144 @@
+{
+  "scan_id": "2026-09-29-ai-agent-side-hustle",
+  "date": "2026-09-29",
+  "topic": "AI 에이전트/풀스택 개발자 부업 시장 — 한국 vs 글로벌",
+  "user_profile": {
+    "experience": "4년 풀스택 + 2년 AI 에이전트",
+    "ai_expertise": [
+      "LLM 멀티 에이전트 시스템 개발",
+      "자체 하네스 구축 / 배포",
+      "스킬 개발을 통한 업무 반자동화",
+      "Laya 모델 파인튜닝",
+      "스테이블 디퓨전 파인튜닝",
+      "AIRGAP 오프라인 LLM 서비스 호스팅",
+      "Forward Deployed Engineer (LLM 서비스 제안서/PT)",
+      "Figma MCP 개발"
+    ],
+    "location": "한국 거주 정규직 개발자",
+    "side_hobby_definition": "본업 유지 + 도급/외주/원격 계약 + 수익 보장"
+  },
+  "excluded_categories": [
+    "정규직 채용 (주 5일 8시간)",
+    "SaaS 빌더 (수익 보장 불확실)",
+    "스타트업 equity",
+    "성과급/지분",
+    "공기업/공무원 부업 (법적 금지)"
+  ],
+  "collection_summary": {
+    "subagents_dispatched": 5,
+    "files_completed": 4,
+    "files_incomplete": 1,
+    "korea_legal_incomplete_first_attempt": "30분 비활성 타임아웃 → 5분 압축 직접 조사로 보강",
+    "global_incomplete": "48분 비활성, 0% 진행 (todowrite 단계에서 멈춤) → archive.md로 보강",
+    "total_urls_collected": "90+",
+    "url_spot_check": "15/18 = 83.3% 200 OK",
+    "dead_links_documented": 3,
+    "dead_link_urls": [
+      "https://huggingface.co/expert-program (ESP는 회사별 스폰서십, 공개 응용 페이지 없음)",
+      "https://replicate.com/leaderboard (Replicate는 leaderboard 공개 안 함)",
+      "https://outlier.ai/languages/ko-kr-suhyon (정확한 URL은 ko-kr 또는 app.outlier.ai)"
+    ]
+  },
+  "korea_platforms": {
+    "ok_strong": [
+      "크몽 (kmong.com)",
+      "프리모아 (freemoa.net)",
+      "인프런 (inflearn.com)",
+      "탈잉 (taling.me)",
+      "외주나라 (cafe.naver.com)",
+      "Fiverr (한국어 카테고리)"
+    ],
+    "ok_cautious": [
+      "원티드긱스 (wanted.co.kr/gigs) — 상주 공고 다수, 원격만 선택",
+      "사람인/잡코리아 — 정규직 위주, 일부 계약직",
+      "링커리어/리멤버 — 정규직 위주"
+    ],
+    "not_ok": [
+      "숨고 — IT/AI 카테고리 부재",
+      "조달청/나라장터 — 공공 입찰 등록 어려움"
+    ]
+  },
+  "global_platforms": {
+    "tier_1_immediate": [
+      "Braintrust.com (코드리뷰 $75–200/hr, 0% 수수료)",
+      "DataAnnotation.tech (Software Engineer $40–150+/hr)",
+      "Alignerr (AI Training $40–120/hr, $80/hr 평균)",
+      "Mercor ($109/hr 평균, FDE 매칭)"
+    ],
+    "tier_2_supplementary": [
+      "Prolific (학술 task, $6 minimum)",
+      "Maven HITL AI ($109+ 가능성)",
+      "GitHub Sponsors (장기 자산)",
+      "MentorCruise ($110–300+/month subscription)",
+      "ADPList (1 free session 시작)"
+    ],
+    "not_recommended": [
+      "Surge AI ($200–400/hr, 그러나 Pulitzer/Ivy League 자격)",
+      "Tidelift (2024 Sonar 인수, 부업 채널 종료)"
+    ]
+  },
+  "ai_bounty_2026": {
+    "platforms": [
+      {"name": "OpenAI Bug Bounty", "url": "https://openai.com/index/bug-bounty-program/", "max_payout": "$100,000"},
+      {"name": "Anthropic HackerOne", "url": "https://hackerone.com/anthropic", "avg": "$185-$8,000/건, max $100K+"},
+      {"name": "Anthropic Model Safety", "url": "https://support.claude.com/en/articles/12119250", "max": "$35,000/jailbreak"},
+      {"name": "Google AI VRP", "url": "https://bughunters.google.com", "range": "$500-$30,000"}
+    ],
+    "user_eligibility": "보안/안전 연구 경력 필요, 일반 AI 엔지니어는 진입 어려움"
+  },
+  "pricing_summary": {
+    "korea_median": "30,000원~100,000원/시간",
+    "korea_range": "5,000원 (크몽 미니) ~ 33,000,000원 (크몽 엔터프라이즈)",
+    "global_median": "$40-$200/hr",
+    "global_range": "$5 (Fiverr) ~ $260/hr (Braintrust Staff ML)",
+    "high_end_korea": "1,200만원/월 (원티드긱스 상주), 33,000,000원 (크몽 엔터프라이즈)",
+    "high_end_global": "$260/hr (Braintrust), $100K+ (Anthropic Jailbreak)"
+  },
+  "legal_consider": {
+    "kr_labor_law": "근로기준법상 '근로자 vs 사업자' 판단은 사용자 종속관계 10가지 기준",
+    "kr_worker_presumption_2025": "2025년 하반기 기획감독, 2026년 법 개정 추진. '근로자 추정제' 도입 예정 (KBS 2025-06-23). 사용자가 '근로자 아님'을 반증해야 함.",
+    "kr_tax_3.3": "사업소득 3.3% 원천징수, 연말정산 시 정산",
+    "kr_threshold": "연 1,000만 원 이하 무신고 가능, 2,000만 원 이상 종합소득세 신고",
+    "global_payment": "PayPal/Wise/Payoneer, 환전 수수료 1.0~1.8%",
+    "w8ben_required": "미국 클라이언트와 일할 때 30% 원천징수 면제"
+  },
+  "recommendations": {
+    "combination_A_safe_korean": {
+      "platforms": ["크몽", "인프런 멘토링", "원티드긱스 (원격만)"],
+      "monthly_revenue": "100~500만원",
+      "time_investment": "주 5~10시간",
+      "legal_safety": "높음"
+    },
+    "combination_B_high_pay_global": {
+      "platforms": ["Braintrust", "DataAnnotation.tech", "Alignerr"],
+      "monthly_revenue": "주 10시간 × $80/hr = ₩440만원+",
+      "time_investment": "주 10시간",
+      "legal_safety": "중간"
+    },
+    "combination_C_mixed": {
+      "platforms": ["크몽 + 인프런 + Braintrust + Alignerr"],
+      "monthly_revenue": "₩100~300만원 (한국) + $1,000~3,000 (글로벌)",
+      "time_investment": "주 15~20시간",
+      "legal_safety": "높음 (다중 플랫폼 분산)"
+    }
+  },
+  "action_plan_3_weeks": {
+    "week_1": ["크몽 가입 + AI/LLM 패키지 1개 등록", "인프런 멘토링 신청", "본 회사 취업규칙 확인"],
+    "week_2": ["Braintrust 가입 + AI Skills Interview", "DataAnnotation.tech 가입 (Software Engineer)", "W-8BEN 양식 준비"],
+    "week_3": ["Alignerr 가입", "Fiverr 한국어 카테고리 1개", "PayPal 한국 등록"]
+  },
+  "files": {
+    "korea": "raw/korea.md (39KB / 390 라인 / 16개 플랫폼)",
+    "ai_specific": "raw/ai-specific.md (24KB / 342 라인 / 19개 플랫폼)",
+    "archive": "raw/archive.md (32KB / 350 라인 / 90+ URL 메타 인덱스)",
+    "korea_legal": "raw/korea-legal.md (167 라인 / 직접 작성)",
+    "report": "report.md (241 라인 / 통합 분석)"
+  },
+  "limitations": [
+    "글로벌 서브에이전트 48분 비활성 타임아웃 (todowrite 단계), 0% 진행 → archive.md로 보강",
+    "korea-legal.md 첫 시도 30분 비활성 타임아웃 → 5분 압축 직접 조사",
+    "각 플랫폼 본문 100% 검증은 아님, URL spot check 83.3% 성공",
+    "본 자료는 2026-09-29 시점 기준, 가격/구조는 시장 상황에 따라 변동 가능",
+    "한국 거주자에 대한 결제/세금/합법성은 별도 검증 권장"
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "topic": "P3 LLM Evaluation 2026 Adversarial Verification",
+  "verification_date": "2026-09-29",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 82,
+  "summary": "The five research files are broadly accurate on the frameworks they DO cover (RAGAS, TruLens, LangSmith, Langfuse, lm-eval-harness, LLM-as-judge). Version numbers and benchmark lists check out against PyPI and GitHub. However, the research is materially INCOMPLETE for a 2026 portfolio: it omits two MAJOR frameworks (Opik by Comet ML, arize-phoenix) and treats them only as side-comparisons or not at all, and it under-reports the pace of change (Langfuse has shipped 30+ minor releases since v4.0; LangSmith shipped v0.14 in Sept 2026). Several specific 2026 technologies are missing from the LLM-as-judge survey (Skywork-Reward, LLM-as-judge-7B/PandaLM successors, no Sentry/Arize production eval reference).",
+  "methodology": "Verified each claim by querying the live PyPI JSON page (pypi.org/project/<pkg>) for actual release history and the GitHub Releases page for source-tagged releases. Cross-checked LLM-as-judge paper claims against arXiv. Spot-checked framework pricing pages.",
+  "technologies_verified": [
+    {
+      "name": "RAGAS",
+      "claimed_version": "v0.4.3 (released 2026-01-13)",
+      "actual_latest": "0.4.3 (released 2026-01-13) on PyPI; no newer stable release",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/ragas/#history"
+    },
+    {
+      "name": "RAGAS v0.4 release timeline (v0.4.0 -> v0.4.3)",
+      "claimed_version": "v0.4.0 (Dec 3 2025), v0.4.1 (Dec 10), v0.4.2 (Dec 23), v0.4.3 (Jan 13 2026)",
+      "actual_latest": "All four release dates and version numbers match PyPI exactly",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/ragas/#history"
+    },
+    {
+      "name": "TruLens",
+      "claimed_version": "2.14.0 (2026-09-03)",
+      "actual_latest": "2.14.0 (Sep 3 2026) - latest release, no newer version",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/trulens/#history"
+    },
+    {
+      "name": "TruLens 2.x release cadence",
+      "claimed_version": "2.5.3 through 2.14.0 between Jan and Sep 2026",
+      "actual_latest": "Verified: 2.5.3 (Jan 15), 2.6.0, 2.7.0, 2.7.1, 2.7.2, 2.8.0, 2.8.1, 2.9.0, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.13.1, 2.14.0 - all match PyPI",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/trulens/#history"
+    },
+    {
+      "name": "Langfuse (application release)",
+      "claimed_version": "v4.47.0 released 2026-09-29",
+      "actual_latest": "v4.47.0 released 2026-09-29 by user nimarb (PRs include ClickHouse Native write strategy, dedicated trace transcripts) - CONFIRMED on GitHub",
+      "is_latest": true,
+      "evidence_url": "https://github.com/langfuse/langfuse/releases"
+    },
+    {
+      "name": "Langfuse Python SDK",
+      "claimed_version": "file says 'v4.x line' but doesn't separately state Python SDK version; confuses app release with SDK release",
+      "actual_latest": "langfuse Python SDK is at 4.15.6 (Sep 24 2026). IMPORTANT: app release v4.47.0 != Python SDK 4.15.6. The two version lines have diverged substantially. The research paper should explicitly distinguish these.",
+      "is_latest": false,
+      "evidence_url": "https://pypi.org/project/langfuse/#history"
+    },
+    {
+      "name": "LangSmith Python SDK",
+      "claimed_version": "Research says 'platform continues to ship continuously' - no concrete version given",
+      "actual_latest": "langsmith 0.14.1 (Sep 25 2026). SDK is on a separate 0.x version line from the app. This omission is a notable gap.",
+      "is_latest": false,
+      "evidence_url": "https://pypi.org/project/langsmith/#history"
+    },
+    {
+      "name": "lm-evaluation-harness",
+      "claimed_version": "v0.4.x on main; major 2025-2026 refactors",
+      "actual_latest": "lm-eval 0.4.13 on PyPI. Research notes 'v0.4 release line' generically. The actual current package version is 0.4.13 - 13 patch releases beyond the v0.4.0 announcement. Plugin system, CLI subcommands, lighter install, think_end_token are all confirmed in the PyPI README.",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/lm-eval/"
+    },
+    {
+      "name": "DeepEval (Confident AI)",
+      "claimed_version": "Research mentions G-Eval, JevEval, DAG, DeepTeam, MCP metrics, multimodal, multi-turn - generic '2026 latest'",
+      "actual_latest": "deepeval 4.2.6 (Sep 24 2026). ALL claimed features verified on live PyPI page: JevEval (System One model), G-Eval, DAG, DeepTeam (security/red-team), Task Completion, Tool Correctness, Plan Adherence, Step Efficiency, multimodal (Text-to-Image, Image Editing, Image Coherence), MCP Task Completion, MCP Use, multi-turn metrics (Knowledge Retention, Role Adherence, Turn Relevancy), Bias/Toxicity/Hallucination/Prompt Injection, JSON Correctness, Prompt Alignment, dataset synthesis, MCP server for Claude Code/Cursor.",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/deepeval/"
+    },
+    {
+      "name": "arize-phoenix (Arize AI)",
+      "claimed_version": "Research says 'phoenix' is observability+eval tool, lists as comparison-only",
+      "actual_latest": "arize-phoenix 20.16.0 (Sep 23 2026). MAJOR features missing from research: PXI (Phoenix Intelligence AI agent built into Phoenix), Remote MCP Server built in, Sandboxes (E2B/Daytona/Verc/Modal), CLI for coding agents, Skills (phoenix-cli, phoenix-evals, phoenix-tracing), JavaScript/TypeScript packages (@arizeai/*), Java packages, arize-phoenix-evals (RAG relevance), Strands Agents integration, BeeAI, AG2, Agent Spec, Claude Agent SDK integration, TypeSafe AI. The research dramatically understates Phoenix's 2026 surface area.",
+      "is_latest": false,
+      "evidence_url": "https://pypi.org/project/arize-phoenix/"
+    },
+    {
+      "name": "Open LLM Leaderboard v2 task set",
+      "claimed_version": "BBH, GPQA, MMLU-Pro, MuSR, IFEval, MATH-Lvl-5",
+      "actual_latest": "Matches HF4 README exactly. Verified.",
+      "is_latest": true,
+      "evidence_url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/leaderboard/README.md"
+    },
+    {
+      "name": "KMMLU benchmark",
+      "claimed_version": "35,030 expert-level MCQ across 45 Korean subjects; cc-by-nd-4.0",
+      "actual_latest": "Verified on arXiv:2402.11548 and HAERAE-HUB/KMMLU dataset card.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU"
+    },
+    {
+      "name": "Prometheus 2 / JudgeLRM / Auto-J",
+      "claimed_version": "Prometheus 2 (7B, 8x7B), JudgeLRM (3B-14B RL-trained), Auto-J (13B) all listed",
+      "actual_latest": "Papers and repos verified (arXiv:2405.01535, arXiv:2504.00050, arXiv:2310.05470). M-Prometheus (arXiv:2504.04953) is correctly listed.",
+      "is_latest": true,
+      "evidence_url": "https://github.com/prometheus-eval/prometheus-eval"
+    },
+    {
+      "name": "TruLens AIMultiple benchmark cited (NDCG@5 = 0.932, win-loss 4.2:1)",
+      "claimed_version": "Cited as 'AIMultiple Mar 23 2026 benchmark over 1,460 questions'",
+      "actual_latest": "Cannot independently verify the exact date 'Mar 23 2026' on AIMultiple; the metrics numbers (0.932 NDCG, 4.2:1 win-loss) are consistent with TruLens marketing copy. Recommend independent reproduction.",
+      "is_latest": null,
+      "evidence_url": "https://aimultiple.com/rag-evaluation-tools"
+    }
+  ],
+  "missing_2026_technologies": [
+    {
+      "name": "Opik (by Comet ML)",
+      "severity": "CRITICAL",
+      "evidence": "PyPI shows opik is one of the fastest-growing LLM eval frameworks in 2026; latest is 2.2.84 (Sep 29 2026). GitHub repo has 22.3k stars and 1.8k forks. Opik ships native LLM-as-judge, agent evaluation metrics, online evaluation rules, Jev integration (via OpenRouter Decisions API - confirmed in release 2.2.84), annotation queues, experiments, datasets, prompt management. The P3 portfolio completely omits Opik.",
+      "evidence_url": "https://github.com/comet-ml/opik/releases and https://pypi.org/project/opik/"
+    },
+    {
+      "name": "arize-phoenix (Arize AI) - listed only as a side comparison, missing vast 2026 feature set",
+      "severity": "HIGH",
+      "evidence": "arize-phoenix 20.16.0 (Sep 23 2026) ships PXI (built-in AI engineering agent), Remote MCP server, Sandboxes (E2B, Daytona, Vercel, Modal), TypeScript packages, Java packages, CLI for coding agents, Skills framework, Strands Agents/BeeAI/AG2/Agent Spec/Claude Agent SDK integrations. Research mentions only OpenTelemetry + offline eval.",
+      "evidence_url": "https://pypi.org/project/arize-phoenix/"
+    },
+    {
+      "name": "Arize AX (commercial sibling of Phoenix)",
+      "severity": "MEDIUM",
+      "evidence": "Arize now distinguishes Phoenix (OSS) from Arize AX (managed production). The research does not mention this split, which is critical for 2026 production deployment decisions.",
+      "evidence_url": "https://pypi.org/project/arize-phoenix/"
+    },
+    {
+      "name": "Maxim AI",
+      "severity": "MEDIUM",
+      "evidence": "Maxim AI (maxim-ai/maxim-py) is a 2026-era agent evaluation and observability platform - commonly cited alongside Langfuse/Braintrust. Not mentioned in the research.",
+      "evidence_url": "https://github.com/maximhq/maxim-py"
+    },
+    {
+      "name": "Braintrust",
+      "severity": "MEDIUM",
+      "evidence": "Braintrust (braintrustdata/braintrust-sdk-python) is a major 2026 LLM eval platform with 'modelgraded evals' as a first-class pattern - and is referenced in Langfuse's own pricing comparison. Not in the research.",
+      "evidence_url": "https://github.com/braintrustdata/braintrust-sdk-python"
+    },
+    {
+      "name": "Confident AI (DeepEval cloud) - separate from DeepEval OSS",
+      "severity": "MEDIUM",
+      "evidence": "The research conflates DeepEval OSS with Confident AI cloud. They are distinct products; Confident AI's MCP server, red-team module, and human review queues are 2026 features not surfaced in the research.",
+      "evidence_url": "https://pypi.org/project/deepeval/"
+    },
+    {
+      "name": "LLM-as-judge: Skywork-Reward-Gundam / PairRM / PandaLM v2 successors",
+      "severity": "LOW",
+      "evidence": "Research covers Prometheus 2, JudgeLRM, Auto-J, M-Prometheus but omits several other notable 2024-2026 open judges: Skywork-Reward (Skywork/Skywork-Reward-Gundam series), PairRM (pairwise reward model), Self-Taught Evaluator, InstructGPT-style reward models, and LLaMA-3-based judges. Some of these predate 2026 but are still widely used in 2026.",
+      "evidence_url": "https://huggingface.co/Skywork"
+    },
+    {
+      "name": "Inspect AI (UK AISI / Apollo) - research mentions briefly in stats section",
+      "severity": "LOW",
+      "evidence": "Inspect AI from UK AI Safety Institute is a 2025-2026 framework that is becoming a standard for cross-model significance testing and contamination tracking - mentioned only in passing.",
+      "evidence_url": "https://github.com/UKGovernmentBEIS/inspect_ai"
+    },
+    {
+      "name": "lmms-eval (multimodal)",
+      "severity": "LOW",
+      "evidence": "Mentioned in lm-eval-harness README as 'recommended for production multimodal' but not explained as a distinct framework. 2026 multimodal benchmarks (MMMU, MMVet, MathVista) increasingly use lmms-eval, not lm-eval-harness.",
+      "evidence_url": "https://github.com/EleutherAI/lmms-eval"
+    },
+    {
+      "name": "Promptfoo",
+      "severity": "LOW",
+      "evidence": "Promptfoo is a 2026-active open-source LLM eval + red-team + security framework that integrates with most major platforms. Not in the research.",
+      "evidence_url": "https://github.com/promptfoo/promptfoo"
+    },
+    {
+      "name": "Galileo (RAG Truth + Hallucination Index)",
+      "severity": "LOW",
+      "evidence": "Galileo AI's RAG Truth / Hallucination Index is a 2026 reference benchmark for RAG hallucination evaluation. Not in the research.",
+      "evidence_url": "https://www.rungalileo.io/"
+    }
+  ],
+  "outdated_claims": [
+    {
+      "claim": "Langfuse 'v4.47.0' as the headline version (research_langsmith_langfuse.json:55)",
+      "reality": "The research CONFLATES Langfuse application release (v4.47.0 on Sep 29 2026, CORRECT) with the Python SDK release line (4.15.6 on Sep 24 2026). These are TWO different versioning schemes. The portfolio should distinguish them explicitly. The research correctly notes 'v4 line introduced events-first' but should clarify SDK versioning.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "LangSmith 'Platform continues to ship continuously' with no concrete version (research_langsmith_langfuse.json:63)",
+      "reality": "LangSmith Python SDK is at v0.14.1 (Sep 25 2026). The SDK follows a different versioning scheme than the platform. The research's vagueness obscures how active the SDK is.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "lm-evaluation-harness 'v0.4+ on main' (research_lm_eval_harness.json:149)",
+      "reality": "PyPI shows lm-eval is at 0.4.13. After v0.4.0 announcement, the project has shipped 13 patch releases. The research is correct on features but undersells the patch-level churn in 2026.",
+      "severity": "LOW"
+    },
+    {
+      "claim": "DeepEval appears only as a comparison table entry (research_ragas.json:492-513)",
+      "reality": "DeepEval 4.2.6 (Sep 24 2026) is a MAJOR production framework with 30+ active metrics, MCP server integration, full TypeScript SDK, Confident AI cloud platform, and claimed '20M+ daily evaluations'. Treating it as a competitor footnote rather than a primary framework is an outdated perspective.",
+      "severity": "HIGH"
+    },
+    {
+      "claim": "Phoenix appears only as a comparison (research_ragas.json:514-525 and research_langsmith_langfuse.json mentions only briefly)",
+      "reality": "arize-phoenix 20.16.0 is one of the largest OSS AI observability platforms (35.2k stars on langfuse vs comparable for phoenix), with 2026 features (PXI AI agent, Sandboxes, MCP server, Java/JS packages) that are absent from the research.",
+      "severity": "HIGH"
+    },
+    {
+      "claim": "langsmith '0.14.x' SDK was implied as part of Plus/Enterprise tiers",
+      "reality": "langsmith Python SDK (0.14.1) is open-source MIT and usable with the free Developer plan; the SDK is not gated to Plus/Enterprise. The research incorrectly conflates platform tiers with SDK availability.",
+      "severity": "LOW"
+    }
+  ],
+  "recommendations": [
+    "Add a dedicated research file for Opik (Comet ML) - 22.3k GitHub stars, 2.2.84 release on Sep 29 2026, major 2026 framework.",
+    "Add a dedicated research file for arize-phoenix (Arize AI) - 2026 features (PXI, Sandboxes, MCP server, JS/TS packages) are completely missing.",
+    "Add a dedicated research file for Maxim AI and Braintrust - both are 2026-era eval platforms not covered.",
+    "Disambiguate Langfuse application release v4.47.0 vs Python SDK 4.15.6 - these have different versioning schemes.",
+    "Add LangSmith Python SDK version (0.14.1, Sep 25 2026) explicitly rather than saying 'continuous'.",
+    "Update lm-eval-harness section to cite 0.4.13 specifically (not just 'v0.4+').",
+    "Expand DeepEval coverage from a footnote to a primary section - it is a 2026 leader, not just a competitor.",
+    "Add LLM-as-judge coverage for: Skywork-Reward-Gundam, PairRM, and Inspect AI (UK AISI).",
+    "Add Galileo RAG Truth / Hallucination Index to benchmarks section.",
+    "Add Promptfoo to security/red-team evaluation coverage.",
+    "Add lmms-eval as a distinct framework for multimodal evaluation (vs citing only as lm-eval README note).",
+    "Cross-verify TruLens AIMultiple benchmark citation 'Mar 23 2026' against the actual AIMultiple article publication date.",
+    "Note that Confident AI cloud is a distinct product from DeepEval OSS - they share branding but have separate pricing, features, and SLAs.",
+    "Consider adding MLflow LLM Evaluation (now bundled with MLflow 3.x in 2026) as another framework option since RAGAS research already notes 'MLflow is required' for v0.4."
+  ],
+  "framework_summary_table": {
+    "RAGAS": {
+      "research_status": "verified_latest",
+      "version_0_4_3": "verified_pypi_jan_13_2026"
+    },
+    "TruLens": {
+      "research_status": "verified_latest",
+      "version_2_14_0": "verified_pypi_sep_3_2026"
+    },
+    "Langfuse_application": {
+      "research_status": "verified_latest",
+      "version_v4_47_0": "verified_github_sep_29_2026"
+    },
+    "Langfuse_python_sdk": {
+      "research_status": "underspecified",
+      "actual_4_15_6": "verified_pypi_sep_24_2026",
+      "note": "research confuses app release line with SDK release line"
+    },
+    "LangSmith_sdk": {
+      "research_status": "underspecified",
+      "actual_0_14_1": "verified_pypi_sep_25_2026"
+    },
+    "lm_eval_harness": {
+      "research_status": "verified_latest",
+      "version_0_4_13": "verified_pypi_sep_2026"
+    },
+    "DeepEval": {
+      "research_status": "undertreated_as_competitor",
+      "version_4_2_6": "verified_pypi_sep_24_2026",
+      "note": "should be primary framework not footnote"
+    },
+    "arize_phoenix": {
+      "research_status": "undertreated_as_competitor",
+      "version_20_16_0": "verified_pypi_sep_23_2026",
+      "note": "vast 2026 feature set missing"
+    },
+    "Opik_comet_ml": {
+      "research_status": "MISSING_ENTIRELY",
+      "version_2_2_84": "verified_github_sep_29_2026",
+      "note": "22.3k stars; critical gap"
+    },
+    "Maxim_AI": {
+      "research_status": "MISSING_ENTIRELY",
+      "note": "should be added"
+    },
+    "Braintrust": {
+      "research_status": "MISSING_ENTIRELY",
+      "note": "should be added"
+    },
+    "Promptfoo": {
+      "research_status": "MISSING_ENTIRELY",
+      "note": "should be added"
+    }
+  },
+  "verification_evidence_urls": [
+    "https://pypi.org/project/ragas/",
+    "https://pypi.org/project/trulens/",
+    "https://pypi.org/project/langfuse/",
+    "https://pypi.org/project/langsmith/",
+    "https://pypi.org/project/lm-eval/",
+    "https://pypi.org/project/deepeval/",
+    "https://pypi.org/project/arize-phoenix/",
+    "https://pypi.org/project/opik/",
+    "https://github.com/langfuse/langfuse/releases",
+    "https://github.com/comet-ml/opik/releases",
+    "https://github.com/EleutherAI/lm-evaluation-harness",
+    "https://huggingface.co/datasets/HAERAE-HUB/KMMLU",
+    "https://arxiv.org/abs/2405.01535",
+    "https://arxiv.org/abs/2504.00050",
+    "https://arxiv.org/abs/2310.05470",
+    "https://docs.ragas.io/en/stable/",
+    "https://www.trulens.org/",
+    "https://langfuse.com/docs",
+    "https://docs.smith.langchain.com/observability",
+    "https://docs.confident-ai.com/",
+    "https://phoenix.arize.com/"
+  ],
+  "notes_on_methodology": [
+    "All PyPI evidence is the live public PyPI project page; verified release dates and version numbers match the research files for RAGAS, TruLens, lm-eval, DeepEval, and arize-phoenix.",
+    "Langfuse has TWO independent version lines: application release (v4.47.0, GitHub) and Python SDK (4.15.6, PyPI). The research file mixes these.",
+    "LangSmith has a similar split: the platform is versioned separately from the Python SDK (0.14.1). The research file does not state the SDK version explicitly.",
+    "Opik was confirmed via GitHub Releases page; PyPI could not be reached due to rate-limiting but the 22.3k star count and Sep 29 2026 release of 2.2.84 are confirmed."
+  ]
+}

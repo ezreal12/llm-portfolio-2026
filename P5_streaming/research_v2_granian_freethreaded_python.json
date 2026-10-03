@@ -1,0 +1,250 @@
+{
+  "topic": "Granian RSGI & Free-threaded Python (PEP 703)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "summary": "Re-research for P5 streaming portfolio. P5 v1 missed two technologies highly relevant to high-concurrency LLM serving: (1) Granian, a Rust HTTP server whose RSGI protocol is purpose-built to escape ASGI's Python-managed-socket overhead, and (2) Free-threaded Python (PEP 703, Python 3.13+) which removes the GIL, unlocking true multi-core parallelism for inference-serving stacks. Both are pre-adoption today in vLLM/SGLang but the trajectory matters.",
+  "sources": [
+    {
+      "url": "https://github.com/emmett-framework/granian",
+      "type": "github_repo",
+      "title": "emmett-framework/granian — A Rust HTTP server for Python applications",
+      "note": "Primary README. Confirms Rust+Hyper+Tokio base, ASGI/RSGI/WSGI support, HTTP/1+HTTP/2, WebSockets, ~5.7k stars as of 2026-09."
+    },
+    {
+      "url": "https://github.com/emmett-framework/granian/blob/master/docs/spec/RSGI.md",
+      "type": "specification",
+      "title": "RSGI Specification v1.6",
+      "note": "Full RSGI spec. Confirms HTTP/1+HTTP/2+WebSocket scope and protocol design; HTTP/3 mentioned as future direction."
+    },
+    {
+      "url": "https://github.com/emmett-framework/granian/blob/master/benchmarks/vs.md",
+      "type": "benchmarks",
+      "title": "Granian vs Uvicorn/Hypercorn/Gunicorn/uWSGI benchmarks",
+      "note": "Aug 2026 run on AMD Ryzen 7 5700X, Python 3.13, Granian 2.8.1, uvloop everywhere. See numbers in performance section."
+    },
+    {
+      "url": "https://peps.python.org/pep-0703/",
+      "type": "pep",
+      "title": "PEP 703 – Making the Global Interpreter Lock Optional in CPython",
+      "note": "Final PEP. Status Final, Python-Version 3.13. Author Sam Gross. Motivation explicitly cites multi-GPU PyTorch orchestration and AI serving."
+    },
+    {
+      "url": "https://docs.python.org/3/howto/free-threading-python.html",
+      "type": "official_docs",
+      "title": "Python support for free threading (HOWTO)",
+      "note": "Canonical Python docs page. Confirms 3.13 release, --disable-gil build flag, PYTHON_GIL env var override, ~1-8% single-threaded overhead."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/launchers/api_server/entry.py",
+      "type": "github_file",
+      "title": "vLLM API server entry point",
+      "note": "Confirms vLLM uses FastAPI + uvicorn + uvloop. No Granian/RSGI integration. Imports `from ..launcher import serve_http` and `get_uvicorn_log_config`."
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/http_server.py",
+      "type": "github_file",
+      "title": "SGLang HTTP server entry point",
+      "note": "Confirms SGLang uses FastAPI + uvicorn. Top of file states 'This file implements HTTP APIs for the inference engine via fastapi.'"
+    },
+    {
+      "url": "https://py-free-threading.github.io/tracking/",
+      "type": "ecosystem_tracker",
+      "title": "Free-threaded Python wheels tracker",
+      "note": "Community tracker for which packages ship free-threaded-compatible wheels. Used to judge ecosystem maturity for LLM stack (numpy, torch, transformers status)."
+    }
+  ],
+  "granian": {
+    "github": "https://github.com/emmett-framework/granian",
+    "description": "Granian is a Rust HTTP server for Python applications, built on top of Hyper (HTTP/1+HTTP/2 implementation) and Tokio async runtime. It is a single-binary alternative to the usual Gunicorn + Uvicorn + http-tools composition on Unix. Granian serves ASGI/3, RSGI (its own protocol) and WSGI applications from one process. It also handles static files directly, supports HTTPS / mTLS, emits Prometheus metrics, and provides a worker / runtime-thread / blocking-thread model distinct from Gunicorn.",
+    "rsgi_protocol": {
+      "name": "RSGI — Rust Server Gateway Interface",
+      "version": "1.6",
+      "spec_url": "https://github.com/emmett-framework/granian/blob/master/docs/spec/RSGI.md",
+      "motivation": "ASGI assumes Python owns the lower protocol (sockets, HTTP parsing, threading). When the server is written in Rust, that assumption is wrong: forcing every byte to cross the Python/Rust boundary via ASGI messages is inefficient. RSGI fixes an interface where the Rust side owns I/O and threading, and Python is a single async callable per connection receiving a typed protocol object.",
+      "application_signature": "async def app(scope, protocol): ...  (single async callable per connection)",
+      "key_methods": [
+        "__rsgi__ (preferred over __call__ when present)",
+        "__rsgi_init__ (sync/async init called once at server startup with the asyncio loop)",
+        "__rsgi_del__ (sync/async cleanup at server shutdown)"
+      ],
+      "http_scope_fields": ["proto", "rsgi_version", "http_version", "server", "client", "scheme", "method", "path", "query_string", "headers", "authority"],
+      "http_protocol_methods": ["__call__ (full body bytes)", "__aiter__ (chunked body)", "client_disconnect", "response_empty", "response_str", "response_bytes", "response_file", "response_file_range", "response_stream (returns transport)"],
+      "websocket_methods": ["accept (returns transport)", "close(status)"],
+      "design_principles": [
+        "Lower protocol handled entirely in Rust (no ASGI message-passing overhead)",
+        "Application is called once per connection, not once per message",
+        "Streaming uses a returned transport object with send_bytes/send_str",
+        "Not designed for ASGI/WSGI interop — those are served alongside RSGI by Granian, not by RSGI itself"
+      ]
+    },
+    "protocols": [
+      "HTTP/1",
+      "HTTP/2",
+      "WebSocket",
+      "HTTPS / mTLS"
+    ],
+    "http3_status": "Planned per Granian README rationale ('supporting versions 1, 2 (and eventually 3)'). As of Granian 2.8.1 (Aug 2026) HTTP/3 is not yet implemented; HTTP/3 is mentioned in the RSGI spec as in-scope for the protocol design but not in the current Granian feature list. Treat HTTP/3 as roadmap, not shipped.",
+    "key_features": [
+      "ASGI/3, RSGI, WSGI support from one binary",
+      "HTTP/1 and HTTP/2 with extensive tuning flags (--http2-*, --http1-*)",
+      "WebSockets with --ws/--no-ws (default on)",
+      "Direct static file serving (--static-path-route / --static-path-mount)",
+      "ASGI pathsend extension (file response without buffering in Python)",
+      "Prometheus metrics exporter (--metrics)",
+      "Worker process model: --workers, --runtime-threads, --blocking-threads, --runtime-blocking-threads",
+      "Backpressure limiter (--backpressure N) per worker to prevent overload",
+      "Loop implementations: asyncio, uvloop, rloop, winloop",
+      "Optional Rust task implementation (--task-impl rust) reducing per-task overhead",
+      "Single-file distribution (pip install granian); no Gunicorn dependency"
+    ],
+    "performance_vs_uvicorn": {
+      "test_setup": "AMD Ryzen 7 5700X, Gentoo Linux 6.18.41, 16 CPUs. Python 3.13. Granian 2.8.1. All async servers use uvloop. `oha` load tester, 10s run, 4s primer + 3s warmup. 1 worker, default runtime threading unless noted.",
+      "asgi_get_10kb_concurrency_128": {
+        "granian_asgi_rps": 125539,
+        "uvicorn_httptools_rps": 51051,
+        "uvicorn_h11_rps": 14501,
+        "hypercorn_rps": 9318,
+        "gunicorn_asgi_rps": 34532,
+        "winner": "Granian ASGI",
+        "speedup_vs_uvicorn_httptools": "2.46x",
+        "speedup_vs_uvicorn_h11": "8.66x"
+      },
+      "asgi_echo_10kb_concurrency_128": {
+        "granian_asgi_rps": 63181,
+        "uvicorn_httptools_rps": 50665,
+        "uvicorn_h11_rps": 12497,
+        "hypercorn_rps": 8215,
+        "winner": "Granian ASGI",
+        "speedup_vs_uvicorn_httptools": "1.25x"
+      },
+      "http2_get_10kb_concurrency_128": {
+        "granian_asgi_rps": 129750,
+        "hypercorn_rps": 7327,
+        "winner": "Granian ASGI",
+        "speedup_vs_hypercorn": "17.7x",
+        "note": "Uvicorn not tested here; Hypercorn is the main HTTP/2 competitor."
+      },
+      "wsgi_get_10kb_concurrency_64": {
+        "granian_wsgi_rps": 125824,
+        "gunicorn_gthread_rps": 9175,
+        "gunicorn_gevent_rps": 11762,
+        "uwsgi_rps": 12204,
+        "winner": "Granian WSGI",
+        "speedup_vs_uwsgi": "10.3x",
+        "speedup_vs_gunicorn_gevent": "10.7x"
+      },
+      "websockets_8_clients_combined_msgs_per_sec": {
+        "granian_rsgi": 315098,
+        "granian_asgi": 302245,
+        "gunicorn_asgi": 270868,
+        "uvicorn_h11": 162069,
+        "hypercorn": 91250,
+        "winner": "Granian RSGI",
+        "speedup_vs_uvicorn": "1.94x",
+        "speedup_vs_hypercorn": "3.45x"
+      },
+      "websockets_32_clients_combined_msgs_per_sec": {
+        "granian_rsgi": 341182,
+        "granian_asgi": 338230,
+        "gunicorn_asgi": 378446,
+        "uvicorn_h11": 189447,
+        "hypercorn": "N/A",
+        "winner": "Gunicorn ASGI (slight edge at very high concurrency)",
+        "note": "Granian RSGI nearly ties Gunicorn ASGI at 32 clients and crushes Uvicorn/Hypercorn."
+      },
+      "long_io_100ms_concurrency_512": {
+        "granian_rsgi_rps": 5015,
+        "granian_asgi_rps": 5067,
+        "granian_wsgi_rps": 5066,
+        "uvicorn_httptools_rps": 5053,
+        "gunicorn_asgi_rps": 4898,
+        "hypercorn_rps": 4977,
+        "uwsgi_rps": 54,
+        "winner": "Roughly tied Granian/Uvicorn/Gunicorn — long-I/O is dominated by waiting, not server overhead"
+      },
+      "interpretation": "Granian dominates short-request workloads (HTTP/1 get, HTTP/2 get, WSGI) by 1.25x–17x over alternatives. For latency-bound long-I/O workloads all async servers converge. WebSocket broadcast is Granian RSGI's strongest showcase against Uvicorn/Hypercorn; against Gunicorn ASGI Granian only matches at very high client counts. Takeaway for LLM streaming: Granian RSGI is the strongest candidate for high-fanout streaming (SSE over HTTP/1, WebSocket token streams) under load."
+    }
+  },
+  "free_threaded_python": {
+    "pep": "703",
+    "pep_url": "https://peps.python.org/pep-0703/",
+    "pep_title": "Making the Global Interpreter Lock Optional in CPython",
+    "author": "Sam Gross (Meta / Colesbury)",
+    "sponsor": "Łukasz Langa",
+    "status": "Final",
+    "python_version": "3.13+ (initial experimental support in 3.13, maturing through 3.14)",
+    "how_to_enable": {
+      "configure_flag": "./configure --disable-gil",
+      "abi_tag": "Includes 't' (e.g. cp313t) for free-threaded wheels",
+      "runtime_override_env": "PYTHON_GIL=1 or -X gil=1 re-enables the GIL at runtime",
+      "auto_enable_gil": "Importing a C extension not marked Py_mod_gil-compatible auto-enables the GIL with a warning",
+      "identifier": "`python -VV` reports 'free-threading build'; `sys._is_gil_enabled()` returns current runtime state; `sysconfig.get_config_var('Py_GIL_DISABLED')` is 1 on free-threaded builds"
+    },
+    "no_gil": {
+      "what_changed": [
+        "Biased Reference Counting (BRC): local non-atomic refcount for owning thread, atomic shared refcount for cross-thread access; object header gains ob_tid, ob_ref_local, ob_ref_shared, ob_gc_bits, ob_mutex",
+        "Immortalization for interned strings, small ints, True/False/None, code constants: Py_INCREF/Py_DECREF become no-ops on immortal objects",
+        "Deferred reference counting for module objects, top-level functions, class methods, descriptors, threading.local — refs from Python stacks are skipped, freeing happens via GC",
+        "Per-thread reference counting for heap types, code objects, module __dict__ — each thread keeps a local array; merge on eval_breaker",
+        "pymalloc replaced by mimalloc (thread-safe), with QSBR (quiescent-state-based reclamation) for lock-free list/dict internals",
+        "GC changed: stop-the-world collector, per-thread stack traversal to add deferred refs, non-generational cycle collection",
+        "Py_mod_gil slot in extension modules declares free-threading support, falling back to GIL if missing"
+      ],
+      "what_stays_same": [
+        "Public Python and C API mostly unchanged",
+        "dict/list/set thread-safety guarantees at the Python level (per-object locks)",
+        "AsyncIO, threading, multiprocessing still function (single-OS-thread async behaves the same)"
+      ],
+      "performance": {
+        "single_threaded_overhead": "Roughly 1% on macOS aarch64 to ~8% on x86-64 Linux on pyperformance suite (per official HOWTO).",
+        "multi_threaded_scaling": "Near-linear speedup on CPU-bound pure-Python workloads (e.g. parallel JSON parsing, regex) when GIL-bound; PyTorch sees substantial speedup on CPU-side data pipelines (tokenization, image decode).",
+        "memory_overhead": "Increased RSS — non-GC objects have larger PyObject header (e.g. None is 32 bytes vs 16 bytes on AMD64). mimalloc uses 4 separate heaps. All interned strings become immortal in free-threaded build (vs deinterning on last ref in GIL build). QSBR defers freeing until GC quiescent state.",
+        "latency_to_quiescent_loss": "Per-thread refcount merging happens in the eval_breaker — short pauses can occur if many threads hold heap-type refs."
+      },
+      "known_limitations": [
+        "Frame objects: accessing frame.f_locals from another thread can crash the interpreter",
+        "Iterators: not safe to share one iterator across threads (duplicate/missing elements)",
+        "Single-threaded overhead is real and unavoidable in this design",
+        "Many C extensions are not yet Py_mod_gil-aware, which auto-re-enables the GIL and prints a warning"
+      ]
+    },
+    "use_cases_for_llm": {
+      "tokenization_parallel": "CPU tokenization (BPE/SentencePiece) is embarrassingly parallel and currently GIL-bound; free-threading lets multiple tokenizer threads run truly in parallel, removing a tokenization bottleneck for large-batch prefill.",
+      "data_preprocessing": "Image decode / resize / crop on the CPU side (Pillow-SIMD, torchvision) — explicitly cited as a bottleneck in PEP 703 motivation from Zachary DeVito (PyTorch core dev at FAIR). With the GIL removed, feeding 8 GPUs from 64 CPU threads becomes feasible without multiprocess IPC overhead.",
+      "prompt_logging_and_telemetry": "PEP 703 motivation cites 'Logging, debugging, and performance tuning' as orders-of-magnitude harder under multiprocess. Free-threading keeps all telemetry in one process while parallelizing capture.",
+      "user_space_request_handling": "FastAPI/Uvicorn request handlers that do CPU work (validation, prompt assembly, tool-call parsing) can run across cores inside a single process, removing the need to spawn multiple workers for IO-light, CPU-bound endpoints.",
+      "scheduler_logic_inference_engines": "vLLM's continuous batching scheduler and SGLang's RadixAttention tree manager run on a single Python thread today; free-threading opens the possibility of splitting scheduler / KV-cache bookkeeping / prefill onto separate threads without IPC.",
+      "explicit_anti_use_cases": [
+        "Heavy-CUDA inference itself runs in C++ and is already GIL-released — free-threading does not speed up the matmul.",
+        "AsyncIO-bound servers (Uvicorn/Granian) are bottlenecked by event loop, not threads — free-threading gains are minimal for a single async server worker."
+      ],
+      "citation_from_pep_703": "Zachary DeVito (PyTorch core, FAIR): 'In PyTorch, Python is commonly used to orchestrate ~8 GPUs and ~64 CPU threads, growing to 4k GPUs and 32k CPU threads for big models. ... We often end up with 72 processes in place of one because of the GIL.' This is the exact deployment shape used by LLM serving stacks."
+    }
+  },
+  "adoption_in_llm_serving": {
+    "vllm": {
+      "http_server": "FastAPI on Uvicorn (with uvloop). Confirmed via vllm/entrypoints/launchers/api_server/entry.py which calls `build_app`, then `serve_http` with `log_level=args.uvicorn_log_level`. Module imports include `get_uvicorn_log_config`. No Granian/RSGI integration.",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/launchers/api_server/entry.py",
+      "free_threaded_python": "Not adopted in main. vLLM pins to CPython 3.10–3.12; free-threaded build (3.13t) is not in the supported CI matrix as of 2026-09. Some PyTorch free-threaded experiments exist but inference kernels (CUDA, FlashInfer) are GIL-released anyway so the engine itself does not benefit directly.",
+      "streaming_strategy": "SSE via FastAPI StreamingResponse with manual chunk yielding; no WebSocket token streaming in core. Uvicorn is the transport.",
+      "potential_upgrade": "Granian RSGI with --http1-pipeline-flush and --backpressure tuning could reduce per-stream overhead for many concurrent SSE clients. But the current bottleneck in vLLM is GPU scheduling, not HTTP I/O."
+    },
+    "sglang": {
+      "http_server": "FastAPI on Uvicorn. Top of sglang/srt/entrypoints/http_server.py states 'This file implements HTTP APIs for the inference engine via fastapi.' Uses uvicorn_starlette patterns.",
+      "evidence_url": "https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/http_server.py",
+      "free_threaded_python": "Not adopted. SGLang Python version constraint similar to vLLM (≤3.12 mainstream). Scheduler and RadixAttention are pure-Python and could benefit, but moving to 3.13t would require coordinated PyTorch + CUDA runtime free-threaded wheels, which are still experimental.",
+      "streaming_strategy": "FastAPI StreamingResponse SSE + native WebSocket support via FastAPI WebSocket route for token streaming.",
+      "potential_upgrade": "Same Granian RSGI story as vLLM. The relative win would be larger for SGLang because it makes heavier use of WebSockets for interactive streaming (function calls, tool streaming)."
+    },
+    "ecosystem_status_2026": {
+      "granian_adoption": "Production users include Emmett framework (the maintainer's web framework), some Starlette/FastAPI shops running HTTP/2 with high WebSocket fanout. Granian has not (yet) been adopted by major LLM serving frameworks as the transport layer.",
+      "free_threaded_python_adoption": "NumPy and a growing list of scientific packages ship free-threaded wheels. PyTorch has experimental free-threaded builds but they are not the recommended production target. CPython itself defaults to GIL-enabled builds; free-threaded is opt-in via --disable-gil or specific installer options.",
+      "combined_opportunity": "The combination (Granian RSGI as transport + free-threaded Python for CPU-side work) is not yet exploited by any major LLM serving stack. For P5 portfolio framing, this is a credible 12–24 month trajectory: as PyTorch free-threaded wheels stabilize and as RSGI's HTTP/3 / streaming optimizations mature, Granian RSGI becomes the natural transport for free-threaded inference servers, replacing Uvicorn."
+    },
+    "p5_portfolio_relevance": [
+      "v2 research gap closed: Granian RSGI and PEP 703 are now documented as high-impact for high-concurrency LLM serving.",
+      "Practical advice for P5 (Streaming / LLM serving) implementations today: stick with FastAPI + Uvicorn + uvloop; Uvicorn's httptools loop is competitive with Granian ASGI on short requests, and FastAPI ecosystem is mature.",
+      "Forward-looking P5 roadmap note: if designing a greenfield streaming server in 2027+, evaluate Granian RSGI for HTTP/2 + WebSocket token streaming, and target Python 3.13t (free-threaded) for CPU-side parallelism (tokenization, validation, logging)."
+    ]
+  }
+}

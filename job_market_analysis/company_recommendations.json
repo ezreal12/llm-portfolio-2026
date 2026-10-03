@@ -1,0 +1,2293 @@
+{
+  "generated_at": "2026-09-29T17:55:46.502067",
+  "total_jobs_scored": 75,
+  "total_companies": 36,
+  "top_recommendations": [
+    {
+      "company": "NHN",
+      "job_count": 1,
+      "avg_score": 12.0,
+      "max_score": 12,
+      "jobs": [
+        {
+          "job_title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+          "site": "incruit",
+          "score": 12,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 2년 매치"
+          ],
+          "matched_skills": [],
+          "career": "경력 2년↑",
+          "education": "학력무관",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "주식회사 스페이스에이아이",
+      "job_count": 2,
+      "avg_score": 11.0,
+      "max_score": 11,
+      "jobs": [
+        {
+          "job_title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+          "site": "rocketpunch",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "신입, 주니어, 미들, 시니어",
+          "education": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
+          "site": "rocketpunch",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "신입, 미들, 시니어, 주니어",
+          "education": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "연합인포맥스",
+      "job_count": 1,
+      "avg_score": 11.0,
+      "max_score": 11,
+      "jobs": [
+        {
+          "job_title": "IT/AI부문(전문연구요원 포함)신입",
+          "site": "jumpit",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "신입",
+          "education": "대학교졸업(4년) 이상",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "(주)팜스코",
+      "job_count": 1,
+      "avg_score": 11.0,
+      "max_score": 11,
+      "jobs": [
+        {
+          "job_title": "2026년 팜스코 신입/경력 공개채용",
+          "site": "saramin",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "신입·경력",
+          "education": "대졸(4년제) 이상",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "한국쓰리엠(주)",
+      "job_count": 1,
+      "avg_score": 11.0,
+      "max_score": 11,
+      "jobs": [
+        {
+          "job_title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+          "site": "saramin",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK (석사 우대)",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "신입·경력",
+          "education": "대졸(4년제) 이상",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "더블유매치그룹",
+      "job_count": 2,
+      "avg_score": 9.0,
+      "max_score": 9,
+      "jobs": [
+        {
+          "job_title": "AI 프로덕트 엔지니어 (백엔드 포함)",
+          "site": "rocketpunch",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "미들, 시니어",
+          "education": "학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "AI 네이티브 PO (대표 직속)",
+          "site": "rocketpunch",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "주니어, 미들",
+          "education": "학력무관 (직군 무관)",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "(주)세종분석연구원",
+      "job_count": 1,
+      "avg_score": 9.0,
+      "max_score": 9,
+      "jobs": [
+        {
+          "job_title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+          "site": "saramin",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "경력",
+          "education": "대졸(4년제) 이상",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "(주)유인시스",
+      "job_count": 1,
+      "avg_score": 9.0,
+      "max_score": 9,
+      "jobs": [
+        {
+          "job_title": "쌍용건설 ERP 운영 및 Java 웹개발",
+          "site": "saramin",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "경력(년수무관)",
+          "education": "대졸(4년제) 이상",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "데이원컴퍼니",
+      "job_count": 1,
+      "avg_score": 9.0,
+      "max_score": 9,
+      "jobs": [
+        {
+          "job_title": "Industrial & Manufacturing AX Principal",
+          "site": "rocketpunch",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "시니어, 미들 (제조 AX/DX 실무 경력 약 5~10년)",
+          "education": "학력무관",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "케인앤클루컨설팅",
+      "job_count": 1,
+      "avg_score": 9.0,
+      "max_score": 9,
+      "jobs": [
+        {
+          "job_title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+          "site": "incruit",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "사원 모집",
+          "education": "대졸↑",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "(회사명 미상)",
+      "job_count": 29,
+      "avg_score": 8.4,
+      "max_score": 15,
+      "jobs": [
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "wanted",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "IT/AI부문(전문연구요원 포함)신입",
+          "site": "jumpit",
+          "score": 14,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 5개: MCP, RAG, Claude"
+          ],
+          "matched_skills": [
+            "MCP",
+            "RAG",
+            "Claude",
+            "Python",
+            "TypeScript"
+          ],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Backend Engineer (Python)",
+          "site": "jumpit",
+          "score": 8,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 2개: FastAPI, Python"
+          ],
+          "matched_skills": [
+            "FastAPI",
+            "Python"
+          ],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Web 개발자 채용",
+          "site": "jumpit",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+          "site": "jumpit",
+          "score": 9,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 3개: PyTorch, Claude, Python"
+          ],
+          "matched_skills": [
+            "PyTorch",
+            "Claude",
+            "Python"
+          ],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "경력직(동종업계 최고 대우 보장)",
+          "education": "학력\n고졸이상",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 13,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치",
+            "✅ 사용자 스킬 매치 2개: Agent, Python"
+          ],
+          "matched_skills": [
+            "Agent",
+            "Python"
+          ],
+          "career": "경력\n경력무관",
+          "education": "학력\n학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 12,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치",
+            "✅ 사용자 스킬 매치 1개: Python"
+          ],
+          "matched_skills": [
+            "Python"
+          ],
+          "career": "경력\n경력무관",
+          "education": "학력\n대졸이상",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 8,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "경력\n경력무관",
+          "education": "학력\n고졸이상",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 12,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치",
+            "✅ 사용자 스킬 매치 1개: Python"
+          ],
+          "matched_skills": [
+            "Python"
+          ],
+          "career": "경력\n신입",
+          "education": "학력\n대졸이상",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 8,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "⚠️ 3년↑ 시니어",
+            "✅ 사용자 스킬 매치 3개: RAG, Agent, Python"
+          ],
+          "matched_skills": [
+            "RAG",
+            "Agent",
+            "Python"
+          ],
+          "career": "경력 3년 이상)",
+          "education": "학력\n학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 10,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 1개: Agent"
+          ],
+          "matched_skills": [
+            "Agent"
+          ],
+          "career": "경력\n경력",
+          "education": "학력\n학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 15,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치",
+            "✅ 사용자 스킬 매치 4개: PyTorch, RAG, Agent"
+          ],
+          "matched_skills": [
+            "PyTorch",
+            "RAG",
+            "Agent",
+            "Python"
+          ],
+          "career": "경력\n경력무관",
+          "education": "학력\n학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 10,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 1개: Agent"
+          ],
+          "matched_skills": [
+            "Agent"
+          ],
+          "career": "경력\n희망연봉",
+          "education": "학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 2개: RAG, Agent"
+          ],
+          "matched_skills": [
+            "RAG",
+            "Agent"
+          ],
+          "career": "경력 공개채용 - (공통) AI엔지니어",
+          "education": "학력\n대졸이상",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "경력\n경력",
+          "education": "학력\n학력무관",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "",
+          "site": "jobkorea",
+          "score": 11,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명",
+            "✅ 사용자 스킬 매치 2개: Agent, Python"
+          ],
+          "matched_skills": [
+            "Agent",
+            "Python"
+          ],
+          "career": "경력\n희망연봉",
+          "education": "학력무관",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "(주)동일캔바스엔지니어링",
+      "job_count": 1,
+      "avg_score": 8.0,
+      "max_score": 8,
+      "jobs": [
+        {
+          "job_title": "하반기 신입/경력 수시채용",
+          "site": "saramin",
+          "score": 8,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "✅ 신입/경력무관 매치"
+          ],
+          "matched_skills": [],
+          "career": "신입·경력",
+          "education": "대졸(2,3년제) 이상",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "복스에이아이",
+      "job_count": 2,
+      "avg_score": 7.5,
+      "max_score": 9,
+      "jobs": [
+        {
+          "job_title": "Agent Infrastructure Engineer",
+          "site": "rocketpunch",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "주니어, 미들, 시니어",
+          "education": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Forward Deployed Engineer",
+          "site": "rocketpunch",
+          "score": 9,
+          "reasons": [
+            "✅ 학사 OK",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "주니어, 미들, 시니어",
+          "education": "학력무관",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "OpenAI",
+      "job_count": 4,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "Forward Deployed Engineer - Seoul",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "5+ years of engineering or technical deployment experience",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Applied AI Architect",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Applied AI Engineer",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Forward Deployed Engineer - Seoul",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "BJAK",
+      "job_count": 3,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "Applied AI Engineer - AI Finance Agent",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Applied AI Engineer - AI Finance Agent",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "Applied AI Engineer",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "micro1",
+      "job_count": 2,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "Backend C#/.NET Developer",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        },
+        {
+          "job_title": "AI Engineer",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "파인우드리빙",
+      "job_count": 1,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+          "site": "jumpit",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "경력 1~10년",
+          "education": "무관",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "Mistral",
+      "job_count": 1,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "Applied AI, Machine Learning Engineer, South Korea",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "WeWork India",
+      "job_count": 1,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "Senior Lead, Interior Design",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "job_count": 1,
+      "avg_score": 6.0,
+      "max_score": 6,
+      "jobs": [
+        {
+          "job_title": "Applied AI Architect",
+          "site": "linkedin",
+          "score": 6,
+          "reasons": [
+            "❓ 학력 불명",
+            "✅ 코테 없음 (JD 미명시)",
+            "❓ 경력 불명"
+          ],
+          "matched_skills": [],
+          "career": "5+ years of relevant experience",
+          "education": "",
+          "job_file": "",
+          "job_id": ""
+        }
+      ]
+    }
+  ],
+  "tier_breakdown": {
+    "tier1_strongly_recommended": [],
+    "tier2_recommended": [
+      {
+        "company": "NHN",
+        "job_count": 1,
+        "avg_score": 12.0,
+        "max_score": 12,
+        "jobs": [
+          {
+            "job_title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+            "site": "incruit",
+            "score": 12,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 2년 매치"
+            ],
+            "matched_skills": [],
+            "career": "경력 2년↑",
+            "education": "학력무관",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "주식회사 스페이스에이아이",
+        "job_count": 2,
+        "avg_score": 11.0,
+        "max_score": 11,
+        "jobs": [
+          {
+            "job_title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+            "site": "rocketpunch",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "신입, 주니어, 미들, 시니어",
+            "education": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
+            "site": "rocketpunch",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "신입, 미들, 시니어, 주니어",
+            "education": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "연합인포맥스",
+        "job_count": 1,
+        "avg_score": 11.0,
+        "max_score": 11,
+        "jobs": [
+          {
+            "job_title": "IT/AI부문(전문연구요원 포함)신입",
+            "site": "jumpit",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "신입",
+            "education": "대학교졸업(4년) 이상",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "(주)팜스코",
+        "job_count": 1,
+        "avg_score": 11.0,
+        "max_score": 11,
+        "jobs": [
+          {
+            "job_title": "2026년 팜스코 신입/경력 공개채용",
+            "site": "saramin",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "신입·경력",
+            "education": "대졸(4년제) 이상",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "한국쓰리엠(주)",
+        "job_count": 1,
+        "avg_score": 11.0,
+        "max_score": 11,
+        "jobs": [
+          {
+            "job_title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+            "site": "saramin",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK (석사 우대)",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "신입·경력",
+            "education": "대졸(4년제) 이상",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "더블유매치그룹",
+        "job_count": 2,
+        "avg_score": 9.0,
+        "max_score": 9,
+        "jobs": [
+          {
+            "job_title": "AI 프로덕트 엔지니어 (백엔드 포함)",
+            "site": "rocketpunch",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "미들, 시니어",
+            "education": "학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "AI 네이티브 PO (대표 직속)",
+            "site": "rocketpunch",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "주니어, 미들",
+            "education": "학력무관 (직군 무관)",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "(주)세종분석연구원",
+        "job_count": 1,
+        "avg_score": 9.0,
+        "max_score": 9,
+        "jobs": [
+          {
+            "job_title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+            "site": "saramin",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력",
+            "education": "대졸(4년제) 이상",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "(주)유인시스",
+        "job_count": 1,
+        "avg_score": 9.0,
+        "max_score": 9,
+        "jobs": [
+          {
+            "job_title": "쌍용건설 ERP 운영 및 Java 웹개발",
+            "site": "saramin",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력(년수무관)",
+            "education": "대졸(4년제) 이상",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "데이원컴퍼니",
+        "job_count": 1,
+        "avg_score": 9.0,
+        "max_score": 9,
+        "jobs": [
+          {
+            "job_title": "Industrial & Manufacturing AX Principal",
+            "site": "rocketpunch",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "시니어, 미들 (제조 AX/DX 실무 경력 약 5~10년)",
+            "education": "학력무관",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "케인앤클루컨설팅",
+        "job_count": 1,
+        "avg_score": 9.0,
+        "max_score": 9,
+        "jobs": [
+          {
+            "job_title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+            "site": "incruit",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "사원 모집",
+            "education": "대졸↑",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      }
+    ],
+    "tier3_consider": [
+      {
+        "company": "(회사명 미상)",
+        "job_count": 29,
+        "avg_score": 8.4,
+        "max_score": 15,
+        "jobs": [
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "wanted",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "IT/AI부문(전문연구요원 포함)신입",
+            "site": "jumpit",
+            "score": 14,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 5개: MCP, RAG, Claude"
+            ],
+            "matched_skills": [
+              "MCP",
+              "RAG",
+              "Claude",
+              "Python",
+              "TypeScript"
+            ],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Backend Engineer (Python)",
+            "site": "jumpit",
+            "score": 8,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 2개: FastAPI, Python"
+            ],
+            "matched_skills": [
+              "FastAPI",
+              "Python"
+            ],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Web 개발자 채용",
+            "site": "jumpit",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+            "site": "jumpit",
+            "score": 9,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 3개: PyTorch, Claude, Python"
+            ],
+            "matched_skills": [
+              "PyTorch",
+              "Claude",
+              "Python"
+            ],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력직(동종업계 최고 대우 보장)",
+            "education": "학력\n고졸이상",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 13,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치",
+              "✅ 사용자 스킬 매치 2개: Agent, Python"
+            ],
+            "matched_skills": [
+              "Agent",
+              "Python"
+            ],
+            "career": "경력\n경력무관",
+            "education": "학력\n학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 12,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치",
+              "✅ 사용자 스킬 매치 1개: Python"
+            ],
+            "matched_skills": [
+              "Python"
+            ],
+            "career": "경력\n경력무관",
+            "education": "학력\n대졸이상",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 8,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "경력\n경력무관",
+            "education": "학력\n고졸이상",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 12,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치",
+              "✅ 사용자 스킬 매치 1개: Python"
+            ],
+            "matched_skills": [
+              "Python"
+            ],
+            "career": "경력\n신입",
+            "education": "학력\n대졸이상",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 8,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "⚠️ 3년↑ 시니어",
+              "✅ 사용자 스킬 매치 3개: RAG, Agent, Python"
+            ],
+            "matched_skills": [
+              "RAG",
+              "Agent",
+              "Python"
+            ],
+            "career": "경력 3년 이상)",
+            "education": "학력\n학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 10,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 1개: Agent"
+            ],
+            "matched_skills": [
+              "Agent"
+            ],
+            "career": "경력\n경력",
+            "education": "학력\n학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 15,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치",
+              "✅ 사용자 스킬 매치 4개: PyTorch, RAG, Agent"
+            ],
+            "matched_skills": [
+              "PyTorch",
+              "RAG",
+              "Agent",
+              "Python"
+            ],
+            "career": "경력\n경력무관",
+            "education": "학력\n학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 10,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 1개: Agent"
+            ],
+            "matched_skills": [
+              "Agent"
+            ],
+            "career": "경력\n희망연봉",
+            "education": "학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 2개: RAG, Agent"
+            ],
+            "matched_skills": [
+              "RAG",
+              "Agent"
+            ],
+            "career": "경력 공개채용 - (공통) AI엔지니어",
+            "education": "학력\n대졸이상",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력\n경력",
+            "education": "학력\n학력무관",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "",
+            "site": "jobkorea",
+            "score": 11,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명",
+              "✅ 사용자 스킬 매치 2개: Agent, Python"
+            ],
+            "matched_skills": [
+              "Agent",
+              "Python"
+            ],
+            "career": "경력\n희망연봉",
+            "education": "학력무관",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "(주)동일캔바스엔지니어링",
+        "job_count": 1,
+        "avg_score": 8.0,
+        "max_score": 8,
+        "jobs": [
+          {
+            "job_title": "하반기 신입/경력 수시채용",
+            "site": "saramin",
+            "score": 8,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "✅ 신입/경력무관 매치"
+            ],
+            "matched_skills": [],
+            "career": "신입·경력",
+            "education": "대졸(2,3년제) 이상",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "복스에이아이",
+        "job_count": 2,
+        "avg_score": 7.5,
+        "max_score": 9,
+        "jobs": [
+          {
+            "job_title": "Agent Infrastructure Engineer",
+            "site": "rocketpunch",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "주니어, 미들, 시니어",
+            "education": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Forward Deployed Engineer",
+            "site": "rocketpunch",
+            "score": 9,
+            "reasons": [
+              "✅ 학사 OK",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "주니어, 미들, 시니어",
+            "education": "학력무관",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "job_count": 4,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Forward Deployed Engineer - Seoul",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "5+ years of engineering or technical deployment experience",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Applied AI Architect",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Applied AI Engineer",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Forward Deployed Engineer - Seoul",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "BJAK",
+        "job_count": 3,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Applied AI Engineer - AI Finance Agent",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Applied AI Engineer - AI Finance Agent",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "Applied AI Engineer",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "micro1",
+        "job_count": 2,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Backend C#/.NET Developer",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          },
+          {
+            "job_title": "AI Engineer",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "파인우드리빙",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+            "site": "jumpit",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력 1~10년",
+            "education": "무관",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "Mistral",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Applied AI, Machine Learning Engineer, South Korea",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "WeWork India",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Senior Lead, Interior Design",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "Anthropic",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Applied AI Architect",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "5+ years of relevant experience",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "모레 (Moreh)",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "LLM Platform Engineer",
+            "site": "linkedin",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력 2-8년",
+            "education": "",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "넥스트증권",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "ML엔지니어(NLP·LLM)",
+            "site": "incruit",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "별로 얼마나 받을까?",
+            "education": "무관 정규직",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "KRAFTON",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+            "site": "incruit",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "별로 얼마나 받을까?",
+            "education": "무관 정규직",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "핀커스코리아",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "Forward Deployed Engineer(AI Engineer)",
+            "site": "incruit",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력 8년↑",
+            "education": "대졸↑",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      },
+      {
+        "company": "[주요SI업체]",
+        "job_count": 1,
+        "avg_score": 6.0,
+        "max_score": 6,
+        "jobs": [
+          {
+            "job_title": "[주요SI업체] Forward Deployed Engineer",
+            "site": "incruit",
+            "score": 6,
+            "reasons": [
+              "❓ 학력 불명",
+              "✅ 코테 없음 (JD 미명시)",
+              "❓ 경력 불명"
+            ],
+            "matched_skills": [],
+            "career": "경력 3~16년",
+            "education": "대졸↑",
+            "job_file": "",
+            "job_id": ""
+          }
+        ]
+      }
+    ]
+  },
+  "qual_skills_top": {
+    "경험": 69,
+    "AI": 41,
+    "개발": 33,
+    "이상": 32,
+    "있으신": 31,
+    "데이터": 31,
+    "You": 22,
+    "운영": 21,
+    "경력": 20,
+    "기반": 20,
+    "Python": 19,
+    "또는": 19,
+    "경험이": 19,
+    "구축": 19,
+    "LLM": 18,
+    "설계": 18,
+    "있는": 17,
+    "역량": 15,
+    "시스템": 15,
+    "우대": 14,
+    "기술": 13,
+    "대한": 13,
+    "Claude": 12,
+    "지원": 12,
+    "실무": 11,
+    "문제를": 11,
+    "검색": 11,
+    "활용": 9,
+    "서비스": 9,
+    "직접": 9
+  }
+}

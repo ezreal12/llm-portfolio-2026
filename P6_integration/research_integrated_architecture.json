@@ -1,0 +1,419 @@
+{
+  "topic": "Integrated LLM Portfolio Architecture 2026",
+  "research_date": "2026-09-29",
+  "purpose": "Architecture research for the P6 integration layer that wires together P1 (Quantization), P2 (GPU Optimization), P3 (RAG/LLM Eval), P4 (MLOps/LLMOps) and P5 (Real-time Streaming) into a single portfolio product serving N concurrent real-time streaming clients.",
+  "sources": [
+    {
+      "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+      "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "use": "vLLM architecture, PagedAttention KV-cache paging, continuous batching, OpenAI-compatible API surface used as P5/P6 inference backbone"
+    },
+    {
+      "title": "vLLM Documentation - Welcome to vLLM",
+      "url": "https://docs.vllm.ai/en/latest/",
+      "use": "Quantization, parallelism, streaming, OpenAI/Anthropic/gRPC API, structured outputs, multi-LoRA"
+    },
+    {
+      "title": "Triton Inference Server Architecture",
+      "url": "https://github.com/triton-inference-server/server/blob/main/docs/user_guide/architecture.md",
+      "use": "Reference multi-framework inference server architecture, model repository, HTTP/REST + gRPC + C API, model management API, readiness/liveness endpoints"
+    },
+    {
+      "title": "Microservices (Martin Fowler & James Lewis)",
+      "url": "https://martinfowler.com/articles/microservices.html",
+      "use": "Smart endpoints / dumb pipes, design for failure, decentralized data, infra automation - canonical microservices guidance"
+    },
+    {
+      "title": "Deconstructing the Monolith: Designing Software that Maximizes Developer Productivity (Shopify Engineering)",
+      "url": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity",
+      "use": "Modular monolith trade-offs, why Shopify picked modular monolith over microservices, Wedge tool for boundary enforcement"
+    },
+    {
+      "title": "OpenTelemetry Tracing API specification",
+      "url": "https://opentelemetry.io/docs/specs/otel/trace/api/",
+      "use": "Tracer/Span model, context propagation, W3C trace context, SpanKind (CLIENT/SERVER/PRODUCER/CONSUMER)"
+    },
+    {
+      "title": "OpenTelemetry Instrumentation - Libraries",
+      "url": "https://opentelemetry.io/docs/concepts/instrumentation/libraries/",
+      "use": "Span patterns for library instrumentation, CLIENT/SERVER examples, context injection/extraction, baggage"
+    },
+    {
+      "title": "Jaeger Architecture",
+      "url": "https://www.jaegertracing.io/docs/1.76/architecture/",
+      "use": "Distributed tracing backend topology (collector, query, ingester), OTLP ingestion, OpenTelemetry Collector placement"
+    },
+    {
+      "title": "Grafana Loki - log aggregation system",
+      "url": "https://grafana.com/oss/loki/",
+      "use": "Label-based log indexing, Promtail agent, LogQL, integration with Prometheus + Tempo + Grafana"
+    },
+    {
+      "title": "Kubernetes - Liveness, Readiness, and Startup Probes",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+      "use": "Three-probe model, probe handlers (exec/HTTP/gRPC/TCP), failure thresholds, graceful termination"
+    },
+    {
+      "title": "The Twelve-Factor App",
+      "url": "https://12factor.net/",
+      "use": "Config in environment, backing services as resources, disposability (fast startup + graceful shutdown), logs as event streams"
+    },
+    {
+      "title": "gRPC Performance Best Practices",
+      "url": "https://grpc.io/docs/guides/performance/",
+      "use": "HTTP/2 streaming, keepalive, channel reuse, single-flight pattern, batching vs streaming tradeoffs"
+    },
+    {
+      "title": "gRPC Graceful Shutdown",
+      "url": "https://grpc.io/docs/guides/server-graceful-stop/",
+      "use": "SERVING -> GRACEFUL_SHUTDOWN -> TERMINATED state machine, graceful-stop API, deadline fallback to forceful shutdown"
+    },
+    {
+      "title": "OpenAPI Specification v3.2.0",
+      "url": "https://swagger.io/specification/",
+      "use": "REST API contract standard, JSON Schema for request/response, code-gen for clients/servers, webhooks"
+    },
+    {
+      "title": "AsyncAPI Specification v3.0.0",
+      "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0",
+      "use": "Message-driven API contract (Kafka/AMQP/MQTT/WebSocket/Kafka), channels/operations/messages, bindings for protocol-specific config"
+    }
+  ],
+  "reference_architectures": [
+    {
+      "name": "vLLM OpenAI-compatible API server",
+      "components": [
+        "FastAPI HTTP server fronting an AsyncLLMEngine",
+        "PagedAttention KV-cache with per-sequence block tables and copy-on-write",
+        "Continuous batching scheduler that interleaves prefill and decode steps",
+        "OpenAI-compatible /v1/chat/completions, /v1/completions, /v1/embeddings",
+        "Anthropic Messages API and gRPC server entrypoints",
+        "Optional disaggregated prefill/decode and encoder workers"
+      ],
+      "why_for_portfolio": "Provides the inference runtime layer used by P5 (real-time streaming, server-sent events / SSE token streaming) and by P3 (RAG eval harness hits the same /v1 endpoint family). Single binary, one model load, all modules share its tokenizer + sampler.",
+      "url": "https://docs.vllm.ai/en/latest/"
+    },
+    {
+      "name": "Triton Inference Server with ensemble + business logic scripting",
+      "components": [
+        "Model repository (filesystem-based, one folder per model version)",
+        "Per-model schedulers (dynamic batching, sequence batching, direct, ensemble)",
+        "HTTP/REST, gRPC and C API ingress",
+        "Backend C API for custom pre/post-processing (BLS, Python backend)",
+        "Model management API for load/unload/reload",
+        "Metrics + liveness/readiness endpoints integrated with Kubernetes",
+        "Sidecar or embedded business-logic scripting (Python backend) for RAG composition, guardrails, telemetry"
+      ],
+      "why_for_portfolio": "Already productionized for serving multi-model GPU workloads with HTTP+gRPC and K8s-friendly probes. Useful as a comparison or alternative deployment for P2 (GPU optimization) and as a baseline for the P6 streaming integration.",
+      "url": "https://github.com/triton-inference-server/server/blob/main/docs/user_guide/architecture.md"
+    },
+    {
+      "name": "Production LLM Gateway pattern (OpenAI/Anthropic-compatible)",
+      "components": [
+        "Edge: TLS termination, authn/authz (API keys, JWT, OAuth), rate limiting, per-tenant quotas",
+        "Routing: model name -> upstream vLLM/Triton pod (head-of-line blocking protection via separate pools per model)",
+        "Streaming: SSE or WebSocket fan-out from upstream, per-client backpressure",
+        "Observability: OTel SDK on the gateway, structured logs (JSON) with trace_id, token-usage metrics",
+        "Optional: Redis-backed session affinity for sticky prefix caching and session KV-cache reuse"
+      ],
+      "why_for_portfolio": "P6's gateway is exactly this. It is the single point where N clients authenticate, stream from the model, and emit telemetry. The gateway isolates each portfolio module (P1-P5) behind a stable OpenAI/Anthropic surface, so individual modules can be swapped (e.g. swap Triton for vLLM) without breaking clients."
+    },
+    {
+      "name": "Distributed tracing reference (Jaeger + OTel Collector)",
+      "components": [
+        "Application SDKs emitting OTLP spans",
+        "OpenTelemetry Collector (agent / sidecar / gateway) for batching, tail-sampling, enrichment",
+        "jaeger-collector -> storage backend (Elasticsearch, Cassandra, Kafka+ingester)",
+        "jaeger-query + UI for retrieval"
+      ],
+      "why_for_portfolio": "P4 (MLOps) and P6 both want end-to-end traces that span gateway -> inference -> RAG retrieval -> guardrail. The collector-as-gateway topology gives one place to add k8s pod attrs, sampling rules and PII redaction.",
+      "url": "https://www.jaegertracing.io/docs/1.76/architecture/"
+    }
+  ],
+  "monolith_vs_microservices": {
+    "summary": "For a portfolio of 5 modules developed by a small team, the production-grade answer in 2026 is a MODULAR MONOLITH with service boundaries enforced at the module level, plus the inference runtime (vLLM/Triton) treated as an external service. This matches both the Martin Fowler 'MonolithFirst' position and Shopify's documented experience.",
+    "modular_monolith_advantages": [
+      "One repo, one CI/CD pipeline, one set of integration tests - avoids the multiple-test-pipeline overhead Shopify called out as a microservices cost",
+      "In-process function calls between modules - no RPC serialization, no API versioning nightmare, no 'laggy calls' between shipping and tax",
+      "Shared data layer for cross-module joins (e.g. RAG context + conversation history + eval results) without distributed transactions",
+      "Single deployment unit - simpler Kubernetes manifests, one set of probes, one graceful-shutdown story",
+      "Boundaries enforced via tooling (Shopify's Wedge-style call-graph linter; Python: import-linter, dependency-cruiser; Go: go-arch-lint)",
+      "Matches 12-Factor 'one codebase, many deploys' - the same image is deployed to dev/staging/prod"
+    ],
+    "modular_monolith_advantages_citations": [
+      "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity",
+      "https://martinfowler.com/articles/microservices.html"
+    ],
+    "modular_monolith_disadvantages": [
+      "Scaling is whole-app scaling - cannot scale RAG retrieval pool independently from inference",
+      "Single language stack (mitigated: Python for ML glue + Rust/Go hot paths via PyO3/ext-proc)",
+      "Discipline required - without boundary enforcement the codebase drifts back into a Big Ball of Mud"
+    ],
+    "microservices_advantages": [
+      "Independent scaling per capability (e.g. GPU inference pool scales on nvidia.com/gpu; RAG retrieval scales on CPU/memory)",
+      "Independent deploy cadence - eval harness can ship daily while gateway ships weekly",
+      "Technology polyglot - one module can move to Rust or Go without touching others",
+      "Failure isolation - a buggy eval module cannot OOM-kill the inference path"
+    ],
+    "microservices_disadvantages": [
+      "Multiple repos, pipelines, manifests, observability stacks - high DevOps tax for a portfolio sized for one developer",
+      "Cross-module calls become RPC - chatty interfaces, latency, partial failures, retries, idempotency keys",
+      "Distributed data - no cross-module SQL joins; must replicate state or accept eventual consistency",
+      "Fowler 2014: 'almost all the cases where I've heard of a system that was built as a microservice system from scratch, it has ended in serious trouble'"
+    ],
+    "microservices_disadvantages_citations": [
+      "https://martinfowler.com/articles/microservices.html"
+    ],
+    "decision_rule": [
+      "If team size <= 5 engineers and module count <= 6 and no module needs independently elastic scaling -> modular monolith",
+      "If a module has a different resource profile (GPU vs CPU vs network) AND must scale independently -> extract that ONE module to a separate service, keep the rest as a monolith",
+      "Inference (P5/P2) is ALWAYS a separate process (vLLM/Triton) because it owns the GPU and a different lifecycle",
+      "RAG retrieval (P3 backing store) is a separate process because it owns its own vector DB and embedding cache"
+    ],
+    "concrete_boundary_strategy": [
+      "Define module boundaries as Python packages: p1_quantization, p2_gpuopt, p3_rag_eval, p4_mlops, p5_streaming, p6_gateway",
+      "Public surface per module = an explicit __all__.py plus a small set of 'service' classes",
+      "Cross-module imports forbidden except through the public service interface - enforce with import-linter in CI",
+      "Each module owns its own config namespace (e.g. P3_RAG__VECTOR_DB_URL) and its own telemetry scope"
+    ]
+  },
+  "inter_module_communication": {
+    "summary": "Inside the modular monolith use synchronous in-process calls (functions) over async queues only for cross-process work. The vLLM/Triton inference layer is always a separate process and communicates via HTTP or gRPC. Eventing for evaluation pipelines and RAG indexing uses a lightweight message queue.",
+    "patterns": [
+      {
+        "name": "Synchronous HTTP/1.1 + SSE",
+        "when": "Client -> Gateway -> vLLM. N clients real-time streaming. Use SSE (text/event-stream) for OpenAI-compatible chat completions because every browser and HTTP client supports it. vLLM's /v1/chat/completions already returns SSE when stream=true.",
+        "protocol": "HTTP/1.1 chunked transfer encoding with content-type: text/event-stream. Each chunk is a JSON-serialized ChatCompletionChunk with delta.content.",
+        "code_pattern": "Server-Sent Events framing:\\n\\ndata: {\"id\":\"chatcmpl-1\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"delta\":{\"content\":\"Hello\"}}]}\\n\\ndata: {\"id\":\"chatcmpl-1\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"delta\":{\"content\":\" world\"}}]}\\n\\ndata: [DONE]\\n",
+        "tradeoffs": "Pros: works through any HTTP proxy, easy to debug in curl, no extra client SDK. Cons: HTTP/1.1 head-of-line blocking per connection; one slow client stalls its TCP connection (mitigated by HTTP/2).",
+        "url": "https://docs.vllm.ai/en/latest/"
+      },
+      {
+        "name": "gRPC server-streaming",
+        "when": "Internal Gateway -> vLLM/Triton, or Gateway -> RAG retriever when both sides are Python/Go and you want typed contracts + lower per-message overhead than SSE.",
+        "protocol": "HTTP/2 + protobuf. Use server-streaming RPC (rpc StreamChat) so the server pushes tokens and the client returns a single ACK. vLLM supports gRPC entrypoints; Triton supports gRPC natively.",
+        "code_pattern": "service LLMGateway { rpc StreamChat(ChatRequest) returns (stream ChatChunk); rpc Complete(ChatRequest) returns (ChatResponse); }\\n\\nmessage ChatRequest { string model = 1; repeated ChatMessage messages = 2; uint32 max_tokens = 3; }\\nmessage ChatChunk { string id = 1; string delta = 2; bool done = 3; }",
+        "tradeoffs": "Pros: typed, multiplexed, ~50% smaller than SSE JSON, supports metadata for trace context. Cons: HTTP/2 streams cannot be load-balanced mid-stream (see gRPC perf docs), harder to debug with curl, requires a code-generated client.",
+        "url": "https://grpc.io/docs/guides/performance/"
+      },
+      {
+        "name": "WebSocket",
+        "when": "Browser clients that need bidirectional flow (client sends follow-up prompts mid-stream), or when chat completion + RAG tool-use results must traverse the same socket.",
+        "protocol": "RFC 6455, framed messages, ping/pong for keepalive.",
+        "code_pattern": "Client subscribes to ws://gateway/v1/stream. Server pushes JSON ChatChunk frames; client may send Cancel or new UserMessage frames on the same socket. Trace context propagated as the first WS subprotocol or as a JSON envelope field.",
+        "tradeoffs": "Pros: bidirectional, lower per-message overhead, good for long-lived sessions. Cons: no native HTTP semantics, must handle reconnection, browsers cap concurrent WS connections (~6 per origin in HTTP/1.1)."
+      },
+      {
+        "name": "Message queue (Redis Streams or Kafka) for async eval and RAG indexing",
+        "when": "P3 (RAG/LLM Eval) jobs that take seconds-to-minutes, P4 (LLMOps) pipeline events, indexing of new documents into the vector store.",
+        "protocol": "Redis Streams XADD/XREADGROUP or Kafka producer/consumer. Use consumer groups for parallelism and XACK for at-least-once.",
+        "code_pattern": "Producer: XADD eval:jobs * type=eval payload={...} trace_id=abc123. Consumer: XREADGROUP GROUP eval-workers $ COUNT 10 BLOCK 5000 STREAMS eval:jobs -> process -> XACK eval:jobs <id>.",
+        "tradeoffs": "Pros: decouples producers, durable replay, natural fan-out. Cons: extra infrastructure (Redis or Kafka), eventual consistency means UI must reflect pending state. OpenTelemetry producer span carries trace_id so spans stitch across the queue.",
+        "url": "https://grafana.com/oss/loki/"
+      }
+    ],
+    "selection_table": [
+      ["Edge -> Gateway", "HTTPS + SSE", "Public REST/OpenAI compat, browser-friendly"],
+      ["Gateway -> vLLM", "gRPC server-streaming (or HTTP/SSE)", "Typed, lower overhead, native vLLM/Anthropic/gRPC support"],
+      ["Gateway -> RAG retriever", "gRPC unary", "Typed, low overhead"],
+      ["Gateway -> Eval pipeline", "Redis Streams XADD", "Async, durable, fan-out"],
+      ["Gateway <-> Browser chat client", "WebSocket", "Bidirectional, low overhead, session sticky"]
+    ],
+    "context_propagation": "All cross-process hops MUST propagate W3C traceparent and tracestate headers (HTTP/gRPC) or inject them into envelope fields (Redis/Kafka payloads). Without this, P4's distributed-trace story collapses. Reference: https://opentelemetry.io/docs/specs/otel/trace/api/ "
+  },
+  "state_management": {
+    "summary": "Three-tier: hot in-memory (vLLM KV cache, prefix cache), warm session (Redis for conversation history, rate-limit counters, session affinity), cold durable (PostgreSQL for eval results, prompt registry, audit log, billing).",
+    "redis_use_cases": [
+      {
+        "purpose": "Conversation history per session",
+        "data_model": "LIST or Stream per session_id. Stream is preferred for at-least-once durability and consumer-group replay (e.g. replay into eval pipeline).",
+        "example_key": "session:{session_id}:history  ->  XADD * role user content '...' ts 1735000000",
+        "ttl": "24-72 hours sliding, refreshed on read"
+      },
+      {
+        "purpose": "Per-session prefix cache hint for vLLM",
+        "data_model": "STRING storing SHA-256 of the conversation prefix so vLLM's automatic prefix caching can hit (vLLM hashes the prompt blocks)",
+        "example_key": "session:{session_id}:prefix_hash",
+        "ttl": "match conversation history TTL"
+      },
+      {
+        "purpose": "Rate limit + token budget counters",
+        "data_model": "Atomic INCR + EXPIRE for sliding window. Use Lua scripts for atomic compare-and-set if you need a hard ceiling.",
+        "example_key": "ratelimit:{api_key}:{minute}",
+        "ttl": "60s sliding window"
+      },
+      {
+        "purpose": "Distributed lock during in-flight streaming",
+        "data_model": "SET NX with EX for ownership of an active session, released on client disconnect / idle timeout.",
+        "example_key": "lock:stream:{session_id}",
+        "ttl": "30s, extended every 5s by the active streamer"
+      }
+    ],
+    "postgresql_use_cases": [
+      {
+        "purpose": "Eval results (P3)",
+        "schema_hint": "evals(id uuid pk, model text, prompt_hash text, score numeric, latency_ms int, eval_set text, created_at timestamptz, trace_id text). Index on (eval_set, created_at) for dashboards.",
+        "retention": "90 days hot, archive to S3 afterwards"
+      },
+      {
+        "purpose": "Prompt registry / P4 model registry metadata",
+        "schema_hint": "models(name text pk, version int, quantization text, gguf_path text, created_at, retired_at). Prompts(id pk, name, template text, version, ab_test_bucket).",
+        "retention": "indefinite (small)"
+      },
+      {
+        "purpose": "Audit log of all served completions",
+        "schema_hint": "audit(id pk, session_id, user_id, model, prompt_tokens, completion_tokens, cost_usd, trace_id, ts).",
+        "retention": "13 months for SOC 2-style compliance"
+      }
+    ],
+    "vllm_internal_state": [
+      {
+        "purpose": "KV cache",
+        "details": "Per-request block table mapped to physical GPU blocks via PagedAttention; Copy-on-Write on fork (parallel sampling); prefix cache is a content-addressed hash -> block-id map."
+      },
+      {
+        "purpose": "Continuous batching scheduler",
+        "details": "Maintains a queue of waiting requests and an in-flight set; each decode step schedules one micro-batch across all in-flight requests to maximise GPU occupancy."
+      }
+    ],
+    "concurrency_model": "Use asyncio throughout the gateway. vLLM's AsyncLLMEngine is asyncio-native; httpx for HTTP egress; redis.asyncio for Redis; asyncpg for PostgreSQL. Avoid thread pools except for blocking CPU work (rare in this stack)."
+  },
+  "config_management": {
+    "principles": [
+      "12-Factor III: 'Store config in the environment' - never bake config into the image",
+      "Configuration is layered: defaults (in code) < file (config.yaml) < env vars < process flags; later layers override earlier",
+      "Secrets never live in config files or env vars in plaintext in production - use Vault, AWS Secrets Manager, or sealed-secrets",
+      "Each module owns its config namespace: P1_QUANT__, P2_GPUOPT__, P3_RAG__, P4_MLOPS__, P5_STREAM__, P6_GATEWAY__"
+    ],
+    "tooling": {
+      "language_runtime": [
+        "Python: pydantic-settings (type-validated env loading, .env file for dev), dynaconf for layered YAML+env",
+        "Go: viper or koanf",
+        "Rust: figment + config-rs"
+      ],
+      "kubernetes": [
+        "ConfigMap for non-secret config (mounted as files or envFrom)",
+        "Secret for credentials (mounted as env vars; never baked into the image)",
+        "External Secrets Operator or SealedSecrets for secret lifecycle",
+        "Helm/Kustomize for environment overlays (dev/staging/prod)"
+      ],
+      "feature_flags": [
+        "Use OpenFeature (CNCF) or Unleash/LaunchDarkly for model-version rollouts, prompt A/B tests, per-tenant model overrides"
+      ]
+    },
+    "example_pydantic_settings": "class Settings(BaseSettings):\\n    vllm_base_url: AnyHttpUrl = 'http://localhost:8000/v1'\\n    vllm_model: str = 'meta-llama/Llama-3.1-8B-Instruct'\\n    redis_url: RedisDsn = 'redis://localhost:6379/0'\\n    pg_dsn: PostgresDsn\\n    max_concurrent_streams: int = 256\\n    sse_keepalive_seconds: float = 15.0\\n    model_config = SettingsConfigDict(env_prefix='P6_GATEWAY__', env_nested_delimiter='__', case_sensitive=False)\\n",
+    "hot_reload_strategy": "Watch the config file with inotify or SIGHUP; reload settings into a new immutable object and atomically swap the global reference. Do NOT mutate the live settings object in place - many libraries cache values at import time."
+  },
+  "logging": {
+    "summary": "Loki for application logs (label-indexed, low-cost), Grafana for unified UI. Emit JSON to stdout from every process - 12-Factor XI says logs are an event stream. A DaemonSet sidecar (Promtail, Vector, or Fluent Bit) ships them to Loki.",
+    "loki_design": [
+      "Single binary or microservices mode; for the portfolio, single-binary is sufficient (one writer, one reader, S3-backed chunks)",
+      "Streams are identified by labels: {app='p6-gateway', env='prod', model='llama-3.1-8b', route='/v1/chat/completions'}",
+      "High-cardinality data (prompt content, completion tokens, user IDs) goes in the log message body, never in labels",
+      "Use LogQL with line-format filters to query: {app='p6-gateway'} |= '\"trace_id\":\"abc\"' | json | latency_ms > 5000"
+    ],
+    "alternative": "ELK (Elasticsearch + Logstash + Kibana) is heavier but offers full-text search; pick ELK only if you need full-text search across prompts or long retention windows.",
+    "structured_logging_recipe": "import structlog\\nlog = structlog.get_logger()\\nlog.info('chat.completion.stream.start', session_id=..., model=..., prompt_tokens=..., trace_id=span.get_span_context().trace_id)\\n\\n# Renders to JSON line on stdout; Promtail/Fluent Bit ships it to Loki",
+    "trace_correlation": "Every log line MUST include trace_id and span_id from the active OpenTelemetry span. Use structlog's processor to inject them automatically so call sites stay clean. See https://opentelemetry.io/docs/concepts/instrumentation/libraries/ for the SpanKind/Status/Event model."
+  },
+  "tracing": {
+    "summary": "OpenTelemetry SDK in every process; OTLP export to either a Jaeger collector or the OpenTelemetry Collector; traces viewed in Jaeger UI or Grafana Tempo. W3C trace context propagation across every HTTP/gRPC boundary.",
+    "telemetry_pipeline": {
+      "instrumentation": [
+        "Auto-instrument: FastAPI / Starlette / httpx / asyncpg / redis-py / aio-pika",
+        "Manual: vLLM (wrap AsyncLLMEngine.generate), custom RAG retrieval, eval harness",
+        "Always set SpanKind correctly: SERVER for the gateway entry, CLIENT for outbound to vLLM, INTERNAL for in-process work, PRODUCER/CONSUMER for queue-based eval pipeline"
+      ],
+      "export_targets": [
+        "Jaeger v1.76+ (OTLP-native since v1.35; ingester via Kafka optional)",
+        "OpenTelemetry Collector (recommended): one Collector as gateway, processors for tail-sampling and k8s-attributes, exporters for Jaeger/Tempo",
+        "Grafana Tempo as an alternative backend (cheaper, object-store backed)"
+      ],
+      "sampling": "Head-based parent-based TraceIdRatio(0.1) for steady state + tail-sampling in the Collector for 'errors-only' always-on at 100%. RAG eval pipeline runs always-on at low rate."
+    },
+    "key_spans": [
+      "p6_gateway.auth (SERVER)",
+      "p6_gateway.ratelimit (INTERNAL)",
+      "p6_gateway.stream (SERVER, long-running)",
+      "p6_gateway.rag.retrieve (CLIENT -> retriever)",
+      "p6_gateway.vllm.complete (CLIENT -> vLLM, one per token for streamed? or one parent + events for tokens?)",
+      "p5_stream.token_send (INTERNAL, event=token.delta)"
+    ],
+    "trace_context_propagation": "W3C Trace Context (traceparent, tracestate) MUST be injected on every outbound HTTP/gRPC call and extracted on every inbound call. vLLM and Triton do not yet emit application spans, so the gateway's CLIENT span to vLLM is the leaf in vLLM-side traces. RAG retriever and eval pipeline emit their own spans."
+  },
+  "health_checks": {
+    "summary": "Three Kubernetes probe types (liveness, readiness, startup) per https://kubernetes.io/docs/concepts/workloads/pods/probes/, plus an LLM-specific deep-readiness check that verifies model load and a small inference round-trip.",
+    "probe_types": {
+      "startup": {
+        "purpose": "Indicate the process is still loading (large model load, warmup). Suspends liveness/readiness failures until complete.",
+        "handler": "HTTP GET /healthz/startup -> 200 once model is loaded and warmup batch completes",
+        "failure_threshold": "30 (allow up to 5 minutes for a 70B model load)",
+        "applies_to": "vLLM pod, Triton pod"
+      },
+      "liveness": {
+        "purpose": "Indicate the process is alive and not deadlocked. Restarts the container on failure.",
+        "handler": "HTTP GET /healthz/live -> 200 if the asyncio loop is responsive (e.g. a counter incremented from a periodic task)",
+        "failure_threshold": "3",
+        "gotcha": "Do NOT make liveness depend on downstream (Redis, Postgres, vLLM). A downstream blip will trigger a restart loop."
+      },
+      "readiness": {
+        "purpose": "Indicate the process can serve traffic. Removes pod from Service endpoints on failure.",
+        "handler": "HTTP GET /healthz/ready -> 200 only when (a) startup done, (b) Redis ping OK, (c) Postgres ping OK, (d) vLLM /v1/models returns 200 with the configured model present",
+        "failure_threshold": "3 with periodSeconds=5"
+      }
+    },
+    "deep_readiness_for_inference": {
+      "pattern": "Periodically (every 30s) issue a small completion (max_tokens=4) to vLLM and track success/latency. Surface this via /healthz/ready as a JSON body {model_loaded: true, last_inference_ms: 142, redis: 'ok', postgres: 'ok', stream_capacity_remaining: 184}. This catches KV-cache OOM and tokenizer regressions that a simple ping misses.",
+      "url": "https://docs.vllm.ai/en/latest/"
+    },
+    "gRPC_health_check": "For Triton and any gRPC-only service, expose grpc.health.v1.Health service with SetServing / SetNotServing. Kubernetes gRPC probes work natively against this."
+  },
+  "graceful_shutdown": {
+    "summary": "12-Factor IX (Disposability): 'Maximize robustness with fast startup and graceful shutdown'. Combined Kubernetes lifecycle (SIGTERM -> preStop hook -> readiness fails -> container removed) + gRPC graceful-stop + in-flight SSE drain.",
+    "kubernetes_lifecycle": {
+      "terminationGracePeriodSeconds": "set to (expected_inflight_drain_seconds + 10); e.g. 45s for streaming",
+      "preStop_hook": "Optional: sleep 5s to let kube-proxy update iptables so new traffic is diverted before SIGTERM",
+      "signal_order": "kubelet sends SIGTERM; if still running after terminationGracePeriodSeconds, SIGKILL"
+    },
+    "application_pattern": [
+      "1. Catch SIGTERM; flip readiness probe to failing (so kube-proxy stops new traffic)",
+      "2. Stop accepting new client connections at the HTTP/gRPC server (uvicorn / grpc.aio.Server.stop)",
+      "3. Mark each active stream as 'draining'; send a final SSE event with `event: 'shutdown'` so clients can reconnect elsewhere",
+      "4. Wait up to N seconds for in-flight streams to finish naturally (gRPC GracefulStop blocks until complete or deadline)",
+      "5. Flush logs (loki agent SIGTERM, vector reload), close Redis/PG pools, close OTel exporter",
+      "6. Process exits with 0; if SIGTERM timeout exceeded, kernel sends SIGKILL"
+    ],
+    "grpc_specific": {
+      "state_machine": "SERVING -> GRACEFUL_SHUTDOWN -> TERMINATED. GracefulStop() notifies clients to stop sending new RPCs, waits for in-flight, then returns. ForcefulStop() immediately closes connections.",
+      "deadline": "Always pass a deadline. Use a watchdog timer that calls ForcefulStop after (terminationGracePeriodSeconds - preStop_sleep).",
+      "url": "https://grpc.io/docs/guides/server-graceful-stop/"
+    },
+    "client_reconnect_strategy": "Clients SHOULD reconnect with exponential backoff and a sticky session id; the gateway should support idempotent stream resume (at-least-once delivery) using the last acknowledged SSE event id, similar to EventSource last-event-id."
+  },
+  "documentation": {
+    "summary": "OpenAPI 3.x for every REST/SSE endpoint (synced from Pydantic / FastAPI handlers), AsyncAPI 3.x for every event/queue topic, plus an architecture decision record (ADR) set per portfolio module.",
+    "openapi": {
+      "purpose": "REST/SSE contract; client SDK generation; sandbox test generation; docs site (Redoc / Swagger UI / Stoplight Elements).",
+      "tools": {
+        "python": "FastAPI generates openapi.json from Pydantic models automatically; serve at /docs (Swagger UI) and /redoc; pin to OpenAPI 3.1.0+ for JSON Schema 2020-12 compatibility.",
+        "client_gen": "openapi-generator (TS, Go, Python, Java, Rust) or Stainless / Speakeasy for production SDKs.",
+        "server_gen": "openapi-generator for stub servers in tests."
+      },
+      "versioning": "URI version prefix (e.g. /v1) + OpenAPI document version field. NEVER break v1; deprecate with Sunset header per RFC 8594.",
+      "url": "https://swagger.io/specification/"
+    },
+    "asyncapi": {
+      "purpose": "Document every async message: RAG index updates on a Kafka topic 'rag.documents', eval job events on 'eval.jobs', SSE chat chunks as a WebSocket binding.",
+      "tools": {
+        "python": "asyncer / pydantic -> AsyncAPI generator; asyncapi-python-parser for runtime validation",
+        "studio": "AsyncAPI Studio for live editing; CLI 'asyncapi generate' for HTML/React/Markdown docs"
+      },
+      "example_pattern": "Document each Kafka topic with a channel object, message schemas with examples, operation bindings (kafka: {topic, groupId, clientId}), and security (SASL_SSL).",
+      "url": "https://www.asyncapi.com/docs/reference/specification/v3.0.0"
+    },
+    "postman_or_insomnia_collections": "Publish a synced Postman collection for every OpenAPI doc so users can hit the API without writing code.",
+    "markdown_runbooks": "For each alert in Grafana / Alertmanager, link to a Markdown runbook with: symptom, likely cause, commands to verify, mitigation, owners. Store in repo under runbooks/.",
+    "adrs": "Architecture Decision Records under docs/adr/ using the MADR template. Required ADRs: 'Why modular monolith over microservices', 'Why vLLM over Triton (or vice versa)', 'Why SSE for client streaming', 'Why Redis Streams over Kafka'."
+  },
+  "recommended_integration_pattern": "A MODULAR MONOLITH Python (FastAPI) portfolio with vLLM and Triton as external inference services, packaged as one Docker image and one Kubernetes Deployment per environment. Inside the monolith: Pydantic-settings for layered config (file < env < flag); structlog for JSON logs to stdout, Promtail DaemonSet shipping to Loki; OpenTelemetry SDK auto-instrumenting FastAPI/httpx/asyncpg/redis, OTLP-exporting to a central OTel Collector that forwards to Jaeger or Tempo; Redis 7+ for session history, prefix-cache hints, rate limits, and eval-job queues (Redis Streams); PostgreSQL 16 for eval results, prompt/model registry, audit log; SSE for client streaming (OpenAI-compatible surface) with optional WebSocket upgrade for bidirectional chat; gRPC for Gateway->vLLM and Gateway->RAG-retriever internal hops (typed, multiplexed); Kubernetes startup probe tolerates 5-min model load, readiness probe does a real /v1/models round-trip + Redis/PG ping, liveness probe is in-process only; SIGTERM triggers readiness-fail -> GracefulStop -> drain SSE clients with a final event -> close pools -> exit 0, with a watchdog that ForcefulStops after terminationGracePeriodSeconds; OpenAPI 3.1 generated from FastAPI/Pydantic (sync'd in CI) and AsyncAPI 3.0 hand-authored for every Kafka/Redis-Streams topic. This pattern minimises DevOps overhead for a 5-module portfolio while keeping each module's boundary explicit and the inference layer independently scalable on GPU nodes."
+}

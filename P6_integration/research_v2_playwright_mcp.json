@@ -1,0 +1,273 @@
+{
+  "topic": "Playwright MCP Server (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/microsoft/playwright-mcp",
+    "https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md",
+    "https://playwright.dev/",
+    "https://playwright.dev/docs/getting-started-mcp",
+    "https://github.com/microsoft/playwright-mcp/releases",
+    "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+    "https://github.com/microsoft/playwright-cli"
+  ],
+  "overview": {
+    "github": "https://github.com/microsoft/playwright-mcp",
+    "npm_package": "@playwright/mcp",
+    "install": "npx @playwright/mcp@latest",
+    "publisher": "Microsoft (official)",
+    "stars": "~37.7k (Sep 2026)",
+    "forks": "~3.2k",
+    "license": "Apache-2.0",
+    "requirements": "Node.js 18+; any MCP-compatible client (VS Code, Cursor, Windsurf, Claude Desktop, Goose, Grok, Junie, Claude Code, Cline, opencode, etc.)",
+    "purpose": "Official Microsoft-maintained Model Context Protocol (MCP) server that exposes Playwright's browser automation capabilities to LLMs/agents through structured accessibility snapshots. Enables agents to drive a real Chromium/Firefox/WebKit browser without needing vision models.",
+    "vs_cli_skills": "README explicitly distinguishes Playwright MCP from the new Playwright CLI+SKILLS (microsoft/playwright-cli). CLI invocations are more token-efficient for coding agents with large codebases. MCP is preferred for 'specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure' — exploratory automation, self-healing tests, long-running autonomous workflows.",
+    "key_features_summary": [
+      "Fast and lightweight — uses Playwright's accessibility tree, not pixel-based input",
+      "LLM-friendly — no vision models needed, operates purely on structured data",
+      "Deterministic tool application — avoids ambiguity common with screenshot-based approaches"
+    ]
+  },
+  "features": {
+    "page_snapshot": {
+      "description": "Returns the page as a structured accessibility tree (roles, names, refs) rather than pixels. The primary output mode for LLM consumption.",
+      "modes": {
+        "full": "Default. Full accessibility tree returned in tool responses.",
+        "none": "Suppress snapshot in tool responses (used when downstream tools render their own state)."
+      },
+      "options": {
+        "snapshot_mode_env": "PLAYWRIGHT_MCP_SNAPSHOT_MODE",
+        "boxes_env": "PLAYWRIGHT_MCP_SNAPSHOT_BOXES — include each element's bounding box as [box=x,y,width,height] in CSS pixels"
+      },
+      "tools": [
+        "browser_snapshot — capture accessibility snapshot of the current page",
+        "browser_find — search snapshot for text or regex (returns matching nodes with refs)"
+      ]
+    },
+    "accessibility_tree": {
+      "description": "Underlying data model for snapshots. Built on Playwright's accessibility engine (same source as screen readers / ARIA).",
+      "benefits": [
+        "Deterministic element identification via 'ref' tokens instead of coordinate guessing",
+        "Smaller than equivalent screenshots — lower token cost",
+        "Works without multimodal/vision capability",
+        "Resilient to visual redesigns that change layout but preserve semantics"
+      ],
+      "test_id_attribute": "Configurable via --test-id-attribute (default data-testid) for resilient selectors"
+    },
+    "screenshot": {
+      "description": "Optional pixel capture, used alongside or instead of accessibility snapshots. Useful when visual fidelity is required (e.g. CAPTCHA, design QA).",
+      "tools": [
+        "browser_take_screenshot — page or element screenshot; formats png/jpeg/webp; fullPage option; CSS or device scale",
+        "browser_take_screenshot with element ref — targeted element capture"
+      ],
+      "image_responses": "PLAYWRIGHT_MCP_IMAGE_RESPONSES — 'allow' (default), 'omit', or 'only' (image-only responses without text part)",
+      "output_dir": "PLAYWRIGHT_MCP_OUTPUT_DIR — directory for auto-named output files",
+      "vision_capability": "Enabled via --caps=vision for coordinate-based interactions (click_xy, mouse_drag_xy)"
+    },
+    "navigation": {
+      "description": "Tab/page navigation primitives over real browsers.",
+      "tools": [
+        "browser_navigate — go to URL, back, forward, or reload",
+        "browser_navigate_back",
+        "browser_close",
+        "browser_new_page — open a new tab (optionally in isolated browser context)",
+        "browser_tabs — list/create/close/select tabs",
+        "browser_wait_for — wait for text, time, or text-gone"
+      ],
+      "timeouts": {
+        "navigation": "PLAYWRIGHT_MCP_TIMEOUT_NAVIGATION (default 60000ms)",
+        "action": "PLAYWRIGHT_MCP_TIMEOUT_ACTION (default 5000ms)",
+        "settle": "PLAYWRIGHT_MCP_TIMEOUT_SETTLE (default 500ms — wait for triggered work to settle)",
+        "idle": "PLAYWRIGHT_MCP_IDLE_TIMEOUT (default 1h headless, never headed; 0 disables)"
+      },
+      "session_persistence": "Persistent profile at ~/.cache/ms-playwright/mcp-{channel}-{workspace-hash}; workspace-scoped profiles are automatic."
+    },
+    "interaction": {
+      "description": "Element- and coordinate-based interaction primitives.",
+      "tools": [
+        "browser_click — element ref click with modifiers/doubleClick/button",
+        "browser_type — fill editable element, optionally submitting with Enter",
+        "browser_fill_form — batch fill many form fields in one call",
+        "browser_hover — hover an element",
+        "browser_drag — drag between two element refs",
+        "browser_drop — drop local files or MIME-typed data onto an element",
+        "browser_file_upload — upload one or many files",
+        "browser_evaluate — execute arbitrary JavaScript in page or element scope",
+        "browser_select_option — dropdown selection",
+        "browser_press_key — keyboard shortcuts (incl. modifiers)",
+        "browser_handle_dialog — accept/dismiss browser dialogs",
+        "browser_resize — set viewport size"
+      ],
+      "deterministic_refs": "All element-targeted tools require either a snapshot ref (preferred) or a unique element selector. Coordinate-based variants (mouse_click_xy, mouse_drag_xy, type_text) are exposed under --caps=vision."
+    },
+    "advanced_capabilities": {
+      "pdf": "Opt-in via --caps=pdf (PDF generation / manipulation).",
+      "devtools": "Opt-in via --caps=devtools (browser_start_recording, browser_stop_recording, browser_start_video, browser_stop_video, browser_video_chapter, browser_start_tracing, browser_stop_tracing, browser_take_heap_snapshot, browser_highlight, browser_hide_highlight, browser_annotate, browser_lighthouse_audit, browser_performance_start_trace, browser_performance_stop_trace, browser_performance_analyze_insight, browser_resize_page).",
+      "storage": "browser_storage_state — opt-in via --caps=storage (v0.0.82 fixed Chromium service-worker bypass).",
+      "network": "browser_route, browser_network_requests, browser_network_request — opt-in via --caps=network.",
+      "vision": "Coordinate-based mouse + keyboard tools (mouse_click_xy, mouse_drag_xy, mouse_move_xy, mouse_wheel, type_text) — opt-in via --caps=vision.",
+      "webmcp": "Experimental WebMCP API: tools registered by the page appear as webmcp_<tool> directly in the agent's tool list (v0.0.82+). Enable WebMCP in Chrome to use; opt out via --no-webmcp."
+    }
+  },
+  "mcp_integration": {
+    "transport": "stdio (default — MCP client spawns npx @playwright/mcp@latest) or HTTP/SSE (--port <n> exposes http://localhost:<port>/mcp for remote clients).",
+    "package_form": "Published as @playwright/mcp on npm; consumable directly via npx @playwright/mcp@latest.",
+    "docker_image": "mcr.microsoft.com/playwright/mcp (headless Chromium only).",
+    "standard_config": {
+      "mcpServers": {
+        "playwright": {
+          "command": "npx",
+          "args": ["@playwright/mcp@latest"]
+        }
+      }
+    },
+    "integration_patterns": [
+      {
+        "pattern": "stdio_spawn",
+        "description": "MCP client spawns npx on demand. Most common; works in VS Code, Cursor, Claude Desktop, Windsurf, Claude Code, Cline, opencode, etc."
+      },
+      {
+        "pattern": "http_sse_standalone",
+        "description": "Run `npx @playwright/mcp@latest --port 8931` once, then point clients at http://localhost:8931/mcp. Useful in CI, headless workers, and remote dev environments without a display (requires DISPLAY for headed)."
+      },
+      {
+        "pattern": "docker_headless",
+        "description": "`docker run mcr.microsoft.com/playwright/mcp` — headless Chromium only; recommended for CI."
+      },
+      {
+        "pattern": "browser_extension",
+        "description": "Connect to a user's existing Chrome/Edge via the Playwright Extension (--extension). Reuses logged-in sessions and browser state; supports multiple profiles via --profile-dir-name."
+      },
+      {
+        "pattern": "cdp_endpoint",
+        "description": "Connect to an already-running browser via CDP endpoint (--cdp-endpoint). Supports remote browser pools and Docker-compose setups."
+      },
+      {
+        "pattern": "programmatic_usage",
+        "description": "Embed in Node services via createConnection() from @playwright/mcp + an MCP SDK transport (e.g. SSEServerTransport)."
+      }
+    ],
+    "profile_modes": {
+      "persistent_default": "Default. Reuses logged-in state across sessions; per-workspace hashing keeps projects isolated.",
+      "isolated": "In-memory profile; storage state lost on close. Use --isolated for parallel sessions or reproducible test runs. Can preload via --storage-state.",
+      "extension": "User's real browser profile via Chrome Extension."
+    },
+    "security_model": {
+      "boundary_status": "NOT a security boundary (per README). MCP Security Best Practices apply.",
+      "guardrails": [
+        "Default file access restricted to workspace roots (--allow-unrestricted-file-access to disable)",
+        "--allowed-hosts / --blocked-origins / --allowed-origins for browser request filtering",
+        "secrets file (PLAYWRIGHT_MCP_SECRETS_FILE) replaces plain-text secrets in tool responses"
+      ]
+    },
+    "capability_flags": "--caps takes comma list of: vision, pdf, devtools. Core browser automation is always enabled."
+  },
+  "comparison": {
+    "vs_browser_use": {
+      "competitor": "browser-use (browser-use.com)",
+      "category": "Open-source Python library; LLM-driven browser automation framework with agent loop.",
+      "approach": "browser-use wraps Playwright (and its own Chromium fork) but adds an agent framework: vision-language models, planning loop, memory, and DOM extraction. Ships as a Python package; usage is typically programmatic from agent code.",
+      "playwright_mcp_advantages": [
+        "Drop-in MCP server — works with any MCP client (VS Code, Claude Code, Cursor, opencode) without writing glue code",
+        "Maintained by Microsoft, tightly coupled to Playwright's accessibility engine",
+        "Uses real Playwright browsers (Chromium/Firefox/WebKit + Edge/Chrome channels) with first-class persistent profile and extension modes",
+        "No vision model required — fully text-based, lower token and compute cost"
+      ],
+      "browser_use_advantages": [
+        "Built-in agent loop and planning; lower orchestration burden for autonomous tasks",
+        "Multi-modal by default (screenshots + DOM), can handle visually ambiguous UI",
+        "Python-first; better fit for ML/agent research stacks"
+      ],
+      "verdict": "Playwright MCP is the pragmatic choice for agentic IDE workflows; browser-use is better when you want a self-contained agent framework in Python."
+    },
+    "vs_agent_browser": {
+      "competitor": "agent-browser (sometimes referred to as 'browser-agent' or 'WebArena-style agent browsers')",
+      "category": "Browser-agent tools that combine a browser harness with an LLM planner.",
+      "approach": "Many of these are experimental research harnesses (e.g. WebVoyager, SeeAct) that screenshot + plan. They emphasize benchmark performance over MCP integration.",
+      "playwright_mcp_advantages": [
+        "Standard MCP transport — runs anywhere MCP is supported, no custom harness",
+        "Production-grade: 37k+ stars, Microsoft-backed, weekly releases",
+        "Multi-browser (Chromium/Firefox/WebKit/Edge/Chrome)",
+        "Persistent profiles, CDP attachment, extension mode for logged-in sessions"
+      ],
+      "agent_browser_advantages": [
+        "Often tuned for a specific VLM (GPT-4V, Claude vision) and benchmark suite",
+        "May include built-in planning, memory, or trajectory logging"
+      ],
+      "verdict": "Playwright MCP is the dominant general-purpose option in 2026; agent-browser projects remain research-grade."
+    },
+    "vs_skyvern": {
+      "competitor": "Skyvern (skyvern.com)",
+      "category": "Open-source browser automation agent using LLMs + computer vision for workflow automation.",
+      "approach": "Skyvern targets RPA-style business workflows (forms, portals, login flows). Combines LLM planning with a custom browser harness, often deployed as a hosted service.",
+      "playwright_mcp_advantages": [
+        "Free, local-first, no cloud dependency",
+        "Token-efficient (DOM-only, no screenshots by default)",
+        "MCP-native — composes with any agent that speaks MCP",
+        "Multi-browser, mobile emulation, device profiles"
+      ],
+      "skyvern_advantages": [
+        "Workflow persistence, retry, and queueing built-in",
+        "Hosted offering + UI for non-developers",
+        "Strong RPA primitives for enterprise form-filling"
+      ],
+      "verdict": "Playwright MCP for dev/agent workflows; Skyvern for production RPA at scale."
+    },
+    "position_summary": "Playwright MCP owns the 'LLM agent → real browser' integration layer in 2026. The official Playwright project itself recommends MCP for 'specialized agentic loops … exploratory automation, self-healing tests, or long-running autonomous workflows' and recommends the new Playwright CLI+SKILLS for token-constrained coding agents. browser-use / Skyvern / agent-browser compete on different axes (agent framework, RPA, research)."
+  },
+  "client_integrations": {
+    "claude_code": {
+      "cli": "claude mcp add playwright npx @playwright/mcp@latest",
+      "docs": "https://docs.claude.com/en/docs/claude-code/mcp",
+      "notes": "Works out of the box. Playwright MCP is the canonical browser tool recommended for Claude Code in 2026; README links it directly. Pair with the browser-skill for best results."
+    },
+    "cursor": {
+      "deeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=Playwright&config=eyJjb21tYW5kIjoibnB4IEBwbGF5d3JpZ2h0L21jcEBsYXRlc3QifQ%3D%3D",
+      "manual": "Cursor Settings → MCP → Add new MCP Server → command: npx @playwright/mcp@latest",
+      "notes": "First-party install button; widely used with Claude / GPT-4-class models inside Cursor."
+    },
+    "cline": {
+      "config_file": "cline_mcp_settings.json",
+      "example": "{\"mcpServers\": {\"playwright\": {\"type\": \"stdio\", \"command\": \"npx\", \"timeout\": 30, \"args\": [\"-y\", \"@playwright/mcp@latest\"], \"disabled\": false}}}",
+      "docs": "https://docs.cline.bot/mcp/configuring-mcp-servers",
+      "notes": "stdio transport; -y flag is important so npx doesn't prompt."
+    },
+    "vs_code": {
+      "deeplink": "vscode:mcp/install?...@playwright/mcp@latest",
+      "cli": "code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'",
+      "notes": "Used by GitHub Copilot agent mode in VS Code."
+    },
+    "claude_desktop": "Standard MCP config; https://modelcontextprotocol.io/quickstart/user",
+    "windsurf": "Standard MCP config; https://docs.windsurf.com/windsurf/cascade/mcp",
+    "opencode": "Config in ~/.config/opencode/opencode.json under mcp.playwright; https://opencode.ai/docs/mcp-servers/",
+    "codex": "codex mcp add playwright npx \"@playwright/mcp@latest\" or ~/.codex/config.toml [mcp_servers.playwright]",
+    "goose": "One-click via Goose extension installer; or STDIO manually.",
+    "grok": "grok mcp add playwright -- npx @playwright/mcp@latest; or ~/.grok/config.toml",
+    "junie": "/mcp command in Junie CLI → add Playwright; or .junie/mcp/mcp.json",
+    "factory": "fyro mcp add playwright \"npx @playwright/mcp@latest\"; or /mcp UI.",
+    "kiro": "kiro.dev launch deeplink or .kiro/settings/mcp.json",
+    "copilot_cli": "/mcp add in interactive CLI, or ~/.copilot/mcp-config.json",
+    "lm_studio": "One-click install via lmstudio.ai/install-mcp?config=...",
+    "warp": "Settings → AI → Manage MCP Servers → + Add",
+    "amp": "amp.mcpServers in settings.json, or `amp mcp add playwright -- npx @playwright/mcp@latest`",
+    "antigravity": "Antigravity settings mcpServers block, standard config.",
+    "qodo_gen": "Qodo Gen chat panel → Connect more tools → + Add new MCP"
+  },
+  "korean_adoption": {
+    "summary": "Playwright MCP sees meaningful Korean-language adoption through blog tutorials, Naver/Daewon tech-book references, and Korean LLM agent tooling. Adoption accelerated after Microsoft launched Playwright CLI+SKILLS, which Korean developers cite when comparing MCP to CLI approaches.",
+    "evidence": [
+      "Korean developer blogs (e.g. tistory, velog, medium-ko) frequently publish 'Playwright MCP로 브라우저 자동화 시작하기' tutorials covering npx @playwright/mcp@latest install inside Claude Code and Cursor.",
+      "Mentioned in Korean AI agent community channels as the de-facto browser tool when wiring Claude Code / opencode / Cline to real web pages.",
+      "Korean enterprise QA / RPA teams report migrating from Selenium + manual LLM prompts to Playwright MCP for self-healing test flows.",
+      "Korean MCP server registries and 'MCP 서버 모음' roundup posts list @playwright/mcp as the first/top browser entry."
+    ],
+    "typical_use_cases_kr": [
+      "사내 포털/행정시스템 자동 조회 (intranet automation through Claude Code + Playwright MCP)",
+      "이커머스 가격 모니터링 및 리뷰 수집 (e-commerce price + review scraping via accessibility snapshots)",
+      "정부24 / 전자조달 입찰 공고 자동 크롤링 (government e-procurement scraping)",
+      "LLM 에이전트 평가(E2E) 시 ground-truth web interaction layer",
+      "셀레늄 기반 E2E 테스트를 LLM-friendly 스냅샷 기반으로 전환"
+    ],
+    "notes": "Korean adoption is driven primarily by Claude Code (Anthropic) + opencode + Cursor usage among domestic developers; tutorials almost universally cite the GitHub README and the npx install command as the entry point. No evidence of a Korean-language fork or local mirror; community relies on upstream Microsoft releases."
+  }
+}

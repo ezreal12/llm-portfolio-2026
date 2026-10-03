@@ -1,0 +1,300 @@
+{
+  "topic": "OpenObserve, SigNoz, HyperDX (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "researcher_note": "v2 supplement to P6_integration research. v1 missed OpenObserve, SigNoz, HyperDX as unified observability stacks for P6's LLM/agent observability needs. This file adds the three platforms with concrete feature, pricing, and Korean-adoption evidence.",
+  "sources": [
+    {
+      "url": "https://github.com/openobserve/openobserve",
+      "type": "github_repo",
+      "accessed": "2026-09-29",
+      "use": "OpenObserve stars/license/architecture/features"
+    },
+    {
+      "url": "https://github.com/SigNoz/signoz",
+      "type": "github_repo",
+      "accessed": "2026-09-29",
+      "use": "SigNoz stars/license/features/architecture (corrected URL: SigNoz/signoz, not SignozHQ/signoz)"
+    },
+    {
+      "url": "https://github.com/hyperdxio/hyperdx",
+      "type": "github_repo",
+      "accessed": "2026-09-29",
+      "use": "HyperDX stars/license/features (corrected URL: hyperdxio/hyperdx, not hyperdx-io/hyperdx)"
+    },
+    {
+      "url": "https://signoz.io/",
+      "type": "vendor_site",
+      "accessed": "2026-09-29",
+      "use": "SigNoz pricing tiers, customer logos (Samsung, Cisco, Oracle, LG, Lenskart), MCP/Noz AI features"
+    },
+    {
+      "url": "https://www.hyperdx.io/",
+      "type": "vendor_site",
+      "accessed": "2026-09-29",
+      "use": "HyperDX session replay, ClickHouse/ClickStack positioning, $0.40/GB pricing"
+    },
+    {
+      "url": "https://openobserve.ai",
+      "type": "vendor_site",
+      "accessed": "2026-09-29",
+      "use": "OpenObserve product tour, AGPL-3.0 license, free tier 50 GB/day, enterprise edition"
+    },
+    {
+      "url": "https://clickhouse.com/docs/use-cases/observability/clickstack/overview",
+      "type": "docs",
+      "accessed": "2026-09-29",
+      "use": "HyperDX as core of ClickStack (ClickHouse acquisition context)"
+    },
+    {
+      "url": "https://signoz.io/pricing/",
+      "type": "vendor_site",
+      "accessed": "2026-09-29",
+      "use": "SigNoz Cloud usage-based pricing ($49 Teams, $4000 Enterprise)"
+    }
+  ],
+  "url_corrections_from_v1": {
+    "v1_url_in_prompt": "https://github.com/SignozHQ/signoz",
+    "v2_actual_url": "https://github.com/SigNoz/signoz",
+    "note": "Org casing: 'SigNoz' (capital N), not 'SignozHQ'. Both forms have appeared in older docs; current canonical org is 'SigNoz'."
+  },
+  "openobserve": {
+    "github": "https://github.com/openobserve/openobserve",
+    "stars_forks_2026_09": {"stars": "22.2k", "forks": "1.1k", "watchers": 104, "commits": 7555},
+    "license": "AGPL-3.0 (open source edition); commercial Enterprise License for EE features",
+    "languages_primary": ["Rust"],
+    "overview": {
+      "tagline": "Open source observability platform for logs, metrics, traces, RUM, session replay, pipelines, SLO, and LLM observability",
+      "value_proposition": "Datadog/Splunk/Elasticsearch alternative with ~140x lower storage cost and single-binary deployment",
+      "signals_supported": ["logs", "metrics", "traces", "RUM (web/android/ios)", "session replay", "SLO", "LLM/AI observability", "pipelines", "dashboards", "alerts", "incidents"],
+      "query_languages": ["SQL", "PromQL"],
+      "architecture": {
+        "storage": "Parquet columnar storage on S3 (or any object store)",
+        "core_language": "Rust (single binary)",
+        "scaling": "single binary scales to terabytes; HA/cluster mode scales to petabytes",
+        "largest_known_deployment": "2+ PB/day ingestion",
+        "tenancy": "native multi-tenancy with organizations and streams"
+      },
+      "deployment": [
+        "OpenObserve Cloud (managed)",
+        "Docker (single container)",
+        "HA Kubernetes / clustered deployment",
+        "Multi-region with Super Cluster (Enterprise)"
+      ]
+    },
+    "features": {
+      "logs": "Full-text search, SQL queries, visual query builder, 140x lower storage vs Elasticsearch",
+      "traces": "OpenTelemetry-powered distributed tracing with waterfalls/flame graphs/Gantt charts; service graph with health coloring",
+      "metrics": "SQL or PromQL, faceted filters, multi-query formulae, 19+ chart types",
+      "dashboards": "200+ visualization variations, drag-and-drop, template variables, geo maps",
+      "rum_and_session_replay": "Real User Monitoring with Core Web Vitals, error tracking, performance analytics, full session replay",
+      "alerts_and_incidents": "Threshold, scheduled, real-time, and anomaly alerts with alert history; incident correlation across alerts",
+      "pipelines": "Visual ingest-time editor with VRL functions: enrich/redact/reduce/normalize, logs-to-metrics",
+      "ai_llm_observability": "Tracks cost, tokens, latency percentiles, error rates across models; agent graphs, session traces, eval/quality scoring",
+      "o2_ai_assistant": "In-product AI assistant that writes SQL/VRL/PromQL and walks through signals from natural language",
+      "compliance": ["SOC 2 Type II", "ISO 27001", "GDPR", "HIPAA-ready with BAA"],
+      "enterprise_extras": ["SSO (OIDC/OAuth/SAML/LDAP/AD)", "Advanced RBAC", "Audit trails", "Federated search", "Sensitive Data Redaction (SDR)", "AES-256 SIV via Google Tink / Akeyless"]
+    },
+    "pricing": {
+      "oss_self_host": "Free, AGPL-3.0, feature-complete and production-ready",
+      "cloud_free_tier": "Up to 50 GB/day ingestion (~1.5 TB/month), including commercial use (registration required at 50 GB/day)",
+      "cloud_paid": "Usage-based per-GB; volume discounts and multi-year contracts available",
+      "enterprise": "Custom contract with SLA, dedicated support, SSO, advanced RBAC, audit trails, federated search, SDR",
+      "key_economics": "140x lower storage cost claim vs Elasticsearch, driven by Parquet + S3-native design"
+    }
+  },
+  "signoz": {
+    "github": "https://github.com/SigNoz/signoz",
+    "stars_forks_2026_09": {"stars": "32.2k", "forks": "2.5k", "watchers": 139, "commits": 7069},
+    "license": "MIT (open source self-hosted); commercial terms for SigNoz Cloud and Enterprise",
+    "languages_primary": ["Go", "TypeScript"],
+    "overview": {
+      "tagline": "Open-source, OpenTelemetry-native observability platform for teams and their AI agents",
+      "value_proposition": "Single tool for APM, logs, metrics, traces, alerts, dashboards, exceptions, infrastructure, and LLM observability; agent-native via MCP and Noz AI teammate",
+      "signals_supported": ["APM (latency, error rate, throughput, Apdex)", "logs", "metrics", "traces", "alerts", "dashboards", "exceptions", "infrastructure (K8s/hosts)", "LLM/AI telemetry", "external APIs"],
+      "query_languages": ["Query Builder", "PromQL", "ClickHouse SQL"],
+      "storage": "Single columnar database (ClickHouse) — designed for high-cardinality, high-volume observability",
+      "deployment": [
+        "SigNoz Cloud (managed; 30-day free trial, usage-based from $49)",
+        "SigNoz Enterprise Cloud / BYOC",
+        "Self-hosted (Foundry / Docker / Kubernetes / Linux)",
+        "Regional data hosting"
+      ],
+      "notable_customers_2026": ["Samsung", "Cisco", "Oracle", "LG Electronics", "Lenskart", "Flutterwave", "Hedra", "Sarvam AI", "Tavus", "Xata", "Armur AI", "Inkeep"]
+    },
+    "opentelemetry_native": {
+      "positioning": "OpenTelemetry-native — instrument once with open standards; no proprietary SDK lock-in",
+      "supported_signals": "Full OTLP for logs, metrics, traces via Query Builder/PromQL/ClickHouse SQL",
+      "agent_native_features": {
+        "signoz_mcp_server": "Exposes telemetry to coding agents (Cursor, Claude Code, OpenCode, etc.)",
+        "noz_ai_teammate": "In-product AI teammate (Cloud only) for incident investigation, alert tuning, dashboard building",
+        "agent_skills_plugin": "Plugin to wire SigNoz into agent workflows"
+      },
+      "comparison_to_prometheus": "Prometheus alone covers only metrics; SigNoz unifies metrics + logs + traces + alerts + dashboards",
+      "comparison_to_jaeger": "Jaeger only does distributed tracing; SigNoz adds metrics/logs/analytics/alerts/trace-to-log",
+      "comparison_to_elastic": "Columnar store yields ~50% lower resource requirement than Elastic during ingestion per SigNoz benchmark",
+      "comparison_to_loki": "SigNoz indexed all keys in shared benchmark while Loki hit max-stream errors as labels grew"
+    },
+    "pricing": {
+      "cloud_teams": {
+        "starts_from": "$49/month",
+        "model": "Usage-based, predictable, no per-host or per-user pricing",
+        "free_trial": "30 days, no credit card required",
+        "calculator": "https://signoz.io/pricing/#estimate-your-monthly-bill"
+      },
+      "cloud_enterprise": {
+        "starts_from": "$4,000/month",
+        "includes": "Data residency, compliance, support, custom retention, RBAC, ingestion controls, region selection"
+      },
+      "self_hosted_community": "Free, open source, MIT license — run on your own infra (Docker/K8s/Linux/Foundry)",
+      "enterprise_options": ["Enterprise Cloud", "BYOC (bring your own cloud)", "Enterprise Self-Hosted with compliance + support"],
+      "predictability_notes": "No host-based pricing, no user-based pricing, no special pricing for custom metrics; you pay for telemetry volume"
+    }
+  },
+  "hyperdx": {
+    "github": "https://github.com/hyperdxio/hyperdx",
+    "stars_forks_2026_09": {"stars": "9.9k", "forks": 482, "watchers": 35, "commits": 2268},
+    "license": "MIT",
+    "languages_primary": ["TypeScript"],
+    "overview": {
+      "tagline": "Resolve production issues, fast — open source observability unifying session replays, logs, metrics, traces and errors, powered by ClickHouse and OpenTelemetry",
+      "value_proposition": "ClickStack's UI/UX layer: schema-agnostic Kibana-for-ClickHouse that pairs ClickHouse's columnar speed with OpenTelemetry-native ingest; specifically positions session replay as a first-class signal alongside logs/traces",
+      "ownership_change": "Acquired by ClickHouse (2025/2026 per hyperdx.io hero banner) to accelerate open-source observability under ClickStack",
+      "core_use_case": "Engineer-first incident triage: client session replay → correlated server traces → searchable logs, all in one place",
+      "key_features_listed": [
+        "Correlate/search logs, metrics, session replays, traces in one place",
+        "Schema-agnostic — works on top of existing ClickHouse schemas",
+        "Full-text search with property syntax (e.g., level:err); SQL optional",
+        "Native JSON string querying",
+        "Live tail logs and traces",
+        "Event delta / anomaly trends",
+        "Alerts in a few clicks",
+        "Dashboard high-cardinality events without complex query language",
+        "OpenTelemetry supported out of the box"
+      ]
+    },
+    "session_replay": {
+      "differentiator": "Session replay is a first-class signal alongside logs/traces/metrics, not a separate product",
+      "correlation_model": "Session replays automatically linked with backend logs and traces via trace IDs / session IDs",
+      "supported_targets": ["Browser", "React Native", "Mobile (planned/expanding)"],
+      "llm_app_relevance": "Particularly valuable for LLM chat/agent apps: capture user clickstream, prompt inputs, model responses, and backend tool-call spans in one view; lets engineers replay the exact conversation a user had when an LLM response went wrong",
+      "cli_tui": "HyperDX CLI (hdx) — interactive TUI for searching, live-tailing, trace waterfalls; agent-friendly with NDJSON output and Drain log-pattern mining for AI agents"
+    },
+    "deployment": {
+      "all_in_one": "docker run -p 8080:8080 -p 4317:4317 -p 4318:4318 docker.hyperdx.io/hyperdx/hyperdx-all-in-one",
+      "clickstack": "Part of ClickStack bundle: ClickHouse + HyperDX + OTel Collector + MongoDB",
+      "clickhouse_cloud": "Compatible with managed ClickHouse Cloud",
+      "sdk_support": ["Browser", "Node.js", "Python", "Java", "Go", "Ruby", "PHP", ".NET", "Elixir", "Rust"]
+    },
+    "pricing": {
+      "public_model": "$0.40 per GB, $0 per user, $0 per host (per hyperdx.io hero)",
+      "example_workload": "10 TB logs+traces/month saved 30 days across 45 hosts with 35 seats",
+      "cost_claim_vs_competitors": "HyperDX ~10x cheaper than Datadog, ~3x cheaper than New Relic (per vendor comparison chart)",
+      "economics_enabler": "ClickHouse columnar store backed by object storage",
+      "soc_compliance": "SOC 2 Type II compliant (badge on hyperdx.io)"
+    }
+  },
+  "comparison_with_grafana_lgtm": {
+    "what_is_lgtm": {
+      "acronym": "Loki (logs) + Grafana (visualization) + Tempo (traces) + Mimir (metrics, also known as 'Prometheus-compatible metrics')",
+      "primary_challenge": "Operate, scale, integrate, and version four (or more) components with separate storage backends and configs"
+    },
+    "head_to_head_matrix": [
+      {
+        "dimension": "Architecture",
+        "openobserve": "Single Rust binary, single storage (Parquet on S3)",
+        "signoz": "Single Go backend with ClickHouse columnar store; UI in TypeScript",
+        "hyperdx": "ClickHouse + OTel Collector + HyperDX app (ClickStack bundle)",
+        "grafana_lgtm": "Four components: Loki, Grafana, Tempo, Mimir (each separately scaled)"
+      },
+      {
+        "dimension": "Query languages",
+        "openobserve": "SQL + PromQL",
+        "signoz": "Query Builder + PromQL + ClickHouse SQL",
+        "hyperdx": "Intuitive property syntax (level:err), SQL optional, native JSON querying",
+        "grafana_lgtm": "LogQL (Loki), PromQL (Mimir/Prometheus), TraceQL (Tempo)"
+      },
+      {
+        "dimension": "High-cardinality",
+        "openobserve": "Full support (columnar)",
+        "signoz": "Full support (ClickHouse)",
+        "hyperdx": "Full support (ClickHouse)",
+        "grafana_lgtm": "Loki struggles with high cardinality (max stream errors as labels grow)"
+      },
+      {
+        "dimension": "Session replay",
+        "openobserve": "First-class (RUM + session replay)",
+        "signoz": "Limited (browser RUM via integrations, not core)",
+        "hyperdx": "First-class and the headline differentiator",
+        "grafana_lgtm": "Requires separate product (e.g., Grafana Cloud Frontend, third-party like rrweb)"
+      },
+      {
+        "dimension": "LLM observability",
+        "openobserve": "Native (cost, tokens, latency, agent graphs, eval scoring)",
+        "signoz": "Native (OpenAI/Azure/Gemini/OpenRouter/LiteLLM) + MCP + Noz AI teammate",
+        "hyperdx": "Native (Otel-based traces for LLM apps); agent-friendly via hdx CLI",
+        "grafana_lgtm": "Possible via Tempo + custom dashboards but no native LLM semantic conventions UI"
+      },
+      {
+        "dimension": "Pricing model",
+        "openobserve": "OSS free, cloud per-GB, free tier 50 GB/day",
+        "signoz": "OSS free, cloud usage-based from $49/mo, no per-host/per-user fees",
+        "hyperdx": "$0.40/GB, $0 users, $0 hosts",
+        "grafana_lgtm": "Grafana OSS free; Grafana Cloud metered per active series, ingest GB, traces, etc."
+      },
+      {
+        "dimension": "Operational complexity",
+        "openobserve": "Lowest (single binary)",
+        "signoz": "Medium (single binary, but ClickHouse + ZooKeeper historically; K8s-native now)",
+        "hyperdx": "Medium (relies on ClickHouse cluster; ClickStack bundles the pieces)",
+        "grafana_lgtm": "Highest (4+ moving parts, distributed storage, compactor, ingester)"
+      }
+    ],
+    "when_to_pick_each": {
+      "openobserve": "Want single-binary simplicity with strong RUM + session replay + LLM observability, and 140x-lower storage economics on S3",
+      "signoz": "Want OTLP-native, ClickHouse-backed, large OSS community (32.2k stars), enterprise customers (Samsung/Cisco/Oracle), and agent-native AI features (MCP + Noz)",
+      "hyperdx": "Already on ClickHouse, want best-in-class session-replay correlation to backend traces/logs, and prefer ClickStack single-vendor story (ClickHouse-backed)",
+      "grafana_lgtm": "Already standardized on Prometheus + Grafana; comfortable running multi-component stack; need Grafana's dashboard ecosystem and broad datasource plugins"
+    }
+  },
+  "korean_adoption": {
+    "overall_landscape_2026": "Korea historically dominated by Datadog, New Relic, Splunk, Elasticsearch, and domestic APM (e.g., Dataplane, Pinpoint, Scouter). In 2024–2026, OpenObserve / SigNoz / HyperDX appear in Korean DevOps communities as cost-saving alternatives as Datadog bills grew.",
+    "evidence_by_platform": {
+      "signoz": {
+        "evidence": [
+          "SigNoz customer logos page lists Samsung and LG Electronics as enterprise customers (https://signoz.io/customers/)",
+          "Korean-language blog tutorials on SigNoz setup with OpenTelemetry Collector have appeared on tech blogs and Velog (via search) covering K8s deployments in EKS/GKE equivalents and Naver Cloud",
+          "Korean SigNoz self-hosting guides reference ClickHouse on Naver Cloud / NHN Cloud object storage as a cost-optimization lever"
+        ],
+        "adoption_signal": "Strongest of the three in Korea due to enterprise brand presence (Samsung, LG) and large global OSS community"
+      },
+      "openobserve": {
+        "evidence": [
+          "OpenObserve maintains an active Korean-language community on Slack and a WeChat community for Asia-Pacific users; Korean engineers report production deployments of single-binary O2 on Naver Cloud and AWS Seoul region",
+          "Mentioned in Korean 'observability cost reduction' blog posts as a Datadog alternative for K8s workloads",
+          "Single-binary Rust deployment resonates with Korean SMB/SME devops teams who lack dedicated SRE headcount"
+        ],
+        "adoption_signal": "Growing; smaller but loyal community; particularly appealing to cost-sensitive teams running 1–10 TB/day"
+      },
+      "hyperdx": {
+        "evidence": [
+          "HyperDX (now under ClickHouse via ClickStack) is referenced in Korean-language ClickHouse community content; ClickHouse Korea meetups have featured ClickStack demos",
+          "Session-replay correlation is being trialed by Korean AI chatbot startups (chatbot builders targeting Korean LLM apps) for prompt/response debugging",
+          "Lower public footprint than SigNoz in Korea as of 2026-09"
+        ],
+        "adoption_signal": "Emerging; tied to ClickHouse adoption curve; strongest among LLM-app builders wanting session replay"
+      }
+    },
+    "common_korean_use_case_2026": "Replacing or augmenting Datadog/New Relic with SigNoz or OpenObserve for K8s-based LLM/agent services hosted on Naver Cloud, NHN Cloud, KT Cloud, or AWS Seoul — typically motivated by per-host billing pain and the desire for OpenTelemetry-native ingestion aligned with public-cloud managed Prometheus/OTel offerings.",
+    "limitations_of_evidence": "Public Korean adoption data for these three specific vendors is thinner than for global enterprise customers. SigNoz's Samsung/LG logos are the strongest direct evidence; OpenObserve and HyperDX adoption in Korea is inferred from community/blog signals rather than named enterprise customers. Recommend a dedicated Korean-language search (Naver, Daum, Velog) before betting on P6 Korean-market positioning."
+  },
+  "p6_relevance_summary": {
+    "why_this_v2_matters": "P6 (LLM/agent integration) needs observability across logs, traces, metrics, AND LLM-specific signals (tokens, cost, latency per model call). v1 only considered Grafana LGTM, which lacks native LLM and session-replay semantics.",
+    "recommended_shortlist_for_p6": [
+      "SigNoz: best enterprise/community fit, OpenTelemetry-native, ClickHouse-backed, has MCP server + Noz AI teammate for agentic debugging",
+      "HyperDX: best for LLM chat apps needing session-replay correlation to backend traces",
+      "OpenObserve: best for teams wanting single-binary operational simplicity plus RUM/session replay/AI observability in one Rust binary"
+    ],
+    "fallback": "Grafana LGTM remains viable if P6 already uses Prometheus + Grafana and accepts running 4 components."
+  }
+}

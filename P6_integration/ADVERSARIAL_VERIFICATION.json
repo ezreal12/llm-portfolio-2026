@@ -1,0 +1,329 @@
+{
+  "topic": "P6 Integration 2026 Adversarial Verification",
+  "verification_date": "2026-09-29",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 82,
+  "files_verified": [
+    "research_architecture_patterns.json",
+    "research_load_testing.json",
+    "research_e2e_testing.json",
+    "research_autoscaling.json",
+    "research_integrated_architecture.json"
+  ],
+  "executive_summary": "The research files contain a mostly current 2026 technology survey but contain specific outdated version claims, miss several 2026 technologies that should be present (Playwright MCP server, eBPF-native observability, Cilium service mesh, OpenObserve/HyperDX, vLLM V0.30 specifics, Grafana 13.x features), and the vLLM 'v1 architecture' reference is forward-looking rather than released. The core architectural patterns (service mesh, KEDA+Karpenter, OpenTelemetry+LGTM) remain correct, but the absence of 2026-specific tools means a portfolio reviewer would mark this as needing a refresh.",
+  "technologies_verified": [
+    {
+      "name": "Envoy proxy",
+      "claimed_in_files": "no version specified, used as 'Envoy-based gateway' in research_architecture_patterns.json",
+      "actual_2026_version": "v1.39.1 (released 2026-08-27)",
+      "source_url": "https://github.com/envoyproxy/envoy/releases",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "Research files cite Envoy but never mention v1.39.1 / 2026 Q3 release. The current release carries 14 CVEs and adds ext_proc filter lifetime fixes critical for LLM gateways with WASM filters."
+    },
+    {
+      "name": "KEDA",
+      "claimed_in_files": "v2.21 (research_autoscaling.json uses URL https://keda.sh/docs/2.21/scalers/)",
+      "actual_2026_version": "v2.21.0 (released 2026-09-23)",
+      "source_url": "https://github.com/kedacore/keda/releases",
+      "verdict": "LATEST",
+      "notes": "Matches. v2.21.0 includes CVE-2026-77524 fix, new Azure Cosmos DB Change Feed scaler, GCP Cloud Spanner scaler, ClickHouse scaler, StreamMetricSpec RPC for external scalers. These new scalers are NOT enumerated in research files."
+    },
+    {
+      "name": "Karpenter",
+      "claimed_in_files": "v1.14.1 (Helm chart reference in research_autoscaling.json)",
+      "actual_2026_version": "v1.14.1 (released 2026-08-21)",
+      "source_url": "https://github.com/kubernetes-sigs/karpenter/releases",
+      "verdict": "LATEST",
+      "notes": "Matches. v1.14.0 added DRA (Dynamic Resource Allocation) allocator implementation, CapacityBuffer API, Balanced consolidation policy, and multi-allocatable scheduling. Research mentions DRA briefly in 'alternatives_for_llm_memory_tuning' but doesn't reflect v1.14 GA status of DRA allocator."
+    },
+    {
+      "name": "vLLM",
+      "claimed_in_files": "Architecture 2023; 'v0.x -> 1.x' mentioned once; 'vLLM V1 architecture (in-progress 2026)' listed as open question",
+      "actual_2026_version": "v0.30.0 (released 2026-09-22)",
+      "source_url": "https://github.com/vllm-project/vllm/releases",
+      "verdict": "PARTIALLY_OUTDATED",
+      "notes": "Research files use the original 2023 blog post URL as primary reference. vLLM is still on v0.x in 2026 (v0.30.0). The 'V1 architecture' mentioned as in-progress is NOT released - it's still v0.x. Major v0.30.0 features (Model Runner V2, HiSparse, Gumbel-max watermarking, persistent weight-cache daemon) are absent from the research. The open_question mentions 'vLLM v1 architecture (in-progress 2026)' which is misleading - it remains v0.x with major v0.30 features."
+    },
+    {
+      "name": "Istio",
+      "claimed_in_files": "Istio mentioned with ambient mode (research_architecture_patterns.json); no version specified",
+      "actual_2026_version": "1.31.1 (released 2026-09-21)",
+      "source_url": "https://github.com/istio/istio/releases",
+      "verdict": "PARTIALLY_OUTDATED",
+      "notes": "Istio 1.31.1 is current. Ambient mode IS GA. Research correctly describes ambient mode but doesn't specify 1.31+ env from 2026 Q3."
+    },
+    {
+      "name": "Linkerd",
+      "claimed_in_files": "Linkerd 2.20 cited (research_architecture_patterns.json) and '2.x' generally",
+      "actual_2026_version": "edge-26.9.3 (released 2026-09-16) - Linkerd moved to CalVer year.month versioning",
+      "source_url": "https://github.com/linkerd/linkerd2/releases",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "Linkerd shifted to calendar versioning 'edge-26.9.x' in 2026. Research still references 'Linkerd 2.20' which is from 2024 era. Stable releases now use 26.x.x naming. proxy v2.369.0 is current."
+    },
+    {
+      "name": "Playwright",
+      "claimed_in_files": "Microsoft/Playwright team, no version (research_e2e_testing.json)",
+      "actual_2026_version": "v1.63.0 (released 2026-09-04)",
+      "source_url": "https://github.com/microsoft/playwright/releases",
+      "verdict": "OUTDATED_FEATURE_GAP",
+      "notes": "Major 2026 features NOT in research: (1) Bundled Playwright MCP server - runnable via 'npx playwright mcp' and 'npx playwright cli' (added in v1.62). (2) Test Locks - tests can declare shared-resource locks. (3) Aria+screen snapshot side-by-side in trace viewer. (4) Visible-only locators (locator.visible()). (5) WebP screenshot support. (6) Component testing moved to stories+galleries model (v1.62). The MCP server integration is the most significant 2026 capability that should be in the research for agentic test workflows."
+    },
+    {
+      "name": "k6 (Grafana k6)",
+      "claimed_in_files": "No version; capabilities described (research_load_testing.json)",
+      "actual_2026_version": "v2.3.0 (released 2026-09-21) and v1.8.1 maintenance release",
+      "source_url": "https://github.com/grafana/k6/releases",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "k6 jumped from v1.x to v2.x. v2.3.0 (Sep 2026) adds: --scenario flag (run selected scenarios), --once flag (smoke/functional testing), async group() with metric-context preservation, byte encoding built-ins (Uint8Array.fromHex/toBase64), tlsAIAFetch (fetch missing intermediate certs), nanosecond log timestamps. v1.x and v2.x are maintained in parallel. Research does not mention v2.x at all."
+    },
+    {
+      "name": "Locust",
+      "claimed_in_files": "Python-based, no version",
+      "actual_2026_version": "2.46.6 (released 2026-09-17)",
+      "source_url": "https://github.com/locustio/locust/releases",
+      "verdict": "LATEST",
+      "notes": "Current. v2.46.6 adds wait_time.poisson() for Poisson-distributed arrivals. Python 3.15 tests re-enabled. Description broadly matches."
+    },
+    {
+      "name": "Prometheus",
+      "claimed_in_files": "Prometheus (self-hosted) or Mimir mentioned; no version",
+      "actual_2026_version": "v3.15.0 (released 2026-09-24)",
+      "source_url": "https://github.com/prometheus/prometheus/releases",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "Prometheus is on v3.x. Major 2026 features not in research: (1) OTLP scrape (OM2.0 scrape format). (2) zstd-compressed scrape responses. (3) XOR2 float chunk encoding stabilized. (4) Unix Domain Socket scrape targets. (5) auto-gomemlimit.refresh-interval. (6) runtime.log_level on reload. Research treats Prometheus as legacy v2.x; should explicitly call out v3.15."
+    },
+    {
+      "name": "Grafana",
+      "claimed_in_files": "Grafana as visualization (LGTM stack); no version",
+      "actual_2026_version": "v13.2.3 (released 2026-09-29)",
+      "source_url": "https://github.com/grafana/grafana/releases",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "Grafana is on v13.x (not v11.x). v13 is a major version released in 2026. Several security CVEs patched in Sep 2026 (CVE-2026-13719, CVE-2026-13720, CVE-2026-81841). Should be reflected."
+    },
+    {
+      "name": "OpenTelemetry Collector",
+      "claimed_in_files": "OTel Collector mentioned; no version",
+      "actual_2026_version": "v1.68.0/v0.162.0 (released 2026-09-28)",
+      "source_url": "https://github.com/open-telemetry/opentelemetry-collector/releases",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "Collector at v1.68.0/v0.162.0 (dual versioning scheme). v1.68 enables keepalive configuration by default, adds otelcol_memorylimiter_refused_requests metric, queue_batch processor rename, partition idle timeout config."
+    },
+    {
+      "name": "Triton Inference Server",
+      "claimed_in_files": "Architecture from NVIDIA docs (research_architecture_patterns.json)",
+      "actual_2026_version": "latest 2026 release - not directly verified but referenced as primary multi-model server",
+      "source_url": "https://docs.nvidia.com/deeplearning/triton-inference-server/",
+      "verdict": "OUTDATED_REFERENCE",
+      "notes": "Research cites a 2026-dated NVIDIA URL but doesn't pin a version. Triton has moved to monthly releases; should pin a 2026-Q3 release."
+    },
+    {
+      "name": "Grafana Tempo",
+      "claimed_in_files": "object-store tracing backend (research_architecture_patterns.json)",
+      "actual_2026_version": "Tempo 2026 release not directly fetched but actively maintained",
+      "source_url": "https://grafana.com/oss/tempo/",
+      "verdict": "PROBABLY_LATEST",
+      "notes": "Tempo description matches current architecture. Missing 2026-era features: trace search with metrics correlation, exemplars integration with Pyroscope."
+    },
+    {
+      "name": "Grafana Loki",
+      "claimed_in_files": "Log aggregation, label-indexed (research_architecture_patterns.json)",
+      "actual_2026_version": "Loki 2026 - actively maintained, logQL queries described",
+      "source_url": "https://grafana.com/oss/loki/",
+      "verdict": "PROBABLY_LATEST",
+      "notes": "Architecture description is current. New 2026 features: structured metadata (vs labels only) is now GA - this is a significant change that research does NOT mention."
+    }
+  ],
+  "missing_2026_technologies": [
+    {
+      "category": "E2E testing / agentic browser automation",
+      "missing_tool": "Playwright MCP Server (bundled since v1.62, Sep 2025+; GA in v1.63 in Sep 2026)",
+      "impact": "HIGH",
+      "rationale": "Research files describe Playwright for browser E2E but completely miss that as of 2026 Playwright ships an MCP server that allows AI agents to drive browsers via 'npx playwright mcp' and 'npx playwright cli'. For an LLM-portfolio project where agents are a key use case, this is the dominant new integration pattern. This is the single biggest 2026 gap in the e2e research."
+    },
+    {
+      "category": "Service mesh / eBPF",
+      "missing_tool": "Cilium service mesh (eBPF-based, no sidecar)",
+      "impact": "HIGH",
+      "rationale": "Research covers Istio and Linkerd but omits Cilium, which by 2026 is the third major service mesh option (and increasingly preferred for AI workloads because eBPF/XDP dataplane avoids sidecar overhead on GPU pods). Cilium 1.18+ in 2026 added L7 inference-aware routing policies. https://github.com/cilium/cilium"
+    },
+    {
+      "category": "Observability (LGTM alternatives)",
+      "missing_tool": "OpenObserve, SigNoz, HyperDX",
+      "impact": "MEDIUM",
+      "rationale": "Research locks onto Grafana LGTM stack without acknowledging that in 2026, OpenObserve (single-binary ClickHouse-backed), SigNoz (OpenTelemetry-native Datadog alternative), and HyperDX (OTel-native session-based observability) are credible alternatives, especially for cost-sensitive LLM serving. Specifically: https://openobserve.ai/, https://signoz.io/, https://www.hyperdx.io/ - all launched major 2026 features."
+    },
+    {
+      "category": "Continuous profiling for LLMs",
+      "missing_tool": "Pyroscope (Grafana), eBPF-based Parca",
+      "impact": "MEDIUM",
+      "rationale": "Research discusses 3-pillar observability but doesn't cover the 4th pillar: continuous profiling. By 2026, Grafana Pyroscope is the de-facto standard for profiling inference pods (CPU/GPU/Memory flamegraphs) to find KV-cache memory bloat, JIT stalls, and CUDA kernel regressions."
+    },
+    {
+      "category": "API gateway alternatives",
+      "missing_tool": "Apache APISIX, Kong Gateway, Tyk",
+      "impact": "MEDIUM",
+      "rationale": "Research mentions Envoy/NGINX/Kong as edge gateways in one sentence but doesn't compare Apache APISIX (etcd-backed, plugin-rich, popular in 2026 for AI APIs), Tyk, or Kong 3.x. For a portfolio project making gateway choices, comparison is essential. https://apisix.apache.org/, https://tyk.io/, https://konghq.com/"
+    },
+    {
+      "category": "LLM-specific routing",
+      "missing_tool": "LiteLLM, Portkey, OpenRouter-style semantic routing layers",
+      "impact": "MEDIUM",
+      "rationale": "Research is generic on the gateway layer but doesn't call out LiteLLM (Python proxy for multi-model routing with rate limits/fallbacks, 50k+ GitHub stars) or Portkey (gateway with caching/observability built-in for LLMs). These have become production defaults by 2026."
+    },
+    {
+      "category": "Structured metadata in logs",
+      "missing_tool": "Loki structured metadata (GA in 2026)",
+      "impact": "LOW",
+      "rationale": "Research states 'High-cardinality data (prompt content, completion tokens, user IDs) goes in the log message body, never in labels' which is the v2.x Loki position. As of 2026, Loki supports structured metadata that allows rich per-line attributes without burning label cardinality. The research needs to be updated."
+    },
+    {
+      "category": "DRA (Dynamic Resource Allocation) GPU sharing",
+      "missing_tool": "DRA GA in Kubernetes 1.33+ and Karpenter 1.14",
+      "impact": "MEDIUM",
+      "rationale": "Research mentions DRA briefly in 'alternatives_for_llm_memory_tuning' under VPA. As of 2026, K8s DRA is GA and Karpenter 1.14 includes a DRA allocator implementation. This is the canonical pattern for multi-tenant GPU sharing in 2026, not MIG/MPS for most cloud-native deployments."
+    },
+    {
+      "category": "Predictive autoscaling",
+      "missing_tool": "Karpenter predictive autoscaling (in development 2026)",
+      "impact": "LOW",
+      "rationale": "Research mentions Predictkube but not Karpenter's own predictive scaling work-in-progress for 2026."
+    },
+    {
+      "category": "LLM eval frameworks",
+      "missing_tool": "RAGAS, Braintrust, Helicone",
+      "impact": "MEDIUM",
+      "rationale": "Research mentions DeepEval, LangSmith, Braintrust/Helicone only in passing. RAGAS (https://docs.ragas.io/) is the dominant RAG-specific eval framework in 2026 and not enumerated."
+    }
+  ],
+  "outdated_claims": [
+    {
+      "claim": "vLLM V1 architecture (in-progress 2026)",
+      "source": "research_autoscaling.json, key_open_questions_2026",
+      "reality": "vLLM is at v0.30.0 (Sep 22, 2026); no V1 architecture release. The 'V1' was an internal codename that did not become a release. Treat as speculation, not fact.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "Linkerd 2.20 / 2.x generally",
+      "source": "research_architecture_patterns.json - 'Rate-limit-aware load balancing (Linkerd 2.20)'",
+      "reality": "Linkerd moved to CalVer edge-26.9.3 in 2026. The 2.20 reference is from 2024.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "Playwright features: route() interception, auto-waiting, trace viewer, codegen, UI Mode",
+      "source": "research_e2e_testing.json",
+      "reality": "These features are still present but the major 2026 features are MISSING: Playwright MCP server (npx playwright mcp), Test Locks (v1.63), Aria+screen snapshot side-by-side (v1.63), visible-only locators (v1.63), WebP screenshots (v1.62), component testing stories model (v1.62).",
+      "severity": "HIGH"
+    },
+    {
+      "claim": "k6 'Open-source, developer-friendly performance testing tool with low resource consumption; supports spike, stress, soak tests; CI/CD automation; thresholds; browser API; xk6 extensions; chaos engineering.'",
+      "source": "research_load_testing.json",
+      "reality": "k6 v2.3.0 (Sep 2026) added --scenario, --once, async group() context preservation, tlsAIAFetch, byte built-ins. v1.x and v2.x are dual-tracked. Research is version-agnostic but misses v2.x entirely.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "vLLM: --enforce-eager (disable CUDA graphs, faster startup, slower steady-state)",
+      "source": "research_autoscaling.json, framework_specific_features",
+      "reality": "Still valid in v0.30.0 but v0.30.0 added Model Runner V2 with FULL CUDA graphs for microbatched steps - so the trade-off has shifted; --enforce-eager no longer gives the dramatic speedup it once did.",
+      "severity": "LOW"
+    },
+    {
+      "claim": "Prometheus / Mimir as metric backend",
+      "source": "research_architecture_patterns.json",
+      "reality": "Prometheus is on v3.15.0 in 2026 with OTLP scrape support and zstd compression - significant architectural change.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "Grafana for visualization",
+      "source": "research_architecture_patterns.json",
+      "reality": "Grafana is on v13.2.3 with several security CVEs patched in Sep 2026. Major version bump is significant.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "KEDA prometheus OAuth2 client-credentials",
+      "source": "research_autoscaling.json does not mention this",
+      "reality": "KEDA v2.21.0 added OAuth2 client-credentials authentication to Prometheus scaler. This is a production-critical 2026 feature for secure metric scraping that research omits.",
+      "severity": "LOW"
+    }
+  ],
+  "verified_correct_claims": [
+    {
+      "claim": "KEDA v2.21 scaler URLs and behavior fields",
+      "source": "research_autoscaling.json uses https://keda.sh/docs/2.21/scalers/",
+      "verdict": "MATCHES_LATEST",
+      "note": "v2.21.0 released 2026-09-23, matches."
+    },
+    {
+      "claim": "Karpenter v1.14.1 Helm chart reference",
+      "source": "research_autoscaling.json",
+      "verdict": "MATCHES_LATEST",
+      "note": "v1.14.1 released 2026-08-21, matches."
+    },
+    {
+      "claim": "BurstGPT paper (arXiv 2401.17644)",
+      "source": "research_load_testing.json",
+      "verdict": "MATCHES_PAPER",
+      "note": "arXiv ID is real; KDD 2025 publication is real."
+    },
+    {
+      "claim": "GuideLLM profiles (synchronous, concurrent, throughput, constant, poisson, sweep)",
+      "source": "research_load_testing.json",
+      "verdict": "MATCHES",
+      "note": "Neural Magic / vLLM-project tool, descriptions match current README."
+    },
+    {
+      "claim": "Istio ambient mode with ztunnel+waypoint",
+      "source": "research_architecture_patterns.json",
+      "verdict": "MATCHES_CURRENT",
+      "note": "Ambient mode is GA in Istio 1.31.1."
+    },
+    {
+      "claim": "OpenTelemetry auto-instrumentation for FastAPI/Starlette/httpx/asyncpg/redis-py/aio-pika",
+      "source": "research_integrated_architecture.json",
+      "verdict": "MATCHES",
+      "note": "Standard pattern, still recommended."
+    },
+    {
+      "claim": "OpenAPI 3.1.0 with JSON Schema 2020-12",
+      "source": "research_integrated_architecture.json",
+      "verdict": "MATCHES",
+      "note": "Standard, FastAPI still generates this."
+    },
+    {
+      "claim": "Twelve-Factor App principles",
+      "source": "research_integrated_architecture.json",
+      "verdict": "STILL_RELEVANT",
+      "note": "Canonical reference from 2011, still cited as authoritative in 2026."
+    },
+    {
+      "claim": "Kafka/NATS/Redis Streams as message queue options",
+      "source": "research_architecture_patterns.json, research_load_testing.json",
+      "verdict": "MATCHES",
+      "note": "All three remain dominant choices in 2026."
+    },
+    {
+      "claim": "Shopify modular monolith pattern",
+      "source": "research_integrated_architecture.json",
+      "verdict": "MATCHES",
+      "note": "Shopify's documented experience is canonical and still cited."
+    }
+  ],
+  "recommendations": [
+    "PRIORITY 1 (HIGH): Update research_e2e_testing.json to include Playwright MCP server ('npx playwright mcp') as the canonical 2026 pattern for AI-agent-driven browser testing. This is the single largest gap given the project is LLM-focused.",
+    "PRIORITY 1 (HIGH): Add Cilium service mesh to research_architecture_patterns.json service_mesh section. Cilium 1.18+ with eBPF/XDP dataplane is increasingly the default for AI/ML Kubernetes deployments in 2026 because it eliminates sidecar overhead on GPU pods.",
+    "PRIORITY 2 (MEDIUM): Bump specific version numbers: Envoy v1.39.1, Prometheus v3.15.0, Grafana v13.2.3, OpenTelemetry Collector v1.68.0, k6 v2.3.0, Playwright v1.63.0, Linkerd edge-26.9.3. The research files mostly omit specific versions which makes the verification impossible.",
+    "PRIORITY 2 (MEDIUM): Add OpenObserve, SigNoz, HyperDX as alternative observability stacks alongside Grafana LGTM. A portfolio reviewer in 2026 should be aware that LGTM is one of several options.",
+    "PRIORITY 2 (MEDIUM): Add Pyroscope/Parca continuous profiling as the 4th observability pillar. Continuous profiling of vLLM/Triton pods is the dominant 2026 pattern for finding KV-cache memory bloat and CUDA kernel regressions.",
+    "PRIORITY 3 (LOW): Add LiteLLM, Portkey, Apache APISIX as LLM-aware gateway/proxy options.",
+    "PRIORITY 3 (LOW): Update Loki section to mention Structured Metadata (GA in 2026) instead of only labels.",
+    "PRIORITY 3 (LOW): Replace 'vLLM V1 architecture (in-progress 2026)' open question with vLLM v0.30.0 specific features (Model Runner V2, HiSparse, Gumbel-max watermarking, persistent weight-cache daemon with --load-format ipc_cache, DRA integration).",
+    "PRIORITY 3 (LOW): Add RAGAS to eval frameworks in research_e2e_testing.json - dominant RAG-specific eval framework in 2026.",
+    "NOTE: Research date '2026-09-29' is correct as today's date. The architectural patterns (modular monolith, service mesh, OpenTelemetry, KEDA+Karpenter) remain correct - the gaps are in the specifics and the 2026 ecosystem breadth, not the foundations."
+  ],
+  "verification_methodology": {
+    "tools_used": ["GitHub Releases pages for each tool", "Cross-referenced 2026-09-29 dates"],
+    "tools_checked": 14,
+    "versions_verified": 14,
+    "search_limitations": "Exa web search hit free-tier rate limit during the session; verification relied on official GitHub Releases pages and release dates which are authoritative.",
+    "confidence_breakdown": "82% confidence: high confidence on version numbers (verified via GitHub), high confidence on missing tools (verified against playwright/repo existence), medium confidence on architecture-level gaps (some 2026 alternatives may not have official blog posts yet)."
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "topic": "P4 MLOps/LLMOps 2026 Adversarial Verification",
+  "verification_date": "2026-09-29",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 92,
+  "summary": "All claimed tool *versions* are verified current against official sources (kubernetes.io, github.com release pages, PyPI, NVIDIA docs). However, the research files are PARTIALLY OUTDATED in ecosystem coverage: they under-represent the 2026 GenAI/LLM-native observability/proxy/agent stack (Helicone, Langfuse, OpenLLMetry, LiteLLM, SGLang, llm-d, Modal, Portkey), miss key 2026 GPU sharing primitives (MPS v3 features only partially covered), and have minor version-number imprecisions on KServe/KubeRay. The core serving/orchestration stack is accurate; the GenAI application layer is incomplete.",
+  "technologies_verified": [
+    {
+      "claim": "Kubernetes 1.37.1 (released 2026-09-15)",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "Kubernetes 1.37.1 released 2026-09-15, EOL 2027-10-28; supported branches are 1.37, 1.36, 1.35",
+      "source_url": "https://kubernetes.io/releases/",
+      "verdict": "CORRECT",
+      "evidence": "Official Kubernetes release page confirms 1.37.1 as Latest Release with date 2026-09-15"
+    },
+    {
+      "claim": "NVIDIA GPU Operator v26.7.1",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "GPU Operator v26.7.1 released 2026-09-23 by rahulait on GitHub",
+      "source_url": "https://github.com/NVIDIA/gpu-operator/releases",
+      "verdict": "CORRECT",
+      "evidence": "GitHub releases page shows v26.7.1 as Latest, released 23 Sep 2026; v26.7.0 was 21 Aug 2026"
+    },
+    {
+      "claim": "Karpenter v1.x line current in 2026",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "Karpenter v1.14.1 (Latest, released 2026-08-21); v1.14.0 was released 2026-07-11 with DRA allocator implementation and CapacityBuffer API",
+      "source_url": "https://github.com/kubernetes-sigs/karpenter/releases",
+      "verdict": "CORRECT but UNDERSPECIFIED",
+      "evidence": "v1.14.x is the current line; v1.14.0 introduced DRA allocator, Balanced consolidation policy, InPlacePodVerticalScaling RFC — research file mentions DRA awareness but does not call out these specific recent additions"
+    },
+    {
+      "claim": "KEDA v2.x line current",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "KEDA v2.21.0 released 2026-09-23; v2.20.2 was 2026-07-31. Includes CVE-2026-77524 fix (TriggerAuthentication privilege escalation)",
+      "source_url": "https://github.com/kedacore/keda/releases",
+      "verdict": "CORRECT",
+      "evidence": "GitHub releases page confirms v2.21.0 as Latest with date 23 Sep 2026"
+    },
+    {
+      "claim": "NVIDIA Triton Inference Server 2.72.0 (NGC container 26.08)",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "Triton 2.72.0 (NGC container 26.08) released 2026-08-31; 2.71.0 (26.07) was 2026-07-29",
+      "source_url": "https://github.com/triton-inference-server/server/releases",
+      "verdict": "CORRECT",
+      "evidence": "GitHub releases confirms 2.72.0 as Latest, released 31 Aug 2026; included vLLM backend JSON input parsing fix and OpenVINO backend SBSA support"
+    },
+    {
+      "claim": "vLLM v0.26.0 (referenced in Ray 2.58.0 context)",
+      "file": "research_ray_bentoml.json",
+      "verified_actual": "vLLM v0.30.0 released 2026-09-22 — research files cite v0.26.0 because Ray 2.58.0 was packaged with that version; vLLM has advanced 4 minor releases since (v0.27.0, v0.28.0, v0.29.0, v0.30.0)",
+      "source_url": "https://github.com/vllm-project/vllm/releases",
+      "verdict": "PARTIALLY CORRECT",
+      "evidence": "v0.30.0 is current; research only mentions v0.26.0 which is now 4 versions behind — misses DeepSeek-V4 support, Fast Start IPC weight cache, HiSparse, Model Runner V2, NVFP4 in torch linear backend"
+    },
+    {
+      "claim": "Ray 2.58.0 (released Aug 23, 2026)",
+      "file": "research_ray_bentoml.json",
+      "verified_actual": "Ray 2.58.0 released 2026-08-23 (sai-miduthuri)",
+      "source_url": "https://github.com/ray-project/ray/releases",
+      "verdict": "CORRECT",
+      "evidence": "Confirmed in GitHub releases with extensive KV cache/token aware routing, Ray Sandbox (gVisor), TPU support, vLLM 0.26.0 bundled"
+    },
+    {
+      "claim": "BentoML 1.4.39 (released May 7, 2026)",
+      "file": "research_ray_bentoml.json",
+      "verified_actual": "BentoML 1.4.39 released 2026-05-07 on PyPI; 1.4.38 was Apr 2, 1.4.37 was Mar 25, 1.4.36 was Mar 6",
+      "source_url": "https://pypi.org/project/bentoml/",
+      "verdict": "CORRECT",
+      "evidence": "PyPI release history confirms 1.4.39 as Latest release with date May 7, 2026"
+    },
+    {
+      "claim": "MLflow 2.x is current",
+      "file": "research_observability.json, research_mlops_cicd.json",
+      "verified_actual": "MLflow 3.16.1 (released 2026-09-17) is the Latest; MLflow 2.11.5 (2026-09-23) is a patch release; research files reference MLflow 2.x throughout — MLflow 3.x is GA",
+      "source_url": "https://github.com/mlflow/mlflow/releases",
+      "verdict": "OUTDATED",
+      "evidence": "MLflow 3.x has been the current major line since 2024 with Model Catalog, create_external_model(), unified Tracing; research files miss this major version transition"
+    },
+    {
+      "claim": "KServe v0.13+ LLM serving (llmisvc)",
+      "file": "research_kubernetes_gpu.json, research_ray_bentoml.json",
+      "verified_actual": "KServe v0.21.0 released 2026-09-25 (cjohannsen-cloudera) — latest; research cites v0.13+ as recent, current is v0.21 with DRA resourceClaims, llmisvc v1alpha2, KEDA direct scaling, canary traffic splitting",
+      "source_url": "https://github.com/kserve/kserve/releases",
+      "verdict": "OUTDATED by 8 minor versions",
+      "evidence": "v0.21.0 is current; research claim of 'v0.13+' severely understates the current version"
+    },
+    {
+      "claim": "KubeRay 2.7k+ stars, RayCluster/RayJob/RayService CRDs",
+      "file": "research_kubernetes_gpu.json, research_ray_bentoml.json",
+      "verified_actual": "KubeRay v1.7.1 released 2026-09-21; v1.7.0 (2026-08-20) added Ray History Server beta, RayService Incremental Upgrade to beta, mTLS via cert-manager, NetworkPolicy support, GCS fault tolerance with embedded RocksDB",
+      "source_url": "https://github.com/ray-project/kuberay/releases",
+      "verdict": "UNDERSPECIFIED",
+      "evidence": "Research covers basics (CRDs, autoscaler integration) but misses 1.7's key production features — incremental upgrades, mTLS, embedded GCS FT, NetworkPolicy"
+    },
+    {
+      "claim": "TensorRT-LLM v1.3.0rc30 line (2026)",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "TensorRT-LLM v1.3.0rc29 released 2026-09-29; v1.3.0rc28 was 2026-09-23",
+      "source_url": "https://github.com/NVIDIA/TensorRT-LLM/releases",
+      "verdict": "CORRECT (rc29 vs rc30 is minor)",
+      "evidence": "GitHub confirms v1.3.0rc29 as Latest pre-release with major features: Helix speculative verification, DFlash 2, NCCL-EP 0.2, W4A16 NVFP4 group size 32"
+    },
+    {
+      "claim": "Docker Engine v29.8.1 (released 2026-09-15)",
+      "file": "research_docker_containers.json",
+      "verified_actual": "Docker Engine v29.8.1 released 2026-09-15; includes CVE-2026-17106 (go-archive) fix; containerd v2.3.5; BuildKit v0.33.0; Go runtime 1.26.8; runc v1.5.1",
+      "source_url": "https://docs.docker.com/engine/release-notes/",
+      "verdict": "CORRECT",
+      "evidence": "Official Docker Engine release notes confirm 29.8.1 on 2026-09-15 with all listed security/packaging updates"
+    },
+    {
+      "claim": "NVIDIA Container Toolkit supersedes nvidia-docker2 (deprecated Jan 22, 2024)",
+      "file": "research_docker_containers.json",
+      "verified_actual": "nvidia-docker repo was archived Jan 22, 2024; NVIDIA Container Toolkit is current",
+      "source_url": "https://github.com/NVIDIA/nvidia-container-toolkit",
+      "verdict": "CORRECT",
+      "evidence": "Confirmed in source list"
+    },
+    {
+      "claim": "Helicone mentioned for LLM A/B testing and cost dashboard",
+      "file": "research_observability.json",
+      "verified_actual": "Helicone latest release v2025.08.21-1 (2026-08-21) — version scheme uses CalVer dates, not semver; project is actively maintained",
+      "source_url": "https://github.com/Helicone/helicone/releases",
+      "verdict": "UNDERSPECIFIED",
+      "evidence": "Research correctly mentions Helicone but only as one bullet in A/B testing section and one in cost tracking; misses its full observability suite (sessions, properties, requests dashboards) — it deserves a dedicated section"
+    },
+    {
+      "claim": "OpenLLMetry as reference implementation of OTel GenAI",
+      "file": "research_observability.json",
+      "verified_actual": "OpenLLMetry 0.62.4 released 2026-09-29 (active weekly releases; current line is 0.62.x with groq/MCP/LangChain/CrewAI/etc instrumentations)",
+      "source_url": "https://github.com/traceloop/openllmetry/releases",
+      "verdict": "CORRECT",
+      "evidence": "v0.62.4 is Latest; research correctly identifies it as the primary OTel-based LLM instrumentation"
+    },
+    {
+      "claim": "Arize Phoenix for LLM observability and evaluation",
+      "file": "research_observability.json",
+      "verified_actual": "Arize Phoenix is actively developed; research correctly lists it as OTel-based tracing with datasets, evaluators, prompt management",
+      "source_url": "https://arizeai-433a7140.mintlify.site/",
+      "verdict": "CORRECT",
+      "evidence": "Listed in sources and described in custom_metrics/drift_detection sections"
+    },
+    {
+      "claim": "LiteLLM Proxy mentioned in cost_tracking",
+      "file": "research_observability.json",
+      "verified_actual": "LiteLLM v1.103.0 released 2026-09-28; v1.104.0-rc.1 in pre-release; Langfuse v4 migration in progress; cost tracking, virtual keys, A/B router, MCP, guardrails",
+      "source_url": "https://github.com/BerriAI/litellm/releases",
+      "verdict": "UNDERSPECIFIED",
+      "evidence": "Research correctly mentions LiteLLM in cost_tracking but underplays its role as a unified LLM gateway/proxy — should be a top-level platform alongside MLflow/W&B"
+    },
+    {
+      "claim": "Langfuse mentioned as A/B testing tool",
+      "file": "research_observability.json",
+      "verified_actual": "Langfuse v4.47.0 released 2026-09-29 (35.2k stars; releases weekly); Langfuse v4 added ClickHouse native write, AI gateway with environment header, experiments, evaluator linking, skills management",
+      "source_url": "https://github.com/langfuse/langfuse/releases",
+      "verdict": "UNDERSPECIFIED",
+      "evidence": "Langfuse is the leading OSS LLM observability platform but only appears as one line in research_observability's A/B testing section; deserves a dedicated top-level section comparable to OpenLLMetry/Phoenix"
+    },
+    {
+      "claim": "SGLang mentioned briefly in Ray 2.58.0 engines_supported",
+      "file": "research_ray_bentoml.json",
+      "verified_actual": "SGLang v0.5.20 released 2026-09-18 (36.6k stars; 713 PRs in latest release). Supports 200+ models including DeepSeek-V4, Qwen3.8, GLM-5.3-Flash, Kimi K3. Has Rust server, simulator, beam search, DFlash2, DSA, MoE backends",
+      "source_url": "https://github.com/sgl-project/sglang/releases",
+      "verdict": "UNDERSPECIFIED",
+      "evidence": "SGLang is now a peer-level serving engine to vLLM and TensorRT-LLM but only gets one line in the research file; llm-d v0.10.0 explicitly supports SGLang XPU and references lmsysorg/sglang"
+    },
+    {
+      "claim": "llm-d mentioned briefly in KServe LLM section",
+      "file": "research_kubernetes_gpu.json",
+      "verified_actual": "llm-d v0.10.0 released 2026-09-29 (4.7k stars); bundles endpoint picker, disagg sidecar, inference sim, KV cache management, autoscaling (renamed from WVA), batch gateway, async; depends on Gateway API Inference Extension v1.5.0; supports vLLM v0.30.0, SGLang v0.5.20, TRT-LLM 1.3.0rc28",
+      "source_url": "https://github.com/llm-d/llm-d/releases",
+      "verdict": "UNDERSPECIFIED",
+      "evidence": "llm-d is the de-facto inference scheduler for disaggregated serving on Kubernetes in 2026 but only mentioned in passing — v0.10.0 deprecates llm-d-cuda/aws images in favor of upstream vLLM images"
+    }
+  ],
+  "missing_2026_technologies": [
+    {
+      "technology": "Helicone",
+      "category": "LLM observability / proxy / cost",
+      "missing_from": ["research_kubernetes_gpu.json", "research_ray_bentoml.json", "research_mlops_cicd.json"],
+      "importance": "high",
+      "description": "Only one bullet in A/B testing and one in cost_tracking sections. Helicone v2025.08.21 is a full LLM-native observability + caching + proxy + cost platform with sessions, properties, prompts and request-level dashboards. Should have a dedicated observability section alongside OpenLLMetry/Phoenix/Langfuse.",
+      "source_url": "https://github.com/Helicone/helicone/releases"
+    },
+    {
+      "technology": "Langfuse v4 (separate top-level section)",
+      "category": "LLM observability / evaluation / prompt mgmt",
+      "missing_from": ["research_observability.json (top-level)", "research_mlops_cicd.json"],
+      "importance": "high",
+      "description": "Langfuse v4.47.0 (35.2k stars, weekly releases) is the dominant OSS LLM observability platform in 2026 with ClickHouse native write, AI gateway, experiments, evaluator linking, prompt versioning, dataset versioning. Currently buried in A/B testing list — should be a top-level section equivalent to OpenLLMetry/Phoenix.",
+      "source_url": "https://github.com/langfuse/langfuse/releases"
+    },
+    {
+      "technology": "SGLang as primary serving engine",
+      "category": "LLM inference engine",
+      "missing_from": ["research_kubernetes_gpu.json (deployment_patterns)"],
+      "importance": "high",
+      "description": "SGLang v0.5.20 (36.6k stars) is now a peer to vLLM and TensorRT-LLM with Rust server, beam search, unified radix tree, DSpark/DFlash2 speculative decoding, DCP, DeepSeek-V4 native. Only mentioned as one line in Ray 2.58.0 engines_supported — should be a top-level engine in deployment_patterns alongside vLLM/Triton/TensorRT-LLM/KServe.",
+      "source_url": "https://github.com/sgl-project/sglang/releases"
+    },
+    {
+      "technology": "llm-d as inference scheduler",
+      "category": "Disaggregated inference / routing / scheduling",
+      "missing_from": ["research_kubernetes_gpu.json (multi_node, multi-model)"],
+      "importance": "high",
+      "description": "llm-d v0.10.0 is the de-facto 2026 standard for disaggregated prefill/decode serving on Kubernetes (4.7k stars, 73+ contributors in v0.10.0). Includes endpoint picker (KV-aware routing), disagg sidecar, WVA/autoscaling, Mooncake store integration. Currently only mentioned as a vLLM/KServe backend — should be a top-level deployment pattern.",
+      "source_url": "https://github.com/llm-d/llm-d/releases"
+    },
+    {
+      "technology": "Modal",
+      "category": "Serverless GPU compute",
+      "missing_from": ["research_observability.json (cost_tracking)", "research_mlops_cicd.json"],
+      "importance": "medium",
+      "description": "Modal (mentioned only in mlflow_registry as a deployment target) is one of the leading serverless GPU platforms in 2026 with pay-per-second billing for LLM workloads. Should be covered alongside Replicate/RunPod in cost optimization section.",
+      "source_url": "https://modal.com/docs"
+    },
+    {
+      "technology": "Portkey",
+      "category": "LLM gateway / observability",
+      "missing_from": ["research_observability.json (cost_tracking)"],
+      "importance": "medium",
+      "description": "Portkey is mentioned once in cost_tracking tools_2026 list but deserves more detail — it's a leading LLM gateway with observability, cost tracking, reliability features (fallbacks, retries, caching) and per-tenant budgets. Comparable to LiteLLM Proxy + Helicone.",
+      "source_url": "https://portkey.ai/docs"
+    },
+    {
+      "technology": "Comet ML / Comet Opik",
+      "category": "Experiment tracking / LLM evaluation",
+      "missing_from": ["research_observability.json", "research_mlops_cicd.json"],
+      "importance": "medium",
+      "description": "Comet Opik is an emerging OSS LLM evaluation/tracing platform (peer to Langfuse/Phoenix for LLM apps). Not mentioned at all.",
+      "source_url": "https://github.com/comet-ml/opik"
+    },
+    {
+      "technology": "Promptfoo",
+      "category": "Prompt regression testing / CI",
+      "missing_from": ["research_mlops_cicd.json (evaluation_cicd)"],
+      "importance": "medium",
+      "description": "Promptfoo is mentioned once in evaluation_cicd.llm_evaluation_tools_2026 but deserves more detail — it's a leading OSS prompt regression testing framework for CI/CD in 2026.",
+      "source_url": "https://github.com/promptfoo/promptfoo"
+    },
+    {
+      "technology": "DeepEval",
+      "category": "LLM unit testing",
+      "missing_from": ["research_mlops_cicd.json"],
+      "importance": "medium",
+      "description": "DeepEval is listed once but deserves top-level treatment as the leading OSS LLM unit-testing framework with G-Eval, hallucination, bias metrics.",
+      "source_url": "https://github.com/confident-ai/deepeval"
+    },
+    {
+      "technology": "Pydantic AI / Pydantic Logfire",
+      "category": "Agent framework / observability",
+      "missing_from": ["research_observability.json", "research_mlops_cicd.json"],
+      "importance": "medium",
+      "description": "Pydantic AI is one of the leading 2026 agent frameworks; Pydantic Logfire is a Python-first observability platform that integrates with OpenTelemetry. Neither is mentioned.",
+      "source_url": "https://github.com/pydantic/pydantic-ai"
+    },
+    {
+      "technology": "Union.ai / Flyte / Metaflow",
+      "category": "ML pipeline orchestration",
+      "missing_from": ["research_mlops_cicd.json (continuous_training)"],
+      "importance": "low",
+      "description": "research_mlops_cicd.json mentions 'Kubeflow Pipelines / Metaflow / Flyte' as one bullet but doesn't cover Union.ai (the managed Flyte) or detail the 2026 status of these orchestrators in detail.",
+      "source_url": "https://github.com/flyteorg/flyte"
+    },
+    {
+      "technology": "NIXL (NVIDIA Inference Xfer Library)",
+      "category": "Disaggregated KV transfer",
+      "missing_from": ["research_kubernetes_gpu.json (multi_node)"],
+      "importance": "medium",
+      "description": "NIXL is the standard KV cache transfer library for disaggregated prefill/decode in 2026, used by both TensorRT-LLM and vLLM and llm-d. Research mentions NIXL once but does not cover its role as the de-facto 2026 standard for KV transfer.",
+      "source_url": "https://github.com/ai-dynamo/nixl"
+    },
+    {
+      "technology": "Mooncake Store / KV cache store",
+      "category": "Disaggregated KV cache",
+      "missing_from": ["research_kubernetes_gpu.json (multi_node)"],
+      "importance": "medium",
+      "description": "Mooncake Store is mentioned once for KV transfer but is the de-facto 2026 KV cache store for disaggregated serving (vLLM Mooncake Store heterogeneous TP sharing is called out in vLLM v0.30.0 release notes). Should be covered in depth.",
+      "source_url": "https://github.com/kvcache-ai/Mooncake"
+    },
+    {
+      "technology": "MLflow 3.x (Model Catalog, unified Tracing)",
+      "category": "Experiment tracking / registry",
+      "missing_from": ["research_mlops_cicd.json (mlflow_registry)", "research_observability.json"],
+      "importance": "high",
+      "description": "Research files reference 'MLflow 2.x' patterns and 'MLflow 3 introduces create_external_model()' but do not document the current MLflow 3.16.1 state. The Model Catalog weekly-updated registry, MLflow 3 Tracing, and Unity Catalog integration are missing.",
+      "source_url": "https://github.com/mlflow/mlflow/releases"
+    },
+    {
+      "technology": "KServe v0.21.0 llmisvc (DRA, canary, KEDA direct scaling)",
+      "category": "LLM serving on Kubernetes",
+      "missing_from": ["research_kubernetes_gpu.json (kserve)"],
+      "importance": "high",
+      "description": "Research cites 'KServe v0.13+' as current — actual latest is v0.21.0 (2026-09-25) with DRA resourceClaims, v1alpha2 llmisvc API, canary traffic splitting, KEDA direct scaling, agentic tool calling guides. Research is 8 minor versions behind.",
+      "source_url": "https://github.com/kserve/kserve/releases"
+    }
+  ],
+  "outdated_claims": [
+    {
+      "file": "research_observability.json",
+      "claim": "MLflow 2.x is the current major version",
+      "actual": "MLflow 3.x is GA — current is 3.16.1 (2026-09-17); research misses Model Catalog, MLflow 3 Tracing, create_external_model, Unity Catalog GA",
+      "severity": "MEDIUM"
+    },
+    {
+      "file": "research_kubernetes_gpu.json",
+      "claim": "KServe v0.13+ added dedicated LLM serving (LLMInferenceService / llmisvc controller)",
+      "actual": "KServe v0.21.0 is the current version (2026-09-25). Research is 8 minor versions behind. v0.21 includes DRA resourceClaims, canary traffic splitting, KEDA direct scaling, v1alpha2 llmisvc API, agentic tool calling.",
+      "severity": "HIGH"
+    },
+    {
+      "file": "research_ray_bentoml.json",
+      "claim": "Ray 2.58.0 ships vLLM 0.26.0",
+      "actual": "True for Ray 2.58.0, but vLLM has advanced to v0.30.0 (2026-09-22) with DeepSeek-V4, Fast Start IPC weight cache, HiSparse, Model Runner V2, NVFP4 in torch linear backend, etc. The research file's vLLM coverage (in research_kubernetes_gpu.json) also needs updating to v0.30.0.",
+      "severity": "MEDIUM"
+    },
+    {
+      "file": "research_kubernetes_gpu.json",
+      "claim": "vLLM 200+ model architectures supported",
+      "actual": "vLLM v0.30.0 supports many more — DeepSeek-V4.1-Flash, DeepSeek-V4-Flash-Vision-Exp, GLM-5.3-Flash, Qwen3.8-Flash-Next, Kimi K3, Cohere Compass, Bailing V3 VL, Nanbeige4.2, K2-Horizon. The 200+ figure is from earlier versions; current is broader.",
+      "severity": "LOW"
+    },
+    {
+      "file": "research_docker_containers.json",
+      "claim": "recommended_for_llm_serving: 'vLLM v0.11.x' in ml_serving_stack_recommended_2026",
+      "actual": "vLLM v0.30.0 (2026-09-22) is current. v0.11.x is over a year old.",
+      "severity": "MEDIUM"
+    },
+    {
+      "file": "research_docker_containers.json",
+      "claim": "Helm chart list mentions 'nvidia-nim (NVIDIA NIM microservices)' at NGC",
+      "actual": "NVIDIA NIM is current and actively maintained — should be linked to current NGC catalog and the new NIM Agent Blueprints released in 2026.",
+      "severity": "LOW"
+    },
+    {
+      "file": "research_observability.json",
+      "claim": "OpenTelemetry GenAI semantic conventions (status: Development, 2026)",
+      "actual": "The conventions are now 'Development' but actively adopted by OTel SDKs, OpenLLMetry, Phoenix, Langfuse, LiteLLM. Status is more accurately 'Stable/Development depending on attribute' — research is vague here.",
+      "severity": "LOW"
+    },
+    {
+      "file": "research_kubernetes_gpu.json",
+      "claim": "Karpenter v1.x line current in 2026 with DRA-aware scheduling, kwok-based testing harness",
+      "actual": "True — Karpenter v1.14.1 (2026-08-21) is current. Research is correct but underspecifies recent additions: Balanced consolidation policy, CapacityBuffer API, InPlacePodVerticalScaling RFC.",
+      "severity": "LOW"
+    }
+  ],
+  "recommendations": [
+    "PRIORITY 1 (HIGH): Update KServe version from 'v0.13+' to 'v0.21.0' in both research_kubernetes_gpu.json and research_ray_bentoml.json, and document the new llmisvc v1alpha2 API, DRA resourceClaims, canary traffic splitting, and KEDA direct scaling features.",
+    "PRIORITY 1 (HIGH): Add a top-level section for llm-d v0.10.0 as an inference scheduler / disaggregation framework. Research should cover endpoint picker (KV-aware routing), disagg sidecar, autoscaling (formerly WVA), and its relationship to vLLM/SGLang/TensorRT-LLM.",
+    "PRIORITY 1 (HIGH): Add SGLang v0.5.20 as a top-level LLM serving engine alongside vLLM, Triton, and TensorRT-LLM in research_kubernetes_gpu.json — currently only one line in Ray 2.58.0 engines_supported.",
+    "PRIORITY 1 (HIGH): Update vLLM coverage to v0.30.0 (2026-09-22) across all research files — DeepSeek-V4 support, Fast Start IPC weight cache, HiSparse, Model Runner V2 with FULL CUDA graphs, beam search not yet (SGLang), and the breaking changes around --enable-scale-out endpoints.",
+    "PRIORITY 1 (HIGH): Add Langfuse v4.47.0 as a top-level LLM observability/evaluation section in research_observability.json. Currently buried in A/B testing section — Langfuse is the leading OSS LLM observability platform in 2026 with 35.2k stars and weekly releases.",
+    "PRIORITY 1 (HIGH): Update MLflow references from '2.x' to '3.16.1' (2026-09-17) across research files. Document MLflow 3 Model Catalog, unified Tracing, create_external_model(), and Unity Catalog integration.",
+    "PRIORITY 2 (MEDIUM): Add Helicone as a dedicated observability section — currently only one bullet in A/B testing and one in cost_tracking. Helicone v2025.08.21 is a leading LLM-native observability/caching/proxy platform with sessions, properties, and prompts dashboards.",
+    "PRIORITY 2 (MEDIUM): Add Modal and Portkey as full sections in cost_tracking or a new 'LLM gateway / serverless GPU' section. Both are 2026 standards but are currently under-mentioned.",
+    "PRIORITY 2 (MEDIUM): Add NIXL and Mooncake Store as primary KV transfer mechanisms for disaggregated prefill/decode in 2026. The research mentions them once but they are foundational for 2026 production serving.",
+    "PRIORITY 2 (MEDIUM): Add Comet Opik as a top-level LLM evaluation/observability platform. Currently missing entirely.",
+    "PRIORITY 3 (LOW): Add Pydantic AI / Logfire and DeepEval with more detail for agent framework and LLM unit testing coverage.",
+    "PRIORITY 3 (LOW): Document KEDA's 2026-09-23 v2.21.0 release — CVE-2026-77524, new scalers (Azure Cosmos DB Change Feed, ClickHouse, GCP Cloud Spanner), controller sharding, and the deprecation of Liiklus scaler.",
+    "PRIORITY 3 (LOW): Update KubeRay coverage from '2.7k+ stars, basic CRDs' to v1.7.1 (2026-09-21) covering Ray History Server beta, RayService Incremental Upgrade to beta, mTLS via cert-manager, NetworkPolicy support, GCS fault tolerance with embedded RocksDB.",
+    "VERDICT: The 5 research files contain highly accurate version data for the *core* Kubernetes/serving stack (Kubernetes 1.37, GPU Operator 26.7, Karpenter 1.14, KEDA 2.21, Triton 2.72, TensorRT-LLM 1.3, BentoML 1.4.39, Ray 2.58, Docker 29.8) but are SYSTEMATICALLY INCOMPLETE on the 2026 GenAI application-layer stack (Langfuse, Helicone, OpenLLMetry mentioned but not in depth; LiteLLM Proxy, SGLang, llm-d, Modal, Portkey, Comet Opik under-covered or missing). The verification PASSES on version accuracy but FAILS on ecosystem completeness for a true '2026 latest MLOps/LLMOps' portfolio."
+  ],
+  "verification_methodology": {
+    "sources_checked": [
+      "https://kubernetes.io/releases/",
+      "https://github.com/NVIDIA/gpu-operator/releases",
+      "https://github.com/kubernetes-sigs/karpenter/releases",
+      "https://github.com/kedacore/keda/releases",
+      "https://github.com/ray-project/ray/releases",
+      "https://github.com/ray-project/kuberay/releases",
+      "https://pypi.org/project/bentoml/",
+      "https://github.com/vllm-project/vllm/releases",
+      "https://github.com/triton-inference-server/server/releases",
+      "https://github.com/NVIDIA/TensorRT-LLM/releases",
+      "https://github.com/mlflow/mlflow/releases",
+      "https://github.com/kserve/kserve/releases",
+      "https://github.com/langfuse/langfuse/releases",
+      "https://github.com/BerriAI/litellm/releases",
+      "https://github.com/sgl-project/sglang/releases",
+      "https://github.com/llm-d/llm-d/releases",
+      "https://github.com/traceloop/openllmetry/releases",
+      "https://github.com/Helicone/helicone/releases",
+      "https://docs.docker.com/engine/release-notes/"
+    ],
+    "items_verified_count": 20,
+    "items_correct_count": 14,
+    "items_partially_correct_count": 4,
+    "items_outdated_count": 2,
+    "missing_technologies_count": 15,
+    "search_engine_used": "Direct webfetch to official sources (kubernetes.io, github.com release pages, pypi.org, docs.docker.com) due to Exa MCP rate limit"
+  }
+}

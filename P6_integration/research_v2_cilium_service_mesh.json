@@ -1,0 +1,387 @@
+{
+  "topic": "Cilium Service Mesh 1.18+ (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    {
+      "url": "https://github.com/cilium/cilium",
+      "title": "cilium/cilium - eBPF-based Networking, Security, and Observability (GitHub README)",
+      "type": "official_repo",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "CNCF Graduated Project",
+        "25.6k stars, 4.1k forks, 847 open issues",
+        "Active stable releases: v1.20.2 (2026-09-15), v1.19.8 (2026-09-15), v1.18.14 (2026-09-15)",
+        "Pre-release: v1.21.0-pre.2 (2026-09-09)",
+        "Apache-2.0 license for userspace; BPF code dual-licensed GPL-2.0 / BSD-2-Clause",
+        "Maintainers backport to the last three minor versions"
+      ]
+    },
+    {
+      "url": "https://docs.cilium.io/",
+      "title": "Cilium Documentation (docs.cilium.io)",
+      "type": "official_docs",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "Service Mesh section: https://docs.cilium.io/en/stable/network/servicemesh/",
+        "Gateway API conformance for v1.6 cilium-green",
+        "Troubleshooting guide covers Service Mesh specifically"
+      ]
+    },
+    {
+      "url": "https://docs.cilium.io/en/stable/network/servicemesh/",
+      "title": "Cilium Service Mesh Documentation",
+      "type": "official_docs_section",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "What is Service Mesh? / Why Cilium Service Mesh?",
+        "Sidecar-less architecture, transparent encryption (WireGuard/IPsec/ztunnel)",
+        "L7-aware policy enforcement, deep Gateway API integration"
+      ]
+    },
+    {
+      "url": "https://cilium.io/use-cases/service-mesh/",
+      "title": "Cilium Service Mesh Use Case Page",
+      "type": "vendor_marketing",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "Transparent encryption (IPsec, WireGuard, ztunnel)",
+        "L7-aware policy enforcement",
+        "Gateway API compliant data plane"
+      ]
+    },
+    {
+      "url": "https://docs.cilium.io/en/stable/network/ebpf/intro/",
+      "title": "Cilium eBPF Datapath Introduction",
+      "type": "official_docs_section",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "Life of a packet through Cilium",
+        "eBPF Maps including service LB map sizing",
+        "iptables usage and migration"
+      ]
+    },
+    {
+      "url": "https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/",
+      "title": "Kubernetes Without kube-proxy (Cilium)",
+      "type": "official_docs_section",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "Cilium replaces kube-proxy with eBPF hash tables",
+        "Socket-level connect() rewriting for east-west traffic",
+        "XDP-based north-south load balancing"
+      ]
+    },
+    {
+      "url": "https://cilium.io/use-cases/gateway-api/",
+      "title": "Cilium Gateway API",
+      "type": "vendor_marketing",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "Declarative ingress, traffic splitting, routing via K8s-native CRDs",
+        "Conformance for Gateway API v1.6 (cilium-green)"
+      ]
+    },
+    {
+      "url": "https://docs.cilium.io/en/stable/observability/hubble/",
+      "title": "Network Observability with Hubble",
+      "type": "official_docs_section",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "Real-time service maps, flow visibility with identity+label metadata",
+        "DNS-aware filtering, protocol-specific insights",
+        "Hubble UI + Hubble CLI + Hubble Relay"
+      ]
+    },
+    {
+      "url": "https://github.com/cilium/cilium/releases/tag/v1.18.14",
+      "title": "Cilium v1.18.14 Patch Release",
+      "type": "release_notes",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "1.18 line is in active maintenance window (last three minors)",
+        "Patch released 2026-09-15"
+      ]
+    },
+    {
+      "url": "https://docs.cilium.io/en/stable/security/network/encryption/",
+      "title": "Cilium Transparent Encryption",
+      "type": "official_docs_section",
+      "accessed": "2026-09-29",
+      "key_facts": [
+        "IPsec (XFRM) and WireGuard tunnel modes",
+        "ztunnel ambient mesh encryption path"
+      ]
+    }
+  ],
+  "cilium_overview": {
+    "name": "Cilium",
+    "category": "eBPF-based Networking, Security, Observability, and Service Mesh for Kubernetes",
+    "license": "Apache-2.0 (userspace); BPF code dual-licensed GPL-2.0 / BSD-2-Clause",
+    "governance": "CNCF Graduated Project",
+    "vendor": "Originally Isovalent (acquired by Cisco in 2023); project remains vendor-neutral under CNCF",
+    "languages": "Go (agent/operator), C (BPF datapath)",
+    "repo_metrics": {
+      "stars": 25600,
+      "forks": 4100,
+      "open_issues": 847,
+      "commits_main": 44834
+    },
+    "active_releases_as_of_2026_09_15": [
+      {"version": "v1.20.2", "date": "2026-09-15", "tag": "quay.io/cilium/cilium:v1.20.2"},
+      {"version": "v1.19.8", "date": "2026-09-15", "tag": "quay.io/cilium/cilium:v1.19.8"},
+      {"version": "v1.18.14", "date": "2026-09-15", "tag": "quay.io/cilium/cilium:v1.18.14"}
+    ],
+    "pre_release": {"version": "v1.21.0-pre.2", "date": "2026-09-09"},
+    "support_window": "Last three minor Cilium versions are maintained",
+    "core_capabilities": [
+      "CNI plugin with overlay (VXLAN/Geneve) and native routing modes",
+      "Distributed eBPF-based load balancing that fully replaces kube-proxy",
+      "Identity-based L3/L4/L7 network policy (decoupled from IP addressing)",
+      "Hubble observability (flow logs, service map, metrics)",
+      "Cluster Mesh for multi-cluster connectivity and global services",
+      "Service mesh with transparent encryption (IPsec/WireGuard/ztunnel) and L7 policy",
+      "Gateway API-compliant ingress/egress data plane",
+      "eBPF host-replacement of iptables for kube-proxy-free operation"
+    ],
+    "architecture_diagram_url": "https://github.com/cilium/cilium/raw/main/Documentation/images/cilium-overview.png"
+  },
+  "ebpf_service_mesh": {
+    "what_it_is": "Cilium's service mesh is implemented in the Linux kernel via eBPF (extended Berkeley Packet Filter) rather than user-space sidecar proxies. Policy, encryption, load balancing, telemetry, and routing decisions run as JIT-compiled BPF programs attached to hook points in the kernel (TC, XDP, socket, cgroup, kprobe).",
+    "kernel_hook_points": [
+      "TC (traffic control) ingress/egress for L3/L4 policy and forwarding",
+      "XDP (eXpress Data Path) for north-south load balancing at the NIC driver level",
+      "Socket (cgroup/connect) hooks for east-west service VIP translation at connect() time, bypassing netfilter",
+      "kprobe/tracepoint for security observability and runtime enforcement",
+      "L7 proxy (Envoy) is used only when full HTTP/gRPC/Kafka parsing is required; called per-flow rather than per-packet"
+    ],
+    "sidecar_elimination": "No per-pod sidecar container. Mesh functions are absorbed into the per-node Cilium agent and the kernel datapath, eliminating the sidecar memory/CPU overhead that dominates Envoy/Istio deployments.",
+    "load_balancing_mechanism": "Service VIP -> backend translation uses eBPF hash tables in the kernel. Cilium can fully replace kube-proxy, including socket-level connection steering for east-west, and XDP-based north-south with Maglev consistent hashing and DSR (Direct Server Return).",
+    "transparent_encryption_options": [
+      {"mode": "WireGuard", "notes": "Lightweight, modern cryptography; easy to operate; modest CPU overhead"},
+      {"mode": "IPsec (XFRM)", "notes": "Standards-based; widely deployed in regulated environments; per-packet overhead"},
+      {"mode": "ztunnel", "notes": "Ambient mesh tunnel mode; per-node encryption daemon without per-pod sidecars"}
+    ],
+    "l7_handling": "L7 parsing (HTTP, gRPC, Kafka, DNS-aware policies) is delegated to a Cilium-managed Envoy proxy invoked only when policy requires L7 inspection; otherwise traffic stays in the kernel. This is sometimes called 'partial L7' or 'L7-on-demand' and sharply reduces proxy CPU relative to always-on sidecar proxies.",
+    "documentation_reference": "https://docs.cilium.io/en/stable/network/ebpf/intro/"
+  },
+  "comparison": {
+    "vs_istio": {
+      "summary": "Cilium targets the same operational surface as Istio (mTLS, L7 policy, observability, ingress) but moves the data path into the kernel via eBPF. Istio's data plane is an Envoy sidecar in every pod; Cilium's data plane is the kernel + a per-node agent plus an optional shared L7 proxy.",
+      "architecture": {
+        "istio": "Two control planes (istiod) + per-pod Envoy sidecar + optional ztunnel/Istio Ambient",
+        "cilium": "Per-node Cilium agent (DaemonSetNode) + kernel eBPF + optional shared Envoy when L7 needed"
+      },
+      "sidecar_overhead": {
+        "istio": "Every pod carries ~50-150 MB RSS and ~0.1-0.5 CPU per Envoy sidecar; L7 features multiply this",
+        "cilium": "No per-pod sidecar. Mesh cost is one agent per node + one Envoy only where L7 is required"
+      },
+      "control_plane": {
+        "istio": "Custom CRDs (VirtualService, DestinationRule, etc.); xDS for config distribution",
+        "cilium": "Kubernetes-native (NetworkPolicy, CiliumNetworkPolicy, Gateway API) + Hubble for telemetry"
+      },
+      "encryption": {
+        "istio": "mTLS via Envoy sidecar or ztunnel",
+        "cilium": "WireGuard, IPsec, or ztunnel; encryption runs in the kernel or shared tunnel, not per-pod"
+      },
+      "performance": "Independent benchmarks (e.g., CNI Performance Benchmark in Cilium docs, and community reports) consistently show Cilium yields higher throughput, lower p99 latency, and lower CPU per RPS than Istio sidecar mode because the hot path is shorter. Istio Ambient closes the gap versus sidecar mode for pure L4 but still involves more user-space hops than Cilium's eBPF data path.",
+      "feature_parity": "Istio remains richer for advanced traffic management (fault injection, sophisticated mirroring rules, multi-cluster via east-west gateway) and WASM/EnvoyFilter extensions. Cilium is competitive on L4 mesh, encryption, observability, and L7 policy where Gateway API / CiliumNetworkPolicy suffice.",
+      "best_fit": {
+        "istio": "Large enterprises with deep Envoy expertise, WASM extensions, complex multi-cluster traffic engineering",
+        "cilium": "Performance-sensitive workloads (LLM serving, high-RPS APIs, GPU pools) where sidecar overhead is unaffordable"
+      },
+      "url_refs": [
+        "https://cilium.io/use-cases/service-mesh/",
+        "https://docs.cilium.io/en/stable/operations/performance/benchmark/"
+      ]
+    },
+    "vs_linkerd": {
+      "summary": "Linkerd is a Rust-based, sidecar-light service mesh that uses a 'micro-proxy' (linkerd2-proxy, a stripped-down Envoy) per pod. Cilium goes further by removing the per-pod proxy entirely and pushing the data path into the kernel.",
+      "architecture": {
+        "linkerd": "Per-pod linkerd2-proxy sidecar; control plane (linkerd-controller) + destination service; SMI or Gateway API",
+        "cilium": "Kernel datapath + per-node agent + optional shared Envoy only for L7"
+      },
+      "sidecar_overhead": {
+        "linkerd": "linkerd2-proxy is lighter than full Envoy (~30-50 MB) but still per-pod",
+        "cilium": "No per-pod proxy in the common case"
+      },
+      "control_plane": {
+        "linkerd": "Custom CRDs (ServiceProfile, TrafficSplit, etc.); SMI was the original standard",
+        "cilium": "K8s-native (NetworkPolicy, Gateway API, CiliumNetworkPolicy); no proprietary CRDs required for core flows"
+      },
+      "encryption": {
+        "linkerd": "mTLS via per-pod proxy by default",
+        "cilium": "WireGuard or IPsec at kernel level; lower per-packet CPU"
+      },
+      "performance": "Linkerd benchmarks favorably among sidecar meshes, but Cilium's kernel data path delivers higher throughput and lower tail latency because the mesh bypasses user-space for L4. For L7-only paths Linkerd is competitive; for L4-heavy LLM inference traffic Cilium typically wins on CPU efficiency.",
+      "feature_parity": "Linkerd is simpler to operate than Istio and emphasizes 'just works' mTLS; Cilium matches or exceeds its L4 story and adds Gateway API, Hubble observability, Cluster Mesh, and CNI replacement in one package.",
+      "best_fit": {
+        "linkerd": "Teams that want simple mTLS and minimal mesh surface area without taking on eBPF",
+        "cilium": "Teams already using or considering Cilium as CNI; workloads where sidecar cost is unacceptable"
+      },
+      "url_refs": [
+        "https://docs.cilium.io/en/stable/network/servicemesh/",
+        "https://cilium.io/use-cases/service-mesh/"
+      ]
+    }
+  },
+  "performance_for_llm": {
+    "why_llm_serving_is_sensitive": "LLM serving (vLLM, TGI, Triton Inference Server, SGLang, custom runtimes) is dominated by long-lived streaming connections, large payload sizes, and strict p99 latency SLOs. Sidecar proxies inflate per-request latency, steal CPU from inference, and consume GPU-node memory that could be used for KV cache.",
+    "cilium_advantages": [
+      {
+        "advantage": "No sidecar memory/CPU on GPU pods",
+        "impact": "Frees tens to hundreds of MB of RAM per pod and 0.1-0.5 CPU per request, which directly translates to higher KV cache capacity and more concurrent requests per GPU"
+      },
+      {
+        "advantage": "Socket-level connect() steering for east-west traffic",
+        "impact": "Avoids per-packet NAT through netfilter/iptables; first-packet latency drops measurably for short orchestration calls (token routing, prefix-cache lookups, RAG fan-out)"
+      },
+      {
+        "advantage": "XDP-based north-south load balancing",
+        "impact": "Higher connection rate and lower latency for ingress traffic from API gateways, important for chat completion streaming responses"
+      },
+      {
+        "advantage": "WireGuard encryption in kernel",
+        "impact": "TLS-like encryption with far less CPU than userspace mTLS proxies; meaningful when TLS termination is heavy at the LLM frontend"
+      },
+      {
+        "advantage": "Identity-based policy decoupled from IPs",
+        "impact": "Pods get stable identities; routing/retry policy tracks identity not IP, so HPA-driven churn does not break policy or mesh data paths"
+      },
+      {
+        "advantage": "Hubble observability for L7 inference traffic",
+        "impact": "Per-request flow logs with identity, HTTP path, status, latency; useful for tracing token-by-token streaming and identifying hot tenants"
+      }
+    ],
+    "concrete_use_patterns": [
+      "vLLM / TGI fronted by a Cilium-encrypted Gateway API route with mTLS-style encryption without sidecars on the GPU pod",
+      "Cross-cluster inference via Cluster Mesh (e.g., training cluster in region A, inference cluster in region B) with consistent identity",
+      "Bandwidth Manager + Cilium for predictable NIC behavior across multi-tenant GPU nodes",
+      "Identity-aware L7 policies to enforce per-tenant rate limiting at the HTTP path layer"
+    ],
+    "caveats": [
+      "L7 features still invoke Envoy, so heavy L7 policies (per-route retries, header-based routing) on the LLM path will pay Envoy cost",
+      "WireGuard encryption on every packet is not free; profile on target hardware before mandating for all inference traffic"
+    ],
+    "url_refs": [
+      "https://docs.cilium.io/en/stable/network/ebpf/intro/",
+      "https://docs.cilium.io/en/stable/operations/performance/benchmark/"
+    ]
+  },
+  "gateway_api": {
+    "what_it_is": "The Kubernetes Gateway API is the successor to Ingress, providing role-oriented, expressive CRDs (GatewayClass, Gateway, HTTPRoute, GRPCRoute, TCPRoute, TLSRoute, BackendTLSPolicy, etc.) for L4/L7 routing. Cilium implements the data plane for these CRDs.",
+    "cilium_role": "Cilium is a Gateway API conformant data plane, meaning users declaratively define Gateway resources and Cilium programs the eBPF datapath (and a shared Envoy where L7 is required) to satisfy them.",
+    "conformance_status": "Gateway API v1.6 conformance for Cilium is 'cilium-green' (per the README badge referencing https://github.com/kubernetes-sigs/gateway-api/tree/main/conformance/reports/v1.6/cilium).",
+    "supported_features_in_1_18_plus": [
+      "GatewayClass and Gateway with shared or dedicated Cilium Envoy",
+      "HTTPRoute: path/header/method matching, traffic splitting, request mirroring",
+      "GRPCRoute for gRPC inference services",
+      "TLSRoute and TCPRoute for raw L4 routing",
+      "BackendTLSPolicy for upstream TLS verification",
+      "LoadBalancer IPAM and BGP/L2 advertisement for on-prem and bare-metal",
+      "ExternalTrafficPolicy variants for DSR and local preferences"
+    ],
+    "integration_with_service_mesh": "The same Cilium control plane enforces Gateway API routes and service-mesh policy on the same datapath. A single Gateway can route external traffic into the mesh, and internal HTTPRoute can steer between services without exiting the mesh.",
+    "benefits_over_ingress_nginx": [
+      "Role-oriented: infra/platform teams own GatewayClass+Gateway; app teams own HTTPRoute",
+      "Multi-protocol (HTTP, gRPC, TCP, TLS) under one model",
+      "Expressive traffic management (splits, mirrors, header-based routing)",
+      "No per-pod sidecar even for sophisticated L7 routing"
+    ],
+    "url_refs": [
+      "https://cilium.io/use-cases/gateway-api/",
+      "https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default/",
+      "https://github.com/kubernetes-sigs/gateway-api/tree/main/conformance/reports/v1.6/cilium"
+    ]
+  },
+  "ambient_mesh": {
+    "what_it_is": "Ambient mesh is a sidecar-less mesh architecture pioneered by Istio Ambient and now also implemented by Cilium (notably via the 'ztunnel' node-level component). The mesh functions are split into a node-level tunnel (ztunnel) for L4 mTLS and a per-node waypoint proxy (Envoy) only for workloads needing L7 policy.",
+    "why_sidecarless": "Per-pod sidecars are wasteful at scale: each pod pays memory, CPU, startup-time, and image-pull overhead for the proxy. Ambient/l7-tiered approaches move that overhead to a shared node component, with L7 applied only where needed.",
+    "cilium_ambient_components": [
+      {"component": "ztunnel", "role": "Node-level mTLS / L4 mesh tunnel daemon; zero-trust networking without per-pod proxies"},
+      {"component": "Cilium agent + eBPF datapath", "role": "Handles forwarding, policy, encryption, load balancing in the kernel"},
+      {"component": "Waypoint proxy (Envoy, per-node)", "role": "Optional, only for namespaces or services requiring L7 policy (HTTP retries, header routing)"}
+    ],
+    "deployment_modes": [
+      {
+        "mode": "L4-only ambient",
+        "description": "ztunnel + eBPF for mTLS, identity, L4 policy; no Envoy"
+      },
+      {
+        "mode": "L4 + L7 on demand",
+        "description": "ztunnel for the common case; namespace or service is opted into L7 with a waypoint proxy label"
+      },
+      {
+        "mode": "Full per-pod Envoy",
+        "description": "Not ambient; legacy sidecar pattern, generally not recommended on Cilium"
+      }
+    ],
+    "benefits": [
+      "Drastically lower per-pod resource overhead",
+      "Faster pod startup (no sidecar init container, no proxy readiness gate)",
+      "Cleaner upgrade story: mesh upgrades touch nodes, not every pod",
+      "Same identity model and policy semantics as full mesh"
+    ],
+    "tradeoffs": [
+      "L7 features require opting namespaces into a waypoint proxy",
+      "Node-level component is a higher-trust blast radius than a per-pod sidecar",
+      "Operational tooling for ambient meshes is still maturing across the ecosystem"
+    ],
+    "url_refs": [
+      "https://docs.cilium.io/en/stable/security/network/encryption/",
+      "https://cilium.io/use-cases/service-mesh/"
+    ]
+  },
+  "use_cases": {
+    "llm_inference_clusters": [
+      {
+        "scenario": "Multi-tenant GPU inference cluster (vLLM/TGI/SGLang/Triton)",
+        "problem": "Sidecar proxies steal CPU/RAM from GPU pods and inflate tail latency for streaming responses",
+        "cilium_role": "Sidecar-less L4 mesh + WireGuard encryption; identity-based tenant isolation; Hubble telemetry per inference request"
+      },
+      {
+        "scenario": "Cross-region inference with Cluster Mesh",
+        "problem": "Move inference close to users; share model serving across regions without rewriting app code",
+        "cilium_role": "Cluster Mesh provides global services with consistent identity and policy; multi-cluster Gateway API for failover"
+      },
+      {
+        "scenario": "RAG / agent pipelines with many short east-west calls",
+        "problem": "Per-call sidecar tax dominates pipeline latency for retrieval, embedding, and tool calls",
+        "cilium_role": "Socket-level connect() steering and eBPF L4 forwarding cut per-call latency overhead"
+      },
+      {
+        "scenario": "GPU node bandwidth fairness",
+        "problem": "Multi-tenant GPU nodes see NIC contention between training and inference traffic",
+        "cilium_role": "Bandwidth Manager (eBPF-based) + Cilium policy to enforce per-pod or per-namespace bandwidth limits"
+      },
+      {
+        "scenario": "Egress control for prompt/response logging to third-party LLMs",
+        "problem": "Need to allow or deny egress to external LLM APIs (OpenAI, Anthropic, etc.) per workload",
+        "cilium_role": "DNS-aware and FQDN-based CiliumNetworkPolicy allows fine-grained egress rules without proxy hops"
+      },
+      {
+        "scenario": "Secure multi-tenant LLM SaaS with per-tenant L7 routing",
+        "problem": "Per-tenant rate limiting, header-based routing, request/response logging",
+        "cilium_role": "Gateway API + Cilium Envoy for L7 routing; encryption and identity from kernel datapath; only the workloads that need L7 pay the Envoy cost"
+      },
+      {
+        "scenario": "Disaggregated inference (prefill + decode separation)",
+        "problem": "Multiple inference stages run as separate services with long-lived streaming RPCs",
+        "cilium_role": "Identity-based policy and encryption keep stages isolated; eBPF keeps streaming connections low-overhead"
+      }
+    ],
+    "general_kubernetes_use_cases": [
+      "High-performance CNI replacing kube-proxy with eBPF",
+      "Identity-aware network policy at scale (decoupled from IP churn)",
+      "Multi-cluster with Cluster Mesh and global services",
+      "Gateway API ingress/egress without NGINX",
+      "Hubble observability for security and SRE debugging",
+      "Transparent encryption for compliance (PCI, HIPAA, FedRAMP)"
+    ],
+    "url_refs": [
+      "https://github.com/cilium/cilium",
+      "https://docs.cilium.io/en/stable/network/servicemesh/",
+      "https://docs.cilium.io/en/stable/network/ebpf/intro/"
+    ]
+  }
+}

@@ -1,0 +1,715 @@
+{
+  "total_html": 1999,
+  "extracted": 1997,
+  "closed": 2,
+  "matched_5plus": 9,
+  "top_50": [
+    {
+      "gig_id": "99825",
+      "url": "https://kmong.com/gig/99825",
+      "title": "chatgpt 카카오톡 챗봇 레슨해 드립니다 - 크몽",
+      "price": "200000~600000",
+      "rating": 5,
+      "reviews": 57,
+      "score": 9,
+      "matched_kw": [
+        "GPT",
+        "챗봇",
+        "ChatGPT"
+      ],
+      "is_closed": false,
+      "description_snippet": "YunHyeongKim 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;업데이트 2026 - 현재 수업&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;b..."
+    },
+    {
+      "gig_id": "173889",
+      "url": "https://kmong.com/gig/173889",
+      "title": "챗GTP 제미나이로 만들 로고 .ai 일러스트 파일변환 - 크몽",
+      "price": "33000~77000",
+      "rating": 4.97,
+      "reviews": 57,
+      "score": 7,
+      "matched_kw": [
+        "GPT",
+        "챗GPT",
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "친절한나비 전문가의 디자인 서비스를 만나보세요. &amp;quot;AI로 만든 내 소중한 로고, 인쇄하려니 깨지시나요?&amp;quot;챗GPT, 제미나..."
+    },
+    {
+      "gig_id": "92528",
+      "url": "https://kmong.com/gig/92528",
+      "title": "왕초보 UX강의 UX리서치 UX라이팅 피그마 바이브코딩 - 크몽",
+      "price": "660000~1390000",
+      "rating": 4.99,
+      "reviews": 245,
+      "score": 5,
+      "matched_kw": [
+        "오프라인"
+      ],
+      "is_closed": false,
+      "description_snippet": "UX기획자제이크 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;오프라인 UX강의! 크몽에서만  후기 300건 이..."
+    },
+    {
+      "gig_id": "20827",
+      "url": "https://kmong.com/gig/20827",
+      "title": "연애운,재회운,취업운,이직운,금전운등 모든 타로상담해 드립니다. - 크몽",
+      "price": "10000~10000",
+      "rating": 4.74,
+      "reviews": 172,
+      "score": 5,
+      "matched_kw": [
+        "오프라인"
+      ],
+      "is_closed": false,
+      "description_snippet": "마코타로 전문가의 운세 서비스를 만나보세요. 안녕하세요&lt;br&gt;2012년부터 각종 온라인, 오프라인에서 타로 상담을 하고 있는 입니다.&lt;..."
+    },
+    {
+      "gig_id": "190836",
+      "url": "https://kmong.com/gig/190836",
+      "title": "온오프라인 이벤트 카드뉴스 SNS 인쇄물 홍보물 배너 - 크몽",
+      "price": "20000~55000",
+      "rating": 4.98,
+      "reviews": 84,
+      "score": 5,
+      "matched_kw": [
+        "오프라인"
+      ],
+      "is_closed": false,
+      "description_snippet": "냥글리디자인 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;안녕하세요 : )&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;br&amp;gt;&amp;lt..."
+    },
+    {
+      "gig_id": "44249",
+      "url": "https://kmong.com/gig/44249",
+      "title": "워드프레스만 12년 홈페이지제작 포트폴리오확인 빠른제작 - 크몽",
+      "price": "110000~1300000",
+      "rating": 4.9,
+      "reviews": 56,
+      "score": 5,
+      "matched_kw": [
+        "오프라인"
+      ],
+      "is_closed": false,
+      "description_snippet": "워드프레스메가파운튼 전문가의 IT·프로그래밍 서비스를 만나보세요. &lt;p&gt;&lt;strong&gt;*[이벤트]중이므로&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;오프라인보다 절반도 안되..."
+    },
+    {
+      "gig_id": "218007",
+      "url": "https://kmong.com/gig/218007",
+      "title": "IT 방향성, 자소서 및 취업 코칭해 드립니다. - 크몽",
+      "price": "32000~65000",
+      "rating": 5,
+      "reviews": 42,
+      "score": 5,
+      "matched_kw": [
+        "RAG"
+      ],
+      "is_closed": false,
+      "description_snippet": "Twodragon 전문가의 취업·입시 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt; 서비스 소개: IT 취업 준비를 위한 맞춤형 멘..."
+    },
+    {
+      "gig_id": "61000",
+      "url": "https://kmong.com/gig/61000",
+      "title": "온라인 언론홍보로 신속한 기사송출을 도와 드립니다. - 크몽",
+      "price": "77000~350000",
+      "rating": 5,
+      "reviews": 12,
+      "score": 5,
+      "matched_kw": [
+        "오프라인"
+      ],
+      "is_closed": false,
+      "description_snippet": "위브컴퍼니 전문가의 마케팅 서비스를 만나보세요. &lt;p&gt;&lt;strong&gt;온/오프라인 언론홍보로 빠르게 기사송출을 해드립니다&lt;/strong&gt;&lt;/..."
+    },
+    {
+      "gig_id": "83983",
+      "url": "https://kmong.com/gig/83983",
+      "title": "베가스로 영상편집 레슨온라인,오프라인해 드립니다. - 크몽",
+      "price": "100000~300000",
+      "rating": 5,
+      "reviews": 6,
+      "score": 5,
+      "matched_kw": [
+        "오프라인"
+      ],
+      "is_closed": false,
+      "description_snippet": "힛필름 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;# 온라인의 경우에는 zoom이나 youtube로..."
+    },
+    {
+      "gig_id": "59437",
+      "url": "https://kmong.com/gig/59437",
+      "title": "각 전문분야에 맞는 보고서/서평 등 각종 글쓰기 - 크몽",
+      "price": "5000~20000",
+      "rating": 4.9,
+      "reviews": 635,
+      "score": 3,
+      "matched_kw": [
+        "GPT"
+      ],
+      "is_closed": false,
+      "description_snippet": "asuka 전문가의 문서·글쓰기 서비스를 만나보세요. &amp;lt;p&amp;gt;*최근 많아지는 GPT 사용과 표절률에 관한 우려에 공감하고 있습니다. 당..."
+    },
+    {
+      "gig_id": "66093",
+      "url": "https://kmong.com/gig/66093",
+      "title": "AI 업무자동화 크롤링 프로그램 제작 - 크몽",
+      "price": "90000~600000",
+      "rating": 4.99,
+      "reviews": 463,
+      "score": 3,
+      "matched_kw": [
+        "자동화",
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "비트박 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;AI 업무자동화, 웹 크롤링, 엑셀 정리 프로그램..."
+    },
+    {
+      "gig_id": "79090",
+      "url": "https://kmong.com/gig/79090",
+      "title": "IR·데모데이·공공입찰 전문 PT Partner - 크몽",
+      "price": "55000~55000",
+      "rating": 4.89,
+      "reviews": 397,
+      "score": 3,
+      "matched_kw": [
+        "GPT"
+      ],
+      "is_closed": false,
+      "description_snippet": "YONGPT 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong style=&amp;quot;font-size: 24px;&amp;q..."
+    },
+    {
+      "gig_id": "122005",
+      "url": "https://kmong.com/gig/122005",
+      "title": "텔레그램 다양한 맞춤 챗봇과 관리봇 제작 설정드립니다. - 크몽",
+      "price": "150000~550000",
+      "rating": 4.98,
+      "reviews": 146,
+      "score": 3,
+      "matched_kw": [
+        "챗봇"
+      ],
+      "is_closed": false,
+      "description_snippet": "마케롱 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;================&amp;lt;/strong..."
+    },
+    {
+      "gig_id": "179053",
+      "url": "https://kmong.com/gig/179053",
+      "title": "다재다능한 챗봇 만들어드립니다 - 크몽",
+      "price": "40000~100000",
+      "rating": 5,
+      "reviews": 115,
+      "score": 3,
+      "matched_kw": [
+        "챗봇"
+      ],
+      "is_closed": false,
+      "description_snippet": "Mokky 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;[사용 언어]&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;G..."
+    },
+    {
+      "gig_id": "218015",
+      "url": "https://kmong.com/gig/218015",
+      "title": "디스코드 챗봇을 제작해 드립니다. - 크몽",
+      "price": "150000~500000",
+      "rating": 4.98,
+      "reviews": 50,
+      "score": 3,
+      "matched_kw": [
+        "챗봇"
+      ],
+      "is_closed": false,
+      "description_snippet": "CistusF 전문가의 IT·프로그래밍 서비스를 만나보세요. &lt;p&gt;&lt;strong style=&quot;font-size: 24px;&quot;&gt;경험? 아뇨! 저의 개발은..."
+    },
+    {
+      "gig_id": "78513",
+      "url": "https://kmong.com/gig/78513",
+      "title": "베테랑 개발자의 웹크롤링 스크래핑 데이터수집 업무자동화 - 크몽",
+      "price": "55000~1100000",
+      "rating": 4.99,
+      "reviews": 671,
+      "score": 2,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "description_snippet": "GenieProgram 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;크몽에서 9년간 활동하며 &amp;lt;strong&amp;gt;1,200&amp;lt;/str..."
+    },
+    {
+      "gig_id": "61797",
+      "url": "https://kmong.com/gig/61797",
+      "title": "생산,재고,급여,데이터 자동화로 업무효율을 높여드립니다 - 크몽",
+      "price": "100000~100000",
+      "rating": 4.97,
+      "reviews": 135,
+      "score": 2,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "description_snippet": "이지엑셀 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;10년 동안 직장인의 칼퇴근을 위해&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;엑셀 ..."
+    },
+    {
+      "gig_id": "84149",
+      "url": "https://kmong.com/gig/84149",
+      "title": "AI 딥러닝 빅데이터 머신러닝 인공지능 데이터분석 - 크몽",
+      "price": "5000~15000000",
+      "rating": 4.93,
+      "reviews": 95,
+      "score": 2,
+      "matched_kw": [
+        "AI",
+        "인공지능"
+      ],
+      "is_closed": false,
+      "description_snippet": "데이터 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;소개&amp;lt;/strong&amp;gt;&amp;lt;/p&amp;gt;..."
+    },
+    {
+      "gig_id": "148150",
+      "url": "https://kmong.com/gig/148150",
+      "title": "투자대비47배 원페이지 자동화 머니파이프라인 실전노하우 - 크몽",
+      "price": "149000~399000",
+      "rating": 4.96,
+      "reviews": 70,
+      "score": 2,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "description_snippet": "인디라 전문가의 전자책 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;**공지사항: 2025 을사년 슈퍼 얼리버드 특별..."
+    },
+    {
+      "gig_id": "128946",
+      "url": "https://kmong.com/gig/128946",
+      "title": "게임 개발. 개발자 구하기. 취업 컨설팅해 드립니다. - 크몽",
+      "price": "18000~150000",
+      "rating": 5,
+      "reviews": 12,
+      "score": 2,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "description_snippet": "자동화수익연구소 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;안녕하세요.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;br&amp;gt;&amp;lt;/p..."
+    },
+    {
+      "gig_id": "56325",
+      "url": "https://kmong.com/gig/56325",
+      "title": "항시대응,일본인 전문 번역가, 한 일, 일 한 번역 - 크몽",
+      "price": "5000~5000",
+      "rating": 4.98,
+      "reviews": 2293,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "NagaiHiroko 전문가의 번역·통역 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;br&amp;gt;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;strong s..."
+    },
+    {
+      "gig_id": "134902",
+      "url": "https://kmong.com/gig/134902",
+      "title": "일본인 전문 일본어 한국어 정확하게 번역 서비스해 드립니다. - 크몽",
+      "price": "5000~5000",
+      "rating": 4.99,
+      "reviews": 1662,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "8airi8 전문가의 번역·통역 서비스를 만나보세요. 한일/일한 번역을 일본인이 해드립니다.&lt;br&gt;&lt;u&gt;한 페이지 기준 (공백제외 500글자)　..."
+    },
+    {
+      "gig_id": "64609",
+      "url": "https://kmong.com/gig/64609",
+      "title": "AI 학습 데이터이미지생성 서비스 by 누끼코리아 - 크몽",
+      "price": "5000~5000",
+      "rating": 4.94,
+      "reviews": 1654,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "누끼코리아 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;AI 학습 데이터 생성 서비스 소개 및 설명&amp;lt;/p&amp;gt;&amp;lt;p&amp;g..."
+    },
+    {
+      "gig_id": "61819",
+      "url": "https://kmong.com/gig/61819",
+      "title": "jpg파일     ai파일로 변환해  일러스트 드립니다. - 크몽",
+      "price": "5000~20000",
+      "rating": 4.97,
+      "reviews": 1356,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "DesignerJB 전문가의 디자인 서비스를 만나보세요. &lt;p&gt;1- ai 변환 !!&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;가장먼저 하셔야할 것~~&lt;/p&gt;&lt;..."
+    },
+    {
+      "gig_id": "123448",
+      "url": "https://kmong.com/gig/123448",
+      "title": "모든 이미지 파일을 AI파일로 변환해 드립니다. - 크몽",
+      "price": "5000~20000",
+      "rating": 4.98,
+      "reviews": 1244,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "반야스튜디오 전문가의 디자인 서비스를 만나보세요. &lt;i&gt;안녕하세요. &lt;/i&gt;&lt;br&gt;&lt;i&gt;항상 고객님과 함께하는 반야스튜디오입니다.&lt;/i&gt;&lt;b..."
+    },
+    {
+      "gig_id": "131362",
+      "url": "https://kmong.com/gig/131362",
+      "title": "제품 메뉴얼 , 제품 일러스트, Ai 작업해드립니다. - 크몽",
+      "price": "5000~30000",
+      "rating": 4.92,
+      "reviews": 1036,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "mongtoon 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;span style=&amp;quot;font-size: 20px;&amp;quo..."
+    },
+    {
+      "gig_id": "90207",
+      "url": "https://kmong.com/gig/90207",
+      "title": "일러스트  파일로 만들어 드립니다. - 크몽",
+      "price": "5000~20000",
+      "rating": 4.97,
+      "reviews": 921,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "지키리 전문가의 디자인 서비스를 만나보세요. &lt;p&gt;[ai ]  [로고.명함디자인 ]  [이미지 벡터화 작업 ] &lt;/p&gt;&lt;p&gt;&lt;b&gt;&lt;u&gt;..."
+    },
+    {
+      "gig_id": "268555",
+      "url": "https://kmong.com/gig/268555",
+      "title": "코인 4분할 매매, 차트의 비밀 초급편 - 크몽",
+      "price": "66000~196000",
+      "rating": 4.94,
+      "reviews": 797,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "tailong 전문가의 전자책 서비스를 만나보세요. &amp;lt;p&amp;gt;서비스 설명&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;※ 본 자료는 투자자에 대한 ..."
+    },
+    {
+      "gig_id": "248021",
+      "url": "https://kmong.com/gig/248021",
+      "title": "압도적인 리뷰와 퀄리티 제품 촬영 및 AI 전문스튜디오 - 크몽",
+      "price": "15000~100000",
+      "rating": 4.98,
+      "reviews": 756,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "파피루스픽쳐스 전문가의 영상·사진·음향 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong style=&amp;quot;font-size: 24px;&amp;q..."
+    },
+    {
+      "gig_id": "80409",
+      "url": "https://kmong.com/gig/80409",
+      "title": "모든파일 AI 일러스트,벡터 파일로 변환 편집, 일러스트작업해 드립니다. - 크몽",
+      "price": "5000~5000",
+      "rating": 4.99,
+      "reviews": 658,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "popolion 전문가의 디자인 서비스를 만나보세요. &lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;메세지로 먼저 문의 주세요...."
+    },
+    {
+      "gig_id": "262830",
+      "url": "https://kmong.com/gig/262830",
+      "title": "코인 하모닉 패턴 차트분석 실전 노하우 - 크몽",
+      "price": "55000~196000",
+      "rating": 4.95,
+      "reviews": 541,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "tailong 전문가의 전자책 서비스를 만나보세요. &amp;lt;p&amp;gt;※ 본 자료는 투자자에 대한 정보제공을 목적으로 하는 것이고 금융상품의 판..."
+    },
+    {
+      "gig_id": "114262",
+      "url": "https://kmong.com/gig/114262",
+      "title": "AI로는 따라할 수 없는 고퀄리티 여자 성우 키에라 - 크몽",
+      "price": "5000~25000",
+      "rating": 4.98,
+      "reviews": 538,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "Kiera웅덩이 전문가의 영상·사진·음향 서비스를 만나보세요. &amp;lt;p&amp;gt;가장 저렴한 가격에 원하시는 목소리를 녹음해드리는 성우 &amp;lt;strong..."
+    },
+    {
+      "gig_id": "226598",
+      "url": "https://kmong.com/gig/226598",
+      "title": "KAIST 서울대 출신 면접관이 직접 첨삭해 드립니다. - 크몽",
+      "price": "99000~999000",
+      "rating": 4.99,
+      "reviews": 445,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "인생을바꾸는합격자소서 전문가의 취업·입시 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;※ 각종 정부지원 사업, 논문, 과제, 자기소개서..."
+    },
+    {
+      "gig_id": "91322",
+      "url": "https://kmong.com/gig/91322",
+      "title": "디자인 일러스트 ai 벡터파일로 제작해 드립니다. - 크몽",
+      "price": "5000~20000",
+      "rating": 4.96,
+      "reviews": 364,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "캐작가 전문가의 IT·프로그래밍 서비스를 만나보세요. &lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;어떤 경우 필요할까?&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;..."
+    },
+    {
+      "gig_id": "173637",
+      "url": "https://kmong.com/gig/173637",
+      "title": "라인드로잉 에서 고퀄리티디자인작업까지 문의하세요 - 크몽",
+      "price": "10000~100000",
+      "rating": 4.82,
+      "reviews": 311,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "나름시스 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;이미지 일러스트변환(ai원본)작업 부터 라인드로잉,기계일러스트,삽화(의료삽..."
+    },
+    {
+      "gig_id": "12641",
+      "url": "https://kmong.com/gig/12641",
+      "title": "AI 자소서와 다른 인문학적 자소서 - 크몽",
+      "price": "20000~100000",
+      "rating": 4.93,
+      "reviews": 287,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "자유림 전문가의 취업·입시 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong style=&amp;quot;font-size: 14px;&amp;q..."
+    },
+    {
+      "gig_id": "131028",
+      "url": "https://kmong.com/gig/131028",
+      "title": " 고스트컷 바닥컷 의류 누끼컷 의류 잡화 촬영AI작업 - 크몽",
+      "price": "16000~25000",
+      "rating": 4.95,
+      "reviews": 282,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "포토바이지오 전문가의 영상·사진·음향 서비스를 만나보세요. &amp;lt;p&amp;gt;안녕하세요! 고스트 컷 자연스럽게 촬영 잘하는   역삼동에 소재한  포토바..."
+    },
+    {
+      "gig_id": "123765",
+      "url": "https://kmong.com/gig/123765",
+      "title": "QR코드 큐알코드를 Ai 파일로 만들어 드립니다. - 크몽",
+      "price": "5000~100000",
+      "rating": 4.97,
+      "reviews": 272,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "디에스피 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt; 0️⃣0️⃣0️⃣&amp;lt;strong&amp;gt;문의 후에 구매 부탁드립니다.&amp;..."
+    },
+    {
+      "gig_id": "175729",
+      "url": "https://kmong.com/gig/175729",
+      "title": "일본어, 중국어, 영어 원어민 전문 번역가의 게임번역 - 크몽",
+      "price": "5000~5000",
+      "rating": 4.98,
+      "reviews": 229,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "NagaiHiroko 전문가의 IT·프로그래밍 서비스를 만나보세요. &lt;p&gt;&lt;strong&gt;&quot;이 정도까지 꼼꼼히 신경을 써줄 수가 있을까?&quot; 하는 물음에 &lt;/st..."
+    },
+    {
+      "gig_id": "215592",
+      "url": "https://kmong.com/gig/215592",
+      "title": "와디즈 펀딩 기획 상세페이지 디자인 Gif 촬영 Ai - 크몽",
+      "price": "220000~1980000",
+      "rating": 4.98,
+      "reviews": 224,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "실전디자인 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;span style=&amp;quot;font-size: 24px;&amp;quo..."
+    },
+    {
+      "gig_id": "189900",
+      "url": "https://kmong.com/gig/189900",
+      "title": "감성을 담은 트렌디한 상세페이지 (AI 이미지 제작) - 크몽",
+      "price": "50000~350000",
+      "rating": 4.98,
+      "reviews": 215,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "제크디자인 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;br&amp;gt;&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;br&amp;gt;&amp;l..."
+    },
+    {
+      "gig_id": "74205",
+      "url": "https://kmong.com/gig/74205",
+      "title": "JPG PNG 이미지를 AI 벡터 파일로 변환합니다. - 크몽",
+      "price": "9000~22000",
+      "rating": 4.99,
+      "reviews": 214,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "스튜디오솔라 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;안녕하세요 Bluesun 스튜디오 입니다.  &amp;lt;/p&amp;gt;&amp;lt;p&amp;..."
+    },
+    {
+      "gig_id": "151849",
+      "url": "https://kmong.com/gig/151849",
+      "title": "카페24 전문가의 기능 추가/수정/리뉴얼까지 원스톱 - 크몽",
+      "price": "36000~240000",
+      "rating": 4.97,
+      "reviews": 212,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "Aitoma 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong style=&amp;quot;font-size: 24px;&amp;q..."
+    },
+    {
+      "gig_id": "66151",
+      "url": "https://kmong.com/gig/66151",
+      "title": "이미지 벡터화/재작도(redraw)/AI파일 제작 - 크몽",
+      "price": "5000~30000",
+      "rating": 4.99,
+      "reviews": 209,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "고깔 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;span style=&amp;quot;font-size: 20px;&amp;quo..."
+    },
+    {
+      "gig_id": "247632",
+      "url": "https://kmong.com/gig/247632",
+      "title": "삼성전자 하이닉스 최종합격한 공대생 취업준비 매뉴얼 드립니다. - 크몽",
+      "price": "25000~25000",
+      "rating": 4.98,
+      "reviews": 203,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "공대생취업문뿌시기 전문가의 전자책 서비스를 만나보세요. &lt;p&gt;&lt;strong&gt;#전문가 자기소개&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;KAI..."
+    },
+    {
+      "gig_id": "147874",
+      "url": "https://kmong.com/gig/147874",
+      "title": "1일이내 작업가능  웹퍼블리싱 작업해 드립니다. - 크몽",
+      "price": "120000~360000",
+      "rating": 4.97,
+      "reviews": 196,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "Aitoma 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;안녕하세요.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;웹사이트 퍼블리싱&amp;amp;am..."
+    },
+    {
+      "gig_id": "113508",
+      "url": "https://kmong.com/gig/113508",
+      "title": "AI 백터 일러스트 고화질 변환 해드립니다. - 크몽",
+      "price": "15000~50000",
+      "rating": 4.96,
+      "reviews": 158,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "정블리 전문가의 디자인 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;** 모든 결제는 메세지 상담 후 견적/기간 안내..."
+    },
+    {
+      "gig_id": "265088",
+      "url": "https://kmong.com/gig/265088",
+      "title": "제품사진 촬영/자연스러운 브랜드 연출컷 자연광 제품촬영 - 크몽",
+      "price": "9000~250000",
+      "rating": 4.97,
+      "reviews": 145,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "열두달봄Studio 전문가의 영상·사진·음향 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;&amp;lt;u&amp;gt;AI로 만들 수 없는 &amp;lsquo..."
+    },
+    {
+      "gig_id": "1632",
+      "url": "https://kmong.com/gig/1632",
+      "title": "로고 bmp,gif,jpg 를 인쇄용 ai로 바꾸어 드립니다. - 크몽",
+      "price": "5000~20000",
+      "rating": 4.98,
+      "reviews": 141,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "samsam58 전문가의 디자인 서비스를 만나보세요. &lt;p&gt;시각디자인 10년 이상 경력의 디자이너입니다.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;..."
+    },
+    {
+      "gig_id": "170392",
+      "url": "https://kmong.com/gig/170392",
+      "title": "카페 아이디 수집 추출 알아내기 추적기 2026 - 크몽",
+      "price": "29000~29000",
+      "rating": 4.98,
+      "reviews": 137,
+      "score": 1,
+      "matched_kw": [
+        "AI"
+      ],
+      "is_closed": false,
+      "description_snippet": "코딩스타AI 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;span style=&amp;quot;font-size: 24px;&amp;quo..."
+    }
+  ],
+  "closed_5plus": []
+}

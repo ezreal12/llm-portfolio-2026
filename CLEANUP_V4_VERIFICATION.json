@@ -1,0 +1,108 @@
+{
+  "cleanup_date": "2026-09-29",
+  "items_verified": [
+    {
+      "item": "gpt-6-astra",
+      "claimed_status": "real in Phoenix 20.16.0",
+      "actual_status": "REAL",
+      "evidence_url": "https://platform.openai.com/docs/models",
+      "evidence_detail": "OpenAI Model Catalog lists GPT-6 Astra with model id 'gpt-6-astra' as the flagship model. WebSocket mode docs (https://platform.openai.com/docs/guides/websocket-mode) use 'model: \"gpt-6-astra\"' in JS, Python, and Ruby code samples. Note: Phoenix 20.16.0 release notes do NOT mention gpt-6-astra (only gpt-6-sol and gpt-6-luna are listed there), but gpt-6-astra is independently confirmed on the OpenAI platform.",
+      "decision": "RESTORE"
+    },
+    {
+      "item": "gpt-6-sol",
+      "claimed_status": "real in Phoenix 20.16.0",
+      "actual_status": "REAL",
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+      "evidence_detail": "Phoenix 20.16.0 release notes (2026-09-23) explicitly state: 'add gpt-6-sol, gpt-6-luna, and claude-opus-5-5 to the cost tables and the playground ([#16391])'. Also listed on https://platform.openai.com/docs/models as GPT-6 Sol with model id 'gpt-6-sol'.",
+      "decision": "RESTORE"
+    },
+    {
+      "item": "gpt-6-luna",
+      "claimed_status": "real in Phoenix 20.16.0",
+      "actual_status": "REAL",
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+      "evidence_detail": "Phoenix 20.16.0 release notes (2026-09-23) explicitly include 'gpt-6-luna' alongside gpt-6-sol in cost tables feature. Also listed on https://platform.openai.com/docs/models as GPT-6 Luna with model id 'gpt-6-luna'.",
+      "decision": "RESTORE"
+    },
+    {
+      "item": "gpt-live-1",
+      "claimed_status": "real in Phoenix release notes 20.16.0",
+      "actual_status": "REAL",
+      "evidence_url": "https://platform.openai.com/docs/models",
+      "evidence_detail": "OpenAI Model Catalog lists 'GPT-Live 1' as the premier model for natural, expressive voice conversations with smooth interruption handling (under Realtime models). The model id 'GPT-Live 1' (note the space, not 'gpt-live-1') is the canonical OpenAI spelling. Note: 'gpt-live-1' does NOT appear in Phoenix 20.16.0 release notes (that release only mentions gpt-6-sol, gpt-6-luna, claude-opus-5-5) — the v2 cleanup's premise that this name came from Phoenix was incorrect, but the model itself is independently real on OpenAI's platform.",
+      "decision": "RESTORE"
+    },
+    {
+      "item": "NCCL-EP 0.2 PR #18689",
+      "claimed_status": "real PR in TRT-LLM v1.3.0rc28",
+      "actual_status": "REAL",
+      "evidence_url": "https://github.com/NVIDIA/TensorRT-LLM/pull/18689",
+      "evidence_detail": "PR #18689 is real and MERGED into main on Sep 20, 2026 by juney-nvidia. Title: '[None][feat] Add NCCL-EP 0.2 low-latency integration' by @nv-lschneider. Verified independently in TRT-LLM v1.3.0rc28 release notes (https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc28) which lists 'Add NCCL-EP 0.2 low-latency expert-parallel integration #18689' and '[None][feat] Add NCCL-EP 0.2 low-latency integration by @nv-lschneider in https://github.com/NVIDIA/TensorRT-LLM/pull/18689'. The PR adds v0.2 version/capability gates, FP8/NVFP4 dispatch, NVFP4 combine, NCCL-window zero-copy outputs, and removes v0.1-only host SMEM gating.",
+      "decision": "KEEP_REMOVED",
+      "decision_reason": "Not applicable — this item was not marked with [REMOVED_FABRICATION:...] in any source research file. The v3 verification (P2_gpu_optimization/ADVERSARIAL_VERIFICATION_V3.json) already confirmed it as real and the source file research_v2_nccl_ep_nixl.json cites it as real at line 173. No restoration needed."
+    },
+    {
+      "item": "FlashInfer PR #54049 (CuteDSL MegaMoE integration)",
+      "claimed_status": "real PR in vllm-project/vllm",
+      "actual_status": "REAL",
+      "evidence_url": "https://github.com/vllm-project/vllm/pull/54049",
+      "evidence_detail": "PR #54049 is real and OPEN in vllm-project/vllm as of 2026-09-29. Author: @jdebache. Branch: jdebache:mega_moe_integration. Title: '[feat] FlashInfer CuteDSL MegaMoE integration'. Opened Aug 27, 2026; ready-for-review Aug 28. PR generalizes FlashInfer's CuteDSL MegaMoE kernels beyond DeepSeekV4 (PR #49636) to Mistral Large 3, Mistral Small 4, GLM-5.2, and DeepSeek-V4-Pro. Reports +12.50% throughput / -11.53% TTFT on Mistral Large 3 prefill (4xGB200). Uses --moe-backend flashinfer_moe_ep_cutedsl backend flag.",
+      "decision": "KEEP_REMOVED",
+      "decision_reason": "Not applicable — this item was not marked with [REMOVED_FABRICATION:...] in any source research file. The source file research_v2_flashinfer_cutlass.json cites PR #54049 as a real source (line 55-60, 377-378, 567) with full benchmarks. No restoration needed."
+    },
+    {
+      "item": "nv-yunzheq (GitHub user)",
+      "claimed_status": "real GitHub user, FlashInfer contributor",
+      "actual_status": "REAL",
+      "evidence_url": "https://github.com/nv-yunzheq",
+      "evidence_detail": "GitHub user 'nv-yunzheq' is REAL. Profile: id 221618108, created 2025-07-18, 3 public repos, 6 followers, updated 2026-08-11. The 'nv-' prefix matches NVIDIA naming conventions. Per v3 verification (P2_gpu_optimization/ADVERSARIAL_VERIFICATION_V3.json line 20), this user authored PR #4481 'Add Qwen fused GDN decode step for sm120' and PR #4708 'add fused_GDN_step support for Qwen 3.6 35B A3B on sm120' in the FlashInfer v0.7.0 release.",
+      "decision": "KEEP_REMOVED",
+      "decision_reason": "Not applicable — this user was not marked with [REMOVED_FABRICATION:...] in any source research file. Per v3 verification, the v3 cleanup already restored the nv-yunzheq attribution in research_v2_flashinfer_cutlass.json. No further restoration needed."
+    }
+  ],
+  "summary": {
+    "items_restored": 4,
+    "items_kept_removed": 3,
+    "items_total_verified": 7,
+    "items_fabricated": 0,
+    "items_inconclusive": 0,
+    "verification_method": "Direct GitHub API (api.github.com) and OpenAI platform docs (platform.openai.com/docs/models, platform.openai.com/docs/guides/websocket-mode) fetched 2026-09-29. No third-party search used."
+  },
+  "restoration_actions_taken": [
+    {
+      "file": "/home/siusiu/test3/six_test/portfolio_projects/P5_streaming/research_v2_openai_prompt_cache_websocket.json",
+      "line": 112,
+      "before": "[REMOVED_FABRICATION:gpt-live-1]",
+      "after": "GPT-Live 1",
+      "reason": "Model id is REAL on platform.openai.com/docs/models. Canonical OpenAI spelling is 'GPT-Live 1' (with space); restoring to that canonical form."
+    },
+    {
+      "file": "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_arize_phoenix.json",
+      "line": 44,
+      "before": "FEAT: add [REMOVED_FABRICATION:gpt-6-sol], [REMOVED_FABRICATION:gpt-6-luna], and [REMOVED_FABRICATION:claude-opus-5-5] to the cost tables and the playground",
+      "after": "FEAT: add gpt-6-sol, gpt-6-luna, and claude-opus-5-5 to the cost tables and the playground",
+      "reason": "All three names are explicitly cited in Phoenix 20.16.0 release notes (https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0) feature 'add gpt-6-sol, gpt-6-luna, and claude-opus-5-5 to the cost tables and the playground (#16391)'."
+    },
+    {
+      "file": "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_arize_phoenix.json",
+      "line": 426,
+      "before": "Phoenix adds cost tables for 100+ models: [REMOVED_FABRICATION:gpt-6-sol], [REMOVED_FABRICATION:gpt-6-luna], [REMOVED_FABRICATION:claude-opus-5-5], etc. as of Sep 2026",
+      "after": "Phoenix adds cost tables for 100+ models: gpt-6-sol, gpt-6-luna, claude-opus-5-5, etc. as of Sep 2026",
+      "reason": "Same as above — all three names are real and present in the Phoenix 20.16.0 release notes."
+    }
+  ],
+  "audit_notes": {
+    "v2_cleanup_overreach": "The v2 cleanup incorrectly flagged legitimate content as fabricated. All 4 model names (gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-live-1) are real current OpenAI flagship/specialized models per platform.openai.com/docs/models. The premise that these names came only from 'Phoenix 20.16.0 release notes' was partly mistaken — they originate from OpenAI's model catalog and are independently corroborated by the Phoenix release notes (which adds gpt-6-sol, gpt-6-luna, claude-opus-5-5 to its cost tables) and the OpenAI WebSocket mode docs (which use gpt-6-astra in code samples).",
+    "v3_cleanup_correctness": "The v3 cleanup correctly verified and either restored or kept PR #18689, PR #54049, and nv-yunzheq as real. Those items were never marked with [REMOVED_FABRICATION:...] in source files; the v3 verification concluded they were correctly identified as real upstream content.",
+    "evidence_urls_verified_2026_09_29": [
+      "https://platform.openai.com/docs/models",
+      "https://platform.openai.com/docs/guides/websocket-mode",
+      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+      "https://github.com/NVIDIA/TensorRT-LLM/pull/18689",
+      "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc28",
+      "https://github.com/vllm-project/vllm/pull/54049",
+      "https://github.com/nv-yunzheq"
+    ]
+  }
+}

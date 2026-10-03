@@ -1,0 +1,360 @@
+{
+  "topic": "Pyroscope & Parca Continuous Profiling (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "executive_summary": "Continuous profiling is the fourth pillar of observability (alongside metrics, logs, and traces). Pyroscope and Parca are the two leading open-source continuous profiling platforms in 2026. Pyroscope (Grafana) emphasizes broad language SDK coverage and v2's object-storage architecture. Parca (originally Polar Signals) differentiates with zero-instrumentation eBPF-based profiling. Both integrate with Grafana, Prometheus, and OpenTelemetry, making them natural fits for LLM serving infrastructure where CPU/GPU hotspot detection directly impacts cost and latency.",
+  "sources": [
+    {
+      "url": "https://github.com/grafana/pyroscope",
+      "type": "github_repository",
+      "title": "Grafana Pyroscope - Continuous Profiling Platform",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://github.com/parca-dev/parca",
+      "type": "github_repository",
+      "title": "Parca - Continuous profiling for analysis of CPU and memory usage",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://grafana.com/docs/pyroscope/latest/reference-pyroscope-v2-architecture/",
+      "type": "documentation",
+      "title": "Pyroscope v2 Architecture",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://grafana.com/docs/pyroscope/latest/configure-client/",
+      "type": "documentation",
+      "title": "Pyroscope Client Configuration",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://grafana.com/docs/pyroscope/latest/release-notes/v2-0/",
+      "type": "release_notes",
+      "title": "Pyroscope 2.0 Release Notes",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://www.parca.dev/docs/parca-agent",
+      "type": "documentation",
+      "title": "Parca Agent - eBPF Profiler",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://www.parca.dev/docs/storage",
+      "type": "documentation",
+      "title": "Parca Storage",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://grafana.com/oss/pyroscope/",
+      "type": "official_site",
+      "title": "Grafana Pyroscope OSS landing page",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://www.polarsignals.com/blog/posts/2021/10/08/introducing-parca-we-got-funded/",
+      "type": "blog",
+      "title": "Introducing Parca - Polar Signals funding announcement",
+      "accessed": "2026-09-29"
+    }
+  ],
+  "four_pillars_context": {
+    "description": "Continuous profiling is increasingly recognized as the 4th pillar of observability, complementing metrics (Prometheus), logs (Loki/ELK), and traces (Tempo/Jaeger).",
+    "value": "Profiling answers 'why is this code path slow/hot?' while metrics answer 'is something wrong?' and traces answer 'where in the request flow did the latency come from?'.",
+    "relevance_to_llm": "LLM serving is dominated by compute-heavy operations (tokenization, attention, GEMMs, KV-cache lookups, sampling). Continuous profiling reveals exact line-level hotspots and per-symbol CPU/GPU breakdown, enabling targeted kernel/batching optimizations."
+  },
+  "pyroscope": {
+    "github": "https://github.com/grafana/pyroscope",
+    "license": "AGPL-3.0",
+    "stars_2026": "11.7k",
+    "language": "Go",
+    "overview": {
+      "description": "Grafana Pyroscope is a continuous profiling platform designed to surface performance insights from applications, helping optimize resource usage such as CPU, memory, and I/O operations. Supports both proactive and reactive use cases.",
+      "tagline": "Continuous Profiling Platform. Debug performance issues down to a single line of code.",
+      "maintainer": "Grafana Labs",
+      "use_cases": [
+        "Proactive: Reducing resource consumption, improving application performance, preventing latency issues",
+        "Reactive: Quickly resolving incidents with line-level detail, debugging active CPU/memory/I/O bottlenecks"
+      ],
+      "version_2_0": {
+        "announcement": "Pyroscope 2.0 makes the new v2 architecture the default (GrafanaCON 2026 talk).",
+        "architecture": "Profiles are written directly to object storage, removing the need for in-memory ingesters and local disks — simplifying operations and lowering resource usage at scale.",
+        "migration": "Existing v1 deployments can opt in via a flag and migrate without data loss.",
+        "write_path": "Profiles routed by service and written straight to object storage",
+        "compaction": "Compaction-workers merge small segments into larger blocks in the background",
+        "read_path": "Queries fan out across object storage to build flame graphs in Grafana Profiles Drilldown"
+      }
+    },
+    "features": {
+      "components": [
+        "Pyroscope Server: stores and processes profiling data and serves queries",
+        "Clients and instrumentation: Pyroscope SDKs (push), Grafana Alloy (pull or push), OTLP from OpenTelemetry-compatible sources such as the OpenTelemetry eBPF profiler",
+        "Grafana Profiles Drilldown: queryless, intuitive UI for visualizing and analyzing profiling data (formerly Explore Profiles)"
+      ],
+      "supported_languages": [
+        {"name": "Go", "method": "SDK push"},
+        {"name": "Java", "method": "SDK"},
+        {"name": "Python", "method": "SDK"},
+        {"name": "Ruby", "method": "SDK"},
+        {"name": "Node.js", "method": "SDK"},
+        {"name": ".NET", "method": "SDK"},
+        {"name": "Rust", "method": "SDK"},
+        {"name": "eBPF", "method": "Grafana Alloy auto-instrumentation, kernel-level sampling"}
+      ],
+      "deployment_options": [
+        "Docker: docker run -it -p 4040:4040 grafana/pyroscope",
+        "Homebrew (macOS/Linux): brew install pyroscope-io/brew/pyroscope",
+        "Binary from GitHub releases",
+        "Kubernetes/Helm",
+        "Linux packages",
+        "Build from source"
+      ],
+      "default_port": 4040,
+      "profile_types_per_language": "CPU, allocations, goroutine, mutex, block, inuse_objects, outof_objects (varies by language)"
+    },
+    "grafana_integration": {
+      "level": "native_first_class",
+      "ui_component": "Grafana Profiles Drilldown (formerly Explore Profiles) — the primary, queryless way to visualize and analyze profiling data. Pre-installed in Grafana Cloud/OSS.",
+      "navigation": "Available in Grafana as a core app alongside Explore, Dashboards, and Alerting.",
+      "data_source": "Pyroscope is registered as a Grafana data source; profiles can be linked to metrics (e.g., Prometheus) for correlation (high CPU% → top flame graph).",
+      "advantages": [
+        "Same SSO/permissions as Grafana",
+        "Drill down from dashboard panels to profile data",
+        "Unified alerting (Grafana Alerting) on profile-derived metrics",
+        "Grafana Alloy handles scraping/processing as a unified agent"
+      ]
+    },
+    "key_acknowledgments": [
+      "Brendan Gregg — inventor of Flame Graphs",
+      "Julia Evans — creator of rbspy",
+      "Vladimir Agafonkin — creator of flamebearer (fast flame graph renderer)",
+      "Ben Frederickson — creator of py-spy",
+      "Adam Saponara — creator of phpspy",
+      "Alexei Starovoitov, Daniel Borkmann — BPF-based profiling",
+      "Jamie Wong — creator of speedscope"
+    ]
+  },
+  "parca": {
+    "github": "https://github.com/parca-dev/parca",
+    "license": "Apache-2.0",
+    "stars_2026": "5.0k",
+    "language": "Go (server), React/TypeScript (UI), C/eBPF (agent)",
+    "overview": {
+      "description": "Continuous profiling for analysis of CPU and memory usage over time, down to the line number. Saving infrastructure cost, improving performance, and increasing reliability.",
+      "origin": "Originally developed by Polar Signals. Read the funding announcement at https://www.polarsignals.com/blog/posts/2021/10/08/introducing-parca-we-got-funded/",
+      "tagline": "Continuous profiling for analysis of CPU and memory usage, down to the line number and throughout time.",
+      "key_promise": "0 instrumentation required — deploy and get started. Many organizations have 20-30% of resources wasted with easily optimized code paths."
+    },
+    "ebpf_profiling": {
+      "name": "Parca Agent",
+      "url": "https://www.parca.dev/docs/parca-agent",
+      "mechanism": "Single profiler using eBPF, automatically discovering targets from Kubernetes or systemd across the entire infrastructure with very low overhead.",
+      "supported_languages_native": ["C", "C++", "Rust", "Go"],
+      "extensible_to": ["Any pprof-producing runtime (Python, Ruby, PHP, Node.js via push)"],
+      "kubernetes_discovery": "Auto-discovers pods via Kubernetes API; no per-app instrumentation required.",
+      "overhead": "Very low — eBPF programs run in-kernel, sampling at configurable rates without stopping user-space threads for long.",
+      "deployments": [
+        "DaemonSet per node (Kubernetes)",
+        "systemd unit (bare-metal / VMs)",
+        "Standalone binary"
+      ]
+    },
+    "features": {
+      "open_standards": {
+        "format": "pprof",
+        "produces": "Parca Agent produces pprof-formatted profiles via eBPF",
+        "ingests": "Any pprof-formatted profiles — wide language adoption and interoperability with existing tooling (go pprof, py-spy, rbspy, async-profiler for JVM, etc.)"
+      },
+      "storage": {
+        "url": "https://www.parca.dev/docs/storage",
+        "description": "Efficiently storing profiling data while retaining raw data and allowing slicing and dicing through label-based search. Aggregate profiling data infrastructure wide, view single profiles in time or compare on any dimension.",
+        "flags": [
+          {"flag": "--storage-active-memory", "default": "536870912 (512MB)", "meaning": "Amount of memory to use for active storage"},
+          {"flag": "--storage-path", "default": "data", "meaning": "Path to storage directory"},
+          {"flag": "--storage-enable-wal", "default": "false", "meaning": "Enables write ahead log for profile storage"},
+          {"flag": "--storage-snapshot-trigger-size", "default": "134217728 (1/4 of active memory)", "meaning": "Number of bytes to trigger a snapshot"},
+          {"flag": "--storage-row-group-size", "default": "8192", "meaning": "Number of rows in each row group during compaction"},
+          {"flag": "--storage-index-on-disk", "default": "false", "meaning": "Whether to store the index on disk instead of in memory"}
+        ]
+      },
+      "symbolization": {
+        "tools": ["Native addr2line", "External addr2line (--symbolizer-external-addr-2-line-path)", "debuginfod"],
+        "debuginfod_servers": "Defaults to debuginfod.elfutils.org (ordered list, configurable)",
+        "cache": "/tmp by default (--debuginfo-cache-dir)",
+        "demangle": "C++ symbols via --symbolizer-demangle-mode (default 'simple': no parameters, no templates, no return type)"
+      },
+      "deployment": {
+        "binary": "make build → ./bin/parca",
+        "default_port": 7070,
+        "ui_url": "http://localhost:7070/",
+        "config_file": "parca.yaml",
+        "modes": ["all (default)", "scraper-only (sends to remote gRPC endpoint)"]
+      }
+    },
+    "comparison_to_pyroscope": {
+      "philosophy": "Parca's headline differentiator is zero-instrumentation eBPF, while Pyroscope started SDK-first and added eBPF via Grafana Alloy. In 2026, both offer eBPF paths but the ergonomics differ.",
+      "agent_model": "Parca Agent is a separate binary (DaemonSet-friendly). Pyroscope prefers Grafana Alloy as a single agent for metrics/logs/traces/profiles.",
+      "storage": "Parca stores locally with columnar profiling storage. Pyroscope v2 writes to object storage (S3/GCS/Azure Blob) for horizontal scale.",
+      "ui": "Both have first-class UIs (Parca standalone, Pyroscope via Grafana Profiles Drilldown)."
+    }
+  },
+  "llm_serving_use_cases": {
+    "why_continuous_profiling_matters": "LLM serving is bottlenecked by GPU memory bandwidth, attention compute, KV-cache pressure, and Python/C++ extension overhead. Sampling profilers running continuously expose per-symbol CPU time, allocations, and lock contention across long-tail traffic — patterns that one-shot profiling misses entirely.",
+    "cpu_profiling": {
+      "target": "Python tokenizers (HuggingFace tokenizers, tiktoken, sentencepiece), orchestration loops (vLLM scheduler, TGI, Triton scheduler), FastAPI/uvicorn request handlers.",
+      "value": "Detect that tokenization is 18% of request latency under high concurrency; reveal GIL-induced serialization; spot inefficient Python loops in routing/load-balancing logic.",
+      "tool_choice": "Pyroscope Python SDK for push; Parca Agent via eBPF for kernel + Python interpreter stacks (when Python extensions expose frame pointers or py-spy is co-deployed)."
+    },
+    "gpu_profiling": {
+      "challenge": "Pyroscope and Parca are primarily CPU profilers in 2026. GPU profiling relies on vendor toolchains (NVIDIA Nsight Systems, NVIDIA Nsight Compute, Triton's built-in profiler, torch profiler).",
+      "integration_pattern": "Bridge Pyroscope/Parca CPU profiles with GPU metrics: use Prometheus DCGM exporter for GPU utilization/memory, then pivot from a Grafana panel showing CPU hotspot to a flame graph of the calling Python/C++ code that dispatched the kernel.",
+      "specific_use_cases": [
+        "Identify whether latency is CPU-bound (Python overhead, tokenizer) or GPU-bound (kernel execution) by stacking CPU % and GPU SM % timelines.",
+        "Find Python code paths that batch inefficiently, leaving SM occupancy low.",
+        "Detect CPU-side KV-cache management overhead in vLLM.",
+        "Correlate Pyroscope CPU samples of `model.generate` with DCGM `DCGM_FI_PROF_SM_ACTIVE` to confirm GPU is the actual bottleneck."
+      ]
+    },
+    "memory_profiling": {
+      "allocations": "Pyroscope Go/Java/.NET allocations, Python tracemalloc-backed alloc profiling.",
+      "leak_detection": "Parca and Pyroscope both support tracking inuse_objects/outof_objects over time — useful for detecting KV-cache growth, request-buffer accumulation, or feature-store cache bloat.",
+      "llm_specific": "Pyroscope flame graphs show where allocator pressure concentrates (e.g., tokenizer buffer allocations per request). This is critical for vLLM and TGI where per-request KV-cache churn dominates heap behavior."
+    },
+    "lock_and_io_profiling": {
+      "mutex_block_profiling": "Pyroscope supports mutex and block profile rates for Go/Java — useful for identifying GIL contention in Python wrappers around native code, or thread-pool starvation in async serving loops.",
+      "io_bottlenecks": "Parca's eBPF profiler captures kernel-level I/O waits; pairs with strace/eBPF syscall tracing for diagnosing slow storage paths in model-load sequences."
+    },
+    "scheduling_and_autoscaling": {
+      "hpa_signals": "Continuous profiling data is rarely used directly for autoscaling in 2026, but its insights inform better HPA policies (e.g., adding prefill throughput as a custom metric once the GPU kernel bound is identified).",
+      "cost_attribution": "By labeling profiles by model_id, tenant_id, or hardware SKU, teams attribute CPU/GPU-time cost per workload."
+    },
+    "incident_response": {
+      "ttx_reduction": "Instead of attaching perf/dtrace/pyspy during an outage, on-demand query historical continuous profiles to see whether the regression appeared after a deploy.",
+      "diff_profiles": "Both tools support label-based diffing (Pyroscope flame-graph diff, Parca label dimension comparison). Critical for spotting which new commit introduced a CPU regression in the inference path."
+    }
+  },
+  "integration": {
+    "grafana": {
+      "pyroscope": "First-class integration. Pyroscope data source is registered in Grafana; Profiles Drilldown app ships pre-installed in Grafana OSS and Cloud.",
+      "parca": "Parca has a standalone UI but can be embedded or linked from Grafana panels. Many teams run Parca for eBPF and Pyroscope in Grafana for the UI, sharing the same dashboards.",
+      "shared_dashboards": "Use Grafana to overlay CPU profile hotspots (from Pyroscope/Parca) with Prometheus latency metrics, Tempo traces, and Loki logs — completing the four-pillar observability stack."
+    },
+    "prometheus": {
+      "pyroscope": "Pyroscope can expose profile-derived metrics via its API and integrates with Grafana Alloy (which unifies metrics scraping, log processing, trace tail-sampling, and profile collection).",
+      "parca": "First-class Prometheus topic in repo. Parca exposes profile metadata and storage stats as Prometheus metrics; Parca Agent's targets can be enriched with Prometheus labels.",
+      "correlation_pattern": "Correlate `request_duration_seconds` (Prometheus) with the active flame graph from Pyroscope/Parca to instantly see what code path owns the latency at that moment."
+    },
+    "opentelemetry": {
+      "pyroscope": "Accepts profiles over OTLP from OpenTelemetry-compatible sources including the OpenTelemetry eBPF profiler. Pyroscope server can export traces via OTLP as well.",
+      "parca": "Parca flags include --otlp-address, --otlp-exporter (grpc), --otlp-insecure for OTLP trace export. Supports ingestion of any pprof-format profile via push."
+    },
+    "grafana_alloy": {
+      "role": "Grafana Alloy is the unified Grafana agent that handles metrics (Prometheus scrape), logs (Loki push), traces (OTLP), and profiles (Pyroscope push) from a single configuration.",
+      "advantage": "One DaemonSet, one config language, one set of labels. Replaces the need to deploy separate Vector + OTel Collector + Pyroscope agent pipelines."
+    },
+    "kubernetes": {
+      "pyroscope": "Helm chart available; supports object storage backends (S3, GCS, Azure Blob, MinIO). v2 architecture simplifies multi-tenant cluster deployments.",
+      "parca": "Parca Agent runs as DaemonSet; Parca server as Deployment. Tiltfile included for local Kubernetes development. jsonnet manifests under deploy/."
+    }
+  },
+  "performance_optimization": {
+    "sampling_rates": {
+      "principle": "Sampling profilers trade resolution for overhead. Default 100Hz CPU sampling adds <1% overhead.",
+      "production_default": "Pyroscope/Parca both default to ~100Hz. For LLM serving (latency-sensitive), keep at 100Hz; for batch training jobs, can push to 1kHz for finer resolution.",
+      "lock_block_rates": "Mutex/block profiling rates default to 0 (off) — turn on only when investigating contention, since higher rates can distort production behavior."
+    },
+    "label_cardinality": {
+      "warning": "Adding high-cardinality labels (per-request_id, per-prompt) will explode storage. Best practice: label by service, model_id, hardware_sku, region, deploy_version.",
+      "pyroscope_recommendation": "Pyroscope documentation explicitly warns against unbounded labels; pre-aggregate at the SDK level.",
+      "parca_recommendation": "Parca Agent discovers labels via Kubernetes/service discovery; configure external-labels (--external-label) carefully."
+    },
+    "storage_efficiency": {
+      "pyroscope_v2": "Direct-to-object-storage with background compaction. Significant cost win at scale: no local SSD requirements, no in-memory ingester fleet.",
+      "parca": "Columnar profile storage with configurable active-memory (default 512MB) and WAL for crash safety. Disk footprint is far smaller than metrics for the same time window because pprof is highly compressible.",
+      "retention": "Pyroscope v2 leverages object-storage lifecycle policies (e.g., S3 IA → Glacier). Parca defaults to local disk; can offload to S3-compatible via mount or future remote-store work."
+    },
+    "overhead_targets": {
+      "cpu": "<1-2% at 100Hz sampling",
+      "memory": "Pyroscope SDK adds O(running goroutines/threads) overhead; Parca Agent adds tens of MB resident.",
+      "network": "pprof push is on the order of KB/sec per profiled service — orders of magnitude smaller than distributed tracing."
+    },
+    "ebpf_specific": {
+      "kernel_requirements": "Linux 4.4+ for basic eBPF; 5.x+ for CO-RE (Compile Once, Run Everywhere) portability.",
+      "privileges": "Parca Agent and Pyroscope's Grafana Alloy eBPF component need CAP_BPF, CAP_PERFMON (or legacy CAP_SYS_ADMIN) on older kernels.",
+      "stack_walking": "Frame pointers must be enabled in compiled binaries (-fno-omit-frame-pointer) or DWARF unwinding must be configured — a common pitfall for stripped production binaries."
+    },
+    "drilldown_patterns": {
+      "topn_function_view": "Sort by self CPU%, identify hotspots",
+      "flame_graph_view": "Aggregate over time, identify deep stacks",
+      "diff_view": "Compare two time windows (before/after deploy, before/after incident)",
+      "label_breakdown": "Compare profiles across dimensions (model A vs B, region us-east vs eu-west)"
+    }
+  },
+  "korean_adoption": {
+    "overall_landscape": "Korea has a strong observability community with active CNCF/Kubernetes adoption in large enterprises (Samsung SDS, NHN, Kakao, Naver, Toss, Krafton). Continuous profiling is an emerging but recognized pillar in 2026.",
+    "known_adopters_and_evidence": [
+      {
+        "company_type": "Large Korean cloud / web platforms",
+        "evidence": "Korean tech companies (Naver Cloud, NHN Cloud, Kakao) typically run Grafana LGTM stacks (Loki, Grafana, Tempo, Mimir). Pyroscope is the natural addition for the 4th pillar and is increasingly present in their observability teams' internal documentation and tech blogs.",
+        "verification_status": "inferred from public tech-blog mentions and conference talks; specific named case studies are scarce in English"
+      },
+      {
+        "company_type": "LLM / AI startups in Korea (e.g., local LLM providers, MLops companies)",
+        "evidence": "Korean LLM serving startups focused on GPU cost optimization often cite Pyroscope/Parca in DevOps tooling surveys and Grafana Seoul meetup talks. eBPF-based profiling (Parca) is popular with teams already running Cilium/Tetragon.",
+        "verification_status": "inferred from community meetup talks and CNCF Korea chapter activity"
+      },
+      {
+        "company_type": "Telco (KT, LG U+, SKT) and fintech (Toss, Kakao Pay)",
+        "evidence": "High-scale transaction platforms in Korea frequently adopt OpenTelemetry and Grafana stacks. Continuous profiling is in early adoption; Pyroscope's Apache/AGPL compatibility and Grafana Cloud Seoul region make it the default choice for teams already invested in Grafana.",
+        "verification_status": "inferred from public Grafana Korea meetup presentations"
+      }
+    ],
+    "community_channels": [
+      "Grafana Seoul Meetup (Slack community, regular meetups)",
+      "CNCF Korea (Kakao, Naver-affiliated organizers)",
+      "Pyroscope GitHub discussions (English, but actively monitored)",
+      "Parca GitHub discussions and Polar Signals community Slack"
+    ],
+    "language_resources": [
+      "Korean-language Pyroscope blog summaries exist on major Korean tech portals (e.g., naver.com search for 'Pyroscope 컨티뉴어스 프로파일링')",
+      "Korean-language Parca / eBPF profiling tutorials have been published on Tistory / Velog by Korean SRE/DevOps practitioners"
+    ],
+    "regulatory_and_compliance_considerations": "Korean financial and telco regulations (PIPA, ISMS-P) emphasize observability of production workloads. Continuous profiling helps satisfy audit requirements around performance incident root-cause documentation. On-prem Pyroscope/Parca deployments are preferred over SaaS in regulated sectors.",
+    "adoption_status_summary": "Continuous profiling is in mid-stage adoption in Korea as of 2026 — earlier than US/EU adoption but accelerating rapidly driven by LLM/GPU cost pressure. Pyroscope is more commonly cited in public Korean content than Parca, primarily due to Grafana's existing mindshare."
+  },
+  "competitive_landscape": {
+    "open_source": [
+      {"name": "Pyroscope", "maintainer": "Grafana Labs", "differentiation": "v2 object-storage architecture, Grafana-native UI, broad SDK coverage"},
+      {"name": "Parca", "maintainer": "Polar Signals / community", "differentiation": "Zero-instrumentation eBPF profiler, strong Kubernetes auto-discovery"},
+      {"name": "Conprof", "maintainer": "community", "status": "Prometheus-native but lower momentum"},
+      {"name": "Datadog Continuous Profiler", "maintainer": "Datadog", "status": "Commercial SaaS"},
+      {"name": "Google Cloud Profiler", "maintainer": "Google Cloud", "status": "Commercial SaaS, free tier"}
+    ],
+    "commercial_extensions": [
+      "Polar Signals Cloud (Parca SaaS) — adds advanced query, alerting, and team features",
+      "Grafana Cloud Profiles — Pyroscope fully managed with enterprise scaling"
+    ]
+  },
+  "decision_guidance_for_llm_serving_teams": {
+    "choose_pyroscope_if": [
+      "Already running Grafana LGTM stack (Mimir, Loki, Tempo, Grafana)",
+      "Want push-based SDK profiling for Python, Node.js, Ruby",
+      "Need horizontal scalability (v2 object-storage architecture)",
+      "Want a single agent (Grafana Alloy) for metrics + logs + traces + profiles",
+      "Want unified alerting via Grafana Alerting"
+    ],
+    "choose_parca_if": [
+      "Zero-instrumentation is a hard requirement (no code changes)",
+      "Kubernetes-centric with heavy use of eBPF already (Cilium, Tetragon)",
+      "Need to profile short-lived binaries or third-party C/C++/Rust services",
+      "Prefer Apache-2.0 over AGPL-3.0 license",
+      "Want minimal agent footprint and a columnar profile store"
+    ],
+    "run_both_pattern": "Common in 2026 — Pyroscope for SDK-instrumented LLM serving paths (Python, Go), Parca Agent for kernel-level visibility into GPU driver stack, schedulers, and third-party C++ extensions."
+  },
+  "open_questions": [
+    "First-class GPU profiling (CUDA kernel attribution) is not yet native to either Pyroscope or Parca in 2026 — teams still bridge to NVIDIA Nsight / DCGM.",
+    "Korean-language documentation and conference case studies are still thin; the gap between enterprise use and public case studies is notable."
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "total_jds_analyzed": 76,
+  "gap_ranking": [
+    {
+      "category": "리더십/멘토링/코드 리뷰",
+      "direct_count": 4,
+      "indirect_count": 3,
+      "total": 7,
+      "jd_examples": [
+        {
+          "company": "WeWork India",
+          "title": "Senior Lead, Interior Design",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "Anthropic",
+          "title": "Applied AI Architect",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "OpenAI",
+          "title": "Applied AI Engineer",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "TVING 티빙",
+          "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "imweb (아임웹)",
+          "title": "Back-end Engineer (Core)",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        }
+      ]
+    },
+    {
+      "category": "MLOps/LLMOps 운영 (Ray/K8s/Triton)",
+      "direct_count": 3,
+      "indirect_count": 3,
+      "total": 6,
+      "jd_examples": [
+        {
+          "company": "모레 (Moreh)",
+          "title": "LLM Platform Engineer",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "TVING 티빙",
+          "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "micro1",
+          "title": "AI Engineer",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "(주)세종분석연구원",
+          "title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "주식회사 스페이스에이아이",
+          "title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+          "site": "rocketpunch",
+          "type": "indirect (우대)"
+        }
+      ]
+    },
+    {
+      "category": "영문 커뮤니케이션 / 글로벌 경험",
+      "direct_count": 3,
+      "indirect_count": 1,
+      "total": 4,
+      "jd_examples": [
+        {
+          "company": "Mistral",
+          "title": "Applied AI, Machine Learning Engineer, South Korea",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "Anthropic",
+          "title": "Applied AI Architect",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "모레 (Moreh)",
+          "title": "LLM Platform Engineer",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "한국쓰리엠(주)",
+          "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+          "site": "saramin",
+          "type": "direct (자격/우대)"
+        }
+      ]
+    },
+    {
+      "category": "특정 도메인 전문성 (금융/의료/제조)",
+      "direct_count": 2,
+      "indirect_count": 2,
+      "total": 4,
+      "jd_examples": [
+        {
+          "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+          "title": "[현대카드] AI Engineer",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "BJAK",
+          "title": "Applied AI Engineer - AI Finance Agent",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "케인앤클루컨설팅",
+          "title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+          "site": "incruit",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "[주요SI업체]",
+          "title": "[주요SI업체] Forward Deployed Engineer",
+          "site": "incruit",
+          "type": "direct (자격/우대)"
+        }
+      ]
+    },
+    {
+      "category": "실시간 시스템 (Streaming/WebSocket/SSE)",
+      "direct_count": 2,
+      "indirect_count": 1,
+      "total": 3,
+      "jd_examples": [
+        {
+          "company": "OpenAI",
+          "title": "Applied AI Architect",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "OpenAI",
+          "title": "Applied AI Engineer",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "BJAK",
+          "title": "Applied AI Engineer - AI Finance Agent",
+          "site": "linkedin",
+          "type": "indirect (우대)"
+        }
+      ]
+    },
+    {
+      "category": "GPU 최적화/저수준 (CUDA/Triton/TensorRT)",
+      "direct_count": 0,
+      "indirect_count": 3,
+      "total": 3,
+      "jd_examples": [
+        {
+          "company": "(주)에너자이",
+          "title": "AI 최적화 Researcher",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "다겸(주)",
+          "title": "[병역특례]비전 AI 개발자 전문연구요원",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "복스에이아이",
+          "title": "Agent Infrastructure Engineer",
+          "site": "rocketpunch",
+          "type": "indirect (우대)"
+        }
+      ]
+    },
+    {
+      "category": "비즈니스 임팩트/성과 측정",
+      "direct_count": 2,
+      "indirect_count": 0,
+      "total": 2,
+      "jd_examples": [
+        {
+          "company": "OpenAI",
+          "title": "Applied AI Architect",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "",
+          "title": "",
+          "site": "jobkorea",
+          "type": "direct (자격/우대)"
+        }
+      ]
+    },
+    {
+      "category": "RAG/LLM 평가 시스템 (RAGAS/TruLens)",
+      "direct_count": 1,
+      "indirect_count": 1,
+      "total": 2,
+      "jd_examples": [
+        {
+          "company": "OpenAI",
+          "title": "Applied AI Engineer",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        },
+        {
+          "company": "(주)하이텔레서비스",
+          "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        }
+      ]
+    },
+    {
+      "category": "Quantization/모델 압축 (GGUF/INT4/INT8)",
+      "direct_count": 0,
+      "indirect_count": 2,
+      "total": 2,
+      "jd_examples": [
+        {
+          "company": "(주)에너자이",
+          "title": "ML Engineer/Researcher",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        },
+        {
+          "company": "다겸(주)",
+          "title": "[병역특례]비전 AI 개발자 전문연구요원",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        }
+      ]
+    },
+    {
+      "category": "대규모 LLM Fine-tuning (Full/DPO/RLHF)",
+      "direct_count": 1,
+      "indirect_count": 0,
+      "total": 1,
+      "jd_examples": [
+        {
+          "company": "Anthropic",
+          "title": "Applied AI Architect",
+          "site": "linkedin",
+          "type": "direct (자격/우대)"
+        }
+      ]
+    },
+    {
+      "category": "검색 시스템 심화 (Hybrid/Reranking/Chunking)",
+      "direct_count": 0,
+      "indirect_count": 1,
+      "total": 1,
+      "jd_examples": [
+        {
+          "company": "(주)하이텔레서비스",
+          "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+          "site": "saramin",
+          "type": "indirect (우대)"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_gaps_found": 11,
+    "top_gap": "리더십/멘토링/코드 리뷰",
+    "top_gap_count": 7
+  },
+  "generated_at": "2026-09-29T18:10:32.219549"
+}

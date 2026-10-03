@@ -1,0 +1,499 @@
+{
+  "topic": "Arize Phoenix & Arize AX (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/Arize-ai/phoenix",
+    "https://github.com/Arize-ai/phoenix/releases",
+    "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+    "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.15.0",
+    "https://pypi.org/project/arize-phoenix/",
+    "https://docs.arize.com/phoenix",
+    "https://arize.com/docs/phoenix/pxi",
+    "https://arize.com/docs/phoenix/integrations/remote-mcp",
+    "https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators",
+    "https://arize.com/docs/phoenix/self-hosting/features/sandbox-runtimes",
+    "https://arize.com/docs/phoenix/evaluation/server-evals/overview",
+    "https://arize.com/docs/phoenix/evaluation/llm-evals",
+    "https://arize.com/docs/phoenix/tracing/llm-traces",
+    "https://arize.com/docs/phoenix/tracing/concepts-tracing/what-are-traces",
+    "https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize",
+    "https://arize.com/products/ax",
+    "https://github.com/Arize-ai/openinference",
+    "https://github.com/comet-ml/opik",
+    "https://github.com/langfuse/langfuse"
+  ],
+  "phoenix_overview": {
+    "name": "Arize Phoenix",
+    "vendor": "Arize AI",
+    "tagline": "AI Observability and Evaluation — open-source, self-hostable, OpenTelemetry-native",
+    "description": "Arize Phoenix is Arize AI's open-source AI observability and evaluation platform, designed for experimentation, evaluation, and troubleshooting of LLM applications and AI agents. Built on OpenTelemetry and powered by OpenInference semantic conventions, Phoenix provides tracing, LLM-as-a-judge and code-based evaluations, versioned datasets and experiments, a prompt playground with span replay, prompt management, a built-in AI engineering agent (PXI), a remote MCP server for AI coding assistants, and server-side code evaluators that execute inside managed sandboxes (WASM / Deno / E2B / Daytona / Vercel / Modal). Distributed under the Elastic License 2.0 (ELv2) — source-available but with a restriction against offering the software itself as a competing hosted/managed service.",
+    "github_url": "https://github.com/Arize-ai/phoenix",
+    "github_stars": "11.7k (≈11,652 GitHub API, Sep 2026)",
+    "forks": "1.2k (≈1,170)",
+    "commits": "10,134+",
+    "open_issues": "894 (≈1,033 via GitHub API)",
+    "open_prs": "139",
+    "license": "Elastic License 2.0 (ELv2) — source-available, NOT OSI-approved open source. Restriction clause prohibits offering the software as a hosted/managed service that competes with Arize AX; user-internal SaaS use is permitted.",
+    "languages_localized": ["English", "Simplified Chinese (README.zh.md)"],
+    "latest_version": "20.16.0",
+    "release_date": "2026-09-23",
+    "release_notes_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+    "release_time": "2026-09-23T15:41Z (git), uploaded to PyPI 2026-09-23T15:47:37",
+    "release_highlights": [
+      "FEAT: add gpt-6-sol, gpt-6-luna, and claude-opus-5-5 to the cost tables and the playground",
+      "FEAT (js): add dataset split write helpers (createDatasetSplit / updateDatasetSplit / deleteDatasetSplit)",
+      "FEAT (js): add secrets management helper (upsertOrDeleteSecrets)",
+      "FEAT (spans): sort the span list endpoint by start_time",
+      "FIX (agents): close out the PXI turn trace when a server tool raises",
+      "FIX (cost): update built-in model token prices",
+      "FIX (deps): update arize-phoenix-evals to 3.9.0",
+      "DOCS: add Cloudflare AI Gateway tracing integration",
+      "DOCS: index notebooks and remove unreferenced examples"
+    ],
+    "previous_recent_releases": [
+      {"version": "20.15.0", "date": "2026-09-21", "notes": "agents: mount configured skills in MCP and PXI; agents: search the GraphQL schema from phoenix-gql; deps arize-phoenix-evals updated; SQLite autoincrement counters preserved across migrations"},
+      {"version": "20.14.0", "date": "2026-09-18", "notes": "weekly release"},
+      {"version": "20.13.0", "date": "2026-09-16", "notes": "weekly release"},
+      {"version": "20.12.0", "date": "2026-09-14", "notes": "weekly release"},
+      {"version": "20.11.0", "date": "2026-09-12", "notes": "weekly release"},
+      {"version": "20.10.0", "date": "2026-09-11", "notes": "weekly release"}
+    ],
+    "release_cadence": "Roughly weekly (Sep 2026: 20.7 → 20.16 in ~26 days, ≈10 minor releases per month)",
+    "primary_language_implementation": "Python server + React/TypeScript web UI; supports Python, TypeScript, Java, Go SDKs via OpenTelemetry"
+  },
+  "core_features": {
+    "pxi": {
+      "name": "PXI — Phoenix Intelligence",
+      "pronunciation": "pixie",
+      "status": "Beta (Sep 2026)",
+      "summary": "AI engineering agent built into Phoenix. Operates on the user's existing Phoenix data (traces, prompts, evaluations, experiments) with full awareness of the page context. Like a coding agent pointed at observability data instead of a codebase: inspects traces, debugs, iterates on prompts, runs experiments, authors evaluators, annotates spans, and navigates Phoenix.",
+      "where_it_runs": [
+        "In-browser chat panel (press ⌘I / Ctrl+I)",
+        "Terminal chat (`pxi` subcommand of @arizeai/phoenix-cli)"
+      ],
+      "architecture": "Split between Phoenix server (tools, skills, sandboxed bash, MCP client, GraphQL access, model provider call with user's API key) and browser (chat UI + page-context tool calls). Tool surface is context-gated — only tools matching the current page are advertised.",
+      "skills_library": [
+        "Prompt playground (co-author and optimize prompts with diff approval)",
+        "Evaluator authoring (draft LLM-as-a-judge and code evaluators)",
+        "Datasets (curate failures into datasets, splits, labels)",
+        "Experiments (run/compare experiments on a dataset)",
+        "GraphQL queries (write queries against Phoenix API)"
+      ],
+      "session_management": {
+        "persistence": "Sessions stored on the Phoenix server, not the browser",
+        "rewind_and_branch": "Every message exposes Rewind (drop message + everything after) and Branch (fork into new chat, original untouched)",
+        "temporary_chats": "Toggleable per chat; never written to history; swept after 1 day of inactivity",
+        "retention": "Configurable per workspace (Settings → Assistant → Chats & data)",
+        "api": "REST /v1/agent_sessions (create, list, get, patch, compact, chat, submit tool outputs, fetch messages) + GraphQL mutations truncateAgentSession / branchAgentSession / deleteAgentSession"
+      },
+      "validated_models": {
+        "anthropic": ["claude-fable-5-1", "claude-opus-5", "claude-opus-4-8", "claude-opus-4-6", "claude-sonnet-4-6"],
+        "openai": ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini"],
+        "google": ["gemini-3.7-flash", "gemini-3.1-pro-preview"]
+      },
+      "default_model": "claude-opus-5 (Anthropic)",
+      "tool_calling_emphasis": "PXI relies heavily on tool calling — almost every action is a tool call. Models weak at tool use produce broken sessions.",
+      "server_side_bash_sandbox": {
+        "scope": "In-process virtual shell on the Phoenix server with networking disabled",
+        "scratch_workspace": true,
+        "config": "PHOENIX_AGENTS_DISABLE_BASH=true removes it (also disables subagents and the headless terminal pxi)",
+        "graphql_access": "Builtin phoenix-gql queries the Phoenix GraphQL API directly (same schema as a logged-in user)"
+      },
+      "safety_controls": {
+        "manual_approval_default": "All state-changing actions proposed as reviewable diffs/cards; nothing applied until the user clicks Accept",
+        "bypass_approval_mode": "Opt-in via chat input selector or Ctrl+T",
+        "web_access_toggle": "Per-session globe-button toggle to consult the live internet; only appears when administrator allows it",
+        "disabling": "Per deployment (PHOENIX_DISABLE_AGENT_ASSISTANT=true), per instance (Settings → Assistant → Permissions), per browser (Settings → Assistant → General → Use assistant)"
+      },
+      "trace_recording": {
+        "default": "Neither local persistence nor remote export",
+        "local_project": "assistant_agent (overridable with PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME)",
+        "remote_collector": "Opt-in via Settings → Assistant → Tracing & privacy; configure PHOENIX_AGENTS_COLLECTOR_ENDPOINT and PHOENIX_AGENTS_COLLECTOR_API_KEY",
+        "session_id_format": "{project}:{session-global-id}:{fingerprint} (fingerprint = creation time hash); format changed in Phoenix 20 — saved views/filters on the previous shape must be rebuilt",
+        "force_tracing_env": "PHOENIX_AGENTS_FORCE_TRACING=true forces local+remote tracing and signed-in user email attribution for all users"
+      },
+      "github_issue_tooling": {
+        "purpose": "Search for duplicates and file a GitHub issue that links the relevant traces and spans, backed by GitHub's hosted MCP server",
+        "auth": "User's fine-grained personal access token with Issues read/write, stored in the browser only",
+        "admin_fallback": "Workspace-wide token configurable; feature can be turned off via Settings → Assistant → Tools → GitHub switch",
+        "approval_gate": "PXI shows the exact repository, title, body before posting"
+      },
+      "configuration_environment_variables": [
+        "PHOENIX_DISABLE_AGENT_ASSISTANT (master off switch)",
+        "PHOENIX_ALLOW_EXTERNAL_RESOURCES (docs MCP + web access)",
+        "PHOENIX_AGENTS_DISABLE_WEB_ACCESS",
+        "PHOENIX_AGENTS_DISABLE_BASH (removes bash + subagents; headless pxi requires it)",
+        "PHOENIX_AGENTS_DISABLE_GITHUB",
+        "PHOENIX_AGENTS_GITHUB_MCP_URL (default https://api.githubcopilot.com/mcp/)",
+        "GITHUB_PERSONAL_ACCESS_TOKEN (server-side fallback)",
+        "PHOENIX_AGENTS_FORCE_TRACING",
+        "PHOENIX_AGENTS_COLLECTOR_ENDPOINT",
+        "PHOENIX_AGENTS_COLLECTOR_API_KEY",
+        "PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME (default 'assistant_agent')"
+      ],
+      "boot_banner": "phoenix serve prints the assistant's effective configuration (enabled, trace project, local/remote settings, web access, bash) on startup; malformed PHOENIX_AGENTS_* values fail the server at startup before migrations run",
+      "terminal_client_requirements": "Requires Phoenix server ≥ 20.0.0 (release that introduced persisted agent sessions); runs a preflight model catalog + credentials check before the chat opens"
+    },
+    "sandboxes": {
+      "name": "Sandboxes",
+      "purpose": "Isolated code-execution environments for server-side code evaluators (and other LLM-driven workloads that need to execute code).",
+      "scope": "Code evaluators always run inside a sandbox; sandbox configurations live under Settings → Sandboxes, provisioned by an administrator.",
+      "supported_languages": ["Python", "TypeScript"],
+      "local_backends": [
+        {"name": "WebAssembly (CPython WASM)", "language": "Python", "kind": "DENO equivalent for Python", "deployment": "Bundled in arizephoenix/phoenix container; pre-set PHOENIX_WASM_BINARY_PATH; air-gap capable; no env vars, no network, no third-party packages"},
+        {"name": "Deno", "language": "TypeScript", "kind": "Local", "deployment": "deno binary bundled in arizephoenix/phoenix container; on default PATH; auto-picked up"}
+      ],
+      "hosted_backends": [
+        {"name": "E2B", "language": "Python", "extra": "arize-phoenix[e2b]", "credential": "E2B_API_KEY"},
+        {"name": "Daytona", "language": "Python, TypeScript", "extra": "arize-phoenix[daytona]", "credential": "DAYTONA_API_KEY"},
+        {"name": "Vercel Sandbox", "language": "Python, TypeScript", "extra": "arize-phoenix[vercel]", "credentials": "VERCEL_TOKEN + VERCEL_PROJECT_ID + VERCEL_TEAM_ID"},
+        {"name": "Modal", "language": "Python", "extra": "arize-phoenix[modal]", "credentials": "MODAL_TOKEN_ID + MODAL_TOKEN_SECRET"}
+      ],
+      "capability_split": "Local sandboxes (WASM, Deno) only run simple self-contained code; environment variables, network access, and installed packages require a hosted backend (E2B/Daytona/Vercel/Modal).",
+      "code_evaluator_signature": "Function named `evaluate(...)` returning {label, score, explanation}. Parameters become input-mapping rows in the UI (auto-bound when named `output`/`reference`/`input`/`metadata`).",
+      "config_knobs": [
+        "Optimization direction (maximize / minimize)",
+        "Lower / upper bound (normalize for visualization)",
+        "Threshold (pass/fail coloring in result views)",
+        "Input mapping (JSON paths into output/reference/input/metadata or literal values)"
+      ],
+      "versioning": "Each save creates an immutable evaluator version; name/description/annotation config/input mapping/sandbox binding live on the evaluator itself.",
+      "test_panel": "Dry-run evaluator against a chosen dataset example before saving — shows mapped inputs, raw return value, parsed label/score/explanation.",
+      "example_evaluators": [
+        "JSON Distance (local sandbox)",
+        "Regex Match (local sandbox)",
+        "Embedding Distance (needs openai + network + OPENAI_API_KEY)",
+        "scikit-learn (HashingVectorizer cosine, offline)",
+        "Pairwise Evaluator (blind LLM judge head-to-head)",
+        "Composite Evaluator (blend LLM + code rules into weighted average with per-axis breakdown)",
+        "LLM Jury (poll multiple LLMs, weighted-average verdicts)"
+      ],
+      "allowlist": "PHOENIX_ALLOWED_SANDBOX_PROVIDERS (comma-separated: WASM, DENO, E2B, DAYTONA, VERCEL, MODAL, NONE; case-insensitive; unknown name fails startup so typos don't silently disable providers)",
+      "execution_in_evaluator_flow": "Phoenix-managed sandbox per evaluator invocation → mapped inputs → score + label + explanation → stored as annotation on each experiment run; evaluator runs are themselves traced in their own project so a score can be navigated back to the exact LLM call that produced it."
+    },
+    "mcp_server": {
+      "name": "Remote MCP Server (built into Phoenix server)",
+      "status": "Beta (Sep 2026)",
+      "summary": "Streamable-HTTP MCP server built directly into the Phoenix server at `<endpoint>/mcp`. No separate install required for Phoenix ≥ 19.0.0. Lets MCP-compatible clients (Claude Code, Codex, Cursor, VS Code, OpenCode, Gemini CLI, Antigravity, Windsurf) query and operate on Phoenix data (traces, datasets, experiments, prompts, sessions, annotations) directly from the IDE / CLI.",
+      "endpoint_form": "<phoenix_base_url>/mcp (e.g. http://localhost:6006/mcp or https://phoenix.example.com/mcp)",
+      "minimum_server_version": "Phoenix 19.0.0",
+      "authentication": {
+        "default": "OAuth 2.0 authorization code + PKCE. Phoenix acts as its own authorization server and supports dynamic client registration — no pre-configuration; client opens a browser window on first use to log in with the user's Phoenix account.",
+        "discovery": "RFC 9728 protected-resource metadata at /.well-known/oauth-protected-resource/mcp pointing at Phoenix's authorization server.",
+        "fallback": "Phoenix API key passed as Authorization: Bearer header for headless clients (CI, sandboxes) and clients that cannot do OAuth."
+      },
+      "code_mode": {
+        "default_enabled": true,
+        "surface": "Compact 5-tool discovery surface instead of dozens of per-operation tools: search, tags, list_tools, get_schema, execute",
+        "execute_tool_runtime": "Monty (Pydantic's sandboxed Python interpreter) — no FS / network / env / subprocess / third-party imports; restricted stdlib (json, re, datetime, ...) only; capped at 30s of code execution, 100 MB memory, 50 operation calls, 5 min end-to-end",
+        "opt_out_env": "PHOENIX_ENABLE_MCP_CODE_MODE=false — falls back to plain group-gated tools (list_tool_groups, enable_tool_group)"
+      },
+      "skills_mounting": "PHOENIX_SKILLS_PATHS (comma-separated absolute paths) — mounts the operator's own Agent Skills alongside Phoenix's built-in skills, served via the MCP server and exposed in the PXI skill picker.",
+      "configuration_environment_variables": [
+        "PHOENIX_ENABLE_MCP_SERVER (master switch, default true)",
+        "PHOENIX_ENABLE_MCP_CODE_MODE (default true)",
+        "PHOENIX_SKILLS_PATHS",
+        "PHOENIX_ENABLE_OAUTH2_AUTHORIZATION_SERVER (separate control for browser-login flow: grant expiry, dynamic-client-registration modes, redirect-host allowlist, rate limits)"
+      ],
+      "client_examples": {
+        "claude_code": "claude mcp add --transport http phoenix http://localhost:6006/mcp (or install the arize-phoenix Claude Code plugin which registers MCP + the 3 skills)",
+        "codex": "Codex plugin registers it; or add to ~/.codex/config.toml with bearer_token_env_var = PHOENIX_API_KEY",
+        "cursor": "Add to ~/.cursor/mcp.json (or project .cursor/mcp.json): { mcpServers: { phoenix: { url: ... } } }",
+        "vs_code": "Command Palette → 'MCP: Add Server', or .vscode/mcp.json",
+        "opencode": "~/.config/opencode/opencode.json: mcp.phoenix with type remote, url, enabled",
+        "gemini_cli": "gemini mcp add --scope user --transport http phoenix http://localhost:6006/mcp",
+        "antigravity": "API-key bearer in ~/.gemini/config/mcp_config.json"
+      },
+      "inspector": "MCP Inspector (npx @modelcontextprotocol/inspector) connects directly to http://localhost:6006/mcp with Transport Type Streamable HTTP; runs the OAuth flow automatically if auth enabled, or accepts a Bearer Token for headless.",
+      "vs_npm_package": "Supersedes the older @arizeai/phoenix-mcp npm package (stdio MCP server) which is now maintenance mode — receives bug fixes only; new capabilities land in the remote server.",
+      "example_prompts": [
+        "Show me the latest traces in my default project and summarize any errors",
+        "Which experiments ran on my agent-inputs dataset this week, and how did their scores compare?",
+        "Find the slowest LLM spans in my support-agent project and break down where the latency comes from",
+        "Pull my rag-pipeline prompt and suggest improvements based on recent trace failures"
+      ]
+    },
+    "js_ts_packages": {
+      "summary": "First-class TypeScript / JavaScript SDKs published as @arizeai/* on npm; mirror the Python packages; designed for browser- and Node-based LLM apps, Vercel AI SDK, Mastra, Cloudflare Workers, and modern TypeScript agent frameworks.",
+      "main_platform_packages": [
+        {
+          "name": "@arizeai/phoenix-otel",
+          "summary": "Lightweight wrapper around OpenTelemetry primitives with Phoenix-aware defaults — drop-in OpenTelemetry tracer provider that exports OTLP to Phoenix.",
+          "docs": "https://arize-ai.github.io/phoenix/"
+        },
+        {
+          "name": "@arizeai/phoenix-client",
+          "summary": "Generated client for the Arize Phoenix REST API — projects, spans, datasets, experiments, prompts, annotations, secrets, agent sessions. Supports Node, browser, edge runtimes.",
+          "capability_requirements": "AGENT_SESSION_* exports so a program can probe server-side support before calling",
+          "subpath_helpers": "datasets subpath: createDatasetSplit / updateDatasetSplit / deleteDatasetSplit (Phoenix ≥ 19.20.0); secrets subpath: upsertOrDeleteSecrets (atomic PUT /v1/secrets)",
+          "version_sep_2026": "7.13.0 (added upsertOrDeleteSecrets) → 7.14.0 (added dataset split write helpers) released Sep 22, 2026"
+        },
+        {
+          "name": "@arizeai/phoenix-evals",
+          "summary": "TypeScript evaluation library for LLM applications — alpha release.",
+          "release_sep_2026": "2.6.0 — classification evaluators now accept AI SDK evaluation models such as TypeSafe's Jev; routed through experimental_evaluate as single-choice question; returns {label, score} without explanation."
+        },
+        {
+          "name": "@arizeai/phoenix-mcp",
+          "summary": "Standalone stdio MCP server (npm package). Maintenance mode — superseded by the Remote MCP Server built into the Phoenix server (≥ 19.0.0). Use remote for new Phoenix versions, npm only for older Phoenix.",
+          "version_sep_2026": "4.3.12 (Sep 22, 05:36) → 4.3.13 (Sep 22, 14:25)"
+        },
+        {
+          "name": "@arizeai/phoenix-cli",
+          "summary": "CLI for retrieving traces, datasets, experiments, prompts, sessions, annotation configs; profile management; `px setup` for agent-assisted instrumentation; `pxi` subcommand for terminal PXI.",
+          "version_sep_2026": "1.18.4 (Sep 22, 05:36) → 1.18.5 (Sep 22, 14:25)",
+          "exit_codes": "0=verified or skipped, 6=no trace after wait, 2=cancelled, 3=invalid flags, 4=auth, 5=unreachable"
+        }
+      ],
+      "supported_typescript_integrations": [
+        "Vercel AI SDK",
+        "Mastra",
+        "Claude Agent SDK",
+        "OpenAI Agents SDK",
+        "BeeAI",
+        "All other frameworks via OpenTelemetry (any language with an OTel SDK can send traces to Phoenix)"
+      ]
+    }
+  },
+  "arize_ax_commercial": {
+    "name": "Arize AX",
+    "tagline": "Managed, all-in-one AI engineering platform — commercial sibling to Phoenix on the same OpenTelemetry / OpenInference core.",
+    "url": "https://arize.com/products/ax",
+    "positioning": "Same OpenTelemetry + OpenInference instrumentation as Phoenix; one platform is self-hosted free, the other is managed commercial. Adopting one does not lock you out of the other; instrumentation is portable.",
+    "deployment_models": [
+      "Managed SaaS (primary)",
+      "Self-hosted under commercial license (per Arize)"
+    ],
+    "comparison_table": [
+      {"aspect": "What it is", "phoenix": "Open-source agent development and evaluation platform", "arize_ax": "Managed, all-in-one AI engineering platform"},
+      {"aspect": "How it runs", "phoenix": "Self-hosted: laptop / cloud / air-gapped", "arize_ax": "Fully managed SaaS (self-hosting available under commercial license)"},
+      {"aspect": "Cost", "phoenix": "Free to use", "arize_ax": "Commercial with a free tier (arize.com/pricing)"},
+      {"aspect": "Scaling", "phoenix": "Team provisions and scales the deployment", "arize_ax": "Infrastructure auto-scales, managed by Arize"},
+      {"aspect": "Support", "phoenix": "Community support", "arize_ax": "Enterprise-grade support and SLAs"}
+    ],
+    "ax_only_capabilities": [
+      "ADB (Arize Database) — managed columnar storage for very large trace/eval datasets",
+      "Signal — managed worker that scans traces on a schedule and groups recurring failure patterns into issues",
+      "Dedicated workspaces / organizations for large multi-team rollouts",
+      "Audit trails across teams and projects",
+      "Production monitors, alerting, and custom dashboards for non-developer stakeholders",
+      "Compliance certifications: HIPAA, SOC 2 (managed SaaS)",
+      "Online Evals — continuous evaluation on production traffic with alerting and threshold-based triggers",
+      "Enterprise-grade support with SLAs"
+    ],
+    "shared_infrastructure": [
+      "OpenTelemetry / OpenInference core",
+      "Same tracing and evaluation workflow",
+      "Same instrumentation — application instrumented for one sends identical data to the other (no re-instrumenting); can send to both destinations simultaneously"
+    ],
+    "compatibility_philosophy": "Either platform will get you started; starting with one never closes the door on the other. Common pattern: start with Phoenix for development, grow into Arize AX for support/SLA/multi-team scale; or stay on Arize AX for SaaS and reach for Phoenix locally for isolated/regulated environments, CI, skunkworks.",
+    "production_status_of_phoenix": "Phoenix runs in production today at companies of every size, including teams that have scaled to tens of Phoenix instances. The question is who operates the platform (community vs enterprise SLA), not whether Phoenix can handle production workloads."
+  },
+  "openllmetry_integration": {
+    "name": "OpenInference",
+    "github_url": "https://github.com/Arize-ai/openinference",
+    "github_stars": "1.2k (≈1,238 GitHub API)",
+    "forks": "330",
+    "commits": "2,285+",
+    "license": "Apache-2.0",
+    "description": "OpenInference is a set of conventions and plugins complementary to OpenTelemetry for AI/ML applications. OpenInference is natively supported by both Arize Phoenix and Arize AX but can be used with any OpenTelemetry-compatible backend.",
+    "spec": "Edited as Markdown in spec/ — transport/file-format agnostic, designed to provide insight into the invocation of LLMs and surrounding application context (vector store retrieval, external tools, search engines, APIs).",
+    "span_kinds_defined": [
+      "CHAIN — link/start between LLM application steps",
+      "RETRIEVER — vector store or DB call",
+      "RERANKER — cross-encoder / re-rank step",
+      "LLM — model call (OpenAI, Anthropic, Bedrock, …)",
+      "EMBEDDING — embedding model call",
+      "TOOL — external tool / function call",
+      "AGENT — span encompassing LLM + Tool calls driven by reasoning",
+      "EVALUATOR — span representing an LLM-as-judge or code evaluator run",
+      "GUARDRAIL — span for safety/quality guard calls"
+    ],
+    "supported_attributes_examples": [
+      "openinference.span.kind",
+      "llm.input_messages.{i}.message.role / .content",
+      "llm.model_name",
+      "llm.invocation_parameters (temperature, model, …)",
+      "llm.token_count.prompt / .completion / .total",
+      "retrieval.documents.{i}.document.id / .score / .content / .metadata",
+      "embedding.embeddings.{i}.embedding / .text",
+      "tool.description / .name / function signatures",
+      "input.value / output.value (generic top-level payloads)",
+      "session.id (used by PXI to group agent-session spans)"
+    ],
+    "python_instrumentations": [
+      "openinference-instrumentation-openai",
+      "openinference-instrumentation-openai-agents",
+      "openinference-instrumentation-claude-agent-sdk",
+      "openinference-instrumentation-anthropic",
+      "openinference-instrumentation-bedrock",
+      "openinference-instrumentation-vertexai",
+      "openinference-instrumentation-google-genai",
+      "openinference-instrumentation-google-adk",
+      "openinference-instrumentation-mistralai",
+      "openinference-instrumentation-cohere",
+      "openinference-instrumentation-together",
+      "openinference-instrumentation-ollama",
+      "openinference-instrumentation-groq",
+      "openinference-instrumentation-litellm",
+      "openinference-instrumentation-portkey",
+      "openinference-instrumentation-openrouter (via OpenAI compat)",
+      "openinference-instrumentation-llama-index",
+      "openinference-instrumentation-langchain (covers LangGraph too)",
+      "openinference-instrumentation-dspy",
+      "openinference-instrumentation-crewai",
+      "openinference-instrumentation-autogen-agentchat",
+      "openinference-instrumentation-pydantic-ai",
+      "openinference-instrumentation-smolagents",
+      "openinference-instrumentation-pipecat",
+      "openinference-instrumentation-agno",
+      "openinference-instrumentation-ag2",
+      "openinference-instrumentation-beeai",
+      "openinference-instrumentation-typesafe",
+      "openinference-instrumentation-guardrails",
+      "openinference-instrumentation-mcp",
+      "openinference-instrumentation-agentspec",
+      "openinference-instrumentation-strands-agents",
+      "openinference-semantic-conventions",
+      "openinference-instrumentation (base utilities)"
+    ],
+    "language_support": "Python (full ecosystem above), TypeScript / JavaScript (phoenix-otel), Java (Google ADK example in repo), Go (openinference/go)",
+    "span_processors": [
+      "openinference-instrumentation-openlit (normalizes OpenLIT traces into OpenInference)",
+      "Additional processor packages in python/instrumentation/"
+    ],
+    "interop_with_opentelemetry": "Standard OTel SDK / OTLP export from any language; Phoenix accepts traces via OpenTelemetry protocol (OTLP). Auto-instrumentation installs via phoenix-otel wrapper or OpenInference instrumentations. Per-instrumentation env vars (PHOENIX_COLLECTOR_ENDPOINT, PHOENIX_PROJECT_NAME, etc.) configure the export target.",
+    "phoenix_otel_wrapper": "arize-phoenix-otel (Python) / @arizeai/phoenix-otel (TS) — pre-configured OpenTelemetry TracerProvider + SpanExporter targeting Phoenix with sensible defaults."
+  },
+  "comparison": {
+    "table": [
+      {"axis": "License", "phoenix": "Elastic License 2.0 (ELv2) — source-available, not OSI; managed-service restriction", "langfuse": "MIT (open-source core), with optional enterprise / cloud SaaS", "opik": "Apache-2.0 (fully OSS, no managed-service restriction)", "langsmith": "Closed-source proprietary SaaS (LangChain, Inc.)"},
+      {"axis": "Self-hostable", "phoenix": "Yes — Docker, K8s/Helm, Railway, Render, Cloud Run, CloudFormation, Azure template", "langfuse": "Yes — Docker, K8s; server + worker + web + postgres + ClickHouse/Postgres", "opik": "Yes — local Docker, local Python wheel, Helm chart, Kubernetes operator", "langsmith": "No (SaaS only; on-prem available for enterprise)"},
+      {"axis": "Tracing model", "phoenix": "OpenTelemetry-native spans + OpenInference semantic conventions (span kinds: CHAIN, LLM, RETRIEVER, RERANKER, EMBEDDING, TOOL, AGENT, EVALUATOR, GUARDRAIL)", "langfuse": "OTel-compatible spans; proprietary trace events with their own schema + Langfuse span types", "opik": "@track decorator (Python/TS), OpenTelemetry, REST API; rich span tree", "langsmith": "LangSmith RunTree (proprietary); OTel support via OTLP export"},
+      {"axis": "Eval library", "phoenix": "arize-phoenix-evals (LLM-as-judge + code) + server-side code evaluators in managed sandboxes; pre-built correctness/relevance/faithfulness/etc.", "langfuse": "Python/JS SDK + LLM-as-judge, score-based evaluators, custom evaluators", "opik": "Built-in (Hallucination, Moderation, Answer Relevance, Context Precision, Context Recall, G-Eval, BLEU, METEOR, etc.); LLM-as-judge; online eval rules", "langsmith": "Built-in evaluators + custom LLM-as-judge; pairwise; rubric-based"},
+      {"axis": "Datasets / Experiments", "phoenix": "Versioned datasets with splits (Sep 2026 helper), dataset evaluators auto-run on Playground experiments, span replay on prompts", "langfuse": "Datasets + experiment runs with side-by-side score comparison", "opik": "Datasets (33k+ rows benchmarked), experiments, online evaluation rules, agent optimization", "langsmith": "Datasets + Experiment UI + few-shot example curation"},
+      {"axis": "Prompt management", "phoenix": "Versioned prompts, tags, span replay, prompts-in-code SDK sync across environments", "langfuse": "Prompt management with versioning + deployment labels", "opik": "Prompt management integrated with experiments", "langsmith": "Prompt Hub, versioning, deployment labels"},
+      {"axis": "JS/TS support", "phoenix": "First-class — @arizeai/phoenix-otel, phoenix-client (7.14.0 Sep 2026), phoenix-evals (alpha 2.6.0 Sep 2026), phoenix-cli, phoenix-mcp, Vercel AI SDK / Mastra / Cloudflare AI Gateway integrations", "langfuse": "First-class — langfuse-js / langfuse-node SDK, browser tracker, JS decorators", "opik": "TypeScript SDK + JS integration", "langsmith": "JS SDK (langsmith SDK + langchain.js integration)"},
+      {"axis": "MCP / agent integration", "phoenix": "Built-in Remote MCP server at /mcp (Phoenix 19.0.0+); Claude Code/Codex/Cursor/VS Code/OpenCode/Gemini CLI plugins; PXI AI engineering agent (in-browser + terminal `pxi`); Monty-sandboxed code-mode MCP", "langfuse": "No first-party MCP server (Sep 2026); agentic workflows via SDK + Langfuse API", "opik": "MCP-style integrations in progress; agent evaluation + optimization focus", "langsmith": "Open Agent Platform, LangGraph Studio integration; no first-party Phoenix-style MCP server"},
+      {"axis": "AI coding agent integration", "phoenix": "px setup (auto-detects framework + LLM provider, installs OpenInference, verifies with a real trace); Coding Agents integration guide; Skills installable via npx skills add Arize-ai/phoenix", "langfuse": "Self-instrument via OTel; less native", "opik": "Codex/Claude integration via SDK + tutorials", "langsmith": "LangChain/LangGraph SDK"},
+      {"axis": "Managed sandboxes for code", "phoenix": "Yes — WASM (local, no creds), Deno (local, no creds), E2B, Daytona, Vercel Sandbox, Modal", "langfuse": "No built-in sandbox layer", "opik": "Limited; agent optimization runs server-side", "langsmith": "No"},
+      {"axis": "Storage / scale", "phoenix": "Self-hosted SQLite or Postgres; spans stored as OTLP; medium-to-large production (tens of Phoenix instances documented)", "langfuse": "Postgres + ClickHouse; 35k★ on GitHub, very large-scale OSS deployment; OSS designed for high throughput", "opik": "ClickHouse-backed; production scale design for 40M+ traces/day", "langsmith": "Closed SaaS — scale managed by LangChain"},
+      {"axis": "Managed cloud offering", "phoenix": "No (open-source is the product); Arize AX is the managed commercial sibling", "langfuse": "Langfuse Cloud (managed SaaS) + Enterprise on-prem", "opik": "Comet Cloud / managed; also OSS self-host", "langsmith": "LangSmith Cloud (SaaS) + Enterprise self-host"}
+    ],
+    "github_popularity_snapshot_sep_2026": [
+      {"project": "Langfuse", "stars": "35.2k", "forks": "3.9k", "license": "MIT"},
+      {"project": "Opik (Comet)", "stars": "22.3k", "forks": "1.8k", "license": "Apache-2.0"},
+      {"project": "Arize Phoenix", "stars": "11.7k", "forks": "1.2k", "license": "Elastic License 2.0 (ELv2)"},
+      {"project": "LangSmith", "stars": "closed-source SaaS", "forks": "n/a", "license": "Proprietary"}
+    ],
+    "when_to_choose_phoenix": [
+      "You want OpenTelemetry-native observability (no proprietary RunTree equivalent) and OpenInference semantic conventions for cross-tool portability",
+      "You want first-class TS/JS support with Vercel AI SDK / Mastra / Cloudflare AI Gateway integrations",
+      "You want a built-in MCP server exposed directly from your Phoenix instance — no separate process to run",
+      "You want server-side code evaluators that execute inside managed sandboxes (WASM/Deno local, E2B/Daytona/Vercel/Modal hosted) without a custom infra build",
+      "You want a built-in AI engineering agent (PXI) that operates on your observability data with page-context awareness, rewinds/branches, and Claude Code / Codex plugins",
+      "You want one set of OpenTelemetry instrumentation that can flip between Phoenix (self-hosted OSS) and Arize AX (managed SaaS) with no re-instrumentation",
+      "You prefer weekly release cadence, public CHANGELOG, AGENTS.md / CLAUDE.md in the repo, and a release-please-managed versioning process"
+    ],
+    "when_to_choose_alternatives": [
+      "Opik — if you want full Apache-2.0 (no managed-service restriction), 40M-traces/day ClickHouse scale design, and built-in Heuristic + LLM-as-judge metrics out of the box",
+      "Langfuse — if you want pure MIT licensing, the largest OSS community (35k★), ClickHouse-backed scaling, and a mature JS/Python SDK without the ELv2 caveat",
+      "LangSmith — if you're all-in on the LangChain/LangGraph ecosystem and want the most integrated commercial SaaS experience with Open Agent Platform + LangGraph Studio"
+    ],
+    "license_caveat_for_phoenix": "Phoenix's Elastic License 2.0 is the key differentiator — it is source-available but includes a clause prohibiting offering the software itself (or a substantial subset of features) as a hosted/managed service that competes with Arize AX. Internal SaaS use inside an organization is fine; building a Phoenix-hosting product to resell is not. This is more restrictive than Opik's Apache-2.0 or Langfuse's MIT for vendors considering commercial repackaging."
+  },
+  "span_based_tracing_vs_logging": {
+    "summary": "Phoenix uses distributed span-based tracing over OpenTelemetry rather than traditional logging. This is a deliberate design choice inherited from OpenTelemetry's W3C Trace Context model and OpenInference's semantic conventions.",
+    "span_anatomy": {
+      "identity": "Each trace has a trace_id; each span has its own span_id and an optional parent_id; nested spans form a tree",
+      "time_model": "start_time / end_time per span (no implicit ordering) — spans are a span of time, not a log line",
+      "attributes": "Typed key-value metadata on each span following OpenInference semantic conventions (openinference.span.kind, llm.input_messages.{i}.message.role, llm.token_count.prompt, retrieval.documents.{i}.document.score, etc.)",
+      "events": "Time-stamped events attached to a span (e.g., exceptions, retries)",
+      "links": "Cross-trace causal links",
+      "status": "Span status code (OK / ERROR / UNSET) propagated from exceptions and explicit failures",
+      "kind": "SpanKind.INTERNAL / CLIENT / SERVER / PRODUCER / CONSUMER (OTel) + openinference.span.kind = CHAIN / LLM / RETRIEVER / RERANKER / EMBEDDING / TOOL / AGENT / EVALUATOR / GUARDRAIL (OpenInference)"
+    },
+    "what_logging_cant_do": [
+      "A log line records a string at a point in time with no inherent parent / child relationship — you'd reconstruct the call tree by timestamp diffs or hand-padded prefixes",
+      "Logs lack typed attribute semantics — downstream tools cannot reliably query `llm.token_count.prompt` without a custom parser per provider",
+      "Logs do not propagate across process boundaries without a separate correlation-id convention (W3C traceparent / tracestate headers do this for spans automatically)",
+      "Logs are unstructured or semi-structured; spans carry a queryable attribute model from the OpenTelemetry SDK"
+    ],
+    "what_spans_add": [
+      "Auto-instrumentation from OpenInference libraries (one line of code, full call tree across framework calls, model calls, retrievers, tools, agents)",
+      "Cross-process correlation via W3C Trace Context — a trace started in your web server continues into your LLM service and into your vector DB retriever without manual ID plumbing",
+      "Per-span latency, token count, cost (Phoenix adds cost tables for 100+ models: gpt-6-sol, gpt-6-luna, claude-opus-5-5, etc. as of Sep 2026)",
+      "Per-span evaluation annotations attached at any point — scores live on the spans they evaluate, navigable in the UI",
+      "Aggregations across millions of spans (latency histograms, error rates, token usage, cost) using the typed attribute model"
+    ],
+    "phoenix_specific_features_on_spans": [
+      "Span Replay — re-run any LLM span with a different prompt or model in the Playground without re-executing the whole request",
+      "Datasets from spans — pull a slice of spans into a versioned dataset",
+      "Span annotations / notes (HUMAN / LLM / CODE annotator kinds) — upsert by identifier for reversible, script-driven coding sessions",
+      "Span list endpoint sorted by start_time (Sep 2026 20.16.0 change)",
+      "Server-side code evaluators ingest spans and emit annotations on the same spans they evaluate"
+    ],
+    "observability_backends_supported_by_phoenix": [
+      "OTLP over HTTP and gRPC (standard OTel exporters)",
+      "arize-phoenix-otel / @arizeai/phoenix-otel (pre-configured wrapper)",
+      "openinference-instrumentation-* libraries (auto-instrumentation)",
+      "Manual @tracer.start_span or @trace / @track decorators"
+    ]
+  },
+  "llm_evaluation_workflows": {
+    "summary": "Phoenix supports both client-side (SDK) and server-side (UI) evaluation patterns with the same conceptual model — dataset → task → evaluators → annotations on traces/spans.",
+    "two_modes": [
+      {"mode": "Client-side evals (SDK)", "language": "Python, TypeScript", "control": "Full control over eval logic, judge models, pipelines", "package": "arize-phoenix-evals / @arizeai/phoenix-evals", "execution": "Runs locally or in your CI; results logged back to Phoenix via REST"},
+      {"mode": "Server-side evals (UI)", "language": "Phoenix UI", "control": "Configure evaluators on a dataset once; auto-run on every Playground experiment", "execution": "Runs inside Phoenix server; no local SDK/API keys needed; results stored as annotations"}
+    ],
+    "evaluation_primitives": [
+      "LLM-as-judge (pre-built templates + custom prompts)",
+      "Code-based evaluators (deterministic checks: exact match, regex, contains, Levenshtein distance, JSON distance)",
+      "Composite evaluators (weighted blend of LLM + code sub-scores with per-axis breakdown)",
+      "LLM Jury evaluators (poll multiple judge models and combine with weighted average)",
+      "Pairwise evaluators (blind head-to-head with randomized order)",
+      "Embedding distance evaluators (cosine similarity over OpenAI embeddings — needs hosted sandbox)",
+      "Custom Python or TypeScript functions executed in a sandbox (WASM/Deno local, E2B/Daytona/Vercel/Modal hosted)"
+    ],
+    "structured_output_via_tool_calling": "LLM evaluators use function/tool calling to extract structured judgments — Phoenix generates a tool from the evaluator's output config (e.g., {label: enum, explanation: string}) and the LLM is required to call the tool rather than respond with freeform text. This eliminates brittle regex parsing of model output and unifies client-side and server-side eval execution.",
+    "executors": [
+      "Automatic rate-limit handling — retries when providers throttle",
+      "Error classification — distinguishes temporary vs permanent so retries don't waste API budget",
+      "Dynamic concurrency — adjusts parallelism based on provider performance",
+      "Up to 20x speedup vs naive sequential eval with batching"
+    ],
+    "evaluator_tracing": "Every evaluator run is automatically traced via OpenTelemetry and sent to a dedicated Phoenix project (assistant_agent for PXI, project-scoped for server evals). Captures input data, judge prompts, full model reasoning, scores, and timing. Navigate from any annotation score to the exact LLM call that produced it.",
+    "typical_workflow": [
+      "Send traces from a production or dev application via OpenInference auto-instrumentation",
+      "Define an evaluator (LLM-as-judge or code) with input mapping into span attributes",
+      "Either: (a) attach to a dataset and run server-side on every Playground experiment, or (b) run ad-hoc via the SDK on existing traces",
+      "Review scores + evaluator traces in the UI",
+      "Iterate on the judge prompt, application prompt, or model selection",
+      "Group failing traces into a dataset (Experiments tab), make a code change, run a new experiment on the same examples, compare scores side-by-side"
+    ],
+    "online_evaluation_caveat": "Phoenix itself is offline / batch evaluation; for continuous evaluation on production traffic with alerting and threshold-based triggers, the docs point to Arize AX Online Evals (managed commercial product)."
+  },
+  "use_cases": {
+    "primary": [
+      "AI agent debugging — trace multi-step LLM + tool call + retriever pipelines in real time; investigate failures with PXI; replay LLM calls with different prompts",
+      "RAG quality engineering — version retrieval pipelines, measure faithfulness/relevance/context-precision/recall across prompt and model changes via datasets and experiments",
+      "Prompt engineering at scale — versioned prompts, Playground, span replay, dataset-backed regression testing of every prompt change",
+      "Production observability on the open-source stack — OpenTelemetry-native ingest into Phoenix instead of a closed SaaS; deployable on-prem or in any cloud",
+      "CI/CD evaluation gates — run Phoenix evals in CI to block regressions on eval set score thresholds before merge",
+      "Coding-agent-driven instrumentation — `npx @arizeai/phoenix-cli setup` lets Claude Code / Codex / Cursor / OpenCode instrument an app and install Phoenix skills in one shot",
+      "Cross-tool data portability — same OpenTelemetry/OpenInference spans can be routed to Phoenix, Arize AX, Datadog, Honeycomb, Grafana Tempo with no re-instrumentation"
+    ],
+    "secondary": [
+      "Build a custom AI engineering agent with PXI as a reference implementation (server-side bash sandbox + GraphQL + remote MCP + skills)",
+      "Compose custom code evaluators on hosted sandboxes (E2B/Daytona/Vercel/Modal) that depend on third-party packages and call external APIs",
+      "Run Phoenix entirely air-gapped with bundled WASM Python sandbox and bundled Deno TS sandbox — no outbound network required",
+      "Use Phoenix datasets + experiments as a structured eval harness for academic research and benchmarks"
+    ],
+    "anti_use_cases": [
+      "Continuous online evaluation on production traffic with alerting — use Arize AX Online Evals (or LangSmith / Opik online rules)",
+      "Hosted multi-tenant SaaS resale — prohibited by Phoenix's ELv2 managed-service clause",
+      "Closed proprietary tracing without OpenTelemetry compatibility — Phoenix is OTel-native and assumes OTel data types throughout"
+    ]
+  }
+}

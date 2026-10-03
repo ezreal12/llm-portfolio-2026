@@ -1,0 +1,580 @@
+{
+  "generated_at": "2026-09-29T17:55:01.611523",
+  "total_jds_analyzed": 64,
+  "top_skills_demanded": {
+    "Python": 30,
+    "Agent": 17,
+    "Java": 16,
+    "Go": 15,
+    "RAG": 14,
+    "AWS": 13,
+    "PyTorch": 9,
+    "TypeScript": 8,
+    "MySQL": 7,
+    "OpenAI": 7,
+    "Claude": 6,
+    "Spring": 6,
+    "TensorFlow": 6,
+    "MLOps": 6,
+    "Azure": 5,
+    "GPT": 5,
+    "NLP": 5,
+    "JavaScript": 5,
+    "Kubernetes": 5,
+    "GCP": 4,
+    "MCP": 3,
+    "FastAPI": 3,
+    "LangChain": 3,
+    "LangGraph": 3,
+    "CI/CD": 3,
+    "React": 2,
+    "Vector DB": 2,
+    "PostgreSQL": 2,
+    "C++": 2,
+    "Docker": 2
+  },
+  "category_distribution": {
+    "기타": 36,
+    "Backend": 2,
+    "Data": 1,
+    "FDE (Applied AI)": 11,
+    "AI Product Engineer": 1,
+    "AI Infra": 2,
+    "AI Engineer": 3,
+    "Research": 1,
+    "LLM/NLP": 3,
+    "ML Engineer": 1,
+    "AI Agent": 3
+  },
+  "company_size_distribution": {
+    "미상": 52,
+    "중소기업": 8,
+    "대기업": 4
+  },
+  "hard_constraint_analysis": {
+    "학사_OK": 21,
+    "학력_요구_불명": 41,
+    "석사_요구": 2,
+    "코테_없음_또는_약함": 0,
+    "코테_명시": 0,
+    "코테_명시_없음": 64,
+    "2년_매치": 11,
+    "3년↑_시니어": 12,
+    "경력무관": 2
+  },
+  "user_skill_match": {
+    "Python": {
+      "count": 30,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "TypeScript": {
+      "count": 8,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "Java": {
+      "count": 16,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Go": {
+      "count": 15,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Rust": {
+      "count": 1,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "PyTorch": {
+      "count": 9,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "Hugging Face": {
+      "count": 0,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "LangChain": {
+      "count": 3,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "LangGraph": {
+      "count": 3,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "RAG": {
+      "count": 14,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "Agent": {
+      "count": 17,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "MCP": {
+      "count": 3,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "vLLM": {
+      "count": 0,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "Triton": {
+      "count": 0,
+      "level": "약함",
+      "competitive": "보완 필요"
+    },
+    "LangSmith": {
+      "count": 1,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Langfuse": {
+      "count": 1,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "FastAPI": {
+      "count": 3,
+      "level": "매우 강함",
+      "competitive": "★★★"
+    },
+    "Spring": {
+      "count": 6,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Node.js": {
+      "count": 1,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "PostgreSQL": {
+      "count": 2,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "MongoDB": {
+      "count": 1,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Redis": {
+      "count": 1,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Kubernetes": {
+      "count": 5,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "Docker": {
+      "count": 2,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "AWS": {
+      "count": 13,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "GCP": {
+      "count": 4,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "React": {
+      "count": 2,
+      "level": "강함",
+      "competitive": "★★"
+    },
+    "MLOps": {
+      "count": 6,
+      "level": "있음",
+      "competitive": "★"
+    },
+    "Ray": {
+      "count": 0,
+      "level": "약함",
+      "competitive": "보완 필요"
+    },
+    "Spark": {
+      "count": 1,
+      "level": "약함",
+      "competitive": "보완 필요"
+    },
+    "Kafka": {
+      "count": 1,
+      "level": "있음",
+      "competitive": "★"
+    }
+  },
+  "top_companies_by_count": [
+    {
+      "company": "OpenAI",
+      "jobs": [
+        {
+          "title": "Forward Deployed Engineer - Seoul",
+          "career": "5+ years of engineering or technical deployment experience",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        },
+        {
+          "title": "Applied AI Architect",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        },
+        {
+          "title": "Applied AI Engineer",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        },
+        {
+          "title": "Forward Deployed Engineer - Seoul",
+          "career": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "BJAK",
+      "jobs": [
+        {
+          "title": "Applied AI Engineer - AI Finance Agent",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        },
+        {
+          "title": "Applied AI Engineer - AI Finance Agent",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        },
+        {
+          "title": "Applied AI Engineer",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "(주)에너자이",
+      "jobs": [
+        {
+          "title": "AI 최적화 Researcher",
+          "career": "경력 1~15년",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        },
+        {
+          "title": "AI 컴파일러 엔지니어 (경력)",
+          "career": "경력 1~15년",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        },
+        {
+          "title": "ML Engineer/Researcher",
+          "career": "경력 1~15년",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "micro1",
+      "jobs": [
+        {
+          "title": "Backend C#/.NET Developer",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        },
+        {
+          "title": "AI Engineer",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "연합인포맥스",
+      "jobs": [
+        {
+          "title": "IT/AI부문(전문연구요원 포함)신입",
+          "career": "신입",
+          "education": "대학교졸업(4년) 이상",
+          "match_score": 0,
+          "site": "점핏"
+        }
+      ]
+    },
+    {
+      "company": "지엔에이컴퍼니",
+      "jobs": [
+        {
+          "title": "Backend Engineer (Python)",
+          "career": "경력 2~5년",
+          "education": "무관",
+          "match_score": 0,
+          "site": "점핏"
+        }
+      ]
+    },
+    {
+      "company": "파인우드리빙",
+      "jobs": [
+        {
+          "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+          "career": "경력 1~10년",
+          "education": "무관",
+          "match_score": 0,
+          "site": "점핏"
+        }
+      ]
+    },
+    {
+      "company": "넥서스커뮤니티",
+      "jobs": [
+        {
+          "title": "Web 개발자 채용",
+          "career": "경력 8~15년",
+          "education": "대학졸업(2,3년) 이상",
+          "match_score": 0,
+          "site": "점핏"
+        }
+      ]
+    },
+    {
+      "company": "Mistral",
+      "jobs": [
+        {
+          "title": "Applied AI, Machine Learning Engineer, South Korea",
+          "career": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "WeWork India",
+      "jobs": [
+        {
+          "title": "Senior Lead, Interior Design",
+          "career": "",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "Enhans",
+      "jobs": [
+        {
+          "title": "Product Engineer (AgentOS)",
+          "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "jobs": [
+        {
+          "title": "Applied AI Architect",
+          "career": "5+ years of relevant experience",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "모레 (Moreh)",
+      "jobs": [
+        {
+          "title": "LLM Platform Engineer",
+          "career": "경력 2-8년",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+      "jobs": [
+        {
+          "title": "[현대카드] AI Engineer",
+          "career": "데이터 기반 비즈니스 문제 해결 실무 경험 3년 이상",
+          "education": "학사 이상, AI 및 데이터 분석 관련 전공 (컴퓨터공학, 산업공학, 통계학, 수학 등) / 석박사 우대",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "TVING 티빙",
+      "jobs": [
+        {
+          "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
+          "career": "서버 개발 및 운영 경력 3년 이상",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "imweb (아임웹)",
+      "jobs": [
+        {
+          "title": "Back-end Engineer (Core)",
+          "career": "5년 이상의 백엔드 개발 경력",
+          "education": "",
+          "match_score": 0,
+          "site": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "company": "(주)팜스코",
+      "jobs": [
+        {
+          "title": "2026년 팜스코 신입/경력 공개채용",
+          "career": "신입·경력",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "(주)하이텔레서비스",
+      "jobs": [
+        {
+          "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+          "career": "경력 5년 ↑",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "한국쓰리엠(주)",
+      "jobs": [
+        {
+          "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+          "career": "신입·경력",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "(주)세종분석연구원",
+      "jobs": [
+        {
+          "title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+          "career": "경력",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "(주)유인시스",
+      "jobs": [
+        {
+          "title": "쌍용건설 ERP 운영 및 Java 웹개발",
+          "career": "경력(년수무관)",
+          "education": "대졸(4년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "다겸(주)",
+      "jobs": [
+        {
+          "title": "[병역특례]비전 AI 개발자 전문연구요원",
+          "career": "경력무관(신입포함)",
+          "education": "대졸(4년제) 이상 석사 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "(주)동일캔바스엔지니어링",
+      "jobs": [
+        {
+          "title": "하반기 신입/경력 수시채용",
+          "career": "신입·경력",
+          "education": "대졸(2,3년제) 이상",
+          "match_score": 0,
+          "site": "사람인"
+        }
+      ]
+    },
+    {
+      "company": "케인앤클루컨설팅",
+      "jobs": [
+        {
+          "title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+          "career": "사원 모집",
+          "education": "대졸↑",
+          "match_score": 0,
+          "site": "인크루트"
+        }
+      ]
+    },
+    {
+      "company": "넥스트증권",
+      "jobs": [
+        {
+          "title": "ML엔지니어(NLP·LLM)",
+          "career": "별로 얼마나 받을까?",
+          "education": "무관 정규직",
+          "match_score": 0,
+          "site": "인크루트"
+        }
+      ]
+    }
+  ]
+}

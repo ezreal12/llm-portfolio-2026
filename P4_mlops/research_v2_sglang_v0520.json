@@ -1,0 +1,329 @@
+{
+  "topic": "SGLang v0.5.20 (Sep 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "researcher": "P4 MLOps portfolio research worker (2026)",
+  "scope_note": "v2 research adds SGLang as a top-level serving engine (absent from prior P4 v1 research). v0.5.20 is the latest release as of 2026-09.",
+  "sources": [
+    {
+      "url": "https://github.com/sgl-project/sglang/releases",
+      "title": "sgl-project/sglang Releases",
+      "type": "github_releases",
+      "used_for": "v0.5.20 release highlights, v0.5.19 dependency baseline"
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
+      "title": "SGLang v0.5.20 release notes (commit 94602c9)",
+      "type": "github_release_notes",
+      "used_for": "Feature-level highlights for v0.5.20 (Sep 18 2026)"
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.19",
+      "title": "SGLang v0.5.19 release notes (commit 0bcd822)",
+      "type": "github_release_notes",
+      "used_for": "DeepEP v2 / Beam search / LayerNorm SP / DCP on trtllm_mla / KDA fused-accept baseline"
+    },
+    {
+      "url": "https://lmsys.org/blog/2024-01-17-sglang/",
+      "title": "Fast and Expressive LLM Inference with RadixAttention and SGLang (LMSYS)",
+      "type": "blog_paper_announcement",
+      "used_for": "RadixAttention original definition, LRU eviction, up-to-5x throughput vs vLLM/Guidance"
+    },
+    {
+      "url": "https://docs.sglang.io/advanced_features/attention_backend.html",
+      "title": "SGLang Attention Backend documentation",
+      "type": "docs",
+      "used_for": "GDN/DSA/MHA/MLA backend matrix; FlashInfer GDN auto-selection; KDA-replay-state linear-attn"
+    },
+    {
+      "url": "https://docs.sglang.io/basic_usage/native_api.html",
+      "title": "SGLang Native APIs (server endpoints, flush_cache, update_weights_from_disk)",
+      "type": "docs",
+      "used_for": "Operational surface for production serving (/flush_cache, /v1/score, /v1/decisions)"
+    },
+    {
+      "url": "https://docs.sglang.io/advanced_features/separate_reasoning.html",
+      "title": "Reasoning Parser (DeepSeek-R1, Qwen3-Thinking, Kimi K2, GPT OSS)",
+      "type": "docs",
+      "used_for": "Reasoning-content extraction at API level; Kimi K2 parser support"
+    },
+    {
+      "url": "https://arxiv.org/abs/2312.07104",
+      "title": "Efficiently Programming Large Language Models using SGLang (arXiv 2312.07104)",
+      "type": "paper",
+      "used_for": "Academic reference for RadixAttention / structured generation"
+    }
+  ],
+  "v0520_release": {
+    "date": "2026-09-18",
+    "release_cadence_note": "v0.5.19 was 2026-09-05; v0.5.20 followed 13 days later. Tag published by @Qiaolin-Yu on the sgl-project/sglang repo.",
+    "stats": {
+      "prs": 713,
+      "contributors": 237,
+      "commit_sha": "94602c9c2b7cbdb8efd5c52802dac6a1c180089e"
+    },
+    "headline_themes": [
+      "Sampling masks for RL rollouts (return_sampling_mask + overlap scheduling; +17% / +52% decode throughput on Qwen3-8B at batches 1 and 64)",
+      "Unified radix tree gains SWA branching-point caching and external-memory linker (Mooncake / UMBP); DeepSeek-V4-Flash hit rate 43.8% -> 60.8%, mean TTFT 1.57s -> 1.07s",
+      "DSpark under PD with decode context parallelism (Kimi-Linear verified 8xB300 up to 256K input over NIXL and Mooncake)",
+      "Responses API storage made opt-in via --enable-response-store (PD cannot enable)",
+      "SGLang Simulator: CPU-only, predicts TTFT within ~6% of measured traces, prefix reuse within 0.05 percentage points",
+      "Prefill context parallelism v1 removed; only the strategy-based path remains; prefill CP on HIP/NPU/MUSA rejected",
+      "ROCm model-loading fix: pageable host-to-device copies no longer pin in place; GLM-5.2 TP4 on 4x MI355X loads in 40.4s vs 505.7s",
+      "Intel XPU images now published per release as lmsysorg/sglang:vX.Y.Z-xpu",
+      "DeepSeek-V4 Blackwell: TRT-LLM attention kernels for CSA/HCA, 1.2x prefill / 1.45x decode vs FlashMLA on B200; FlashInfer MegaMoE adds up to +11.9% prefill throughput at 8192 tokens/rank",
+      "DeepSeek-V4 on RTX PRO 6000: DeepGEMM paged-MQA sparse-MLA indexer + FP4 MoE backend replace torch fallback; decode TPOT 36.1ms -> 10.5ms at batch 1",
+      "CUDA 12 lane retired (v0.5.19 was last -cu12x)",
+      "sglang-kernel 0.4.7, sgl-deep-gemm 0.2.0, new ROCm 10 (MI30x/MI35x) and gfx1151 (Strix Halo / Ryzen AI MAX+) and Moore Threads MUSA images; ROCm 7.0 CI/images retired"
+    ],
+    "new_models": [
+      {"name": "GLM-5.3-Flash", "type": "Autoregressive", "prs": ["#36507", "#38621"]},
+      {"name": "Hy4-Preview", "type": "Autoregressive", "prs": ["#36805"]},
+      {"name": "Qwen3.8-Flash-Next", "type": "Autoregressive", "prs": ["#37500"]},
+      {"name": "K2 Horizon", "type": "Autoregressive", "prs": ["#37654", "#38033"]},
+      {"name": "Nanbeige4.2", "type": "Autoregressive", "prs": ["#32151"]},
+      {"name": "SenseNova-U1.5-8B-MoT", "type": "Diffusion", "prs": ["#36606"]},
+      {"name": "FastH3 (4-step MiniMax-H3 distill)", "type": "Diffusion", "prs": ["#37480"]},
+      {"name": "VDN-H3 (hybrid-attention MiniMax-H3 distill)", "type": "Diffusion", "prs": ["#37903"]}
+    ],
+    "deepseek_v4": {
+      "status": "First-class target in v0.5.20 (DeepSeek-V4-Flash and DeepSeek-V4 variants)",
+      "blackwell_path": {
+        "kernel_family": "TRT-LLM attention kernels cover DeepSeek-V4 CSA (Compressed Sparse Attention) and HCA layers on SM100 and SM103",
+        "vs_flashmla": "About 1.2x faster prefill and 1.45x faster decode than FlashMLA at the kernel level on B200 (PR #30805)",
+        "moe_runner": "FlashInfer MegaMoE available as --moe-runner-backend flashinfer_megamoe; up to +11.9% prefill throughput at 8192 tokens/rank on DeepSeek-V4-Flash NVFP4 TP4/DP4; decode within 2% of trtllm runner at saturation (PR #31470)"
+      },
+      "rtx_pro_6000_path": {
+        "sparse_mla_indexer": "DeepGEMM paged-MQA kernel (replaces torch fallback) on SM120",
+        "moe_backend": "DeepGEMM FP4 MoE backend enabled",
+        "measured": "4x RTX PRO 6000: DeepSeek-V4-Flash decode TPOT 36.1ms -> 10.5ms at batch 1; TTFT falls 20% from 8K to 128K input (PR #29927)"
+      },
+      "dspark_under_pd": "DSpark prefill under DCP1 can now hand its draft KV to a DCP-N decode worker so hybrid models like Kimi-Linear run DSpark in disaggregated, context-parallel serving. Verified on 8x B300 over NIXL and Mooncake up to 256K input (PR #37709)."
+    },
+    "speculative_decoding_changes": [
+      "Native UNO serving support (#37667)",
+      "Optimized Domino rollout in DFlash V2 (#36899); TP>1 Domino rollout (#37069)",
+      "Inkling MTP draft metadata staged before verify (#38169)",
+      "Speculative workers can stage prefill shared reads (#38554)",
+      "Large MTP batches in short-convolution metadata (#38558)",
+      "EAGLE draft-extend logits pruned to selected rows: +2.5% output tokens/s/GPU at 102K context per rank (#35546)",
+      "KDA ReplaySSM ring-write in the fused chain-verify kernel (#36821)",
+      "GDN ReplaySSM checkpoint materialization amortized (#35544)",
+      "Adaptive speculative decoding with custom policy (#37274)",
+      "Speculative decoding with unified SWA memory (#36403)",
+      "DFlash CUDA-graph replay fix with MegaMoE TP attention (#34919)",
+      "Fixes: DSpark shared-experts fusion guard shadowing (#39366), DSV4 DSpark sample-from-anchor init (#36419), DFlash Mamba state at checkpoint boundaries (#37818), Qwen3.5 MTP embedding under PP (#37471)"
+    ],
+    "sampling_masks_for_rl": {
+      "feature": "return_sampling_mask returns the exact token support the sampler drew from + sampled-token log-prob under it, so trainers can replay rollouts without reconstructing top-k / top-p (PR #36630)",
+      "scheduling": "Masks now run under overlap scheduling; on Qwen3-8B, decode throughput +17% at batch 1, +52% at batch 64 vs previous impl (PR #36631)",
+      "capacity_flag": "--sampling-mask-max-tokens (default 4096)",
+      "compat": "DisallowedTokensLogitsProcessor supported alongside masks (PR #38279)"
+    },
+    "simulator": {
+      "what": "CPU-only SGLang Simulator runs the real scheduler, radix cache, and hierarchical cache with a latency predictor instead of a model forward",
+      "accuracy": "TTFT within ~6% on most traces (up to 10% on longest 32K->128K); prefix reuse within 0.05 percentage points (PR #33824)",
+      "use_case": "Cache and scheduling studies without GPUs"
+    },
+    "breaking_changes": [
+      "Prefill CP v1 removed; only strategy-based prefill CP remains (PR #36228)",
+      "Prefill CP rejected on HIP/NPU/MUSA until those platforms are ported",
+      "CUDA 12 lane retired; v0.5.19 was last -cu12x (PR #38404)",
+      "ROCm 7.0 CI, images, and kernel wheel retired (PRs #38632, #38767)",
+      "Responses API no longer retains results unless --enable-response-store is set (PR #39122)"
+    ]
+  },
+  "radixattention": {
+    "definition": "RadixAttention is SGLang's automatic KV-cache reuse mechanism. Instead of discarding KV cache after each request, prompts and generated tokens are kept in a radix tree (prefix tree with variable-length edges) mapping token sequences to their KV tensors. The tree is maintained on CPU; KV tensors live in a paged GPU layout (one token per page).",
+    "original_paper": "Zheng et al., 'Efficiently Programming Large Language Models using SGLang' (arXiv:2312.07104, 2023-12)",
+    "eviction": "LRU with cache-aware scheduling; evicts recursively at leaves",
+    "v0520_unified_radix_tree": {
+      "background": "Since v0.5.19 the unified tree is the cache for every model, not just hybrid ones (PR #35081)",
+      "swa_branching_point": "Branching-point caching for the SWA component keeps the sliding-window state at the point where requests fork from a shared prefix, so branches reuse it instead of recomputing (PR #34565)",
+      "measured_impact": "DeepSeek-V4-Flash with shared system prompt: token hit rate 43.8% -> 60.8%; mean TTFT 1.57s -> 1.07s",
+      "external_memory_linker": "Opt-in external linker lets the radix tree address a shared global memory pool through Mooncake or UMBP (PR #37381)",
+      "pd_decode_reuse": "PD decode workers can reuse cached prefixes for SWA hybrid models like gpt-oss (PR #27770)",
+      "l3_runtime": "Attach/detach L3 storage on a running server (PR #35269); PP + HiCache L3 consistency across ranks (PR #27010)"
+    },
+    "implications_for_serving": {
+      "ttft": "Prefix hits drop TTFT dramatically because prefill cost is amortized across cache hits",
+      "throughput": "Up to 5x vs Guidance and vLLM on Llama-7B / Mixtral-8x7B in the original LMSYS benchmark",
+      "multi_tenant": "Multi-turn chat and shared system prompts benefit most from the branching-point cache"
+    }
+  },
+  "kda_integration": {
+    "what_is_kda": "KDA (Kimi Delta Attention) is the linear-attention recurrence used by Kimi Linear / Kimi K2 Thinking-class models; it has O(n) compute and recurrent state that must be advanced atomically with token commits, which complicates speculative decoding.",
+    "linear_attn_backend_matrix": {
+      "selection_flag": "--linear-attn-backend (default: triton); per-phase overrides --linear-attn-decode-backend and --linear-attn-prefill-backend",
+      "flashinfer_auto": "On SM100/SM103 with CUDA 13+, SGLang auto-selects FlashInfer for GDN prefill when per-phase override is unset, base backend is Triton, recurrent state is BF16, head_dim=128, dynamic chunking and page-major KV layout are disabled, and --chunked-prefill-size between 1 and 8192",
+      "radix_modes": "Radix caching may be disabled or use no_buffer / extra_buffer / extra_buffer_lazy; extra-buffer paths use state checkpoints"
+    },
+    "v0520_kda_specific_changes": [
+      {
+        "pr": "#36821",
+        "title": "[KDA] Support ReplaySSM ring-write in the fused chain-verify kernel",
+        "purpose": "Lets the MTP verify-and-commit loop advance the recurrent state in a single pass without re-reading the full chain"
+      },
+      {
+        "pr": "#35544",
+        "title": "[GDN] Amortize ReplaySSM checkpoint materialization",
+        "purpose": "Reduces per-step overhead when replaying state across checkpoints"
+      },
+      {
+        "pr": "#36970",
+        "title": "perf(gdn): select ReplaySSM verify loop unrolling by shape",
+        "purpose": "Picks the best unroll factor per (batch, sequence) shape"
+      }
+    ],
+    "v0519_baseline": {
+      "pr": "#33722",
+      "title": "[KDA] Fused-accept state advance for FlashInfer KDA MTP verify",
+      "result": "Cuts MTP verify-and-commit time by 45% to 63% on Kimi-Linear shapes with bit-identical output (opt-in: SGLANG_OPT_KDA_FUSED_ACCEPT_STATE=1)"
+    },
+    "hybrid_construction_v0520": "DSpark under PD with DCP: a DCP1 prefill can transfer DSpark draft KV to a DCP-N decode, so hybrid Kimi-Linear runs DSpark in disaggregated, context-parallel serving (PR #37709, verified 8x B300 / NIXL / Mooncake up to 256K input).",
+    "notes_for_rl": "ReplaySSM checkpoints are usable under the same radix cache modes that the broader GDN attention path supports (no_buffer / extra_buffer / extra_buffer_lazy); this lets RL workloads roll back to a checkpoint state without recomputation."
+  },
+  "nccl_ep_nixl": {
+    "rationale": "Disaggregated (PD) serving and context-parallel serving need fast collective / point-to-point GPU transports. SGLang v0.5.x layers DeepEP, NCCL-EP, and NIXL/Mooncake so hybrid + sparse + linear-attention models can transfer KV across prefill and decode pools.",
+    "nccl_ep": {
+      "purpose": "NCCL-based Expert-Parallel (EP) collectives for MoE all-to-all; complements DeepEP for intra/inter-node MoE routing",
+      "status_in_v0520": "Used by Qwen3-MoE and DeepSeek-V4 disaggregated serving; MoE runner backends include deep_gemm, flashinfer_megamoe, flashinfer_trtllm",
+      "v0519_baseline": "DeepEP v2 ElasticBuffer engine ships as --moe-a2a-backend deepep_v2 for DeepSeek-V3/V4 and Qwen3-MoE in FP8; buffers are fixed-size so decode can run under CUDA graphs even across nodes (PR #35634)"
+    },
+    "nixl": {
+      "purpose": "NVIDIA Inference Xferring Library (NIXL) is the unified RDMA / NVLink / MoE-aware transfer stack for KV-cache movement across nodes",
+      "status_in_v0520": "DSpark under PD with DCP1->DCP-N decode, verified 8x B300 over NIXL and Mooncake up to 256K input (PR #37709)",
+      "moon_cake_pairing": "Mooncake (v0.3.13) is the production turnkey KV-store; SGLang uses NIXL underneath the Mooncake transport for unified addressing",
+      "external_radix_linker": "Unified radix tree external-memory linker addresses a shared global memory pool through Mooncake or UMBP (PR #37381)"
+    },
+    "deepseek_v4_specific": "DeepSeek-V4 CSA/HCA attention kernels (TRT-LLM) work with PD transfer, so an SM100/SM103 prefill pool can hand compressed-sparse KV to an SM100 decode pool at sub-second transfer time even for 128K inputs."
+  },
+  "comparison_with_vllm": {
+    "philosophy": "vLLM is the canonical PagedAttention continuous-batching engine and is the de-facto default for HuggingFace-ecosystem serving. SGLang is co-designed for structured generation (frontend DSL) and RadixAttention (prefix-cache reuse across requests). The two engines have converged on most attention kernels (FlashInfer / FlashAttention / TRT-LLM) and most MoE / quant backends, but differ on cache strategy, frontend, and hybrid-model support.",
+    "feature_matrix": [
+      {"feature": "KV cache reuse strategy", "sglang": "Radix tree (automatic, token-level, LRU; branching-point SWA in v0.5.20)", "vllm": "PagedAttention blocks with prefix-cache; typically request-scoped rather than a global radix tree"},
+      {"feature": "Structured generation frontend", "sglang": "SGLang DSL (fork/gen/run/choices) + OpenAI-compatible API", "vllm": "OpenAI-compatible API; xgrammar/guidance/outlines via guided decoding"},
+      {"feature": "Hybrid models (linear attention + full)", "sglang": "First-class (GDN, KDA, ReplaySSM); v0.5.20 unified radix with extra-buffer checkpoints", "vllm": "Limited support; tends to lag on linear-attention state management"},
+      {"feature": "DeepSeek sparse attention (DSA / V3.2)", "sglang": "--attention-backend dsa with flashmla_sparse / flashmla_kv / trtllm sub-backends", "vllm": "Generally supports DeepSeek-V3 family but DSA-specific kernels evolve slower"},
+      {"feature": "DeepSeek-V4 (CSA/HCA)", "sglang": "TRT-LLM kernels on SM100/SM103, 1.2x prefill / 1.45x decode vs FlashMLA (B200, kernel-level)", "vllm": "Catching up; DeepGEMM paged-MQA sparse-MLA indexer on RTX PRO 6000 enabled in SGLang"},
+      {"feature": "Disaggregation (PD) + KV transport", "sglang": "Mooncake + NIXL + HiCache L3; PD decode reuse of SWA prefixes", "vllm": "Disaggregated serving exists; LMCache integration for KV transport"},
+      {"feature": "Speculative decoding breadth", "sglang": "EAGLE, EAGLE3, DFlash V2, DSpark, MTP, Domino, Inkling, UNO, NEXTSpec; KDA/GDN fused accept", "vllm": "EAGLE, EAGLE3, Medusa, n-gram, draft-model based"},
+      {"feature": "Reasoning parsers", "sglang": "deepseek-r1, deepseek-v3, qwen3, qwen3-thinking, kimi_k2, gpt-oss, apertus2509", "vllm": "Reasoning-content extraction typically via chat-template; less dedicated parser ecosystem"},
+      {"feature": "Hardware breadth", "sglang": "NVIDIA, AMD ROCm (MI30x/MI35x gfx1151/942/950/1250), Intel XPU, Ascend NPU, Moore Threads MUSA", "vllm": "NVIDIA, AMD ROCm, Intel XPU; NPU/MUSA support limited"},
+      {"feature": "Sampling-mask RL rollouts", "sglang": "First-class (v0.5.20; +17%/+52% decode on Qwen3-8B)", "vllm": "Not a native feature; typically implemented client-side"},
+      {"feature": "Throughput on common workloads", "sglang": "Up to 5x vs vLLM/Guidance on Llama-7B / Mixtral-8x7B (LMSYS 2024-01-17 blog; A10G FP16)", "vllm": "Strong baseline; lower on prefix-heavy workloads because no global radix"},
+      {"feature": "Simulator", "sglang": "CPU-only SGLang Simulator with trace-driven accuracy (~6% TTFT, <0.05 pp prefix reuse error)", "vllm": "No first-party equivalent"}
+    ],
+    "when_to_pick_sglang": [
+      "Prefix-heavy workloads (multi-turn chat, RAG with shared system prompts, agent traces, tree-of-thought, JSON-decoding reuse) -> RadixAttention wins",
+      "Hybrid / linear-attention models (Kimi K2 Thinking, Qwen3.5, Qwen3-Next, Jet Nemotron, MiniMax-H3, gpt-oss) -> KDA/GDN/SWA-aware caching and MTP fused-accept",
+      "Disaggregated serving of large MoE (DeepSeek-V4-Flash, Qwen3.8, K2 Horizon) at >100K context -> Mooncake/NIXL + unified radix with L3",
+      "RL training that needs bit-exact replay -> return_sampling_mask + overlap scheduling",
+      "Multi-platform deployments (NVIDIA + AMD + Intel XPU + Ascend NPU) -> single server image per arch with full parity",
+      "Front-end heavy agent flows -> SGLang DSL primitives (fork / gen / run) outperform glue code around vLLM"
+    ],
+    "when_to_pick_vllm": [
+      "Pure throughput, single-model, low-prefix workloads where ecosystem maturity matters",
+      "Stack already heavily tied to vLLM plugins (LoRA, tool parsing, OpenAI proxy)",
+      "Workloads with no Radix reuse benefit (e.g. unique prompts per request)"
+    ]
+  },
+  "performance": {
+    "llm_workload_throughput_vs_baselines": {
+      "source": "LMSYS blog, 'Fast and Expressive LLM Inference with RadixAttention and SGLang' (2024-01-17)",
+      "config": "Llama-7B / Mixtral-8x7B, A10G FP16, TP=1 (Llama) / TP=8 (Mixtral)",
+      "result": "Up to 5x higher throughput vs Guidance and vLLM v0.2.5 across MMLU, HellaSwag, ReAct Agent, Tree-of-Thought, JSON Decode, Chat (short/long), DSPy RAG, LLaVA Bench"
+    },
+    "v0520_specific": [
+      {"metric": "Decode throughput on Qwen3-8B at batch 1 with sampling masks under overlap scheduling", "value": "+17% vs prior mask implementation (PR #36631)"},
+      {"metric": "Decode throughput on Qwen3-8B at batch 64 with sampling masks under overlap scheduling", "value": "+52% vs prior mask implementation (PR #36631)"},
+      {"metric": "DeepSeek-V4-Flash unified-radix SWA branching point (shared system prompt)", "value": "Token hit rate 43.8% -> 60.8%; mean TTFT 1.57s -> 1.07s (PR #34565)"},
+      {"metric": "DeepSeek-V4 CSA/HCA TRT-LLM kernels on B200 (kernel-level vs FlashMLA)", "value": "1.2x prefill, 1.45x decode (PR #30805)"},
+      {"metric": "DeepSeek-V4-Flash NVFP4 TP4/DP4 with FlashInfer MegaMoE", "value": "+11.9% prefill throughput at 8192 tokens/rank; decode within 2% of trtllm runner at saturation (PR #31470)"},
+      {"metric": "DeepSeek-V4-Flash decode TPOT on 4x RTX PRO 6000 at batch 1", "value": "36.1ms -> 10.5ms (PR #29927)"},
+      {"metric": "DeepSeek-V4-Flash TTFT 4x RTX PRO 6000 across 8K -> 128K input", "value": "-20% (PR #29927)"},
+      {"metric": "DeepSeek-V4-Flash on 8x B300 DSpark under PD+DCP", "value": "Verified up to 256K input via NIXL/Mooncake (PR #37709)"},
+      {"metric": "GLM-5.2 TP4 model load time on 4x MI355X (ROCm pageable H2D fix)", "value": "505.7s -> 40.4s (PR #37720)"},
+      {"metric": "Lean attention on MI355X (long/uneven decode batches)", "value": "Up to 1.52x throughput, up to 3.62x lower inter-token latency (PR #33576, in v0.5.19)"},
+      {"metric": "Qwen3-8B LayerNorm sequence parallelism prefill", "value": "-3.5% on H100, -5.6% on B200; scales with TP degree (PR #30915, v0.5.19)"},
+      {"metric": "DeepSeek-V4-Flash with W4A8 MoE on Hopper (--flashinfer-mxfp4-moe-precision fp8)", "value": "~+12% output throughput, no GSM8K accuracy change (PR #34967, v0.5.19)"},
+      {"metric": "KDA MTP verify-and-commit (Kimi-Linear, opt-in)", "value": "-45% to -63% time, bit-identical output (PR #33722, v0.5.19)"},
+      {"metric": "DFlash2 speculative decoding", "value": "3.43x over no-spec at batch 1; ~24% over DFlash at concurrency 64 (PR #35371, v0.5.19)"}
+    ],
+    "disagg_vs_tp_at_128k": {
+      "source": "v0.5.19 highlights",
+      "result": "On eight B200s at 128K input, plain TP stops scaling around 680 tok/s while decode context parallelism keeps scaling as concurrency grows (PR #33926)"
+    },
+    "simulation_accuracy": {
+      "source": "v0.5.20 SGLang Simulator (PR #33824)",
+      "ttft_error": "~6% on most traces, up to 10% on 32K->128K traces",
+      "prefix_reuse_error": "Within 0.05 percentage points"
+    }
+  },
+  "production_use_cases": {
+    "summary": "SGLang's combination of RadixAttention, Mooncake/NIXL disaggregation, hybrid-model kernels (KDA/GDN/DSA), and multi-platform images makes it the production engine of choice for any prefix-heavy or hybrid-architecture workload in 2026.",
+    "patterns": [
+      {
+        "name": "Multi-turn chat / customer-support copilots",
+        "why_sglang": "RadixAttention reuses the long system prompt and conversation history across turns. In v0.5.20 the SWA branching-point cache extends that to sliding-window hybrid models (gpt-oss, MiniMax-H3) without recomputing window state at fork points.",
+        "operational_signal": "Sustained >50% prefix hit rate is common; mean TTFT for repeat users collapses to sub-second."
+      },
+      {
+        "name": "RAG with shared instructions / tools",
+        "why_sglang": "Thousands of concurrent RAG sessions share the retrieval prompt + few-shot examples; RadixAttention amortizes that prefill cost. With sampling masks (v0.5.20) the same engine can host RL pipelines that replay rollouts bit-exactly."
+      },
+      {
+        "name": "Agentic workflows with parallel calls (fork / run)",
+        "why_sglang": "SGLang's native DSL primitives (fork, gen, run, choices) keep the front-end code short and let the runtime batch parallel branches on shared prefixes."
+      },
+      {
+        "name": "Large-MoE disaggregated serving (DeepSeek-V4, K2 Horizon, Qwen3.8)",
+        "why_sglang": "Mooncake + NIXL transports with --moe-a2a-backend deepep_v2 ElasticBuffer (v0.5.19) keep decode under CUDA graphs across nodes. PD decode workers reuse SWA prefixes (v0.5.19 #27770). HiCache L3 attach/detach (v0.5.19 #35269) lets ops spill to host memory during traffic spikes.",
+        "operational_signal": "Decode TPOT <15ms at batch 1 even on consumer RTX PRO 6000; sub-second TTFT at 128K input."
+      },
+      {
+        "name": "Long-context inference (256K+) with MoE or sparse attention",
+        "why_sglang": "DCP on trtllm_mla (v0.5.19 #33926) keeps decode throughput scaling past 680 tok/s where plain TP plateaus. v0.5.20 DSpark-under-PD-DCP (PR #37709) extends the same scaling to hybrid Kimi-Linear-style models."
+      },
+      {
+        "name": "RLHF / RLAIF / online RL rollouts",
+        "why_sglang": "return_sampling_mask (v0.5.20) lets trainers replay the exact top-k/top-p distribution without reconstructing the sampler; DisallowedTokensLogitsProcessor composes with masks; the unified radix + ReplaySSM checkpoints mean a rollback is a cache lookup, not a recompute.",
+        "operational_signal": "+17% / +52% decode throughput on Qwen3-8B at batches 1 / 64 vs the previous mask path."
+      },
+      {
+        "name": "Diffusion-model serving (MiniMax-H3 family, SenseNova-U1.5-8B-MoT)",
+        "why_sglang": "v0.5.20 ships cookbook entries for FastH3 (4-step MiniMax-H3 distill) and VDN-H3 (hybrid-attention MiniMax-H3 distill); same kernel and cache code paths as the autoregressive engine, same OpenAI-compatible API surface."
+      },
+      {
+        "name": "Heterogeneous hardware fleets",
+        "why_sglang": "Single release publishes images for CUDA (Blackwell SM100/SM103/SM120, Hopper, Ampere), ROCm (MI30x/MI35x, gfx1151 Strix Halo, gfx942/950/1250), Intel XPU, Ascend NPU, Moore Threads MUSA. ROCm 7.0 retired; ROCm 10 is the supported lane.",
+        "operational_signal": "No more nightly-only XPU images (PR #37340); ROCm model load is no longer the bottleneck (GLM-5.2 40.4s vs 505.7s)."
+      },
+      {
+        "name": "Cache / scheduler capacity planning without GPUs",
+        "why_sglang": "SGLang Simulator (v0.5.20) runs the real scheduler + radix cache + hierarchical cache with a latency predictor on CPU. Predicts TTFT within ~6% and prefix reuse within 0.05 percentage points; enables what-if analyses of eviction policy, page size, HiCache L3 sizing before any hardware purchase."
+      },
+      {
+        "name": "Cost-optimized serving on 24GB / consumer GPUs",
+        "why_sglang": "MiniMax-H3 on a 24GB GPU or DGX Spark is documented (v0.5.19 #36169); v0.5.20 adds FastH3 and VDN-H3 distill variants. SGLang's CUDA-graph + piecewise-graph + unified-radix stack makes the small-GPU path viable for distillation and evaluation pipelines."
+      }
+    ],
+    "operational_checklist": [
+      "Pin --attention-backend explicitly; SGLang auto-selects but the right backend depends on model and GPU (e.g., trtllm_mla on DeepSeek-V4 SM100, flashinfer_mha on most Hopper setups, triton on NPU).",
+      "On hybrid models set --linear-attn-backend (default triton) and consider the extra_buffer radix modes to get state checkpoints for rollbacks.",
+      "For disagg, use --moe-a2a-backend deepep_v2 with Mooncake for KV store and NIXL underneath for unified transport; DCP1 prefill -> DCP-N decode works for DSpark on Kimi-Linear (v0.5.20).",
+      "Use --sampling-mask-max-tokens (default 4096) when wiring return_sampling_mask into an RL trainer.",
+      "Use /flush_cache?timeout=N when HiCache async operations are in-flight to avoid spurious 400s.",
+      "Pin sglang-kernel (0.4.7) and sgl-deep-gemm (0.2.0) for reproducible builds.",
+      "For RL rollouts: set SGLANG_OPT_KDA_FUSED_ACCEPT_STATE=1 when serving Kimi-Linear to get -45% to -63% MTP verify-and-commit time.",
+      "Plan capacity with the SGLang Simulator before commissioning new GPU nodes."
+    ]
+  },
+  "notes_and_caveats": [
+    "v0.5.19 baseline numbers are kept in the v2 file because they remain the most recent measurement for features that did not get re-benchmarked in v0.5.20 (Lean Attention, KDA fused-accept, W4A8 MoE, DCP-on-trtllm_mla, LayerNorm SP).",
+    "v0.5.20 release notes describe Kimi-Linear DSpark-under-PD as 'verified' on 8x B300 up to 256K input via NIXL + Mooncake, but do not publish the per-stage latency breakdown; expect that to land in the cookbook.",
+    "The SGLang Simulator's 6% TTFT error is averaged; it grows for 32K->128K traces to up to 10%. Use the simulator for capacity sizing, not as a substitute for a small live canary.",
+    "v0.5.20 retires CUDA 12 wheels. Any deployment pinned to a cu12x image must move to a cu13 lane before v0.5.21 lands.",
+    "Prefill CP is now strategy-only and explicitly rejected on HIP / NPU / MUSA. Teams running those accelerators and needing prefill CP must either stay on v0.5.19 or contribute a port."
+  ]
+}

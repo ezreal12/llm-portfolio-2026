@@ -1,0 +1,356 @@
+{
+  "topic": "CUDA Programming for LLM Inference 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/",
+      "title": "CUDA Toolkit 13.4 Update 1 Release Notes",
+      "key_finding": "CUDA 13.4 ships PTX ISA 9.4, cuBLAS 13.8 with Ozaki-II emulated FP64 (up to 295 TFLOPS ZGEMM on B200), Rubin (CC 10.7) support, NVFP4 block scaling; driver no longer bundled on Linux from 13.4 onward."
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/data-center/h100/",
+      "title": "NVIDIA H100 Tensor Core GPU",
+      "key_finding": "H100 SXM: 80 GB HBM3, 3.35 TB/s memory bandwidth, 3,958 TFLOPS FP8 Tensor Core; compute capability 9.0; NVLink 900 GB/s."
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/data-center/h200/",
+      "title": "NVIDIA H200 Tensor Core GPU",
+      "key_finding": "H200 is the first GPU with HBM3e at 141 GB capacity and 4.8 TB/s bandwidth (~1.4x H100), enabling up to 2x LLM inference speed-up over H100."
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+      "title": "NVIDIA Blackwell Architecture",
+      "key_finding": "Blackwell GPUs pack 208 billion transistors on TSMC 4NP; two reticle-limited dies connected by a 10 TB/s chip-to-chip interconnect; second-generation Transformer Engine with NVFP4 micro-tensor scaling; 5th-gen NVLink scales up to 576 GPUs."
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "title": "NVIDIA GB200 NVL72",
+      "key_finding": "GB200 NVL72 rack-scale: 72 Blackwell GPUs + 36 Grace CPUs, 13.4 TB HBM3e at 576 TB/s aggregate memory bandwidth, 130 TB/s NVLink domain, 1,440 PFLOPS NVFP4 Tensor Core; 30x faster real-time trillion-parameter LLM inference vs HGX H100."
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/nvfp4-trains-with-precision-of-16-bit-and-speed-and-efficiency-of-4-bit/",
+      "title": "NVFP4 Trains with Precision of 16-bit and Speed and Efficiency of 4-bit (Aug 2025)",
+      "key_finding": "NVFP4 uses 16-element micro-blocks with E4M3 scale factors; Blackwell GB200/GB300 deliver 7x FP4 GEMM speedup over Hopper, validated at trillion-token scale on a 12B model."
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/2.14/cpp_extension.html",
+      "title": "torch.utils.cpp_extension (PyTorch 2.14, last updated May 2026)",
+      "key_finding": "load_inline(name, cpp_sources, cuda_sources, functions) JIT-compiles CUDA strings into a Python module; CUDAExtension auto-detects compute capabilities from visible GPUs and supports TORCH_CUDA_ARCH_LIST='9.0 10.0+PTX' for forward compatibility; supports relocatable device code (-rdc=true) with -dlink."
+    },
+    {
+      "url": "https://github.com/triton-lang/triton/releases",
+      "title": "Triton 3.8.0 / 3.7.1 / 3.7.0 Release Notes",
+      "key_finding": "Triton 3.8 (Aug 2026) adds initial NVIDIA Rubin SM107 support with packed FP4/FP8 ops, public @triton.aggregate API, FpSan floating-point sanitizer, and Proton profiling integration; 3.7 brought tl.squeeze/unsqueeze, scaled BMM, warp-specialization 2CTA/M=64, MMAv5 verifier."
+    },
+    {
+      "url": "https://triton-lang.org/main/index.html",
+      "title": "Triton Documentation (Gluon + Programming Guide)",
+      "key_finding": "Triton is a Python-based kernel DSL compiled via MLIR; Gluon is the lower-level programming model introduced for fine-grained per-warp/per-thread layout control needed for Hopper/Blackwell/Rubin."
+    },
+    {
+      "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "title": "CUDA C++ Best Practices Guide 13.4",
+      "key_finding": "Memory Optimizations section defines coalesced access (aligned 128-byte segments), shared-memory 32-bank architecture with conflict avoidance via padding/swizzle, and occupancy heuristic targeting 50% theoretical occupancy."
+    },
+    {
+      "url": "https://docs.nvidia.com/nsight-systems/",
+      "title": "NVIDIA Nsight Systems (v2026.5)",
+      "key_finding": "System-wide sampling profiler providing GPU/CPU/NVTX timeline, CUDA stream and kernel trace, NVTX range markers, and CPU/GPU correlation; bundled with CUDA Toolkit 13.4 as Nsight Systems 2026.3.2."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/CUDA",
+      "title": "CUDA (Wikipedia, Sep 2026)",
+      "key_finding": "CUDA 13.4.1 stable (Sep 9 2026); ontology maps VRAM/L2->global, L1/shared->SM block, register/L0->thread/warp; introduced 2007 by Ian Buck and John Nickolls."
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
+      "title": "NVIDIA Hopper Architecture",
+      "key_finding": "Hopper built on TSMC 4N with 80B transistors, introduces 4th-gen Tensor Cores with FP8 Transformer Engine, 4th-gen NVLink at 900 GB/s, 2nd-gen MIG, and DPX dynamic-programming instructions (7x faster than A100)."
+    }
+  ],
+  "cuda_versions_2026": {
+    "current_release": "CUDA 13.4 Update 1 (PTX ISA 9.4, driver branch R615, cuBLAS 13.8.0.4)",
+    "cuda_12_family_history": {
+      "cuda_12_4": "Released 2024-03; driver >=550.54.14 / 551.61. First major CUDA 12 release to ship cuDNN 9 front-end integration.",
+      "cuda_12_5": "Released 2024-06; driver >=555.42.02. Introduced improved cuBLASLt heuristics and CUDA Graph conditional nodes.",
+      "cuda_12_6": "Released 2024-08 GA, with Update 1/2/3 through late 2024; driver >=560.28.03 / 560.76. Introduced cuBLASLt MXFP8 matmul support that became the basis for Blackwell FP8 training.",
+      "minor_version_compatibility": "CUDA 12.x apps run on any driver >=525 and <580; 13.x apps require driver >=580."
+    },
+    "cuda_13_family_2025_2026": {
+      "13_0": "Driver branch R580 (mid-2025); cuBLAS 13.0 added MXFP8/MXFP4 production paths.",
+      "13_1": "R590; driver no longer bundled on Windows starting this release.",
+      "13_2": "R595; cuBLAS GroupedGEMM.",
+      "13_3": "R610; additional Nsight support for CUDA Python and CUDA Tile IR.",
+      "13_4": "R615 (Apr 2026); adds Rubin (CC 10.7) support, CUDA Tile C++ (Tile IR), cuTile Python, Windows on Arm, 2x attention acceleration in Blackwell Ultra Tensor Cores."
+    },
+    "breaking_changes_2026": "Python 3.10 deprecated in CUDA 13.4 Python packages; Armv8.2-A becomes minimum ARM64-SBSA in CUDA 14.0; Legacy Nsight Eclipse Edition removed in CUDA 13.3."
+  },
+  "gpu_architectures_2026": {
+    "ada_lovelace": {
+      "compute_capability": "8.9",
+      "products": "RTX 4090, RTX 4080, L4, L40, L40S (data-center Ada derivative)",
+      "transistors": "76 billion (AD102)",
+      "process": "TSMC 4N",
+      "tensor_cores": "4th gen, FP8 supported via Ada Lovelace driver update (2024)",
+      "memory": "GDDR6X (consumer) / GDDR6 (L4); ECC on data-center SKUs",
+      "llm_relevance": "Mainstream inference and dev workstations; L40S widely used for vLLM/TensorRT-LLM production serving"
+    },
+    "hopper": {
+      "compute_capability": "9.0 (H100/H200)",
+      "products": "H100 SXM/NVL/PCIe, H200 SXM/NVL, GH200 Grace Hopper Superchip",
+      "transistors": "80 billion",
+      "process": "TSMC 4N",
+      "tensor_cores": "4th gen with FP8 Transformer Engine; FP4/FP6 added via Blackwell-era driver+NVFP4 emulation",
+      "memory": "HBM3 (H100 80GB, 3.35 TB/s) / HBM3e (H200 141GB, 4.8 TB/s)",
+      "new_features": ["async-copy via TMA (cp.async.bulk)", "thread block clusters", "distributed shared memory across cluster", "wgmma async warp-group matrix-multiply-accumulate", "DPX dynamic-programming instructions", "2nd-gen Confidential Computing TEE"],
+      "nvlink": "4th gen NVLink 900 GB/s per GPU, NVLink Switch System up to 256 GPUs at 57.6 TB/s all-to-all"
+    },
+    "blackwell": {
+      "compute_capability": "10.0 (B100/B200/GB200), 10.7 (Rubin — Nvidia's 2026 follow-on)", "b300_ultrahint": "B300/GB300 listed by NVIDIA as 'Blackwell Ultra'; same CC 10.x family with refreshed Tensor Cores providing 1.5x AI compute and 2x attention acceleration",
+      "products_2026": ["B100", "B200", "GB200", "GB300 NVL72", "RTX PRO 6000 Blackwell Server Edition", "DGX Spark (GB10 superchip)", "DGX Station"],
+      "transistors": "208 billion",
+      "process": "TSMC 4NP custom",
+      "die_layout": "Two reticle-limited dies connected by 10 TB/s chip-to-chip interconnect forming single GPU (graceful yield tradeoff)",
+      "tensor_cores": "5th gen, native NVFP4 (4-bit floating point with E4M3 micro-block scales) plus MXFP4/MXFP6/MXFP8",
+      "memory": "HBM3e (B200 192 GB per GPU, ~8 TB/s; GB200 NVL72 aggregate 13.4 TB at 576 TB/s)",
+      "new_features": ["Decompression Engine (LZ4/Snappy/Deflate)", "RAS Engine with AI-driven predictive management", "TEE-I/O Confidential Computing with near-plaintext throughput", "5th-gen NVLink 1.8 TB/s per GPU, NVLink Switch up to 576 GPUs at 130 TB/s", "SHARP FP8 in-network reduction", "NVFP4 micro-tensor scaling with two-scale-factor quantization"],
+      "llm_relevance": "B200 inference ~4.5x cheaper than H100 ($0.02/M tokens vs $0.09/M for GPT-OSS-120B per SemiAnalysis InferenceX April 2026); GB300 NVL72 delivers 50x Hopper-class output for agentic AI workloads",
+      "gemm_perf": "GB300 measured 7x FP4 GEMM speedup vs Hopper per NVIDIA Aug 2025 blog"
+    },
+    "vnext_hint_2026_2027": "Vera Rubin NVL72 is announced as 2026+ successor with Rubin architecture (CC 10.7) shipped in CUDA 13.4 as developer target; Triton 3.8 already ships initial SM107 backend."
+  },
+  "fundamentals": {
+    "memory_hierarchy": {
+      "levels": [
+        {"name": "Host DRAM (CPU pinned)", "size_tb": "0.1-2", "bandwidth_GBs": "50-100 (DDR5)", "scope": "host", "notes": "Page-locked (cudaMallocHost) for DMA; zero-copy possible via UVA on integrated SoCs"},
+        {"name": "PCIe Gen5 host<->device", "size_tb": "n/a", "bandwidth_GBs": "128 (bidirectional)", "scope": "interconnect"},
+        {"name": "NVLink (intra-node)", "size_tb": "n/a", "bandwidth_GBs": "900 (H100/H200 4th gen); 1800 (B200 5th gen)", "scope": "interconnect"},
+        {"name": "Global / HBM (VRAM)", "size_tb": "0.08-1.3 per GPU", "bandwidth_GBs": "3350 (H100); 4800 (H200); 8000 (B200); 13000-16000 (B300/GB300)", "scope": "device global", "notes": "Coalesced 128-byte segments required for full bandwidth"},
+        {"name": "L2 cache", "size_mb": "50 (H100); 60 (B200)", "bandwidth_GBs": "~5-7x DRAM", "scope": "device shared", "notes": "Persistent kernel access pattern for L2 residence"},
+        {"name": "L1 / Shared memory (per SM)", "size_kb": "256 (Hopper, configurable up to 228 KB shared)", "scope": "per-SM user-managed cache"},
+        {"name": "Register file (per thread)", "size": "255 32-bit registers/thread max", "scope": "per-thread"},
+        {"name": "Tensor Memory (TMEM, Blackwell-only)", "size_kb": "256 per warp-group, distributed across SM partition", "scope": "tcgen05.mma operand storage, not directly addressable"}
+      ],
+      "llm_inference_takeaway": "LLM inference is memory-bandwidth bound for autoregressive decoding (KV-cache reads). B200 at ~8 TB/s HBM3e and GB300 NVL72 at 576 TB/s aggregate determine max tokens/sec at small batch; attention becomes compute-bound (FP4 Tensor Cores) at high batch."
+    },
+    "warp_primitives": [
+      "__shfl_sync / __shfl_xor_sync — warp-level lane exchange (registers, no shared memory)",
+      "__ballot_sync / __any_sync / __all_sync — warp vote reduction",
+      "__reduce_sync / cooperative_groups::reduce — warp-wide integer/float reduction",
+      "wgmma.mma_async (Hopper+) / tcgen05.mma (Blackwell+) — async tensor-core matmul issued by warp-group (4 warps = 128 threads)",
+      "cp.async.bulk (Hopper+, TMA) — bulk async copy from global to shared with multicast support in Hopper, multicast across CTA cluster in Blackwell",
+      "Named barriers (cuda::barrier, arrive/wait) and mbarrier on Hopper for async producer/consumer pipelines",
+      "Cooperative Groups (CG) — grid-wide synchronization (requires cooperative launch); used for persistent kernels / wave-style scheduling"
+    ],
+    "memory_coalescing": {
+      "rule": "A warp's 32 threads issuing consecutive 4-byte loads collapse into 1-4 sectored memory transactions when the base address is 128-byte aligned; misaligned or strided accesses multiply the transaction count and reduce effective bandwidth.",
+      "sector_size_bytes": 32,
+      "segment_bytes": 128,
+      "guidance": [
+        "Use vectorized loads (float4 / __ldg of 16-byte vector) so each thread fetches a full 128-byte aligned segment",
+        "Avoid stride accesses; transpose before tiled loads if your pattern is along the wrong axis",
+        "Padding shared-memory tiles by +1 column eliminates 32-way bank conflicts for swizzled layouts (used by CUTLASS / Triton)",
+        "Use async cp.async / TMA (Hopper+) for compute/memory overlap"
+      ]
+    },
+    "shared_memory_bank_conflicts": {
+      "banks": 32,
+      "bank_width_bytes": 4,
+      "stride_for_conflict": "When two threads of a warp access addresses that differ by a multiple of 128 bytes (i.e. same bank, different row), access serializes",
+      "fixes": [
+        "Pad leading dimension by 1 element (e.g., 32 -> 33) to skew the stride out of phase with bank count",
+        "Use XOR swizzle layout (CUTLASS-style, Z-order or Hilbert) for tiles >= 64x64",
+        "Prefer 16-byte vector loads (uint4) to reduce accesses per warp"
+      ],
+      "blackwell_extension": "Blackwell adds TMEM (Tensor Memory) which is addressed per-warp-group; conflict rules differ — Triton Gluon exposes explicit layouts for TMEM"
+    },
+    "occupancy_tuning": {
+      "definition": "ratio of active warps per SM to the SM's maximum warp count (typically 48-64 warps depending on compute capability)",
+      "formula": "active_warps = min(threads_per_SM_limit, floor(registers_per_SM / regs_per_thread), floor(shared_mem_per_block / smem_per_block))",
+      "target": "Best Practices Guide recommends ~50% theoretical occupancy as starting point; modern matmul kernels (CUTLASS, cuBLAS) target 25-40% with high ILP because compute is already saturated",
+      "tools": [
+        "nvcc --resource-usage prints register/shared usage per kernel",
+        "Nsight Compute 'Launch Stats' / 'Occupancy' sections",
+        "CUDA Occupancy Calculator spreadsheet (deprecated in favor of Nsight Compute)"
+      ]
+    }
+  },
+  "cuda_streams_and_async": {
+    "stream_concept": "A stream is an ordered sequence of GPU operations (kernel launches, memcpy, events) executed FIFO on a single CUDA context. Default stream (NULL) implicitly synchronizes with all other streams unless --default-stream per-thread is set.",
+    "stream_priorities": "cudaStreamCreateWithPriority; cuStreamGetCaptureInfo for graph-capture introspection (CUDA 11+).",
+    "key_apis": [
+      "cudaStream_t, cudaStreamCreate / Destroy",
+      "cudaStreamSynchronize / cudaStreamWaitEvent / cudaEventQuery",
+      "cudaStreamBeginCapture / EndCapture — CUDA Graph capture (replaces per-launch CPU overhead)",
+      "cudaMemcpyAsync (host<->device, device<->device) on a stream",
+      "cudaMallocAsync / cudaFreeAsync (pool-backed, requires stream-ordered allocator set with cudaDeviceSetLimit)",
+      "Multi-Process Service (MPS) for kernel concurrency across processes"
+    ],
+    "llm_inference_use_cases": [
+      "Concurrent token generation (decode) and prefill on separate streams",
+      "Overlap H2D weight transfer with compute via cudaMemcpyAsync",
+      "CUDA Graphs to amortize launch overhead — critical for decode latency at batch=1; PyTorch torch.cuda.graph captures full inference graphs",
+      "Multi-stream KV-cache management for beam search"
+    ]
+  },
+  "pytorch_cuda_extensions": {
+    "module": "torch.utils.cpp_extension",
+    "build_paths": {
+      "CUDAExtension_setuptools": "Setuptools-based, requires CUDA_HOME / nvcc; allows full control of flags, sources, libraries. TORCH_CUDA_ARCH_LIST='10.0+PTX' recommended for Blackwell forward-compat.",
+      "load_JIT": "torch.utils.cpp_extension.load(name, sources, extra_cflags, extra_cuda_cflags, build_directory). Emits a Ninja build file to <tmp>/torch_extensions/<name>, JIT-compiles, imports as Python module. Auto-detects .cu/.cuh files and switches to nvcc.",
+      "load_inline": "torch.utils.cpp_extension.load_inline(name, cpp_sources, cuda_sources, functions). Same JIT path but takes source strings; auto-prepends <torch/extension.h> for cpp and <torch/types.h>+<cuda.h>+<cuda_runtime.h> for cuda. Auto-generates pybind11 bindings for functions listed in `functions`."
+    },
+    "best_practices_2026": [
+      "Set TORCH_CUDA_ARCH_LIST explicitly when distributing wheels; e.g. '9.0 10.0+PTX' covers Hopper + Blackwell",
+      "Use -dlto + -rdc=true together for cross-TU device symbols with device-LTO optimization preserved",
+      "In load_inline, omit redundant headers (no_implicit_headers=True) to cut JIT cold-start; useful for notebook workflows",
+      "Verify build with MAX_JOBS to limit Ninja parallelism",
+      "For Blackwell (CC 10.x) use nvcc 12.4+ with --gpu-architecture=sm_100"
+    ],
+    "registering_ops": "Use torch.library or TORCH_LIBRARY_FRAGMENT to register custom ops with the dispatcher, then load_inline-built module exports C++ entry points that can be wrapped with torch.ops.*",
+    "further_libraries": [
+      "c10 / ATen headers for tensor primitives",
+      "TORCH_CHECK / TORCH_INTERNAL_ASSERT_DEBUG_ONLY for portable error handling across host/device",
+      "torch::autograd::Function for custom autograd backward kernels",
+      "PyBind11 (auto-prepended by load_inline) for Python bindings"
+    ]
+  },
+  "triton_compiler_2026": {
+    "current_version_2026": "Triton 3.8.0 (released 28 Aug 2026) — current stable; 3.7.1 patch from Jun 2026; 3.7.0 May 2026",
+    "architecture_support": {
+      "Hopper_sm_90": "Stable since 2.x; wgmma.mma_async with TMA loads, warp specialization",
+      "Blackwell_sm_100_10_x": "Stable; MMAv5 with tcgen05.mma, TMEM, TMA multicast, 2CTA mode, 1xCTA and 2xCTA cluster modes",
+      "Blackwell_Ultra": "Same backend as Blackwell base; benefits from hardware attention acceleration",
+      "Rubin_sm_107": "Initial support in Triton 3.8.0 — packed FP4 ops (add4, sub4, mul4, fma4), multicast barrier arrival, Rubin-specific Gluon module"
+    },
+    "key_features_3_8": [
+      "@triton.aggregate and @gluon.aggregate public APIs for typed kernels",
+      "tl.topk now supports descending=False to get smallest values",
+      "Tensor descriptors can be passed inside tuple kernel arguments",
+      "Autotuning listener reports selected config, timings, cache status",
+      "Deterministic dependency cache keys (reproducible builds)",
+      "tl.dot_scaled gains interpreter support",
+      "FpSan — floating-point sanitizer checking equivalent computation across variants (NVIDIA + AMD gfx942/gfx950/gfx1250)",
+      "GSan — experimental data-race detector for Triton allocator-managed memory (loads/stores, atomics, async ops, multi-node)",
+      "ConSan expanded to AMD and 2CTA kernels, TMA, multicast, Cluster Launch Control (CLC)",
+      "Out-of-tree extensions can define custom DSL ops, register MLIR passes, check plugin versions"
+    ],
+    "key_features_3_7": [
+      "tl.squeeze / tl.unsqueeze standard library ops",
+      "Scaled batched matmul (BMM) in frontend",
+      "FP8 constants directly from frontend",
+      "Returning constexpr from JIT functions",
+      "Warp specialization nested-loop support",
+      "Partition scheduling pass improvements",
+      "Gluon 2CTA mode end-to-end with M=64, removed unnecessary 2CTA sync",
+      "tcgen05.mma + multicast support",
+      "TMA index translation moved from mid-end to lowering",
+      "WGMMA wait(0) delayed to first use of accumulator (improves pipelining)"
+    ],
+    "pytorch_integration": [
+      "torch.compile() uses Triton as its default GPU inductor backend since PyTorch 2.0; in 2026 torch.compile('reduce-overhead', mode='max-autotune') defaults to Triton for ~all ops",
+      "F.scaled_dot_product_attention kernels are Triton-based and were rewritten for Blackwell to use FP8/FP4 attention",
+      "Triton kernels can be wrapped as torch.autograd.Function or registered via torch.library"
+    ],
+    "persistent_kernels_for_llm": "Production LLM serving kernels (vLLM paged attention, FlashAttention-3, MLA decode) are written in Triton with persistent grid loops to amortize launch cost at small batch sizes — pattern enabled by Triton's @triton.jit + tl.range support for producer/consumer stages."
+  },
+  "profiling_tools": {
+    "legacy_nvprof": "Deprecated. Built on CUPTI 12+ and replaced by Nsight Systems / Nsight Compute. Still shipped for backward compat but no new features.",
+    "nsight_systems": {
+      "version_2026": "2026.5 (Sep 2026); bundled with CUDA 13.4 as Nsight Systems 2026.3.2.476",
+      "purpose": "System-wide, low-overhead sampling timeline. Captures CPU + GPU + NVTX + OS runtime + networking in one trace.",
+      "best_for": "Identify kernel boundaries, stream serialization, CPU<->GPU sync points, host-side overhead (allocator, DataLoader, NCCL), CUDA Graph replay events",
+      "cli": "nsys profile --trace=cuda,nvtx,osrt --output=trace.nsys-rep python script.py",
+      "ui": "nsys-ui / nsys export to sqlite / json; integrates with Perfetto"
+    },
+    "nsight_compute": {
+      "version_2026": "2026.3.1.2 (bundled with CUDA 13.4)",
+      "purpose": "Per-kernel deep profiling — memory throughput, compute (pipe) utilization, warp stall reasons, register/shared usage, occupancy, roofline",
+      "best_for": "Optimizing individual kernels: detecting bank conflicts, low occupancy, low coalescing, instruction-level stalls, identifying compute-vs-memory-bound regime",
+      "cli": "ncu --set full --target-processes all --kernel-name regex:gemm python script.py",
+      "metrics_sections": ["SpeedOfLight", "Occupancy", "MemoryWorkloadAnalysis", "ComputeWorkloadAnalysis", "WarpStateStats", "SchedulerStats", "SourceCounters"]
+    },
+    "nvidia_nsight_vse": "Nsight Visual Studio Edition 2026.3.0 — IDE integration for debugging/profiling on Windows.",
+    "cupti": "CUDA Profiling Tools API; library that Nsight Compute and Nsight Systems are built on. Enables custom metrics collection (counters, ranges) from inside CUDA kernels; version 13.4.92 in CUDA 13.4.",
+    "compute_sanitizer": "Replaced cuda-memcheck in CUDA 12+. Detects memory errors (OOB, race), shared memory races, uninitialized memory, hardware exceptions. CUDA 13.4 reports cuBLAS cp.async false positives as a known issue.",
+    "nvprof_replacement_summary": "Use Nsight Systems for 'where is time spent'; use Nsight Compute for 'why is this kernel slow'.",
+    "llm_inference_workflow_2026": [
+      "Step 1: nsys profile --trace=cuda,nvtx at production batch sizes — confirm decoder kernels and their durations",
+      "Step 2: torch.cuda.profiler.start() / .stop() within inference loop to isolate decode step",
+      "Step 3: ncu --set roofline --kernel-id ::regex:attention on the top-k kernels to find bandwidth vs compute boundness",
+      "Step 4: Add NVTX ranges (torch.cuda.nvtx.range) around custom op invocations for cross-team comparison",
+      "Step 5: Use Triton's Proton profiler for custom kernel autotune-time vs run-time breakdown"
+    ]
+  },
+  "recommended_learning_path": [
+    {
+      "stage": 1,
+      "title": "Foundations (week 1-2)",
+      "topics": ["heterogeneous host/device model", "kernel launch syntax <<<grid, block>>>", "thread/block/warp hierarchy", "cudaMalloc / cudaMemcpy / cudaFree", "writing a vector add and a 1D stencil"],
+      "resources": [
+        "https://docs.nvidia.com/cuda/cuda-c-programming-guide/ (CUDA 13.4 docs)",
+        "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html (APOD methodology)",
+        "NVIDIA DLI 'Fundamentals of Accelerated Computing with CUDA' (free course)"
+      ]
+    },
+    {
+      "stage": 2,
+      "title": "Memory & performance (week 3-4)",
+      "topics": ["coalesced access patterns", "shared memory tiling + bank conflicts", "occupancy tuning with --resource-usage", "Nsight Compute roofline analysis"],
+      "resources": [
+        "CUDA Best Practices Guide ch. 10 Memory Optimizations + ch. 11 Execution Configuration",
+        "https://docs.nvidia.com/nsight-compute/ — Launch Stats, SpeedOfLight sections",
+        "Hands-on: profile a matrix transpose and bring it to coalesced + bank-conflict-free"
+      ]
+    },
+    {
+      "stage": 3,
+      "title": "Modern GPU features (week 5-6)",
+      "topics": ["Hopper TMA + cp.async.bulk", "wgmma warp-group matmul", "Blackwell tcgen05.mma + TMEM", "thread block clusters + distributed shared memory", "warp specialization producer/consumer"],
+      "resources": [
+        "Hopper whitepaper / Blackwell architecture whitepaper (resources.nvidia.com)",
+        "CUTLASS 3.x examples for Hopper and Blackwell matmul kernels",
+        "PTX ISA 9.4 docs (docs.nvidia.com/cuda/parallel-thread-execution)"
+      ]
+    },
+    {
+      "stage": 4,
+      "title": "PyTorch integration (week 7-8)",
+      "topics": ["torch.utils.cpp_extension.load / load_inline", "writing a fused softmax kernel in CUDA + binding it", "CUDA Graph capture for inference", "torch.compile / Triton inductor backend"],
+      "resources": [
+        "https://docs.pytorch.org/docs/2.14/cpp_extension.html",
+        "PyTorch CUDA tutorial series by Maintenance Team (pytorch.org/tutorials)",
+        "Triton tutorials at triton-lang.org/main/getting-started/tutorials"
+      ]
+    },
+    {
+      "stage": 5,
+      "title": "Triton & advanced LLM kernels (week 9-12)",
+      "topics": ["writing FlashAttention-3 forward in Triton", "persistent kernels for small-batch decode", "paged-KV attention in vLLM", "FP8 / NVFP4 fused attention", "autotuning across configs with @triton.autotune"],
+      "resources": [
+        "Triton tutorials: 03-matrix-multiplication.py, 05-group-norm.py, 10-block-pointer.py",
+        "vLLM source (github.com/vllm-project/vllm) — attn/* backends",
+        "Tri Dao's FlashAttention-3 paper (2024) and Blackwell notes",
+        "Triton 3.8 Gluon tutorials for low-level Hopper/Blackwell kernels"
+      ]
+    },
+    {
+      "stage": 6,
+      "title": "Production profiling & deployment (week 13-16)",
+      "topics": ["Nsight Systems timeline analysis", "Nsight Compute roofline + warp stall reasons", "CUDA Graph + nvtx ranges for tracing inference", "MIG partitioning for multi-tenant serving", "TensorRT-LLM kernel selection vs custom Triton"],
+      "resources": [
+        "https://docs.nvidia.com/nsight-systems/",
+        "https://docs.nvidia.com/nsight-compute/",
+        "SemiAnalysis InferenceX benchmarks for cost-per-token comparison",
+        "NVIDIA Dynamo + NIM for serving production LLM inference"
+      ]
+    }
+  ],
+  "open_questions_for_p2_project": [
+    "Should the optimization target prefill (compute-bound, large matmul) or decode (memory-bound, KV-cache reads) — these have opposite optimization strategies",
+    "Which model class to optimize: dense transformer, MoE, Mamba/SSM? Each has different kernel patterns",
+    "Target hardware: H100 (compute cap 9.0), H200 (same CC), B200 (10.0), GB300 (10.x Ultra)?",
+    "Build vs buy: use Triton (faster iteration) vs hand-written CUTLASS/CUDA (peak perf) — tradeoff is dev time vs roofline headroom",
+    "Memory precision: FP16, BF16, FP8 (E4M3), NVFP4 (Blackwell+) — each Tensor Core tier doubles throughput and halves memory footprint"
+  ]
+}

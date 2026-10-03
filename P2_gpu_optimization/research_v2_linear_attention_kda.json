@@ -1,0 +1,310 @@
+{
+  "topic": "Gated DeltaNet / KDA Linear Attention (Kimi K3) 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    {
+      "id": "arxiv_2412_06464",
+      "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+      "authors": "Songlin Yang, Jan Kautz, Ali Hatamizadeh",
+      "venue": "arXiv / ICLR 2025",
+      "url": "https://arxiv.org/abs/2412.06464",
+      "type": "paper"
+    },
+    {
+      "id": "hf_papers_2607_24653",
+      "title": "Kimi K3: Open Frontier Intelligence",
+      "authors": "Kimi Team (Moonshot AI)",
+      "venue": "arXiv 2607.24653 (HuggingFace papers)",
+      "url": "https://huggingface.co/papers/2607.24653",
+      "type": "paper"
+    },
+    {
+      "id": "arxiv_2501_01005",
+      "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+      "authors": "Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, Luis Ceze",
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2501.01005",
+      "type": "paper"
+    },
+    {
+      "id": "arxiv_2505_09388",
+      "title": "Qwen3 Technical Report",
+      "authors": "Qwen Team",
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2505.09388",
+      "type": "paper"
+    },
+    {
+      "id": "github_qwen3_next",
+      "title": "Qwen3-Next-80B-A3B-Instruct model card",
+      "venue": "HuggingFace",
+      "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "type": "model_card"
+    },
+    {
+      "id": "github_kimi_k3",
+      "title": "MoonshotAI/Kimi-K3 repository",
+      "venue": "GitHub",
+      "url": "https://github.com/MoonshotAI/Kimi-K3",
+      "type": "repo"
+    },
+    {
+      "id": "github_rwkv_lm",
+      "title": "BlinkDL/RWKV-LM (RWKV-7 Goose)",
+      "venue": "GitHub",
+      "url": "https://github.com/BlinkDL/RWKV-LM",
+      "type": "repo"
+    },
+    {
+      "id": "sglang_v0520_release",
+      "title": "SGLang v0.5.20 Release Notes",
+      "venue": "GitHub Releases",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
+      "type": "release_notes"
+    },
+    {
+      "id": "github_flashinfer",
+      "title": "flashinfer-ai/flashinfer Kernel Library",
+      "venue": "GitHub",
+      "url": "https://github.com/flashinfer-ai/flashinfer",
+      "type": "repo"
+    },
+    {
+      "id": "github_flame",
+      "title": "fla-org/flame training framework for FLA models (GatedDeltaNet, RWKV-7, DeltaNet)",
+      "venue": "GitHub",
+      "url": "https://github.com/fla-org/flame",
+      "type": "repo"
+    },
+    {
+      "id": "hf_flash_linear_attention",
+      "title": "flash-linear-attention library (delta rules, Gated DeltaNet implementations)",
+      "venue": "GitHub fla-org",
+      "url": "https://github.com/fla-org/flash-linear-attention",
+      "type": "repo"
+    },
+    {
+      "id": "arxiv_2404_05892",
+      "title": "RWKV-5/6 Eagle/Finch paper",
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2404.05892",
+      "type": "paper"
+    }
+  ],
+  "linear_attention_fundamentals": {
+    "definition": "Linear attention replaces softmax(QK^T)V with a feature map phi() that admits a product-form recurrence: state_t = state_{t-1} + phi(k_t) v_t^T; output_t = phi(q_t)^T state_t. This collapses the O(L^2) attention complexity to O(L), enabling constant-memory recurrent inference and parallel training via a form of prefix-sum (chunkwise) computation.",
+    "key_drawbacks_of_vanilla_linear_attention": [
+      "Poor retrieval and in-context learning because phi(Q) phi(K)^T is too smooth",
+      "Cannot erase outdated memory cleanly (no forget mechanism)",
+      "No data-dependent decay — past tokens are weighted equally"
+    ],
+    "evolution_path": [
+      "Mamba (2023): input-dependent SSM with HiPPO-style initialization; selective state-space recurrence with hardware-efficient parallel scan",
+      "Mamba-2 (2024): structured state-space duality (SSD) — equivalent to linear attention with 1D causal masking under certain constraints",
+      "DeltaNet (2024, Schlag et al.): replaces additive update with delta rule S_t = S_{t-1} + (k_t - S_{t-1}^T v_t) v_t^T — only stores the residual and performs targeted overwrite",
+      "Gated DeltaNet (Yang, Kautz, Hatamizadeh 2024, arXiv 2412.06464): fuses gating (rapid memory erasure) with delta rule (precise memory updates); hybrid Gated DeltaNet + Mamba2 or sliding-window attention gives the strongest quality"
+    ]
+  },
+  "gated_deltanet": {
+    "paper": "Gated Delta Networks: Improving Mamba2 with Delta Rule (arXiv 2412.06464, ICLR 2025)",
+    "authors": ["Songlin Yang", "Jan Kautz", "Ali Hatamizadeh (NVIDIA)"],
+    "core_idea": "Combine two complementary mechanisms: (1) gating (low-rank forget gate g_t in [0,1] per head) that enables fast, content-independent memory erasure, and (2) the delta update rule that enables precise, targeted overwrite of specific memory locations. Gating alone cannot do targeted overwrites; delta rule alone cannot do fast forgetting. Together they outperform Mamba2 and DeltaNet on language modeling, retrieval, length extrapolation, and long-context tasks.",
+    "recurrence": "S_t = diag(alpha_t) S_{t-1} + (k_t - diag(alpha_t) S_{t-1}^T v_t) v_t^T (scalar gate alpha_t per head acts like a multiplicative decay; the delta correction subtracts the previously-stored value of v_t before adding the new one, preventing accumulation of stale information).",
+    "training_algorithm": "Parallel chunkwise algorithm with O(L) sequential depth and O(L) memory — each chunk computes a tight prefix-sum style recurrence in parallel, avoiding the O(L) sequential kernel-bound cost of pure RNN training.",
+    "hybrid_architectures": [
+      "Gated DeltaNet + sliding-window attention (recovers exact-match retrieval that pure linear attention struggles with)",
+      "Gated DeltaNet + Mamba2 layers (alternate to balance precision and recall)"
+    ],
+    "headline_benchmarks": "Outperforms Mamba2 and DeltaNet on Pile language modeling, in-context retrieval (MQAR), common-sense reasoning, and long-context understanding. Hybrid GDN+SWA matches Transformer quality at long context.",
+    "code_repo": "https://github.com/fla-org/flash-linear-attention (fla library exposes GatedDeltaNet, DeltaNet, RWKV-6/7, Mamba layers in PyTorch + Triton)",
+    "hf_papers_page": "https://huggingface.co/papers (search 'Gated DeltaNet')"
+  },
+  "kda_kimi_delta_attention": {
+    "definition": "Kimi Delta Attention (KDA) is Moonshot AI's industrial variant of Gated DeltaNet, tuned for scaling to multi-trillion-parameter MoE models with 1M-token context. It is the primary linear-attention backbone of Kimi K3 (2.8T params, 104B activated, 1M context).",
+    "paper": "Kimi K3: Open Frontier Intelligence (arXiv 2607.24653, HF papers 2607.24653)",
+    "paper_url": "https://huggingface.co/papers/2607.24653",
+    "tech_report_pdf": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
+    "key_distinctions_from_stock_gated_deltanet": [
+      "Designed as the dominant per-token operator at trillion-parameter scale; integrated with Gated MLA (Multi-Latent Attention) as the softmax branch of a hybrid stack",
+      "Paired with Attention Residuals (AttnRes) — a residual-gating scheme where standard attention layers additively correct the KDA linear path, improving information flow across depth",
+      "Combined with Stable LatentMoE (16-of-896 routed experts) and parallel shared experts; this combination yields ~2.5x scaling-efficiency improvement over Kimi K2",
+      "Algorithm-system co-design at K3 scale: custom kernel stack, MXFP4 weights / MXFP8 activations trained quantization-aware from SFT onward",
+      "Different (more conservative) gating initialization and per-head gating schedule tuned for stable training at 2.8T"
+    ],
+    "in_k3_architecture": {
+      "total_params": "2.8T",
+      "activated_params": "104B",
+      "layers": 93,
+      "attention_composition": "69 KDA + 24 Gated MLA (linear : softmax ~ 2.875 : 1, KDA dominant)",
+      "context_length": 1048576,
+      "moe": "896 experts, 16 active per token, 2 shared",
+      "quantization": "MXFP4 weights / MXFP8 activations (QAT from SFT)"
+    },
+    "claim_from_paper": "KDA improves information flow across both sequence length (recurrent state carries compressed history) and model depth (AttnRes lets softmax attention correct linear-attention errors), which is the central algorithmic contribution of Kimi K3."
+  },
+  "models_using": {
+    "qwen3_next": {
+      "model_card": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "tech_report": "Qwen3 Technical Report (arXiv 2505.09388)",
+      "params_total": "80B",
+      "params_activated": "3B (12*MoE)",
+      "hidden_dim": 2048,
+      "layers": 48,
+      "hybrid_layout": "12 * (3 * (Gated DeltaNet -> MoE) -> 1 * (Gated Attention -> MoE))  — i.e. 75% Gated DeltaNet, 25% Gated Attention",
+      "gated_deltanet_heads": "32 V heads, 16 QK heads, head_dim 128",
+      "gated_attention_heads": "16 Q heads, 2 KV heads (GQA), head_dim 256, RoPE dim 64",
+      "moe": "512 experts, 10 active, 1 shared, expert_intermediate 512",
+      "context_length": "262,144 native, extensible to 1,010,000 with YaRN",
+      "release_date": "Sep 2025",
+      "training_data": "15T tokens",
+      "inference_backends": ["SGLang >=0.5.2 (later 0.5.20 with KDA fused accept path)", "vLLM >=0.10.2 with qwen3_next_mtp speculative decoding"],
+      "performance_vs_qwen3_32b": "Outperforms Qwen3-32B-Base on downstream tasks with 10% of training cost and ~10x inference throughput for context > 32K. Performs on par with Qwen3-235B-A22B-Instruct-2507 on several benchmarks."
+    },
+    "kimi_k3": {
+      "repo": "https://github.com/MoonshotAI/Kimi-K3",
+      "paper_url": "https://huggingface.co/papers/2607.24653",
+      "release_date": "Jul 2026 (paper Jul 27, 2026)",
+      "params_total": "2.8T",
+      "params_activated": "104B",
+      "layers": 93,
+      "hybrid_layout": "69 KDA + 24 Gated MLA (linear : softmax ~ 2.875 : 1)",
+      "context_length": 1048576,
+      "moe": "896 experts, 16 active, 2 shared, latent MoE dim 3584",
+      "vision": "MoonViT-V2 (401M)",
+      "quantization": "MXFP4 weights + MXFP8 activations (quantization-aware training)",
+      "first_open_3t_class_model": true,
+      "license": "Kimi K3 License (open weights, full model)",
+      "inference_backends": ["vLLM (recipes at recipes.vllm.ai/moonshotai/Kimi-K3)", "SGLang (cookbook at docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3)", "TokenSpeed (lightseek.org/tokenspeed)"]
+    },
+    "rwkv7": {
+      "repo": "https://github.com/BlinkDL/RWKV-LM",
+      "version_name": "RWKV-7 'Goose'",
+      "arxiv": "RWKV-7 paper (BlinkDL et al., 2025)",
+      "recurrent_state_params_L24_D1024": "~1.6M",
+      "constant_memory_inference": true,
+      "attention_free": true,
+      "no_kv_cache": true,
+      "relationship_to_gated_deltanet": "RWKV-7 is a cousin, not a child, of Gated DeltaNet. RWKV-7 uses a Generalized Delta Rule with value-gating and a meta-in-context learning formulation: each layer can be interpreted as running in-context gradient descent on its state at every token (BlinkDL: 'test-time-training its state on the context via in-context gradient descent'). Gated DeltaNet uses a simpler scalar gate + delta correction; RWKV-7 uses a learnable, value-dependent, channel-wise gated delta + delta-rule update. State size and recurrence shape differ.",
+      "perf_vs_qwen35": "RWKV-7 L24-D1024 has 450.8M params vs Qwen3.5 L24-D1024 at 752.4M params; RWKV-7 state size is constant in seq_len (1.62M for L24-D1024), Qwen3.5 state grows with T (5.05M + 6.14*M params/M tokens).",
+      "inference_throughput_rtx5090": "145+ tok/s RWKV-7 7.2B fp16 bsz1 decode; 10250+ tok/s bsz960; 11289 tok/s prefill bsz1 (const speed and VRAM regardless of context)",
+      "training_throughput_h100": "RWKV-7 7.2B bf16 on 4x8 H100 ctx25600 DeepSpeed zero2+gradcp = 277k tok/s, 38% MFU",
+      "kernel_repos": ["https://github.com/BlinkDL/RWKV-LM/tree/main/RWKV-v7/train_temp/cuda", "https://github.com/BlinkDL/Albatross", "https://github.com/johanwind/wind_rwkv"],
+      "fla_rwkv7_status": "FLA library RWKV-7 implementation exists but BlinkDL notes: 'FLA RWKV-7 is NOT aligned with reference implementation yet, and the performance is quite worse' — RWKV-7 requires careful per-parameter init/wd/lr that a generic layer module cannot enforce."
+    }
+  },
+  "framework_integration": {
+    "sglang_v0520": {
+      "version": "0.5.20",
+      "release_date": "2026-09-18",
+      "kda_gdn_specific_prs": [
+        "[KDA] Support ReplaySSM ring-write in the fused chain-verify kernel (#36821)",
+        "[GDN] Amortize ReplaySSM checkpoint materialization (#35544)",
+        "perf(gdn): select ReplaySSM verify loop unrolling by shape (#36970)",
+        "[Performance] Optimize Qwen3.5 GDN prefill projection layouts (#36267)",
+        "Fix Qwen3.5 GDN multi-item scoring (+18.8% throughput, P50 latency -16%) (#33922)"
+      ],
+      "fused_accept_path": "ReplaySSM ring-write in the fused chain-verify kernel: when a speculative decoding draft (e.g. Qwen3-Next MTP or EAGLE-style) generates a chain of tokens, the linear-attention SSM state must be replayed forward over only the accepted prefix. SGLang 0.5.20 fuses this replay into a single kernel call using a ring-buffer write pattern, avoiding the per-step Python/CUDA dispatch overhead and amortizing the ReplaySSM checkpoint materialization across the chain.",
+      "sgl_kda_optimization_notes": "Replaces the previous step-by-step state replay path which had Python overhead per accepted token. With overlap scheduling and CUDA graphs, this eliminates a major latency component on long contexts where linear attention's recurrent state is the dominant decode-time work.",
+      "minimum_version_for_qwen3_next": "sglang >= 0.5.2 (initial Qwen3-Next support); KDA fused accept path landed in 0.5.20"
+    },
+    "tensorrt_llm": {
+      "support_status": "TensorRT-LLM does not yet ship a dedicated GatedDeltaNet / KDA execution provider as of late 2026; Qwen3-Next and Kimi K3 models are not first-class TRT-LLM engines. TRT-LLM focuses on softmax attention variants (FlashAttention, MLA) and provides a tensorrt_llm.ops.linear which can be wrapped to host GDN/KDA but lacks the recurrent step kernel.",
+      "alternative_path": "HuggingFace transformers on the path: fla-org/flash-linear-attention library (used by Qwen3-Next-Instruct) can be loaded into transformers with fla layers replacing attention — but for serving the recommended stacks are SGLang or vLLM.",
+      "industry_signal": "Kimi K3 tech report explicitly mentions vLLM and SGLang as recommended engines; TRT-LLM is not listed. TokenSpeed (lightseek.org) is the third recommended engine for K3."
+    },
+    "flashinfer": {
+      "scope": "Kernel library used by SGLang, vLLM, TRT-LLM, TGI, MLC-LLM, LightLLM, lorax, ScaleLLM",
+      "gated_deltanet_kernel_status": "As of FlashInfer v0.4+ (Oct 2025 Blackwell release), FlashInfer core focuses on softmax attention (paged/ragged KV-cache, MLA, cascade, sparse, POD) and MoE/GEMM. The fla-org/flash-linear-attention library provides the Triton kernels for GatedDeltaNet, DeltaNet, RWKV-6/7, NSA, etc. — used by SGLang's GDN path and by vLLM's Qwen3-Next kernel. FlashInfer is the softmax-attention kernel layer; fla is the linear-attention kernel layer.",
+      "stack_separation": "Softmax attention: FlashInfer (FlashAttention-2/3, cuDNN, CUTLASS backends). Linear attention (GDN/KDA/DeltaNet/RWKV-7): fla-org/flash-linear-attention (Triton + CUDA). This clean separation has emerged as the de facto 2026 pattern.",
+      "h100_throughput_reference": "Qwen3-Next + SGLang 0.5.20 + fla-GDN kernel achieves high throughput on long contexts because GDN's recurrent state has constant memory per token (no KV cache growth) and the fused accept path reduces draft-verify overhead."
+    },
+    "vllm": {
+      "qwen3_next_support": "vLLM >= 0.10.2 with --speculative-config '{\"method\":\"qwen3_next_mtp\",\"num_speculative_tokens\":2}' for MTP-style speculative decoding on top of the Gated DeltaNet backbone",
+      "kimi_k3_recipes": "https://recipes.vllm.ai/moonshotai/Kimi-K3",
+      "gdn_kernel": "vLLM uses fla-org/flash-linear-attention for Gated DeltaNet step kernels, FlashInfer for softmax attention"
+    }
+  },
+  "comparison_with_mamba_mamba2_rwkv6": {
+    "mamba": {
+      "year": 2023,
+      "core": "Selective state-space model with input-dependent A, B, C, D and a discretization delta_t. Recurrence: h_t = A_t h_{t-1} + B_t x_t; y_t = C_t h_t. Hardware-efficient parallel scan.",
+      "vs_gated_deltanet": "Mamba uses additive state update with implicit decay (A_t close to 1); Gated DeltaNet uses explicit scalar gate + delta-rule overwrite. GDN is strictly better on retrieval and length extrapolation in the ICLR 2025 paper."
+    },
+    "mamba2": {
+      "year": 2024,
+      "core": "Structured state-space duality: shown equivalent to linear attention under a structured mask constraint. 2x faster than Mamba on training. Still uses additive update.",
+      "vs_gated_deltanet": "Mamba2's SSD duality is purely additive; GDN's delta rule allows targeted overwrite. On MQAR and language modeling at fixed FLOPs, GDN > Mamba2 (Yang et al. 2024 tables 1-2)."
+    },
+    "rwkv6": {
+      "year": 2024,
+      "core": "RWKV-6 'Finch/Eagle': introduces a low-rank value-gated channel-wise attention with data-dependent decay and a small token-shift. RNN at inference, parallelizable at training.",
+      "paper": "arXiv 2404.05892",
+      "vs_gated_deltanet": "RWKV-6 is gated linear attention but uses channel-wise multiplicative gates on the value, not the delta-rule overwrite. RWKV-7 generalized the delta-rule to a learnable form, moving closer to GDN."
+    },
+    "rwkv7_vs_gdn_relationship": "RWKV-7 and Gated DeltaNet are mathematically related: both are delta-rule gated linear attention. The key distinction is RWKV-7's 'in-context gradient descent' framing and its value-dependent, learned per-token delta vs GDN's simpler scalar gate + simple delta. RWKV-7 has more parameters per layer (x_r, x_w, x_k, x_v, x_a, x_g mixers, low-rank w/a/v/g factors, k_k/k_a/r_k, ln_x) than a GDN layer; GDN layers are simpler and easier to plug into hybrid stacks. Both beat Mamba2 on most quality benchmarks at fixed parameter count.",
+    "summary_table": {
+      "Mamba":      {"state_update": "additive (h = A*h + B*x)", "memory_model": "implicit decay via A", "retrieval": "weak", "training": "parallel scan"},
+      "Mamba-2":    {"state_update": "additive (SSD-equivalent)", "memory_model": "implicit decay via A", "retrieval": "weak", "training": "chunkwise SSD"},
+      "RWKV-6":     {"state_update": "value-gated additive", "memory_model": "channel-wise learnable gate", "retrieval": "moderate", "training": "WKV parallel"},
+      "RWKV-7":     {"state_update": "generalized delta rule + value gate", "memory_model": "learned in-context grad step", "retrieval": "strong", "training": "chunkwise parallel"},
+      "GatedDeltaNet": {"state_update": "delta rule + scalar gate", "memory_model": "explicit forget + targeted overwrite", "retrieval": "strong", "training": "chunkwise parallel"},
+      "KDA (Kimi K3)": {"state_update": "GDN-family with AttnRes", "memory_model": "GDN + softmax attention residual", "retrieval": "very strong (softmax branch)", "training": "chunkwise parallel + AttnRes"}
+    }
+  },
+  "kv_cache_implications": {
+    "softmax_attention_kv_cache": "Standard transformer decoding requires KV cache of size O(L * n_layers * 2 * n_kv_heads * head_dim * 2_bytes). For 80B model, 256K context: many GB of KV per sequence, dominates memory and bandwidth.",
+    "linear_attention_no_kv_cache": "Gated DeltaNet, KDA, and RWKV-7 maintain a small fixed-size recurrent state per layer (e.g. n_heads * head_dim * head_dim for the state matrix S). For Qwen3-Next: 32 V heads * 128 head_dim * 128 head_dim * 2 bytes * 36 GDN layers ≈ 38 MB per sequence (constant in context length). No KV cache to store, no KV cache to read on each decode step.",
+    "implications": [
+      "Decode throughput is independent of context length (theoretical O(1) per step vs O(L) for softmax attention).",
+      "Multi-batch serving becomes much cheaper because there is no KV cache to allocate per request — the recurrent state is the only per-request memory.",
+      "Paged KV cache managers (vLLM PagedAttention, SGLang RadixCache) do not apply to linear-attention layers — separate state management needed.",
+      "For hybrid models (Qwen3-Next 75% GDN, Kimi K3 ~74% KDA): KV cache is only allocated for the softmax attention layers. Qwen3-Next softmax layers are 12/48 = 25%, with 2 KV heads of dim 256, so the softmax-attention KV footprint is roughly 25% * (2/16 of a standard transformer) ≈ 3% of an equivalent full softmax transformer.",
+      "Speculative decoding on hybrid models must replay both KV cache (for softmax layers) and recurrent state (for GDN layers) on the accepted prefix — this is what SGLang 0.5.20's ReplaySSM fused accept path addresses."
+    ],
+    "quantitative_example_qwen3_next": "Qwen3-Next-80B-A3B-Instruct at 256K context, batch 1: full softmax transformer of similar quality would need ~10-20 GB KV per request. Qwen3-Next needs only the KV for 12 Gated-Attention layers + GDN recurrent state — orders of magnitude less per-request memory."
+  },
+  "hybrid_attention_patterns": {
+    "rationale": "Pure linear attention struggles on exact-match retrieval (e.g. 'what is the i-th token of the prompt?') and on a few tasks where quadratic softmax is genuinely needed. Hybrid stacks interleave linear-attention layers with a smaller fraction of softmax-attention layers to recover these capabilities without giving up the bulk of the long-context efficiency gains.",
+    "qwen3_next_pattern": "12 blocks, each with (3 Gated-DeltaNet + 1 Gated-Attention) = 4 attention layers. The 1 Gated-Attention per 4 layers provides retrieval-anchor capability; the 3 Gated-DeltaNet per 4 layers carry the long-context efficient bulk. Total ratio: 75% linear / 25% softmax.",
+    "kimi_k3_pattern": "69 KDA + 24 Gated MLA in 93 layers = ~74% linear / 26% softmax. Plus Attention Residuals (AttnRes): a residual-gating scheme where standard attention layers additively correct the KDA linear path, allowing the linear branch to make approximate predictions that the softmax branch refines.",
+    "benefits_of_hybrid": [
+      "Long-context efficiency from linear layers (constant-memory state)",
+      "Retrieval-anchor capability from sparse softmax layers",
+      "Multi-Token Prediction (MTP) speculative decoding can be applied more cleanly because the softmax branch is small",
+      "Routing and MoE can be co-designed with the hybrid pattern (Qwen3-Next: each attention layer paired with a shared-expert MoE)"
+    ],
+    "training_stability": "Hybrid models with GDN are stable to train at 80B scale (Qwen3-Next) and 2.8T scale (Kimi K3) — the original GDN paper's hybrid GDN+SWA result scaled up cleanly."
+  },
+  "performance_vs_softmax_attention": {
+    "training_throughput": "Hybrid GDN-heavy models train faster per step than equivalent softmax transformers at the same total parameter count because the linear-attention layers are O(L) per step vs O(L^2). Qwen3-Next-80B-A3B trains with 10% of the FLOPs of Qwen3-32B-Base for better downstream quality.",
+    "inference_throughput_long_context": "Qwen3-Next-80B-A3B-Instruct achieves ~10x inference throughput vs Qwen3-32B at context > 32K tokens. This is because (a) recurrent state is constant-size so decode is fast, and (b) the small softmax branch keeps TTFT reasonable on long inputs.",
+    "inference_throughput_short_context": "At short context (< 4K) the linear-attention advantage shrinks because softmax attention's KV-cache cost is small. Hybrid models still win on memory but throughput gap narrows.",
+    "quality_vs_transformer_qwen3_next": {
+      "MMLU-Pro": "80.6 (vs Qwen3-32B 71.9, vs Qwen3-235B-A22B 83.0)",
+      "GPQA": "72.9 (vs 54.6 / 77.5)",
+      "AIME25": "69.5 (vs 20.2 / 70.3)",
+      "LiveCodeBench_v6": "56.6 (vs 29.1 / 51.8)",
+      "RULER_256K": "93.5 (vs Qwen3-30B-A3B-Instruct-2507 82.5, vs Qwen3-235B-A22B-Instruct-2507 91.0)",
+      "RULER_1M_YaRN": "80.3 (vs 72.8 / 84.5)"
+    },
+    "quality_vs_transformer_kimi_k3": "On reasoning (GPQA 93.5), agentic browsing (BrowseComp 91.2), and coding (DeepSWE 67.5, SWE-Marathon 42.0), Kimi K3 matches or exceeds all open-weight competitors and trails only the most powerful proprietary models (Claude Fable 5, GPT-5.6 Sol) on overall quality. K3 consistently outperforms Claude Opus 4.8 and GPT-5.5 across the open benchmark suite.",
+    "throughput_references": {
+      "RWKV-7 7.2B fp16 RTX 5090 bsz1 decode": "145+ tok/s, constant regardless of context length",
+      "RWKV-7 7.2B fp16 RTX 5090 bsz960 decode": "10250+ tok/s",
+      "Qwen3-Next at 256K context": "Order-of-magnitude throughput vs full softmax transformer of similar quality; ~10x vs Qwen3-32B at >32K context",
+      "Qwen3.5 GDN multi-item scoring fix (SGLang PR #33922)": "+18.8% throughput, P50 latency -16%"
+    },
+    "mfu_reference": "RWKV-7 7.2B bf16 training on 4x8xH100 ctx25600 DeepSpeed zero2+gradcp = 277k tokens/s, 38% MFU (kernel gets faster as batch size and head count increase)."
+  },
+  "key_takeaways": [
+    "Gated DeltaNet (Yang/Kautz/Hatamizadeh, arXiv 2412.06464, ICLR 2025) is the canonical 2024-2025 'delta rule + scalar gate' linear attention that beats Mamba/Mamba-2 on retrieval and long-context tasks.",
+    "KDA = Moonshot AI's industrial GDN variant with AttnRes + Gated MLA; scaled to 2.8T params (Kimi K3, Jul 2026).",
+    "GDN-family layers have constant-size recurrent state per layer → no KV cache → constant-memory decode → independent of context length.",
+    "Qwen3-Next (Sep 2025, 80B/3B) and Kimi K3 (Jul 2026, 2.8T/104B) both ship as 75%/74% GDN + 25%/26% softmax hybrid stacks.",
+    "RWKV-7 (BlinkDL 2025) is a sibling generalized delta-rule architecture with its own 'in-context gradient descent' framing; smaller state size and constant inference speed make it ideal for mobile/edge.",
+    "SGLang v0.5.20 (Sep 2026) ships the production KDA/GDN fused accept path: ReplaySSM ring-write in the chain-verify kernel removes Python dispatch overhead on speculative decoding for Qwen3-Next MTP.",
+    "FlashInfer is the softmax-attention kernel layer; fla-org/flash-linear-attention is the linear-attention kernel layer. SGLang/vLLM compose both. TRT-LLM does not yet ship a first-class GDN/KDA path.",
+    "vLLM >= 0.10.2 supports Qwen3-Next with qwen3_next_mtp speculative decoding; Kimi K3 recipes at recipes.vllm.ai/moonshotai/Kimi-K3."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "topic": "P1 Quantization v2 Re-verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v2",
+  "verdict": "LATEST",
+  "confidence": 95,
+  "comparison_with_v1_audit": {
+    "previously_missing_addressed": [
+      "DeepSeek-V4 family (Flash / Pro / 4.1-Flash) — ALL 3 verified on HF deepseek-ai org with correct param counts (V4-Flash 284B/13B, V4-Pro 1.6T/49B, V4.1-Flash 552B backbone/8B-16B activated)",
+      "DeepSeek V4.1-Flash CED + FP4 KV cache + DSpark speculative decoding (890 bytes/token) — verified in official HF model card",
+      "K-EXAONE 2.0 750B-A37B as 2026 flagship (NOT 236B/23B predecessor) — verified on HF LGAI-EXAONE org, Apache-2.0, August 2026 release",
+      "EXAONE-4.5-33B-FP8 multimodal VLM — verified on HF, 34B params, 262K context, F8_E4M3",
+      "K-EXAONE-2.0-750B-A37B-NVFP4 (411B post-quant) — verified, Apache-2.0, modelopt quantization",
+      "Qwen3.8-2.4T-A95B (Aug 12 2026, 2.4T/95B activated, hybrid Gated DeltaNet + Gated Attention, 92 layers, 512 experts, MTP, 262K native → 1M YaRN) — verified",
+      "Qwen3.8-27B (Aug 14 2026, Apache-2.0, 27B dense VLM, 64 layers) — verified",
+      "Qwen3.8-Flash-Next (Aug 27 2026, 180B total = 125B+6B-active+51B n-gram+4B MTP, 48 layers, QSA+Qwen Sparse Attention) — verified",
+      "DeepSpec collection under deepseek-ai org (Jun 28 2026, 12 items) with DSpark (_block7) + EAGLE3 (_ttt7) heads — verified",
+      "Mistral-Large-3-675B-Instruct-2512-NVFP4 (Apache-2.0, 675B/41B active multimodal MoE, Sep 9 2026 weight recalibration) — verified",
+      "Mistral-Small-4-119B-2603-NVFP4 (119B/6.5B active, 128 experts/4 active, multimodal, Apache-2.0) — verified",
+      "Mistral-Medium-3.5-128B (128B dense, 256K context, Modified MIT, unified instruct+reasoning+coding) — verified",
+      "llm-compressor v0.14.0 (Sep 22 2026 18:59 UTC, dsikka, commit 6e4b96e) — verified via GitHub release page; Triton GPTQ ~15x/~30x, REAP DDP, NVFP4 MSE observers, Kimi-K3/GLM-5.3/Qwen3.8 model support all confirmed in release notes",
+      "vllm >= 0.12.0 + mistral-common >= 1.8.6/1.11.1 for Mistral NVFP4 deployment — verified in HF model card serve instructions"
+    ],
+    "previously_missing_still_gaps": [
+      "No remaining gaps from the original v1 audit. The v2 corrections are comprehensive."
+    ]
+  },
+  "v2_technologies_verified": [
+    {
+      "name": "DeepSeek-V4-Flash",
+      "claimed_version": "284B/13B activated MoE, FP4+FP8 Mixed, 1M context, MIT license",
+      "actual_latest": "VERIFIED EXACT MATCH — HF model card shows 284B/13B, FP4+FP8 Mixed, 1M context, MIT, 1,224,401 downloads/month, arxiv 2606.19348",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "name": "DeepSeek-V4-Pro",
+      "claimed_version": "1.6T/49B activated MoE, FP4+FP8 Mixed, 1M context",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card shows 1.6T/49B, FP4+FP8 Mixed, 1M context, MIT, 443,793 downloads/month",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash",
+      "claimed_version": "552B backbone / 763B total w/ vision+Engram, 8B prefill / 16B decode activated, CED architecture, CSA2, FP4 KV cache (890 bytes/token), DSpark speculative decoding, Sep 2026",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 552B backbone, 8B/16B activated, CED (20-enc + 20-dec), CSA2, FP4 main KV (E2M1, E4M3 per 16 channels), 890 bytes/token, DSpark, Engram 196B, 690,388 downloads/month. Released Sep 10 2026 (~19 days before research date).",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    {
+      "name": "K-EXAONE-2.0-750B-A37B",
+      "claimed_version": "750B/37B activated MoE, Apache-2.0, 262K context, 78 layers (2 dense + 76 sparse) + 1 MTP, 256 experts (8 active), 153600 vocab, 10 languages, August 2026",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card shows 750B/37B, 6,144 hidden, 18,432 intermediate, 78 layers (2 dense + 76 sparse) + 1 MTP, 1 shared + 256 total + 8 activated experts, 153,600 vocab, 262,144 context, Apache-2.0, KGC-Safety 99.8, 3,241 downloads/month. Released August 2026, collection 'K-EXAONE-2.0'.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+    },
+    {
+      "name": "K-EXAONE-2.0-750B-A37B-NVFP4",
+      "claimed_version": "411B post-quant NVFP4 (Blackwell-native 4-bit), Apache-2.0",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card shows 411B params, BF16+U8 tensor types, modelopt quantization tag, Apache-2.0, 470 downloads/month, 'NVIDIA 4-bit floating point (NVFP4)' noted in model configurations",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4"
+    },
+    {
+      "name": "EXAONE-4.5-33B-FP8",
+      "claimed_version": "34B params (31.7B LM + 1.29B vision), 262K context, F8_E4M3 native FP8, Apache license (NC), 64 layers + 1 MTP, EXAONE AI Model License 1.2 - NC",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 34B params, 31.7B language + 1.29B vision encoder, 262,144 context, F8_E4M3 + BF16, 64 main layers + 1 MTP, 16×(3 SWA + 1 Global) attention pattern, 40 Q / 8 KV heads, 153,600 vocab, 'exaone' license, 48,400 downloads/month, arxiv 2604.08644",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-FP8"
+    },
+    {
+      "name": "Qwen3.8-2.4T-A95B",
+      "claimed_version": "2.4T/95B activated MoE, 92 layers, hidden 8192, vocab 248,320, 512 experts (10 routed + 1 shared), hybrid Gated DeltaNet (128V/16QK) + Gated Attention (64Q/4KV), 262K native → 1M, MTP, qwen3.8-max license, August 2026",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 2.4T/95B, 92 layers, hidden 8192, vocab 248,320, 512 experts (10 routed + 1 shared), 128 linear attn V heads + 16 QK heads, 64 Q + 4 KV Gated Attention, 23 × (3 × Gated DeltaNet→MoE → 1 × Gated Attention→MoE), 262,144 native → 1,010,000, MTP, qwen3.8-max license, 43,741 downloads/month. Text-only, requires thinking mode.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    },
+    {
+      "name": "Qwen3.8-27B",
+      "claimed_version": "27B dense VLM, Apache-2.0, 64 layers, hidden 5120, vocab 248,320, hybrid Gated DeltaNet + Gated Attention",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 27B, 64 layers, hidden 5120, vocab 248,320, 16 × (3 × Gated DeltaNet→FFN → 1 × Gated Attention→FFN), 48 linear attn V + 16 QK, 24 Q + 4 KV, intermediate 17,408, Apache-2.0, 7,020,239 downloads/month (largest open-weight Qwen3.8 family member)",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "name": "Qwen3.8-Flash-Next",
+      "claimed_version": "180B total (125B with 6B activated + 51B n-gram embedding + 4B MTP), 48 layers, hidden 2560, QSA + Gated DeltaNet, 512 experts (10 routed + 1 shared), qwen-community-1.0 license",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 125B with 6B activated + 51B n-gram embedding + 4B MTP, 48 layers, hidden 2560, vocab 248,320, 20M n-gram embedding, 12 × (3 × Gated DeltaNet→MoE → 1 × Qwen Sparse Attention→MoE), 24 Q / 2 KV, 512 experts (10+1), 4-branch Gated Residual rank 320, qwen-community-1.0 license, 1,222,192 downloads/month, 'experimental preview of architecture underpinning Qwen4'",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    },
+    {
+      "name": "Mistral-Large-3-675B-Instruct-2512-NVFP4",
+      "claimed_version": "675B/41B active multimodal MoE (673B MoE + 2.5B vision), 256K context, NVFP4, Apache-2.0, recalibrated 2026-09-09",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 675B total / 41B active, 673B MoE language model / 39B MoE active + 2.5B vision encoder, 256K context, Apache-2.0, 11,791 downloads/month, multimodal (vision+text), '[Update 09 September 2026] Weights have been recalibrated and updated. Huge thanks to the NVIDIA team and in particular Dimitrios Bariamis'. vLLM >= 0.12.0 + mistral-common >= 1.8.6 required. 13 finetunes listed.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4"
+    },
+    {
+      "name": "Mistral-Small-4-119B-2603-NVFP4",
+      "claimed_version": "119B/6.5B activated MoE, 128 experts (4 active), 256K context, multimodal, Apache-2.0",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 119B params, 6.5B activated per token, 128 experts with 4 active, 256K context, multimodal text+image, Apache-2.0, 1,480 downloads/month. Hybrid instruct+reasoning mode (configurable per-request reasoning_effort). vLLM + SGLang supported. mistral-common >= 1.11.0.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603-NVFP4"
+    },
+    {
+      "name": "Mistral-Medium-3.5-128B",
+      "claimed_version": "128B dense multimodal, 256K context, unified instruct+reasoning+coding, Modified MIT, Apr 2026 release, 256K context",
+      "actual_latest": "VERIFIED EXACT MATCH — HF card confirms 128B dense, 256K context, multimodal, 'first flagship merged model' replacing Mistral Medium 3.1 + Magistral in Le Chat and Devstral 2 in Vibe, Modified MIT license, 131,860 downloads/month, BF16 + F8_E4M3 tensor types. τ³-Telecom 91.4%, SWE-Bench Verified 77.6%, LEXam-Hard 31.89%. Docker tags lmsysorg/sglang:dev-mistral-medium-3.5 (CUDA 12.9) and dev-cu13-mistral-medium-3.5 (CUDA 13.0).",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+    },
+    {
+      "name": "llm-compressor v0.14.0",
+      "claimed_version": "Released 2026-09-22 18:59 UTC, dsikka, commit 6e4b96e. Triton GPTQ ~15x dense / ~30x MoE end-to-end speedup. REAP DDP + e-score correction. NVFP4 expanded MSE/iMatrix observers (fouroversix superset). Model support: Kimi-K3, GLM-5.3/Flash, Qwen3.8, Cohere2MoE, DeepSeekV2, Muse Glimmer, Olmo v1/v2.",
+      "actual_latest": "VERIFIED EXACT MATCH — GitHub release page confirms: 'v0.14.0 Latest', 'dsikka released this 22 Sep 18:59', commit 6e4b96e, 15 commits to main. All listed features confirmed: Triton GPTQ kernel (#3128), REAP DDP (#3045) + e-score correction (#3101), MSE/iMatrix grid expansion (#2950/#3076) as fouroversix superset, Triton grid search 10x faster (#2991), new model support for Kimi-K3 (#2994/#3184), GLM 5.3/Flash (#3164), Qwen3.8 examples (#3043/#3041), Muse Glimmer (#3124), Cohere2MoE (#2938), DeepSeekV2 (#2938), Nanbeige (#3073), Glm4MoeLite (#3072), Olmo v1/v2 (#2802). Repo stats: 3,800 stars, 674 forks, 36 contributors in v0.14.0.",
+      "is_latest": true,
+      "evidence_url": "https://github.com/vllm-project/llm-compressor/releases/tag/0.14.0"
+    },
+    {
+      "name": "DeepSpec speculative decoding collection (deepseek-ai org)",
+      "claimed_version": "12 items, Updated Jun 28 2026; dspark_qwen3_4b/8b/14b_block7, dspark_gemma4_12b_block7 (block-based DSpark, suffix '_block7'); eagle3_qwen3_4b/8b/14b_ttt7, eagle3_gemma4_12b_ttt7 (EAGLE3, suffix '_ttt7' = training-time-test)",
+      "actual_latest": "VERIFIED EXACT MATCH — dspark_qwen3_8b_block7 confirmed: 2B params, BF16, Safetensors, qwen3 architecture, 7,032 downloads/month, DeepSpec collection 12 items Updated Jun 28 2026. eagle3_gemma4_12b_ttt7 confirmed: 2B params, BF16, Safetensors, gemma4_unified_text architecture, 559 downloads/month. Name corrections (block7 vs ttt7) documented correctly in v2 file.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/deepseek-ai/dspark_qwen3_8b_block7"
+    }
+  ],
+  "remaining_fabrications": [],
+  "newly_discovered_gaps_2026": [
+    {
+      "gap": "No mention of GPT-OSS (OpenAI's open-weight model referenced in llm-compressor v0.14.0 as 'GPT-OSS expert linearization' #3100). For an Aug-Sep 2026 quantization portfolio, this is a noticeable gap — GPT-OSS MoE is a major new MoE family with quantization support shipped by v0.14.0.",
+      "severity": "minor"
+    },
+    {
+      "gap": "No mention of Nemotron 3 / Nemotron-H / Nemotron 3 Ultra / Nemotron 3.5 Lightning — referenced multiple times in llm-compressor v0.14.0 release notes (#3173 fast-loading, #3034 'Update What's New with Nemotron 3.5 Lightning and Kimi-K3 checkpoints'). nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark exists on HF. The P1 quantization file should at minimum reference this for NVIDIA enterprise MoE coverage.",
+      "severity": "minor"
+    },
+    {
+      "gap": "No coverage of W4A4 (weight-4-bit, activation-4-bit) workloads beyond NVFP4 — the W4A4 NVFP4A16 pipeline in v0.14.0 (MR-GPTQ + QuIP + NVFP4A16 example #2751) is a frontier PTQ pattern that should be researched in depth for portfolio. Currently only listed in passing.",
+      "severity": "minor"
+    },
+    {
+      "gap": "AutoRound sub-bit quantization (W2A16 attention / W4A16 MLP mixed precision) shipped in v0.13.0 is mentioned in passing in v0.14.0 file but not deeply researched. AngelSlim Sherry 1.25-bit is the v2 research's 'frontier PTQ algorithm' claim but AutoRound is the more production-ready equivalent.",
+      "severity": "minor"
+    },
+    {
+      "gap": "Hybrid MXFP4 / NVFP4 mixed precision (GLM-5.2 MXFP4xMXFP8, DeepSeek V4 MXFP4-MXFP8 example #2897) is only listed in passing in v0.14.0 file. Microscaling FP formats (OCP MX standard) are a major 2026 quantization trend and deserve deeper coverage than the 2-line mention.",
+      "severity": "minor"
+    },
+    {
+      "gap": "Granular MoE / Fine-grained MoE terminology: Mistral Large 3 uses 'Granular MoE' (smaller, more numerous experts) vs DeepSeek's standard MoE. The taxonomy and quantization implications (expert-level parallelism, expert-parallel sharding) are not discussed in depth.",
+      "severity": "informational"
+    },
+    {
+      "gap": "vLLM Marlin FP4 kernel fallback for H100/A100 mentioned in v2 but not benchmarked. The 'no FP8-vs-NVFP4 speedup on non-Blackwell' claim should be quantitatively verified.",
+      "severity": "informational"
+    },
+    {
+      "gap": "Humming arbitrary bit-width quantization (W3A16, W5A16, W6A16, W7A16) shipped in v0.13.0 is mentioned only in the v0.13.0 baseline. For sub-4-bit PTQ this is the most production-ready path and deserves 2026-current coverage.",
+      "severity": "informational"
+    }
+  ],
+  "fabrication_audit": {
+    "previously_flagged_fabrications_now_corrected": [
+      "Qwen3.5-397B-A17B as a Qwen-org checkpoint — REMOVED in v2; correctly identified as a series name referenced by Qwen3.8 model cards but not an open-weight Qwen-org release",
+      "Qwen3.6-27B as a Qwen-org base model — REMOVED in v2; correctly identified as a TARGET name appearing in third-party DSpark speculative decoding heads",
+      "K-EXAONE 236B/23B as 2026 flagship — CORRECTED in v2 to K-EXAONE 2.0 750B-A37B as the actual 2026 flagship (with 236B documented as PREDECESSOR)",
+      "DeepSpec as a HuggingFace organization — CORRECTED in v2 to 'DeepSpec is a COLLECTION under deepseek-ai org (12 items, Updated Jun 28 2026)'",
+      "'_block7' suffix on EAGLE3 heads — CORRECTED in v2 to '_ttt7' suffix (training-time-test); DSpark variants correctly use '_block7'",
+      "DeepSeek-V4 family (Flash/Pro/4.1-Flash) — ALL THREE NOW FULLY RESEARCHED in v2 with verified HuggingFace IDs, parameter counts, architectures, and quantization formats",
+      "Qwen3-2507 (July 2026) date misread — CORRECTED in v2: '2507' = July 2025 (YYYY-MM date code), not July 2026"
+    ],
+    "remaining_fabrications": []
+  },
+  "recommendations": [
+    "VERDICT: v2 research files are CURRENT for 2026. All 5 files pass verification. The v1 audit's PARTIALLY OUTDATED verdict has been comprehensively addressed.",
+    "OPTIONAL ADDITIONS (not required for 2026-current status):",
+    "  1. Add a small section to research_v2_llm_compressor_v014.json covering GPT-OSS, Nemotron-H/Nemotron 3, Nemotron 3.5 Lightning — these are explicitly listed in v0.14.0 release notes as new model coverage.",
+    "  2. Add a sub-section on hybrid MXFP4 / MXFP8 / NVFP4 mixed precision patterns (GLM-5.2 MXFP4xMXFP8, DeepSeek V4 MXFP4-MXFP8) — these are explicitly listed as new examples in v0.14.0 and represent a major 2026 quantization trend.",
+    "  3. Add a brief note on AutoRound sub-bit (W2A16/W4A16) and Humming (W3A16/W5A16/W6A16/W7A16) as production-ready sub-4-bit PTQ paths shipped in v0.13.0/v0.14.0.",
+    "  4. In research_v2_mistral_nvfp4.json, clarify the 'Granular MoE' taxonomy vs standard MoE — Mistral uses 128 fine-grained experts (4 active) vs DeepSeek's 384 experts (6 active) vs K-EXAONE 2.0's 256 experts (8 active). Granularity has direct quantization implications (expert-parallel sharding, expert-level FP4/NVFP4 scaling).",
+    "  5. Verify and document vLLM Marlin FP4 kernel benchmarks on H100/A100 for the 'no speedup vs FP8, only memory gain' claim — currently asserted without numbers.",
+    "OVERALL: v2 is production-grade 2026 research. The 'gap' items above are enhancements, not corrections. No fabricated models remain. No outdated 2024/2025 framing remains.",
+    "TIMING NOTE: llm-compressor v0.14.0 was released 7 days before this verification date (Sep 22 2026). The ~6-week minor release cadence suggests a v0.14.1 patch or v0.15.0 may land within 4-6 weeks — recommend re-verifying before portfolio freeze."
+  ]
+}

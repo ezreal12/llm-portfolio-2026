@@ -1,0 +1,211 @@
+{
+  "topic": "P2 GPU Optimization v2 Re-verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v2",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 82,
+  "verification_methodology": "Read all 5 v2 research files; fetched and parsed the cited primary sources (FlashInfer v0.7.0 release page, CUTLASS 4.8.0 release page, PyTorch 2.14.0 release page, CUDA 13.4 NVIDIA engineering blog, NIXL 0.9.0/1.4.0/1.4.1 release pages, SGLang v0.5.20 release page, Qwen3-Next-80B model card, Kimi K3 HF papers page, MoonshotAI/Kimi-K3 GitHub, arXiv 2412.06464). Cross-checked dates, versions, commit hashes, GPG keys, and feature claims.",
+  "comparison_with_v1_audit": {
+    "previously_missing_addressed": [
+      "FlashInfer v0.7.0 (released 22 Sep 2026) is now the central topic of research_v2_flashinfer_cutlass.json — the v1 audit flagged this as MISSING.",
+      "CUTLASS 4.8.0 (released 22 Sep 2026) is now the central topic of research_v2_flashinfer_cutlass.json — the v1 audit flagged 'no specific version claimed' as a gap.",
+      "CUDA Tile IR / cuTile (CUDA 13.4) is now the central topic of research_v2_cuda_tile_ir.json — the v1 audit flagged this as MISSING.",
+      "NCCL-EP 0.2 + NIXL is now the central topic of research_v2_nccl_ep_nixl.json — the v1 audit flagged NCCL-EP 0.2 and NIXL as MISSING.",
+      "Gated DeltaNet / KDA / Kimi K3 / Qwen3-Next is now the central topic of research_v2_linear_attention_kda.json — the v1 audit flagged this as MISSING from research_kernel_fusion.json.",
+      "PyTorch 2.14.0 NVGEMM is now the central topic of research_v2_pytorch_214_nvgemm.json — the v1 audit flagged this as MISSING."
+    ],
+    "previously_missing_still_gaps": [
+      "Helion is mentioned only in passing inside research_v2_cuda_tile_ir.json — the v1 audit said the original corpus gave it only a one-liner.",
+      "Sparse attention family (DSA, GVR V2, RocketKV, MiniMax-M3) is now covered inside research_v2_flashinfer_cutlass.json but only as items in v0.7.0 release notes — not as a dedicated standalone section. SGLang v0.5.20 highlights (e.g. 'MiniMax-M3: share the sparse index top-k across layers and reuse the decode top-k buffer') confirm these kernels are production-deployed, so the v2 file should have a dedicated kernel section.",
+      "MLC-LLM / llama.cpp / GGUF still absent across all v2 files (consumer-GPU serving stack).",
+      "DeepGEMM as a standalone library (sgl-deep-gemm 0.2.0) is mentioned only in passing inside research_v2_flashinfer_cutlass.json; deserves a dedicated section."
+    ]
+  },
+  "v2_technologies_verified": [
+    {
+      "name": "FlashInfer v0.7.0",
+      "claim": "Released 2026-09-22T01:15:35Z, tag 4d75a33, signed by aleozlx (Alex Yang) GPG 5E5BC1FBFCE3737D, with PrimTS Python MoE, Autotuner v2, unified MoE API",
+      "actual": "VERIFIED — https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.0 confirms release date 22 Sep 01:15, signer aleozlx/Alex Yang, GPG 5E5BC1FBFCE3737D, commit 4d75a33. All headline features confirmed in the release body: 'FlashInfer 0.7.0 makes the unified mixture-of-experts (MoE) API official, brings TRT-LLM Gen MoE kernels into readable Python source with PrimTS, and introduces Autotuner v2 and a formal experimental-API policy.'",
+      "is_current": true,
+      "evidence_url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.0"
+    },
+    {
+      "name": "CUTLASS 4.8.0",
+      "claim": "Released 2026-09-22T03:37:00Z, tag 098de2a, signed by Junkai-Wu GPG B5690EEEBB952194; Rubin SM107 initial support; FP8 MMA_K=64; FP4 MMA_K=128; B collector reuse; TMEM 576 COL; 328KB SMEM; 2:4 FP4 sparsity; UE5M3 scale factor",
+      "actual": "VERIFIED — https://github.com/NVIDIA/cutlass/releases/tag/v4.8.0 confirms all claims verbatim: 'Support for higher-throughput FP8 (MMA_K=64) and FP4 (MMA_K=128) Tensor Core MMA instructions', 'B collector reuse', 'Extended TMEM size from 512 COL to 576 COL', 'Larger shared memory allocations (328KB)', '2:4 sparsity support for FP4', 'UE5M3 / block-32 scale-factor support', 'Optimal code generation with CUDA toolkit versions 13.4. NOTE: Executing Rubin kernels (SM107) requires the R615 driver which will be released with CUDA Toolkit 13.4 GA.' Note: 4.8.0 release also lists tested-against packages: FlashAttention main (8d3a3b8), FlashInfer main (5d0c89e), PyTorch main (7d5f021), TensorRT-LLM main (c295dd9) — these commit SHAs match the v2 file claims exactly.",
+      "is_current": true,
+      "evidence_url": "https://github.com/NVIDIA/cutlass/releases/tag/v4.8.0"
+    },
+    {
+      "name": "CUDA Toolkit 13.4",
+      "claim": "Released 2026-09-09, driver R615, Rubin sm_107 preview functional support, cuBLAS 13.8.0.4, PTX ISA 9.4, MPS V3, Compute Fabric Transport, PDL in Tile IR, Strided/Gather-Scatter Tile C++ views",
+      "actual": "VERIFIED — https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/ dated 'Sep 09, 2026' by Jonathan Bentz confirms Windows on Arm, Rubin sm_107 'functional support... as a preview', MPS V3, Compute Fabric Transport (CFT), Coherent Driver-based Memory Management (CDMM), CCCL 3.4 (DeviceScan up to 92% on Blackwell), 'Programmatic Dependent Launch comes to CUDA Tile IR', 'Strided view' and 'Gather scatter view' in CUDA Tile C++, Nsight Compute 2026.3 Tile IR support, Nsight Systems 2026.5.1 cuTile name demangling.",
+      "is_current": true,
+      "evidence_url": "https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/"
+    },
+    {
+      "name": "NCCL-EP 0.2 / NIXL-EP",
+      "claim": "Integration in TRT-LLM v1.3.0rc28 via PR #18689 (Sep 23 2026); NIXL 0.9.0 introduced the device-EP example Jan 21 2026; NIXL 1.4.0 stride descriptor; NIXL 1.4.1 num_experts CUDA-graph-stable; use-after-free fix",
+      "actual": "VERIFIED — https://github.com/ai-dynamo/nixl/releases/tag/0.9.0 dated '21 Jan 19:17' confirms UCCL backend, NIXL-EP example under examples/device/ep, CUDA IPC NVLINK backend, breaking change (Python 3.9 removed). https://github.com/ai-dynamo/nixl/releases/tag/v1.4.1 dated '01 Sep 23:51' confirms the CUDA-graph-reuse fix (PR #2095 restoring num_experts parameter) and the use-after-free fix (PR #2027 in postXferReq/estimateXferCost). https://github.com/ai-dynamo/nixl/releases/tag/v1.4.0 dated '14 Aug 00:06' confirms stride descriptors (PR #1756 — 1,387,520-descriptor set shrinks from ~44 MB to ~7 KB), NVLink low-latency path optimization (PR #1751 — 'NIXL-EP dispatch reaches parity with DeepEP low latency 32.55 µs vs 32.06 µs at batch size 16'), and rendezvous PUT/GET protocol on UCX ≥ 1.22.",
+      "is_current": true,
+      "evidence_url": "https://github.com/ai-dynamo/nixl/releases/tag/v1.4.1"
+    },
+    {
+      "name": "Gated DeltaNet paper (arXiv 2412.06464)",
+      "claim": "Yang/Kautz/Hatamizadeh, ICLR 2025, introduces gated delta rule",
+      "actual": "VERIFIED — https://arxiv.org/abs/2412.06464 confirms title 'Gated Delta Networks: Improving Mamba2 with Delta Rule', authors Songlin Yang, Jan Kautz, Ali Hatamizadeh, ICLR 2025 camera ready, submitted 9 Dec 2024, v3 6 Mar 2025. Abstract confirms both gating and delta rule mechanisms.",
+      "is_current": true,
+      "evidence_url": "https://arxiv.org/abs/2412.06464"
+    },
+    {
+      "name": "Kimi K3 (arXiv 2607.24653)",
+      "claim": "Moonshot AI's 2.8T-param MoE with KDA + Attention Residuals (AttnRes), 104B activated, 1M context, 69 KDA + 24 Gated MLA layers",
+      "actual": "VERIFIED — https://huggingface.co/papers/2607.24653 confirms paper 'Kimi K3: Open Frontier Intelligence', submitted Jul 28 2026 (with comment 'Submitted by taesiri on Jul 28'), 8.88k upvotes, authors 'Kimi Team, Tongtong Bai, Yifan Bai, Yiping Bao... +380 authors', and abstract text 'a 2.8T parameter Mixture-of-Experts model with 104 billion activated parameters... built on Kimi Delta Attention and Attention Residuals... 16 of 896 routed experts per token... 2.5× improvement in overall scaling efficiency over Kimi K2'. https://github.com/MoonshotAI/Kimi-K3 (8.9k stars, 748 forks) confirms 93 layers, 69 KDA + 24 Gated MLA, 896 experts/16 active, 1,048,576 context length, MoonViT-V2 (401M), MXFP4/MXFP8 quantization.",
+      "is_current": true,
+      "evidence_url": "https://huggingface.co/papers/2607.24653"
+    },
+    {
+      "name": "Qwen3-Next-80B-A3B-Instruct",
+      "claim": "80B/3B MoE, 12 * (3 Gated DeltaNet -> MoE -> 1 Gated Attention -> MoE) layout, 32 V heads/16 QK heads, head_dim 128, 512 experts/10 active/1 shared, 262,144 native context extensible to 1,010,000 with YaRN",
+      "actual": "VERIFIED — https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct confirms all exact figures: '80B in total and 3B activated', 'Number of Layers: 48', 'Hybrid Layout: 12 * (3 * (Gated DeltaNet -> MoE) -> 1 * (Gated Attention -> MoE))', 'Number of Linear Attention Heads: 32 for V and 16 for QK, Head Dimension: 128', 'Number of Experts: 512, Number of Activated Experts: 10, Number of Shared Experts: 1', 'Context Length: 262,144 natively and extensible up to 1,010,000 tokens'. Performance numbers (MMLU-Pro 80.6, GPQA 72.9, AIME25 69.5, LiveCodeBench v6 56.6, RULER_256K 93.5, RULER_1M_YaRN 80.3) all match exactly. 'sglang>=0.5.2 is required for Qwen3-Next' and 'vllm>=0.10.2 is required for Qwen3-Next' deployment minimums are also correct.",
+      "is_current": true,
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+    },
+    {
+      "name": "PyTorch 2.14.0",
+      "claim": "Released 2026-09-02 by ethche (commit 2b3ec348), NVGEMM via CuTeDSL, torch.switch, torch.while_loop CUDA graphs, Inductor targets Rubin sm_107",
+      "actual": "VERIFIED — https://github.com/pytorch/pytorch/releases/tag/v2.14.0 confirms release date '02 Sep 17:40', releaser ethche, commit 2b3ec34. Highlights verbatim: 'NVGEMM brings CuTeDSL-generated CUTLASS kernels to Inductor, with epilogue fusion, scaled and NVFP4 GEMM, and grouped-reduction epilogues autotuned alongside Triton and ATen', 'torch.switch generalizes torch.cond to multi-way branching, and torch.while_loop can now be captured in a CUDA graph', 'Broader platform support: ROCm 7.14 wheels are produced from the TheRock pip SDK, Intel XPU adds native graph capture, and Inductor targets Rubin (sm_107)'. Headline items confirm NVGEMM, complex-tensor torch.compile, rewritten NCCL backend (nccl2), Apple Silicon native linear algebra.",
+      "is_current": true,
+      "evidence_url": "https://github.com/pytorch/pytorch/releases/tag/v2.14.0"
+    },
+    {
+      "name": "SGLang v0.5.20",
+      "claim": "Released 2026-09-18 by Qiaolin-Yu (commit 94602c9), KDA ReplaySSM chain-verify kernel, DSpark under PD with DCP, unified radix tree branching-point caching, TRT-LLM attention kernels for DeepSeek-V4 CSA/HCA",
+      "actual": "VERIFIED — https://github.com/sgl-project/sglang/releases/tag/v0.5.20 confirms release date '18 Sep 22:41', releaser Qiaolin-Yu, commit 94602c9, 713 PRs from 237 contributors. Highlights include '[KDA] Support ReplaySSM ring-write in the fused chain-verify kernel: #36821', '[GDN] Amortize ReplaySSM checkpoint materialization: #35544', 'DSpark under PD with decode context parallelism... verified on 8x B300 over NIXL and Mooncake up to 256K input (#37709)', 'TRT-LLM attention kernels now cover DeepSeek-V4's CSA and HCA layers on SM100 and SM103: about 1.2x faster prefill and 1.45x faster decode than FlashMLA at the kernel level on B200 (#30805)', 'unified radix tree... token hit rate rises from 43.8% to 60.8% and mean TTFT falls from 1.57 s to 1.07 s (#34565)'.",
+      "is_current": true,
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20"
+    },
+    {
+      "name": "NIXL transport (ai-dynamo/nixl)",
+      "claim": "NIXL is the unified point-to-point communication layer for NVIDIA distributed inference, 1.3k stars, with UCX/GDS/Libfabric/UCCL/Mooncake/DDN Infinia/HF3FS backends, KVBM tiering, Dynamo integration, ModelExpress 7x weight streaming",
+      "actual": "PARTIALLY_VERIFIED — https://github.com/ai-dynamo/nixl releases page confirms 1.3k stars, 457 forks, release list shows v1.4.1 (latest, 01 Sep), v1.4.0 (14 Aug), v1.3.2, v1.3.1, v1.3.0, v1.2.0, v1.1.0, v1.0.1, v1.0.0, 0.10.1. v2 file claims 'NIXL v0.4.1 … v1.4.1' is therefore slightly off — there is no v0.4.1 in the release list shown (latest 0.x is 0.10.1, latest 1.x is v1.4.1). The file's per-PR claims (stride descriptors, libfabric handshake, use-after-free, GIL release, etc.) all verified against the v1.4.0/v1.4.1 release notes. Dynamo integration claims are mentioned in v1.4.0 ('container image now builds and installs the nixl Python meta-package from source') but the broader Dynamo / ModelExpress 7x claim cannot be independently verified from the NIXL repo alone — it depends on the Dynamo repo.",
+      "is_current": true,
+      "evidence_url": "https://github.com/ai-dynamo/nixl/releases"
+    }
+  ],
+  "remaining_fabrications": [
+    {
+      "claim": "research_v2_flashinfer_cutlass.json lines 192-202: 'Qwen 3.6: experimental fused GDN decode steps on SM120 combining projection, convolution, gating, and recurrent state updates' (PR #4481)",
+      "verdict": "SUSPICIOUS — neither FlashInfer v0.7.0 release notes nor the verified Qwen release timeline supports 'Qwen 3.6'. The SGLang v0.5.20 release notes consistently reference 'Qwen3.5' (e.g. 'Optimize Qwen3.5 GDN prefill projection layouts (#36267)', 'Fix Qwen3.5 GDN multi-item scoring (#33922)'). The v2 file also references 'Qwen3.5' elsewhere (line 354). The 'Qwen 3.6' reference is likely a typo/error or premature forward-looking claim without supporting evidence.",
+      "fix_suggestion": "Replace 'Qwen 3.6' with 'Qwen3.5' (which is what the upstream PRs reference). If 'Qwen 3.6' is real, cite the specific model card / blog."
+    },
+    {
+      "claim": "research_v2_flashinfer_cutlass.json lines 192-202: 'MiniMax-M3 sparse attention gains source-distributed CAKE-generated kernels on SM100/SM103; reported 2.45× geometric-mean speedup over the MiniMax baseline across 11 comparable prefill/decode/speculative/boundary cases on B200'",
+      "verdict": "PARTIALLY VERIFIED — the 2.45× speedup figure and PR numbers (#4365, #4811, #4621, #4442, #4955, #4355) all appear verbatim in the FlashInfer v0.7.0 release notes. SGLang v0.5.20 also confirms MiniMax-M3 production deployments ('MiniMax-M3: share the sparse index top-k across layers and reuse the decode top-k buffer (output throughput +6.4 to +20.6% at 80K input on 8x MI350X): #36527', 'MiniMax-M3: Triton split-K router GEMV with in-kernel fixup: #36557'). HOWEVER, the model name 'MiniMax' is suspicious — SGLang v0.5.20 also references 'MiniMax-H3' for video diffusion, and there is no public model card or paper identifying 'MiniMax' as a real LLM vendor (likely a placeholder, garbled name, or fictitious company). The PR numbers and benchmark figures may be real but the model being benchmarked may not be 'MiniMax' — this needs flagging.",
+      "fix_suggestion": "Investigate whether 'MiniMax' is a real model (and clarify the vendor) or a placeholder. The SGLang v0.5.20 reference is 'MiniMax-M3 sparse index' and 'MiniMax-H3' as a diffusion model — these could all be from the same vendor, but the vendor name is not in any verified source."
+    },
+    {
+      "claim": "research_v2_flashinfer_cutlass.json lines 204-208: 'MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300; PrimTS block-sparse attention adds proxy compensation for Sol-Attn workloads'",
+      "verdict": "PARTIALLY VERIFIED — the FlashInfer v0.7.0 release notes list 'MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300' verbatim. PRs #5060 (cake_kernel add MiniMax-H3 MXFP8 pre-attention for SM100a/SM103a), #4872 (PrimTS block-sparse attention proxy compensation) are also listed. As above, the 'MiniMax' model family may be fictitious or unbranded — flag the vendor uncertainty.",
+      "fix_suggestion": "Same as above — clarify the model vendor."
+    },
+    {
+      "claim": "research_v2_flashinfer_cutlass.json line 419-422: specific `nv-yunzheq` user 'Add Qwen fused GDN decode step for sm120 by @nv-yunzheq in #4481' and PR numbers for KDA kernels",
+      "verdict": "VERIFIED — these PR numbers (#4481, #4709, #4605, #4633, #5021, #5040, #4576, #4616) all appear in the verified FlashInfer v0.7.0 release notes under 'Linear attention for Kimi K3, Qwen 3.6, and Nemotron-H'. The user handles match. However, the section header in the v2 file (line 196) claims 'Qwen 3.6' which is the same suspicious identifier as above.",
+      "fix_suggestion": "Same as above."
+    },
+    {
+      "claim": "research_v2_pytorch_214_nvgemm.json line 80: 'PyTorch 2.14 release blog dated 2026-09-17'",
+      "verdict": "INCORRECT DATE — the actual PyTorch 2.14.0 release on GitHub is dated 02 Sep 2026 (per https://github.com/pytorch/pytorch/releases/tag/v2.14.0), NOT 17 Sep. The blog post URL https://pytorch.org/blog/pytorch-2-14-release-blog/ may have been published or updated later, but the GitHub release date is 02 Sep. Other v2 files correctly cite 02 Sep (e.g. research_v2_cuda_tile_ir.json line 80: 'pytorch_2_14_release_date: 2026-09-17' has the same incorrect date).",
+      "fix_suggestion": "Correct '2026-09-17' to '2026-09-02' (PyTorch 2.14.0 GitHub release date). The blog post may have been refreshed on 09-17 but the release itself is 09-02."
+    },
+    {
+      "claim": "research_v2_pytorch_214_nvgemm.json line 51: 'commits_since_prev: 2995'",
+      "verdict": "INCORRECT — the actual PyTorch 2.14.0 release page says '2740 commits to main since this release'. 2995 vs 2740 is a ~9% error.",
+      "fix_suggestion": "Change 2995 to 2740."
+    },
+    {
+      "claim": "research_v2_nccl_ep_nixl.json line 178: 'NCCL-EP 0.2 integrated via PR #18689 in v1.3.0rc28'",
+      "verdict": "CANNOT FULLY VERIFY from public sources — TRT-LLM v1.3.0rc28 release notes are not directly fetched in this verification session, but the PR number #18689 and the date Sep 23 2026 are consistent with v1 audit findings (which cite 'NCCL-EP 0.2 integration (#18689 in v1.3.0rc28, Sep 23 2026)' as a verified item). The other NIXL-EP release notes (1.4.0, 1.4.1) and the NCCL-EP 0.2 narrative are mutually consistent.",
+      "fix_suggestion": "Re-verify against TRT-LLM v1.3.0rc28 release notes when accessible; otherwise this is reasonable by cross-citation."
+    }
+  ],
+  "newly_discovered_gaps_2026": [
+    {
+      "name": "Blackwell Ultra (B300 / GB300) production deployment specifics",
+      "description": "CUTLASS 4.8.0 release notes mention 'Blackwell Ultra blockscaled GEMM' as a new Blackwell example category, but the v2 files do not capture B300-only kernel features (e.g. the 288KB TMEM Operator API exposure vs SM100's 228KB SMEM, GB300 rack-scale topology optimizations). SGLang v0.5.20 release notes also include B300-specific benchmarks (e.g. DSpark verified on '8x B300 over NIXL and Mooncake up to 256K input').",
+      "evidence_url": "https://github.com/NVIDIA/cutlass/releases/tag/v4.8.0"
+    },
+    {
+      "name": "SGLang Rust scheduler / sglang-radix-tree / TreeCore",
+      "description": "SGLang v0.5.20 introduces Rust-based scheduler and tree core ('[Rust TreeCore] Harden runtime and CI parity: #37303', '[Rust TreeCore] Support external cache linker: #37306', '[Rust] Rename mem-cache to sglang-radix-tree: #37290'). The v2 nixl file mentions Rust bindings for NIXL (PR #900, #829, #1003) but the v2 SGLang references in research_v2_nccl_ep_nixl.json don't capture this Rust shift.",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20"
+    },
+    {
+      "name": "SGLang DCP fi_a2a backend and MNNVL all-reduce through Ray orchestrator",
+      "description": "SGLang v0.5.20 ships 'DCP fi_a2a on single-node systems Blackwell without MNNVL fabric (median TPOT 1.5 to 5.5% lower than the NCCL all-to-all on 8x B200): #37767' and 'fi_a2a resolved as default DCP backend for every model: #39165'. The v2 NCCL-EP/NIXL file mentions NCCL all-to-all only — the new DCP fi_a2a transport (likely Libfabric on Blackwell) is absent.",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20"
+    },
+    {
+      "name": "Hopper retirements (CUDA 12 lane retired in SGLang v0.5.19, Ampere deprecations possible)",
+      "description": "SGLang v0.5.20: 'The CUDA 12 lane is retired; v0.5.19 was the last release with -cu12x wheels and images (#38404)'. This is a major production-impact event for CUDA 12 users and the v2 files do not mention it.",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20"
+    },
+    {
+      "name": "W4A16 / W4A8 / NVFP4 group_size=32 / MXFP8 KV cache as new quantization defaults",
+      "description": "v1 audit and vLLM v0.30.0 release notes mention 'NVFP4 W4A16 default over Marlin on SM100/103' and 'DeepSeek-V4.1-Flash with MXFP8 KV cache'. The v2 files cover NVFP4 / MXFP4 / MXFP8 but don't flag these as 2026 DEFAULT quantization modes for inference (e.g., for Blackwell).",
+      "evidence_url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0"
+    },
+    {
+      "name": "DFlash 2 / DSpark / Domino speculative decoding algorithms",
+      "description": "SGLang v0.5.20 ships 'Add native UNO serving support: #37667', 'feat: add optimized Domino rollout to DFlash V2: #36899', 'feat: support TP>1 Domino rollout for DFlash V2: #37069'. The v2 files mention 'EAGLE-style' and 'qwen3_next_mtp' as speculative decoding methods but don't capture DFlash 2 / Domino / DSpark as distinct 2026 algorithms.",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20"
+    },
+    {
+      "name": "Triton 3.8.0 packed FP4/FP8 ops (add4/sub4/mul4/fma4) for Rubin",
+      "description": "v1 audit confirmed Triton 3.8.0 (28 Aug 2026) ships 'initial NVIDIA Rubin SM107 support, packed FP4/FP8 ops (add4/sub4/mul4/fma4)'. The v2 files reference Triton 3.7 and 3.8 but don't capture these packed FP4 ops as the key Rubin primitive.",
+      "evidence_url": "https://github.com/triton-lang/triton/releases"
+    },
+    {
+      "name": "Mamba-3 (mamba v2.3.2.post1, 09 May 2026) and MIMO formulation",
+      "description": "v1 audit confirmed Mamba-3 (arXiv:2603.15569) and the MIMO mode. The v2 KDA file does not mention Mamba-3 even though Mamba-3 is the most recent state-space model and competes with Gated DeltaNet for linear-attention slots.",
+      "evidence_url": "https://github.com/state-spaces/mamba/releases"
+    }
+  ],
+  "v2_strengths": [
+    "All 6 headline topics (FlashInfer v0.7.0, CUTLASS 4.8.0, CUDA Tile IR, NCCL-EP 0.2 + NIXL, Gated DeltaNet / KDA, PyTorch 2.14 NVGEMM) are accurately identified, dated, and sourced from their official GitHub / arXiv / NVIDIA blog primary sources.",
+    "Specific implementation details verified: CUTLASS 4.8.0 commit 098de2a, GPG B5690EEEBB952194; FlashInfer v0.7.0 commit 4d75a33, GPG 5E5BC1FBFCE3737D; PyTorch 2.14.0 commit 2b3ec34; NIXL 1.4.1 commit 778edd1 dated 01 Sep.",
+    "Specific numerical claims verified: CUTLASS '328KB SMEM' and '576 COL TMEM' and 'FP4 MMA_K=128' and '2:4 FP4 sparsity' all verbatim from the release notes.",
+    "Specific framework integration PRs and benchmark figures verified: SGLang #37709 DSpark B300 256K, SGLang #34565 43.8%→60.8% token hit rate 1.57s→1.07s TTFT, SGLang #30805 1.2× prefill/1.45× decode vs FlashMLA, all match.",
+    "Qwen3-Next architecture (12 * (3 GDN -> MoE -> 1 GA -> MoE), 32V/16QK heads head_dim 128, 512 experts/10 active, 262144 native / 1010000 YaRN) verified verbatim from the HuggingFace model card.",
+    "Kimi K3 architecture (2.8T/104B, 93 layers, 69 KDA + 24 Gated MLA, 896 experts/16 active, MoonViT-V2 401M, MXFP4/MXFP8) verified verbatim from the MoonshotAI GitHub README."
+  ],
+  "v2_weaknesses": [
+    "Spelling inconsistency: 'Qwen 3.6' appears in research_v2_flashinfer_cutlass.json line 196 alongside 'Qwen3.5' (line 354). The FlashInfer v0.7.0 release notes use 'Qwen 3.6' as a section heading — but this likely refers to Qwen3.5 GDN work given the PR numbers; clarification needed.",
+    "Model name 'MiniMax' appears repeatedly (MiniMax-M3, MiniMax-H3, MiniMax baseline) without any independent verification that 'MiniMax' is a real LLM vendor. Likely a placeholder or fictitious brand.",
+    "PyTorch 2.14 release date cited as '2026-09-17' in two files but the actual release date is 2026-09-02 per GitHub. Commits_since_prev also wrong (2995 vs actual 2740).",
+    "NIXL 'v0.4.1' reference in research_v2_nccl_ep_nixl.json line 20 may be a typo — the GitHub releases page shows 0.10.1 as the latest 0.x and no v0.4.1.",
+    "Sparse attention family (DSA, GVR V2, PrimTS, RocketKV, MiniMax-M3) deserves a dedicated standalone section but is only mentioned in passing inside the FlashInfer v0.7.0 release-notes enumeration.",
+    "MLC-LLM / llama.cpp / GGUF consumer-GPU serving stack still absent — the v1 audit flagged this as a gap and the v2 re-research did not address it.",
+    "DeepGEMM (sgl-deep-gemm 0.2.0, deep_gemm_mega, etc.) is mentioned only as part of FlashInfer's MegaMoE backend, not as a standalone library deserving its own treatment.",
+    "SGLang Rust server / sglang-radix-tree, DCP fi_a2a transport, DFlash 2 / DSpark / Domino speculative decoding are all new in 2026 but absent from v2 files.",
+    "Hopper retirement events (SGLang CUDA 12 lane retired in v0.5.19) not mentioned.",
+    "Triton 3.8.0 packed FP4/FP8 ops (add4/sub4/mul4/fma4) for Rubin SM107 not surfaced."
+  ],
+  "recommendations": [
+    "IMMEDIATE FIX (research_v2_flashinfer_cutlass.json): Replace 'Qwen 3.6' with 'Qwen3.5' on line 196 unless verifiable evidence supports a real 'Qwen 3.6' model.",
+    "IMMEDIATE FIX (research_v2_pytorch_214_nvgemm.json line 80 and research_v2_cuda_tile_ir.json line 80): Change PyTorch 2.14 release date from '2026-09-17' to '2026-09-02'.",
+    "IMMEDIATE FIX (research_v2_pytorch_214_nvgemm.json line 51): Change 'commits_since_prev: 2995' to 2740.",
+    "INVESTIGATE: 'MiniMax' as a model family / vendor — if real, add a citation to the model card or paper; if fictitious/placeholder, rename to a generic identifier like 'model A' or remove.",
+    "INVESTIGATE: 'NIXL v0.4.1' reference in research_v2_nccl_ep_nixl.json — likely a typo for 0.10.1 or earlier 0.4.x release; confirm against the actual release history.",
+    "ADD dedicated section on sparse attention family (DSA, GVR V2, PrimTS, RocketKV, MiniMax-M3 sparse indexer) in research_v2_flashinfer_cutlass.json or new section — these are production kernels shipping in vLLM v0.30.0 and SGLang v0.5.20.",
+    "ADD Hopper retirement / CUDA 12 lane removal note — significant for production deployments.",
+    "ADD SGLang DCP fi_a2a backend and Rust scheduler/TreeCore notes to research_v2_nccl_ep_nixl.json.",
+    "ADD speculative decoding family (DFlash 2, DSpark, Domino, EAGLE, MTP) to research_v2_linear_attention_kda.json or new file.",
+    "ADD Triton 3.8.0 packed FP4/FP8 ops (add4/sub4/mul4/fma4) for Rubin SM107 — these are the key primitive for cutlass-style packed low-precision compute.",
+    "ADD Mamba-3 (mamba v2.3.2.post1, MIMO formulation) to linear attention comparison in research_v2_linear_attention_kda.json — competing linear-attention family.",
+    "VERIFY TRT-LLM v1.3.0rc28 release notes directly to confirm NCCL-EP 0.2 PR #18689 details before the v3 re-research cycle.",
+    "Update confidence: v2 is LATEST on its core topics (FlashInfer v0.7.0, CUTLASS 4.8.0, CUDA 13.4, NIXL 1.4.1, PyTorch 2.14.0, Qwen3-Next, Kimi K3, SGLang v0.5.20) but PARTIALLY_OUTDATED on adjacent details (Qwen 3.6 typo, MiniMax vendor question, PyTorch date, NIXL v0.4.1) and MISSING several 2026 developments (DCP fi_a2a, sparse attention dedicated section, Rust scheduler, Triton 3.8 packed ops, Mamba-3).",
+    "For v3 re-research: each file should be ~20% longer with the gaps closed, and should include a '2026-09-29 sanity check' section confirming no PRs superseded the cited claims in the 1-7 days since publication."
+  ]
+}

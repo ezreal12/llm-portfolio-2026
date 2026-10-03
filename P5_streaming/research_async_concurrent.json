@@ -1,0 +1,475 @@
+{
+  "topic": "Async Python Concurrent LLM 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "title": "Python asyncio — Coroutines and Tasks",
+      "publisher": "Python Software Foundation",
+      "date_accessed": "2026-09-29",
+      "summary": "Authoritative reference for asyncio.create_task, asyncio.gather, asyncio.TaskGroup, asyncio.timeout, asyncio.shield, asyncio.wait_for. Documents TaskGroup as the modern structured concurrency primitive (Python 3.11+) which provides safer semantics than gather (cancels siblings on first exception and raises ExceptionGroup)."
+    },
+    {
+      "url": "https://docs.python.org/3/library/asyncio-queue.html",
+      "title": "Python asyncio — Queues",
+      "publisher": "Python Software Foundation",
+      "date_accessed": "2026-09-29",
+      "summary": "Reference for asyncio.Queue (FIFO), PriorityQueue, LifoQueue. Documents maxsize-based backpressure (await put() blocks when full), task_done()/join() lifecycle, and the QueueShutDown exception added in Python 3.13."
+    },
+    {
+      "url": "https://docs.python.org/3/library/asyncio-sync.html",
+      "title": "Python asyncio — Synchronization Primitives",
+      "publisher": "Python Software Foundation",
+      "date_accessed": "2026-09-29",
+      "summary": "Reference for asyncio.Lock, Event, Condition, Semaphore, BoundedSemaphore, Barrier. Documents that asyncio primitives are NOT thread-safe and do not accept timeout arguments (use asyncio.wait_for instead)."
+    },
+    {
+      "url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+      "title": "Python asyncio — Event Loop",
+      "publisher": "Python Software Foundation",
+      "date_accessed": "2026-09-29",
+      "summary": "Reference for loop.run_in_executor, the canonical bridge for calling blocking/sync code from async coroutines, and loop.create_task scheduling primitives."
+    },
+    {
+      "url": "https://anyio.readthedocs.io/en/stable/",
+      "title": "AnyIO Documentation",
+      "publisher": "AnyIO Project / agronholm",
+      "date_accessed": "2026-09-29",
+      "summary": "Structured concurrency library working over asyncio or Trio. Provides task groups with cancel scopes, memory object streams (replacement for asyncio.Queue), capacity limiters, blocking portals, and its own thread pool via to_thread.run_sync."
+    },
+    {
+      "url": "https://anyio.readthedocs.io/en/stable/why.html",
+      "title": "Why you should be using AnyIO APIs instead of asyncio APIs",
+      "publisher": "AnyIO Project",
+      "date_accessed": "2026-09-29",
+      "summary": "Detailed comparison of AnyIO versus asyncio covering cancellation semantics (level vs edge cancellation), queue design (memory object streams vs asyncio.Queue), shield() footguns (cites ChatGPT outage caused by incorrect asyncio.shield use in redis-py), and thread API limitations."
+    },
+    {
+      "url": "https://anyio.readthedocs.io/en/stable/synchronization.html",
+      "title": "AnyIO Synchronization Primitives",
+      "publisher": "AnyIO Project",
+      "date_accessed": "2026-09-29",
+      "summary": "Documents AnyIO Semaphore, Lock, Condition, CapacityLimiter, ResourceGuard, Event, and Future. Mentions fast_acquire=True optimization for low-contention semaphores."
+    },
+    {
+      "url": "https://fastapi.tiangolo.com/advanced/custom-response/",
+      "title": "FastAPI Custom Response — HTML, Stream, File, others",
+      "publisher": "tiangolo",
+      "date_accessed": "2026-09-29",
+      "summary": "Documents StreamingResponse which takes an async generator or normal generator/iterator and streams the response body. Notes the critical caveat that async generators need an await anyio.sleep(0) point to be cancellable."
+    },
+    {
+      "url": "https://fastapi.tiangolo.com/async/",
+      "title": "FastAPI Concurrency and async / await",
+      "publisher": "tiangolo",
+      "date_accessed": "2026-09-29",
+      "summary": "Explains FastAPI's async def vs def behavior — def path operations run in an external threadpool and are awaited. Starlette/FastAPI are based on AnyIO so they are compatible with both asyncio and Trio backends."
+    },
+    {
+      "url": "https://docs.vllm.ai/en/latest/",
+      "title": "vLLM Documentation",
+      "publisher": "vLLM Project",
+      "date_accessed": "2026-09-29",
+      "summary": "Confirms vLLM's continuous batching with PagedAttention, OpenAI-compatible async API server, streaming outputs, and disaggregated prefill/decode. Production serving system that integrates with FastAPI/uvicorn for async clients."
+    },
+    {
+      "url": "https://github.com/benfred/py-spy",
+      "title": "py-spy: Sampling profiler for Python programs",
+      "publisher": "GitHub / benfred",
+      "date_accessed": "2026-09-29",
+      "summary": "Sampling profiler written in Rust that reads target process memory via process_vm_readv without modifying target code or restarting process. Generates flame graphs and speedscope profiles. Safe for production. Supports Python 2.3-2.7 and 3.3-3.14."
+    },
+    {
+      "url": "https://github.com/plasma-umass/scalene",
+      "title": "Scalene: a high-performance CPU, GPU, and memory profiler for Python",
+      "publisher": "GitHub / plasma-umass",
+      "date_accessed": "2026-09-29",
+      "summary": "Sampling profiler with AI-powered optimization proposals. Unique features: per-line CPU/GPU/memory attribution, async/await profiling with per-line await-time pies and mean/peak concurrency, stitched Python+native flame charts, free-threaded Python (3.13t/3.14t) support. Typical overhead 10-35%."
+    },
+    {
+      "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "title": "vLLM announcing blog post (PagedAttention)",
+      "publisher": "vLLM Project / UC Berkeley Sky Computing Lab",
+      "date_accessed": "2026-09-29",
+      "summary": "Original vLLM paper announcement introducing PagedAttention. Establishes the foundation for high-throughput continuous-batched LLM serving which is what async Python frontends dispatch to."
+    },
+    {
+      "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+      "title": "How continuous batching enables 23x throughput in LLM inference",
+      "publisher": "Anyscale",
+      "date_accessed": "2026-09-29",
+      "summary": "Cade Daniel et al. on how continuous batching (the technique vLLM uses) achieves much higher throughput by interleaving decode steps of multiple requests. Relevant for sizing async semaphores/queues since the engine batches internally."
+    },
+    {
+      "url": "https://openai.com/index/march-20-chatgpt-outage/",
+      "title": "March 20 ChatGPT outage post-mortem",
+      "publisher": "OpenAI",
+      "date_accessed": "2026-09-29",
+      "summary": "Cited by AnyIO documentation as a real-world example of asyncio.shield() misuse in production — incorrect use of shield in redis-py contributed to a major outage. LLM backend engineers must understand cancellation semantics."
+    }
+  ],
+  "asyncio_basics": {
+    "summary": "asyncio provides three primary mechanisms for running coroutines concurrently. Since Python 3.11, asyncio.TaskGroup (PEP 654) is the preferred structured-concurrency primitive over asyncio.gather because it provides exception groups and proper cancellation of sibling tasks on failure.",
+    "key_constructs": {
+      "asyncio_create_task": {
+        "purpose": "Schedule a single coroutine to run concurrently as a Task. The returned Task object is weakly referenced by the event loop — must be held strongly or it may be garbage-collected mid-execution.",
+        "added": "Python 3.7",
+        "notes": "Use task.add_done_callback(set.discard) pattern or store in a collection to avoid premature GC. Use create_task(name=...) for better debug introspection."
+      },
+      "asyncio_gather": {
+        "purpose": "Run multiple awaitables concurrently and wait for all to complete. Returns aggregated list of results in input order.",
+        "deprecated_for_structured_concurrency": "Python docs state: TaskGroup provides stronger safety guarantees than gather. If a subtask raises, TaskGroup cancels remaining siblings; gather does not.",
+        "parameters": {
+          "return_exceptions": "If False (default), first exception propagates and other tasks keep running. If True, exceptions are returned in the result list."
+        },
+        "caveat": "If gather() itself is cancelled, all submitted not-yet-complete awaitables are also cancelled."
+      },
+      "asyncio_TaskGroup": {
+        "purpose": "Modern structured-concurrency async context manager. Creates tasks with create_task(); on exit waits for all and joins exceptions into ExceptionGroup.",
+        "added": "Python 3.11",
+        "key_behavior": [
+          "First exception from any task triggers cancellation of remaining tasks.",
+          "ExceptionGroup is raised on __aexit__() containing all non-CancellationError exceptions.",
+          "CancelledError counts are tracked via Task.cancelling() (Python 3.13+).",
+          "Can be terminated by adding an exception-raising task to the group and ignoring the raised exception."
+        ]
+      },
+      "asyncio_wait": {
+        "purpose": "Lower-level concurrent primitive returning (done, pending) sets. Supports FIRST_COMPLETED, FIRST_EXCEPTION, ALL_COMPLETED return_when conditions. Does not raise TimeoutError on timeout — pending futures remain pending."
+      },
+      "asyncio_as_completed": {
+        "purpose": "Returns an iterable that yields awaitables as they complete. Useful for streaming results back to clients as soon as each LLM response finishes."
+      },
+      "eager_task_factory": {
+        "added": "Python 3.12",
+        "purpose": "Task factory that begins executing coroutines synchronously during create_task, only scheduling on the loop if the coroutine blocks. Performance improvement for cache/memoization-style coroutines that complete synchronously."
+      }
+    },
+    "use_in_llm_serving": [
+      "Use TaskGroup to manage a fan-out of concurrent per-client request tasks — if any one client task fails (e.g. upstream timeout), all siblings are cleanly cancelled and the error surfaced as ExceptionGroup.",
+      "Use as_completed() when streaming responses where order does not matter (e.g. parallel summarization of multiple documents).",
+      "Eager task factory is helpful for LLM serving because many request-prep coroutines (validation, rate-limit lookup) complete synchronously and avoid loop-scheduling overhead."
+    ],
+    "common_pitfalls": [
+      "Forgetting to hold a strong reference to create_task() results — the event loop only weakly references tasks, so an unreferenced task can be GC'd before completion, producing 'Task was destroyed but it is pending' warnings.",
+      "Using gather() when TaskGroup is more appropriate — gather does not cancel siblings on failure, leading to resource leaks and orphan tasks.",
+      "Catching asyncio.CancelledError in user code without re-raising — suppresses cancellation and breaks structured concurrency."
+    ]
+  },
+  "semaphore_patterns": {
+    "summary": "asyncio.Semaphore is the canonical backpressure primitive for limiting concurrent access to a scarce resource — in LLM serving this is typically the GPU slots, KV-cache pages, or upstream API rate limits. Semaphore(value=N) starts N tokens; each acquire() decrements, release() increments. acquire() blocks when the counter is zero.",
+    "api": {
+      "construction": "asyncio.Semaphore(value=N) where N is the initial token count.",
+      "preferred_usage": "async with sem: ...  (preferred over manual acquire/release pair).",
+      "BoundedSemaphore": "Variant that raises ValueError if release() exceeds initial value, preventing accidental over-release bugs."
+    },
+    "llm_serving_patterns": {
+      "global_request_concurrency_limit": {
+        "description": "Single global Semaphore sized to the maximum number of concurrent in-flight LLM generations the backend can sustain. New client requests acquire a token; when pool is exhausted, requests queue at acquire() — natural backpressure.",
+        "typical_sizing": "Set N equal to or slightly less than the number of GPU compute slots (e.g. for vLLM, set N = number of concurrent sequences the engine is configured for, often equal to max_num_seqs)."
+      },
+      "per_user_fairness": {
+        "description": "Use a dict of semaphores keyed by user/tenant to enforce per-user concurrency caps in addition to the global limit. Combine via two nested async with blocks: global_sem then user_sem.",
+        "caveat": "Holding two semaphores concurrently creates a deadlock risk — always acquire in a globally consistent order (e.g. global then user, never the reverse)."
+      },
+      "rate_limiting_token_bucket": {
+        "description": "Combine Semaphore + periodic refill task to implement a token-bucket rate limiter (e.g. max N requests per second). Acquire waits if bucket is empty; a background task sleeps 1/N seconds then releases."
+      }
+    },
+    "anyio_alternative": {
+      "CapacityLimiter": "AnyIO recommends CapacityLimiter over Semaphore unless a single task needs multiple tokens. CapacityLimiter is what AnyIO itself uses internally to limit worker thread pool size. Pass total_tokens=N to resize at runtime."
+    },
+    "common_pitfalls": [
+      "Calling release() more times than acquire() — unbounded growth of counter. Use BoundedSemaphore to detect.",
+      "Using semaphore inside try/finally without proper release — a raised exception in the protected section leaks a token. Prefer async with.",
+      "Overly large N — defeats the purpose of backpressure; under-sized N — wastes GPU capacity. Measure first, then size."
+    ]
+  },
+  "asyncio_queue": {
+    "summary": "asyncio.Queue (FIFO), PriorityQueue, and LifoQueue are coroutine-safe queues for distributing work between producer and consumer tasks. For LLM serving, queues are used internally by batching loops to collect incoming requests and to feed batched tokens back to per-client response streams.",
+    "api": {
+      "Queue_maxsize": "Integer > 0 means bounded queue. await put() blocks when full — this is the backpressure mechanism.",
+      "get_put": "Both get() and put() are coroutines; get_nowait()/put_nowait() are sync and raise QueueEmpty/QueueFull respectively.",
+      "join_task_done": "join() blocks until all items put into the queue have been matched with task_done() calls — useful for graceful shutdown of worker pools.",
+      "QueueShutDown": "Added in Python 3.13. shutdown(immediate=True) drains the queue; subsequent put() raises QueueShutDown. Used to signal 'no more work, wind down'."
+    },
+    "patterns": {
+      "worker_pool_pattern": "Multiple worker coroutines consume from a shared queue. Each get() yields a work item; worker processes it then calls task_done(). Main coroutine awaits queue.join() to know when all work is done.",
+      "token_batching_for_llm": "Producers (request handlers) put prompt IDs into the queue. A consumer batcher loop pulls up to batch_size items (or waits up to batch_timeout), assembles a batch, and dispatches to the inference engine. The engine returns a stream of token IDs which the batcher fans back out to per-client response queues."
+    },
+    "anyio_alternative_memory_object_streams": {
+      "rationale": "AnyIO argues asyncio.Queue has design problems: (1) unbounded by default leading to OOM, (2) no async iteration, (3) shutdown doesn't play nice with multiple producers.",
+      "api": "create_memory_object_stream(max_buffer_size=N) returns (send_stream, receive_stream) tuple. Send/receive are decoupled — close() on one side closes only that side.",
+      "advantages": [
+        "Bounded by max_buffer_size (defaults to 0 = no buffering — sender waits for receiver).",
+        "Supports async for on receive streams.",
+        "statistics() method reports queued count, open clones, waiting senders/receivers.",
+        "Cloning — multiple senders and receivers can each hold their own clone, all of which must be closed before the stream is fully closed."
+      ]
+    },
+    "common_pitfalls": [
+      "Default maxsize=0 (unbounded) — easy to OOM under load spikes. Always set maxsize for production.",
+      "Forgetting task_done() — queue.join() will hang forever.",
+      "Not handling QueueShutDown (Python 3.13+) on consumer side during graceful shutdown — workers should catch QueueShutDown and exit their consume loop."
+    ]
+  },
+  "bounded_flow_control": {
+    "summary": "Flow control in async LLM serving is the mechanism that prevents the producer (HTTP request intake) from overwhelming the consumer (inference engine). Without it, queues grow unboundedly, latency tails explode, and the process OOMs.",
+    "layers": {
+      "layer_1_http_layer": "FastAPI/uvicorn accepts connections and parses requests. Bounded by worker count and OS file descriptor limits. Use --limit-concurrency flag on uvicorn for an outer cap.",
+      "layer_2_semaphore_layer": "Global asyncio.Semaphore caps the number of requests currently inside the application handler. Excess requests queue at acquire() — they neither consume memory nor hold a connection open to the engine.",
+      "layer_3_queue_layer": "asyncio.Queue with maxsize between the handler and the batcher. When full, the handler either waits (backpressure) or returns 429/503 to the caller.",
+      "layer_4_inference_engine": "vLLM/HF-TGI has its own internal queue and max_num_seqs limit. Bounded by KV-cache memory."
+    },
+    "patterns": {
+      "admission_control": "If semaphore + queue are both saturated, reject the request with HTTP 503 + Retry-After header. Avoids accepting requests you cannot serve in reasonable time.",
+      "circuit_breaker": "If error rate exceeds a threshold over a sliding window, open the circuit and return 503 immediately for a cooldown period. Implemented as a state variable guarded by a Lock.",
+      "adaptive_concurrency": "Monitor p99 latency; if latency exceeds SLO, dynamically lower the semaphore value. CoDel-like approach."
+    },
+    "fastapi_specific": {
+      "BackgroundTasks": "For fire-and-forget work that should not block the response, use BackgroundTasks — adds task that runs after response is sent. Bounded by uvicorn's task factory.",
+      "dependency_injection_for_pools": "Use FastAPI's dependency system with yield to manage per-request resources (DB sessions, GPU contexts) with proper teardown on response completion or exception."
+    },
+    "common_pitfalls": [
+      "Treating asyncio.Queue as magic — without maxsize it grows until OOM. Always set maxsize.",
+      "Holding semaphores across await points that may be cancelled — releases must happen in finally blocks (use async with).",
+      "Not exposing 429/503 to clients — clients retry the same request, multiplying load."
+    ]
+  },
+  "async_context": {
+    "summary": "Async context managers (async with) are the idiomatic way to manage per-LLM-session resources: connection pools, rate limiters, KV-cache reservations, tracing spans. Defined via __aenter__/__aexit__ or @asynccontextmanager decorator.",
+    "use_cases_for_llm": {
+      "session_lifecycle": "Wrap a per-client session (auth token, conversation history, model handle) in an async context manager so setup and teardown are guaranteed even on exceptions.",
+      "distributed_tracing": "Enter a span on request entry; __aexit__ records the span with status and duration. OpenTelemetry's tracer.start_as_current_span uses this pattern.",
+      "rate_limit_reservation": "Acquire a token bucket slot on entry; release on exit regardless of outcome.",
+      "engine_handle_acquisition": "vLLM AsyncLLMEngine doesn't strictly need per-request locking but a context manager can hold per-request state like sampling parameters overrides."
+    },
+    "patterns": {
+      "asynccontextmanager_decorator": "Use @asynccontextmanager from contextlib to write a generator-based async context manager. yield once — code before yield is __aenter__, after yield is __aexit__ (exception info passed via yield expression if needed).",
+      "exception_handling": "If __aexit__ returns True, the exception is suppressed. Returning None/False (the default) re-raises. For cleanup-only contexts, return None and let exceptions propagate normally.",
+      "anyio_context_manager_mixins": "AnyIO provides @asynccontextmanager and a set of context manager mix-in classes that safely embed other context managers. Useful for layered contexts (e.g. span containing a session containing a request)."
+    },
+    "fastapi_dependency_integration": "FastAPI supports async dependencies with yield. Code before yield runs on request entry, after yield runs on response completion (or exception). Can be combined with Depends() for composable per-request resource stacks.",
+    "common_pitfalls": [
+      "Performing async I/O in __aexit__ without awaiting — async cleanup must be in an async __aexit__ method or be scheduled via asyncio.create_task if the manager type doesn't support it.",
+      "Holding resources across multiple awaits without proper teardown — cancel propagation can leak resources if cleanup is not in __aexit__.",
+      "Mixing sync and async context managers — cannot use a regular contextlib.contextmanager inside async code without an async wrapper."
+    ]
+  },
+  "streaming_response": {
+    "summary": "FastAPI's StreamingResponse (from Starlette) wraps an async generator and streams its yielded chunks to the HTTP client with Transfer-Encoding: chunked. This is the canonical pattern for streaming LLM tokens to clients as they are generated.",
+    "api": {
+      "constructor": "StreamingResponse(content, status_code=200, headers=None, media_type=None, background=None). content is an async generator yielding bytes/str.",
+      "media_type": "Typically 'text/event-stream' for SSE (Server-Sent Events), 'application/x-ndjson' for newline-delimited JSON, or 'text/plain' for raw streamed text.",
+      "cancellation_handling": "If the client disconnects, Starlette cancels the async generator. The generator's next yield/await will raise asyncio.CancelledError, allowing cleanup."
+    },
+    "patterns": {
+      "llm_token_streaming": {
+        "description": "Endpoint returns StreamingResponse whose content is an async generator that consumes tokens from a per-client asyncio.Queue (or anyio memory stream) populated by the inference engine's streaming output. Each token becomes an SSE 'data: {json}\\n\\n' chunk.",
+        "termination": "Generator yields '[DONE]' or empty bytes to signal end-of-stream."
+      },
+      "sse_format": "For OpenAI-compatible streaming APIs, each event is 'data: <json>\\n\\n' terminated by a final 'data: [DONE]\\n\\n'. Set media_type='text/event-stream'.",
+      "fastapi_stream_data_higher_level_helper": "FastAPI docs recommend using fastapi.responses.StreamingResponse directly for simple cases or the StreamData higher-level helper for SSE-shaped data — it handles cancellation and headers more idiomatically."
+    },
+    "cancellation_critical_caveat": "An async generator is only cancellable at an await point. If a generator has no awaits (e.g. pure sync yielding), it cannot be cancelled cleanly. FastAPI docs explicitly note: 'await anyio.sleep(0)' should be added in tight CPU-only generator loops to yield control back to the event loop so cancellation can propagate.",
+    "sync_to_async_bridge": {
+      "description": "vLLM's AsyncLLMEngine.generate() returns an AsyncGenerator yielding RequestOutput objects. Wrap with a small adapter that formats each output as SSE and yields the encoded bytes.",
+      "caveat": "If the underlying vLLM engine is a synchronous LLMEngine (older code), wrap the call in asyncio.to_thread() or loop.run_in_executor() to avoid blocking the event loop."
+    },
+    "common_pitfalls": [
+      "Missing await in the generator body — generator won't be cancellable and may keep running after client disconnect.",
+      "Buffered writes — chunks should be small and frequent, not aggregated into large buffers, to preserve streaming latency benefits.",
+      "No client-disconnect detection — accumulating tokens in a per-client queue forever if the client never reads."
+    ]
+  },
+  "sync_async_bridge": {
+    "summary": "vLLM's modern API is async (AsyncLLMEngine) but many legacy and HuggingFace-style inference paths are synchronous blocking calls. The bridge between sync (CPU/GPU-bound blocking) and async (event-loop cooperative) code is critical: blocking the loop stops ALL concurrent requests.",
+    "bridges": {
+      "asyncio_to_thread": {
+        "added": "Python 3.9",
+        "purpose": "High-level convenience that schedules a sync function in the default ThreadPoolExecutor and awaits its return. Propagates contextvars correctly.",
+        "limitation": "No way to specify a custom executor. Returns coroutine, so await asyncio.to_thread(sync_fn, *args)."
+      },
+      "loop_run_in_executor": {
+        "purpose": "Lower-level — await loop.run_in_executor(executor, func, *args). Allows specifying a custom ThreadPoolExecutor. Does NOT propagate contextvars automatically.",
+        "use_case": "Custom executor with limited worker count for sync LLM calls; explicit thread pool for sync DB drivers."
+      },
+      "anyio_to_thread_run_sync": {
+        "purpose": "AnyIO's counterpart to asyncio.to_thread. Uses AnyIO's own thread pool, respects capacity limiters, propagates contextvars. Supports passing a CapacityLimiter to control concurrency."
+      }
+    },
+    "vllm_specific": {
+      "AsyncLLMEngine": {
+        "description": "vLLM's recommended async API. Wraps the underlying LLMEngine and provides async generate() that returns an AsyncIterator of RequestOutput objects. Uses asyncio for in-process coordination.",
+        "batching": "Continuous batching happens inside the engine — multiple concurrent requests share a batched forward pass. No explicit queue needed in user code; just call generate() per request."
+      },
+      "SyncLLMEngine": {
+        "description": "Older synchronous API. If used, must be wrapped: result = await asyncio.to_thread(engine.generate, prompt, sampling_params, ...). This releases the event loop but consumes a thread pool slot."
+      },
+      "non_python_inference_libs": {
+        "examples": ["llama.cpp Python bindings (synchronous)", "transformers pipeline (synchronous)", "ctranslate2 (synchronous)"],
+        "pattern": "Same — wrap in to_thread/run_in_executor, or use a dedicated process pool for true CPU/GPU parallelism."
+      }
+    },
+    "thread_pool_sizing": {
+      "principle": "Sync LLM inference is GPU-bound on the GPU side but releases the GIL during CUDA calls. A small thread pool (typically 4-16 workers) can multiplex I/O and dispatch without starving the event loop.",
+      "rule_of_thumb": "Default executor is min(32, os.cpu_count() + 4). For LLM serving, often overridden to a larger value or a dedicated pool."
+    },
+    "common_pitfalls": [
+      "Calling sync LLM inference directly in an async def route handler — blocks the entire event loop, all other clients stall. Always wrap with to_thread or run_in_executor.",
+      "Awaiting a sync function — sync functions are not awaitable; calling sync_fn() in async code is a TypeError.",
+      "Blocking the event loop in an async generator — StreamingResponse generators must not block the loop. Wrap sync token production in to_thread if needed."
+    ]
+  },
+  "anyio": {
+    "summary": "AnyIO is a Python library providing structured concurrency primitives on top of asyncio or Trio. It is the foundation that Starlette/FastAPI runs on, so AnyIO APIs work natively in any FastAPI codebase.",
+    "vs_asyncio": {
+      "task_groups": {
+        "asyncio_TaskGroup": "Provides async with + create_task(). On any task failure, cancels siblings. Limited API — cannot list or cancel all tasks in the group from outside, no built-in readiness signalling.",
+        "anyio_task_group": "Similar surface but with cancel scope — child tasks added after the scope is cancelled are still subject to cancellation, preventing accidental hangs. Supports start() which waits for the task to call task_status.started() — useful for ensuring a worker is ready before sending it work."
+      },
+      "cancellation": {
+        "asyncio": "Edge cancellation — cancelling a task schedules ONE CancelledError. If caught (e.g. by an overly broad except BaseException), the task keeps running unless cancelled again. asyncio.shield() is known to be a footgun — AnyIO docs cite the March 20 ChatGPT outage caused by incorrect asyncio.shield() use in redis-py.",
+        "anyio": "Level cancellation via cancel scopes. Every yield to the event loop in a cancelled task raises CancelledError until the scope is exited. Predictable resource cleanup. Shielding is implemented as a separate scope, not a wrapper function — eliminating the orphan-task footgun."
+      },
+      "queues": {
+        "asyncio_Queue": "Unbounded by default (maxsize=0). No async iteration support. Shutdown semantics don't compose well with multiple producers.",
+        "anyio_memory_object_streams": "Bounded by max_buffer_size (default 0 = rendezvous). Supports async for. Cloning allows multiple senders/receivers. Built-in statistics() for observability."
+      },
+      "thread_api": {
+        "asyncio_to_thread": "No way to use a custom executor. No way to call back into the loop from a worker thread synchronously.",
+        "anyio_to_thread_run_sync": "Supports custom CapacityLimiter for thread count. anyio.from_thread.run_sync() allows blocking worker threads to call sync functions in the event loop thread and retrieve the result."
+      }
+    },
+    "fastapi_integration": "FastAPI/Starlette is built on AnyIO. Using anyio primitives in a FastAPI app is fully supported and the canonical choice. Endpoints can be async def and use anyio.create_task_group() directly.",
+    "use_cases_for_llm_backend": [
+      "anyio.create_task_group() to manage the lifetime of per-client streaming tasks with cancel scopes that propagate cancellation cleanly when a client disconnects.",
+      "anyio.from_thread.run_sync() inside a custom thread to call sync functions back into the async loop without losing return values.",
+      "anyio.to_thread.run_sync(limiter=...) to bound concurrent sync inference calls when wrapping a sync LLM engine."
+    ],
+    "anyio_4_migration_notes": [
+      "Non-standard exception group class removed — use built-in ExceptionGroup / BaseExceptionGroup.",
+      "Task groups now wrap single exceptions in groups.",
+      "Memory object stream type-annotated syntax changed.",
+      "Event loop factories replace event loop policies."
+    ]
+  },
+  "performance_limits": {
+    "summary": "Scaling async Python to 1000+ concurrent LLM clients requires careful engineering. The Python event loop is single-threaded per process; concurrency comes from interleaving I/O waits, not parallel CPU work. Throughput is bounded by the event loop scheduler overhead and the underlying inference engine throughput.",
+    "bottlenecks": {
+      "event_loop_overhead": "Each await involves callback scheduling in the loop. At ~10k active tasks with frequent yields, overhead becomes measurable. Eager task factory (Python 3.12+) helps when coroutines complete synchronously.",
+      "GIL_contention": "Pure-Python work is GIL-bound. vLLM and other GPU engines release the GIL during CUDA calls, so on the GPU side GIL is not the bottleneck. Pure-Python prep/post-processing can become the bottleneck under high concurrency.",
+      "contextvars_overhead": "Context propagation (auth, tracing, request ID) on every task creation has measurable overhead. Use minimal context.",
+      "gc_pressure": "Many short-lived tasks create garbage. Tune gc thresholds via gc.freeze() after startup if appropriate.",
+      "free_threaded_python": "Python 3.13t/3.14t (PEP 703) introduces experimental no-GIL mode. Scalene profiler supports profiling free-threaded Python. Still requires explicit synchronization for shared data structures."
+    },
+    "scaling_strategies": {
+      "single_process_scaling": "A single uvicorn worker can comfortably handle 1k-10k concurrent connections for I/O-bound workloads. For LLM serving where the engine is the bottleneck, async concurrency primarily manages the I/O between HTTP and the engine; actual concurrent inference is bounded by max_num_seqs.",
+      "multi_worker_scaling": "Run multiple uvicorn workers (--workers N) behind a load balancer. Each worker holds an independent model replica, sharing the GPU among processes is generally avoided. Use Kubernetes HPA or similar to scale.",
+      "horizontal_scaling": "For 1000+ concurrent clients, run multiple model replicas across GPUs. Each replica handles a subset of clients. Front with a load balancer (nginx, envoy, k8s ingress).",
+      "dedicated_batching_layer": "Use a separate batching service (e.g. vLLM's built-in engine, or InfLLM, SGLang's RadixAttention) rather than batching manually in Python."
+    },
+    "benchmarks_2026": [
+      "vLLM with continuous batching can sustain thousands of tokens/sec on a single A100/H100 with p99 latency under a few hundred ms for short prompts.",
+      "Single-process asyncio servers (FastAPI/uvicorn) handle 10k+ concurrent HTTP connections with sub-ms overhead for connection multiplexing.",
+      "Hybrid: tens of concurrent generation requests in flight per worker, each streamed to thousands of idle/idle-ish HTTP clients."
+    ],
+    "tuning_checklist": [
+      "uvicorn --workers N matching available CPU cores or replicas.",
+      "uvicorn --limit-concurrency N to cap total active requests.",
+      "uvicorn --backlog 2048+ to allow TCP-level queueing.",
+      "asyncio.Semaphore(value=engine_max_num_seqs) inside the handler.",
+      "Set asyncio.Queue maxsize to bound memory (e.g. 100-1000 depending on prompt size).",
+      "Consider uvloop (uvicorn --loop uvloop) for 2-4x faster event loop on Linux/macOS."
+    ],
+    "common_pitfalls": [
+      "Assuming async = parallel — asyncio concurrency is interleaved, not parallel. CPU-bound work needs processes (or free-threaded Python).",
+      "Trying to serve 100k concurrent requests from a single process — the connection multiplexing works but each request still consumes memory and CPU for I/O parsing.",
+      "Not measuring — use py-spy or Scalene to identify the actual bottleneck (often not where expected)."
+    ]
+  },
+  "profiling": {
+    "summary": "Profiling async Python requires tools that understand the event loop. Both py-spy and Scalene are sampling profilers that work on async code. asyncio has its own debug mode (asyncio.debug_event_loop_policy / PYTHONASYNCIODEBUG=1) that detects common mistakes.",
+    "tools": {
+      "py_spy": {
+        "type": "Sampling profiler, written in Rust.",
+        "strengths": [
+          "Attaches to a running Python process without restart or code modification — safe for production.",
+          "Reads target memory via process_vm_readv (Linux), vm_read (macOS), ReadProcessMemory (Windows).",
+          "Generates flame graphs (SVG), speedscope profiles, and raw data.",
+          "Supports native extension profiling with --native.",
+          "Detects idle threads via /proc/PID/stat on Linux — doesn't waste samples on sleeping tasks.",
+          "Can profile subprocesses (--subprocesses flag) for multiprocessing/gunicorn worker pools.",
+          "Supports Python 3.14 (latest stable) down to 2.3."
+        ],
+        "limitations": [
+          "Cannot show logical async task boundaries — sees coroutine frames but not the task they belong to.",
+          "Requires SYS_PTRACE capability in Docker/Kubernetes containers."
+        ],
+        "typical_workflow": "py-spy record -o profile.svg --pid <PID> for an existing process, or py-spy record -o profile.svg -- python myprog.py to launch. Use --duration 30 to limit. Use --gil to filter to threads holding the GIL only."
+      },
+      "scalene": {
+        "type": "Sampling profiler with AI-powered optimization proposals.",
+        "strengths": [
+          "Async-aware: attributes wall-clock await time to the exact line where the coroutine is suspended, alongside mean and peak concurrent waits per line.",
+          "Per-line CPU, GPU (NVIDIA), and memory profiling.",
+          "Separates Python time vs native time vs GPU time vs system time.",
+          "AI optimization suggestions (OpenAI, Bedrock, Azure, Ollama).",
+          "Stitched Python + native flame charts and timeline view.",
+          "Memory leak detection and copy-volume profiling (catches inadvertent numpy→list conversions).",
+          "Free-threaded Python (3.13t/3.14t) support.",
+          "Web GUI: scalene-gui.github.io/scalene-gui/.",
+          "Low overhead (~10-35% slowdown)."
+        ],
+        "async_specific": "Scalene's async profiling draws per-line 'pie wedges' representing await time, with mean and peak concurrency shown numerically. A long await with low concurrency = serialized I/O bottleneck. Long await with high concurrency = genuine fan-out.",
+        "typical_workflow": "scalene run --no-browser your_prog.py or via VS Code extension. scalene view to open the GUI. scalene view --cli for terminal output. scalene view --html for a sharable report."
+      },
+      "asyncio_debug_mode": {
+        "purpose": "Detects misuse: never-awaited coroutines, tasks destroyed mid-execution, slow callback execution, etc.",
+        "enable": "Set PYTHONASYNCIODEBUG=1 environment variable, or asyncio.run(..., debug=True).",
+        "useful_for": "Development and CI — not for production (verbose, slower)."
+      },
+      "cprofile_and_similar": {
+        "note": "Traditional cProfile/profile don't understand async well — they attribute time to the loop dispatcher, not the underlying coroutine work. Sampling profilers (py-spy, Scalene) are preferred for async code."
+      }
+    },
+    "llm_serving_specific_profiling": {
+      "where_to_look": [
+        "Event loop scheduler overhead — if you see _run_once / _select in hot frames, you're scheduling too often or have too many small awaits.",
+        "JSON serialization for SSE chunks — orjson or msgspec is much faster than stdlib json.",
+        "Pydantic v2 model construction in request parsing — pydantic-core (Rust) is fast; avoid custom validators that call out to slow code.",
+        "GIL contention on prep/post processing — consider free-threaded Python 3.13t/3.14t or moving work to a separate process.",
+        "GC pauses — gc.freeze() after startup if your working set is stable.",
+        "Inference engine latency vs application overhead — Scalene separates system time (I/O) from Python time from native time, making it obvious whether the bottleneck is in your code or the model."
+      ],
+      "production_safety": "Both py-spy and Scalene are low-overhead enough to run in production. py-spy can attach to a running process without restart (needs SYS_PTRACE). Scalene can be started and stopped without code changes."
+    },
+    "common_pitfalls": [
+      "Profiling sync cProfile on async code — results are misleading because the event loop appears as the hot function. Use a sampling profiler.",
+      "Not separating GPU time from Python time — easy to misattribute GPU compute latency to the Python code. Scalene's Python/native split solves this.",
+      "Optimizing before profiling — measure first; bottlenecks are usually not where intuition says."
+    ]
+  },
+  "cross_cutting_observations": {
+    "p5_streaming_project_relevance": "For a streaming LLM portfolio project in 2026, the recommended stack is: FastAPI + uvicorn (uvloop) + asyncio.Semaphore (backpressure) + asyncio.Queue (token batching) + StreamingResponse (client transport) + vLLM AsyncLLMEngine (inference). Use anyio for structured concurrency where the benefits (cancel scopes, memory streams) outweigh the small additional abstraction. Profile with Scalene for async-aware attribution, py-spy for production-safe flame graphs.",
+    "production_deployment_2026": [
+      "uvicorn with uvloop on Linux for max event loop throughput.",
+      "Run 1 worker per model replica; scale horizontally with k8s HPA.",
+      "Set --limit-concurrency and --backlog explicitly.",
+      "Use async def endpoints with sync dependencies via Depends() for DB/session lifecycles.",
+      "Use BackgroundTasks for post-response cleanup (e.g. logging, metrics emission).",
+      "Set PYTHONASYNCIODEBUG=1 in CI; off in prod.",
+      "Monitor with OpenTelemetry — async context propagation for traces is well-supported via anyio's contextvars integration.",
+      "Watch for asyncio.shield misuse — prefer cancel scopes (anyio) or TaskGroup semantics over ad-hoc shielding."
+    ],
+    "further_reading": [
+      "PEP 654 (Exception Groups and TaskGroup) — https://peps.python.org/pep-0654/",
+      "PEP 654 asyncio.TaskGroup design notes — see asyncio-task.html in Python docs.",
+      "AnyIO tutorial — https://anyio.readthedocs.io/en/stable/basics.html",
+      "FastAPI Concurrency docs — https://fastapi.tiangolo.com/async/",
+      "vLLM serving docs — https://docs.vllm.ai/en/latest/serving/",
+      "Scalene async profiling docs — https://github.com/plasma-umass/scalene#async-profiling",
+      "py-spy README — https://github.com/benfred/py-spy"
+    ]
+  }
+}

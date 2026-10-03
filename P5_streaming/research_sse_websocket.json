@@ -1,0 +1,437 @@
+{
+  "topic": "SSE vs WebSocket for LLM Streaming 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "Server-sent events (MDN)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+      "accessed": "2026-09-29",
+      "type": "spec_reference"
+    },
+    {
+      "title": "HTML Living Standard §9.2 Server-sent events (WHATWG)",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "accessed": "2026-09-29",
+      "type": "specification"
+    },
+    {
+      "title": "WebSockets Standard (WHATWG Living Standard)",
+      "url": "https://websockets.spec.whatwg.org/",
+      "accessed": "2026-09-29",
+      "type": "specification"
+    },
+    {
+      "title": "WebSocket API (MDN)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "accessed": "2026-09-29",
+      "type": "spec_reference"
+    },
+    {
+      "title": "ReadableStream (MDN)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream",
+      "accessed": "2026-09-29",
+      "type": "spec_reference"
+    },
+    {
+      "title": "OpenAI Platform – Streaming API responses",
+      "url": "https://platform.openai.com/docs/guides/streaming-responses",
+      "accessed": "2026-09-29",
+      "type": "vendor_docs"
+    },
+    {
+      "title": "OpenAI Platform – Create chat completion (stream + stream_options)",
+      "url": "https://platform.openai.com/docs/api-reference/chat/create",
+      "accessed": "2026-09-29",
+      "type": "vendor_docs"
+    },
+    {
+      "title": "OpenAI Platform – WebSocket Mode (Responses API)",
+      "url": "https://platform.openai.com/docs/guides/websocket-mode",
+      "accessed": "2026-09-29",
+      "type": "vendor_docs"
+    },
+    {
+      "title": "Anthropic – Streaming Messages",
+      "url": "https://docs.anthropic.com/en/api/messages-streaming",
+      "accessed": "2026-09-29",
+      "type": "vendor_docs"
+    },
+    {
+      "title": "Streams API concepts – Backpressure (MDN)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Concepts#backpressure",
+      "accessed": "2026-09-29",
+      "type": "spec_reference"
+    },
+    {
+      "title": "RFC 6455 – The WebSocket Protocol",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6455",
+      "accessed": "2026-09-29",
+      "type": "rfc"
+    }
+  ],
+  "sse": {
+    "summary": "Server-Sent Events is a unidirectional server-to-client streaming protocol standardized as part of HTML Living Standard (§9.2). The browser-side API is the EventSource interface, and the wire format is text/event-stream (UTF-8). Each event is a sequence of field lines (event:, data:, id:, retry:) terminated by a blank line.",
+    "spec_status_2026": "WHATWG HTML Living Standard §9.2 (Last Updated 29 September 2026 per fetched page). Supported in all current engines.",
+    "browser_support_2026": [
+      "Firefox 6+",
+      "Safari 5+ (desktop and iOS 5+)",
+      "Chrome 6+ (desktop and Android)",
+      "Edge 79+ (Chromium-based)",
+      "Opera 11+ (desktop) / 12+ (Android)",
+      "Firefox Android 45+",
+      "No support in legacy Edge / Internet Explorer"
+    ],
+    "mime_type": "text/event-stream",
+    "wire_format_example": "data: This is the first message.\\n\\ndata: This is the second message, it\\ndata: has two lines.\\n\\ndata: This is the third message.\\n\\n",
+    "named_events_example": "event: add\\ndata: 73857293\\n\\nevent: remove\\ndata: 2153\\n\\n",
+    "key_fields": {
+      "data": "Payload. Multiple `data:` lines are concatenated with U+000A LF separators. If a single `data:` line is sent, data buffer equals that line.",
+      "event": "Sets the event type (default `message`). Dispatches as a named DOM event on the EventSource.",
+      "id": "Sets last event ID. Browser sends it back as `Last-Event-ID` header on automatic reconnect.",
+      "retry": "Override the reconnection time in milliseconds (must be ASCII digits)."
+    },
+    "automatic_reconnect": "Spec mandates that EventSource automatically reconnects after a network drop with exponential backoff. Setting HTTP 204 No Content stops reconnection. Last-Event-ID is replayed on reconnect.",
+    "pros_for_llm_streaming": [
+      "Trivial server implementation: any HTTP/1.1 (or HTTP/2) endpoint that writes `text/event-stream` and flushes after each chunk.",
+      "Uses standard HTTP status codes, auth headers, cookies, CORS, and request semantics — works with API gateways, CDNs, and existing auth middleware unchanged.",
+      "Built-in automatic reconnection and last-event-id replay via EventSource (zero client code).",
+      "Reuses existing HTTP/2 multiplexing — can stream many concurrent responses over one connection to the same origin.",
+      "Lower server memory per stream (no persistent socket state beyond the HTTP request lifecycle).",
+      "Passes through HTTP/2 and HTTP/3 proxies, load balancers, and reverse proxies with no special handling.",
+      "Compatible with `fetch()` + ReadableStream parsing on the client (no EventSource needed), enabling custom retry, custom headers, and POST bodies."
+    ],
+    "cons_for_llm_streaming": [
+      "Unidirectional (server → client). To send more user input mid-stream you must open a parallel request (or POST + GET pair).",
+      "EventSource auto-reconnects on its own; if you use EventSource and want POST request bodies, you must fall back to fetch + ReadableStream.",
+      "Older proxies / load balancers may buffer or drop long-lived HTTP responses. The spec specifically warns to send a comment line (`: heartbeat`) every ~15s to defeat proxy idle timeouts.",
+      "Each SSE connection holds an HTTP request — cost is slightly higher per connection than WebSocket on idle keep-alive.",
+      "HTTP/1.1 browser limits on per-origin concurrent connections (typically 6) can constrain parallel SSE streams per page; HTTP/2 lifts this."
+    ],
+    "code_pattern_client_minimal": "const es = new EventSource('/v1/stream');\\nes.addEventListener('token', (ev) => render(ev.data));\\nes.addEventListener('done', () => es.close());",
+    "code_pattern_server_minimal": "Content-Type: text/event-stream\\nCache-Control: no-cache\\nConnection: keep-alive\\n\\n: heartbeat every 15s\\n\\nevent: token\\ndata: {\"text\":\"Hello\"}\\n\\nevent: done\\ndata: [DONE]\\n\\n"
+  },
+  "websocket": {
+    "summary": "WebSocket is a bidirectional, full-duplex protocol standardized in RFC 6455 and the WHATWG WebSockets Standard (Last Updated 15 March 2026). Connection starts as an HTTP Upgrade handshake (101 Switching Protocols), then uses binary frames with opcodes for text/binary/ping/pong/close.",
+    "spec_status_2026": "WHATWG WebSockets Living Standard (Last Updated 15 March 2026). Backed by IETF RFC 6455.",
+    "browser_support_2026": [
+      "WebSocket interface: universal (Firefox, Safari, Chrome, Edge, Opera, all mobile browsers since ~2012)",
+      "WebSocketStream (Promise + Streams-based, with native backpressure): non-standard, supported in Chromium only",
+      "WebTransport (datagrams + unidirectional streams + backpressure): wider support than WebSocketStream but narrower than WebSocket"
+    ],
+    "handshake": {
+      "client_request_headers": "GET /chat HTTP/1.1\\nHost: api.example.com\\nUpgrade: websocket\\nConnection: Upgrade\\nSec-WebSocket-Key: <16-byte nonce base64>\\nSec-WebSocket-Version: 13\\nSec-WebSocket-Protocol: openai-realtime.v1\\nSec-WebSocket-Extensions: permessage-deflate; client_max_window_bits",
+      "server_response": "HTTP/1.1 101 Switching Protocols\\nUpgrade: websocket\\nConnection: Upgrade\\nSec-WebSocket-Accept: <hash of nonce>\\nSec-WebSocket-Protocol: openai-realtime.v1"
+    },
+    "subprotocols_2026": "Negotiated via Sec-WebSocket-Protocol header. Used by OpenAI Realtime (`openai-realtime.v1`), and emerging patterns for Responses API WS mode. Spec allows comma-separated list; server picks one.",
+    "extensions_2026": "permessage-deflate is widely deployed. Newer extensions (permessage-deflate + client_max_window_bits) are negotiated by default per the WHATWG spec.",
+    "message_framing": {
+      "data_types": "Text frames (UTF-8) and binary frames (ArrayBuffer / Blob). Frame header includes FIN bit, opcode (0x0–0xF), MASK bit (client→server must mask), payload length (7/16/64-bit), and masking key.",
+      "control_frames": "Ping (0x9), Pong (0xA), Close (0x8). Used for keepalive and orderly shutdown.",
+      "fragmentation": "Messages can be fragmented across frames (FIN=0 then FIN=1). Receiver reassembles."
+    },
+    "buffered_amount": "WebSocket.bufferedAmount exposes how many bytes of send() data are still queued — the ONLY reliable backpressure signal for classic WebSocket. The WHATWG spec gives the canonical example: setInterval(send, 50) gated on bufferedAmount == 0.",
+    "ready_state_constants": ["CONNECTING=0", "OPEN=1", "CLOSING=2", "CLOSED=3"],
+    "pros_for_llm_streaming": [
+      "True bidirectional full-duplex over a single TCP/TLS connection — both server and client can send any time.",
+      "Lower per-message overhead than HTTP+SSE once connection is open (no HTTP framing per chunk).",
+      "Native ping/pong frames for keepalive at the protocol layer, not application-level.",
+      "Subprotocol negotiation enables versioning and multi-vendor interoperability (`Sec-WebSocket-Protocol`).",
+      "WebTransport (HTTP/3 successor) builds on similar patterns and adds datagrams for even lower latency."
+    ],
+    "cons_for_llm_streaming": [
+      "Classic WebSocket interface has NO native backpressure — `WebSocket` API will buffer messages in memory until you process them, risking OOM under heavy load. MDN explicitly warns about this.",
+      "Bidirectional is unnecessary for one-shot completion streaming — opens a long-lived socket for a single response.",
+      "Connection-level state means scaling requires sticky sessions or a separate state store (cannot just hit any replica behind an L7 LB).",
+      "Many corporate proxies, CDNs, and middleboxes block or strip WebSocket upgrades (still far better than in 2018, but real).",
+      "bfcache: open WebSockets disqualify a page from back-forward cache (browser-specific).",
+      "Subprotocol negotiation is optional; vendor ecosystems (OpenAI Realtime, Anthropic) currently use ad-hoc JSON over text frames."
+    ],
+    "backpressure_remedies_2026": [
+      "WebSocketStream (Chromium-only) — Promise-based, exposes ReadableStream/WritableStream so backpressure propagates automatically.",
+      "WebTransport API — wider support, HTTP/3-based, supports datagrams and unidirectional streams with native backpressure.",
+      "Application-level: monitor socket.bufferedAmount and throttle sender."
+    ],
+    "code_pattern_client_minimal": "const ws = new WebSocket('wss://api.example.com/v1/realtime', 'openai-realtime.v1');\\nws.addEventListener('message', (ev) => handle(ev.data));\\nws.addEventListener('open', () => ws.send(JSON.stringify({type:'start'})));"
+  },
+  "comparison": {
+    "summary": "For LLM token streaming, SSE has become the de-facto default for HTTP-based one-shot streaming (OpenAI Chat Completions, Anthropic Messages, Responses). WebSocket wins for long-lived, bidirectional, tool-heavy agentic loops where many turn continuations share state.",
+    "dimensions": {
+      "latency_first_token": {
+        "sse": "Equivalent. First byte after TTFT travels over the same TCP/TLS path.",
+        "websocket": "Equivalent. Connection is already open, no handshake per turn.",
+        "winner": "tie"
+      },
+      "latency_per_token": {
+        "sse": "Negligible HTTP framing overhead per event. With HTTP/2 multiplexing many streams share one connection.",
+        "websocket": "Lower framing overhead per frame. Marginal difference (<1ms in practice).",
+        "winner": "tie"
+      },
+      "throughput": {
+        "sse": "Constrained by HTTP request lifecycle; many parallel streams use HTTP/2 multiplexing well.",
+        "websocket": "Single persistent connection; efficient for high-frequency small frames.",
+        "winner": "websocket (slightly)"
+      },
+      "reliability_reconnect": {
+        "sse": "EventSource auto-reconnects with Last-Event-ID replay — no client code needed.",
+        "websocket": "No spec-level reconnect. App must track last-event-id and reconnect manually. Stateful at LB.",
+        "winner": "sse"
+      },
+      "backpressure": {
+        "sse": "TCP-level backpressure only. fetch + ReadableStream gives precise per-chunk pull.",
+        "websocket": "Classic `WebSocket` has NO backpressure — must poll bufferedAmount. WebSocketStream / WebTransport add proper backpressure but limited support.",
+        "winner": "sse (via ReadableStream) for browser support, WebTransport for true backpressure"
+      },
+      "proxy_firewall_compat": {
+        "sse": "Plain HTTP — works through nearly every proxy.",
+        "websocket": "Most modern proxies handle Upgrade; some corporate / WAF setups still block.",
+        "winner": "sse"
+      },
+      "server_complexity": {
+        "sse": "Plain HTTP handler, one response object, flush per chunk. Stateless.",
+        "websocket": "Must manage connection registry, ping/pong, close handshake, state.",
+        "winner": "sse"
+      },
+      "scaling": {
+        "sse": "Stateless — any replica can serve any stream (until the upstream model call finishes).",
+        "websocket": "Sticky session or external pub/sub needed for stateful multi-turn conversations.",
+        "winner": "sse"
+      },
+      "bidirectional_mid_stream": {
+        "sse": "Requires parallel POST request. Awkward for steering.",
+        "websocket": "Native — send new input anytime.",
+        "winner": "websocket"
+      },
+      "moderation_interception": {
+        "sse": "Stream chunks as they arrive; harder to do whole-output moderation.",
+        "websocket": "Same — chunks arrive out of order, moderation is per-frame or post-hoc.",
+        "winner": "tie"
+      }
+    },
+    "use_case_guidance_2026": [
+      {
+        "case": "Single-turn chat completion (one prompt → one streamed response)",
+        "recommended": "SSE",
+        "rationale": "Smallest server footprint, automatic reconnect, stateless scaling, works through all infra."
+      },
+      {
+        "case": "Agentic tool-use loops with 20+ back-and-forth turns",
+        "recommended": "WebSocket (or SSE + parallel POST)",
+        "rationale": "OpenAI documents up to ~40% latency improvement for 20+ tool-call chains with WebSocket mode."
+      },
+      {
+        "case": "Realtime audio / multimodal duplex",
+        "recommended": "WebSocket (or WebTransport)",
+        "rationale": "Need bidirectional streaming of audio frames; SSE cannot match."
+      },
+      {
+        "case": "Browser → backend with CDN / corporate proxy in the path",
+        "recommended": "SSE (with 15s comment-line heartbeats)",
+        "rationale": "Survives proxy idle timeouts; simplest infra story."
+      },
+      {
+        "case": "Server-to-server fanout (your backend proxies many model calls)",
+        "recommended": "SSE",
+        "rationale": "Same reasons as browser; reuse HTTP/2 multiplexing."
+      },
+      {
+        "case": "Resume from interruption with replay",
+        "recommended": "SSE (Last-Event-ID)",
+        "rationale": "EventSource replays the last id on reconnect."
+      }
+    ],
+    "vendor_position_2026": [
+      "OpenAI: SSE for Chat Completions and Responses (stream=true). WebSocket Mode is opt-in for Responses only, recommended for tool-heavy agents.",
+      "Anthropic: SSE only for Messages streaming. No public WebSocket transport for completions in 2026.",
+      "Google Gemini: SSE for generateContent stream.",
+      "Mistral / Cohere: SSE."
+    ]
+  },
+  "openai_streaming": {
+    "transport": "Server-Sent Events over HTTP. Wire format is text/event-stream. Each event is a single `data: <JSON>\\n\\n`. The stream ends with a sentinel `data: [DONE]\\n\\n`.",
+    "endpoints": [
+      "POST /v1/chat/completions  (with body {\"stream\": true})",
+      "POST /v1/responses         (with body {\"stream\": true})",
+      "WS   /v1/responses         (WebSocket Mode — stream_id multiplexing, see below)"
+    ],
+    "request_parameters": {
+      "stream": "boolean. When true, response is a stream of ChatCompletionChunk objects (Chat Completions) or ResponseStreamEvent typed objects (Responses).",
+      "stream_options.include_usage": "boolean. When true, an extra chunk with full usage is emitted before data: [DONE].",
+      "stream_options.include_obfuscation": "boolean. When true, random-pad `obfuscation` field on every chunk to normalize payload sizes (side-channel mitigation). Set false to reduce bandwidth if you trust the link."
+    },
+    "chunk_shape_chat_completions": "{\\n  \"id\": \"chatcmpl-...\",\\n  \"object\": \"chat.completion.chunk\",\\n  \"created\": 1700000000,\\n  \"model\": \"gpt-5.5\",\\n  \"choices\": [\\n    {\\n      \"index\": 0,\\n      \"delta\": {\"role\": \"assistant\", \"content\": \"Hello\"},\\n      \"finish_reason\": null\\n    }\\n  ]\\n}",
+    "chunk_shape_responses": "Typed events with discriminator `type`. Common: response.created, response.output_text.delta, response.completed, response.failed, response.incomplete, error.",
+    "sse_sentinel": "data: [DONE]\\n\\n",
+    "final_usage_chunk": "If stream_options.include_usage is true, immediately before data:[DONE] the server emits a chunk whose `choices` is `[]` and whose `usage` contains prompt_tokens, completion_tokens, total_tokens. WARNING (from docs): if the stream is interrupted you may never receive the final usage chunk.",
+    "websocket_mode_2026": {
+      "purpose": "Long-running, tool-call-heavy workflows on Responses API. Reduces per-turn continuation overhead because the connection stays open and each turn sends only incremental input.",
+      "perf_claim": "OpenAI documents up to ~40% faster end-to-end execution for rollouts with 20+ tool calls.",
+      "frame_pattern": "Client sends JSON event {\"type\":\"response.create\",\"stream_id\":\"...\",\"model\":\"...\",\"input\":...,\"previous_response_id\":\"...\"}. Server sends typed events with `stream_id` echoed for routing.",
+      "multiplexing": "Up to 16 active in-flight responses per connection. Up to 32 distinct named stream_id values per connection. Same stream_id requests run FIFO; different stream_id requests run concurrently.",
+      "warmup": "Send `response.create` with `\"generate\": false` to prepare request state on the server without producing output.",
+      "connection_lifetime": "Up to 60 minutes per connection. Reconnect with stored previous_response_id or replay full input.",
+      "zdr_compat": "Compatible with Zero Data Retention and store=false. Previous-response state kept in connection-local in-memory cache only."
+    },
+    "client_code_pattern_typescript": "for await (const event of stream) {\\n  if (event.type === 'response.output_text.delta') {\\n    process.stdout.write(event.delta);\\n  } else if (event.type === 'response.completed') {\\n    break;\\n  } else if (event.type === 'error') {\\n    throw new Error(event.message);\\n  }\\n}",
+    "client_code_pattern_python": "stream = client.responses.create(model='gpt-6-astra', input='...', stream=True)\\nfor event in stream:\\n    if event.type == 'response.output_text.delta':\\n        print(event.delta, end='', flush=True)\\n    elif event.type == 'response.completed':\\n        break"
+  },
+  "anthropic_streaming": {
+    "transport": "Server-Sent Events over HTTP. Wire format text/event-stream. Anthropic uses NAMED SSE events (event: <name>) plus an explicit JSON `type` field inside data for redundancy.",
+    "endpoint": "POST /v1/messages  (with body {\"stream\": true, \"messages\": [...], \"model\": \"...\", \"max_tokens\": N})",
+    "headers": [
+      "x-api-key: $ANTHROPIC_API_KEY",
+      "anthropic-version: 2023-06-01",
+      "content-type: application/json"
+    ],
+    "event_flow": "1. message_start → contains a Message object with empty content and initial usage\\n2. For each content block: content_block_start → one or more content_block_delta → content_block_stop\\n3. One or more message_delta events (top-level changes — stop_reason, final usage)\\n4. message_stop (final)",
+    "event_types": {
+      "message_start": "Emitted once at start. Carries the Message shell with empty content and initial usage (input_tokens).",
+      "content_block_start": "Marks the start of a content block (text, tool_use, thinking). Has `index` and a `content_block` shape.",
+      "content_block_delta": "The hot path — incremental updates. `delta.type` distinguishes text_delta, input_json_delta (for tool_use), thinking_delta, signature_delta.",
+      "content_block_stop": "Marks end of one content block at `index`.",
+      "message_delta": "Top-level changes to the Message: stop_reason, stop_sequence, cumulative usage.output_tokens.",
+      "message_stop": "Terminal. Stream ends after this event.",
+      "ping": "Keepalive events scattered through the stream.",
+      "error": "Errors mid-stream (e.g., overloaded_error). Distinct SSE event name."
+    },
+    "delta_subtypes": {
+      "text_delta": "{\"type\": \"text_delta\", \"text\": \"Hello\"}  → plain text characters",
+      "input_json_delta": "{\"type\": \"input_json_delta\", \"partial_json\": \"{\\\"location\\\":\\\"San Fra\"}\"}  → tool argument fragments. Accumulate, parse on content_block_stop.",
+      "thinking_delta": "{\"type\": \"thinking_delta\", \"thinking\": \"...\"}  → extended thinking content.",
+      "signature_delta": "{\"type\": \"signature_delta\", \"signature\": \"EqQBCgI...\"}  → integrity signature for thinking block; sent just before content_block_stop."
+    },
+    "wire_example": "event: message_start\\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_01...\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"claude-opus-5-5\",\"stop_reason\":null,\"usage\":{\"input_tokens\":25,\"output_tokens\":1}}}\\n\\nevent: content_block_start\\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\\n\\nevent: ping\\ndata: {\"type\":\"ping\"}\\n\\nevent: content_block_delta\\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"Hello\"}}\\n\\nevent: content_block_delta\\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"!\"}}\\n\\nevent: content_block_stop\\ndata: {\"type\":\"content_block_stop\",\"index\":0}\\n\\nevent: message_delta\\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":15}}\\n\\nevent: message_stop\\ndata: {\"type\":\"message_stop\"}\\n\\n",
+    "differences_vs_openai": [
+      "Anthropic uses NAMED SSE events (event: message_start). OpenAI uses one anonymous event per chunk and routes by JSON `type`.",
+      "Anthropic deltas are explicit per content block via `index` + `delta.type`. OpenAI emits per-choice `delta`.",
+      "Anthropic explicitly separates thinking / text / tool_use / signature as delta subtypes.",
+      "Anthropic has no `data: [DONE]` sentinel — termination is the named `message_stop` event.",
+      "Usage is reported cumulatively in `message_delta.usage` (warning documented in the Anthropic docs)."
+    ],
+    "client_code_pattern_python": "with client.messages.stream(\\n    model='claude-opus-5-5',\\n    max_tokens=1024,\\n    messages=[{'role': 'user', 'content': 'Hello'}],\\n) as stream:\\n    for text in stream.text_stream:\\n        print(text, end='', flush=True)",
+    "client_code_pattern_typescript": "for await (const event of stream) {\\n  if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {\\n    process.stdout.write(event.delta.text);\\n  }\\n}",
+    "accumulator_pattern_for_tools": "Send `response.create` with input_json_delta events accumulated as strings; parse JSON once on content_block_stop. SDKs provide `accumulated_message` / `finalMessage()` / `get_final_message()` helpers."
+  },
+  "client_parsing": {
+    "fetch_plus_readable_stream": {
+      "summary": "Universal pattern for parsing SSE when you need POST bodies, custom headers, manual retry, or want to avoid EventSource limitations.",
+      "browser_code": "const res = await fetch('/v1/chat', {\\n  method: 'POST',\\n  headers: {'Content-Type':'application/json','Accept':'text/event-stream'},\\n  body: JSON.stringify(req)\\n});\\n\\nconst reader = res.body.getReader();\\nconst decoder = new TextDecoder();\\nlet buffer = '';\\n\\nwhile (true) {\\n  const { value, done } = await reader.read();\\n  if (done) break;\\n  buffer += decoder.decode(value, { stream: true });\\n\\n  let sep;\\n  while ((sep = buffer.indexOf('\\\\n\\\\n')) !== -1) {\\n    const raw = buffer.slice(0, sep);\\n    buffer = buffer.slice(sep + 2);\\n    const ev = parseSSE(raw);  // see below\\n    handle(ev);\\n  }\\n}\\n\\nfunction parseSSE(block) {\\n  const out = { event: 'message', data: '', id: null };\\n  for (const line of block.split('\\\\n')) {\\n    if (!line || line.startsWith(':')) continue;\\n    const idx = line.indexOf(':');\\n    const field = idx === -1 ? line : line.slice(0, idx);\\n    const val = idx === -1 ? '' : line.slice(idx + 1).replace(/^ /, '');\\n    if (field === 'data') out.data += (out.data ? '\\\\n' : '') + val;\\n    else if (field === 'event') out.event = val;\\n    else if (field === 'id') out.id = val;\\n  }\\n  return out;\\n}",
+      "node_18plus_code": "import { setTimeout as sleep } from 'node:timers/promises';\\n\\nconst res = await fetch(URL, { method:'POST', body: JSON.stringify(req) });\\nconst reader = res.body.getReader();\\nconst decoder = new TextDecoder();\\nlet buf = '';\\nwhile (true) {\\n  const { value, done } = await reader.read();\\n  if (done) break;\\n  buf += decoder.decode(value, { stream: true });\\n  let sep;\\n  while ((sep = buf.indexOf('\\\\n\\\\n')) !== -1) {\\n    const block = buf.slice(0, sep); buf = buf.slice(sep + 2);\\n    // parse `event:` / `data:` lines, handle, advance\\n  }\\n}",
+      "advantages_over_eventsource": [
+        "Supports POST body, custom headers, request cancellation via AbortController",
+        "Manual retry, backoff, and resume policy",
+        "Works in any fetch-capable runtime (Node 18+, Deno, Bun, Cloudflare Workers)",
+        "No automatic EventSource quirks (reconnect timing, event loop starvation on hidden tabs)"
+      ]
+    },
+    "eventsource": {
+      "summary": "Browser-native. One-line setup. Auto-reconnect with Last-Event-ID.",
+      "limitations_2026": [
+        "GET-only (no request body)",
+        "Cannot pass custom headers beyond cookie/credentials (withCredentials)",
+        "Per-origin HTTP/1.1 connection cap (HTTP/2 lifts it)",
+        "Cannot cancel cleanly without .close(); no AbortController integration",
+        "Auto-reconnect semantics are fixed (cannot customize backoff easily)"
+      ],
+      "code": "const es = new EventSource('/v1/stream?session=' + id, { withCredentials: true });\\nes.addEventListener('token', e => render(JSON.parse(e.data)));\\nes.addEventListener('done', () => es.close());\\nes.addEventListener('error', () => { /* browser will auto-reconnect */ });"
+    },
+    "fetch_vs_eventsource_for_llm": "Use fetch + ReadableStream for production LLM streaming in 2026: POST bodies, headers, abort, manual retry, and same code runs in Node. EventSource is fine for trivial read-only GET streams.",
+    "server_parsing": {
+      "summary": "Server frameworks expose SSE through `Response` with a ReadableStream body.",
+      "node_fetch_code": "const stream = new ReadableStream({\\n  async start(controller) {\\n    const enc = new TextEncoder();\\n    const send = (event, data) =>\\n      controller.enqueue(enc.encode(`event: ${event}\\\\ndata: ${JSON.stringify(data)}\\\\n\\\\n`));\\n    for await (const tok of upstream) {\\n      send('token', { text: tok });\\n      // periodic heartbeat to defeat proxies\\n    }\\n    send('done', '[DONE]');\\n    controller.close();\\n  }\\n});\\nreturn new Response(stream, {\\n  headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' }\\n});"
+    }
+  },
+  "backpressure": {
+    "summary": "Backpressure is the mechanism by which a slow consumer signals a fast producer to slow down. For LLM streaming, the producer is the model and the network; the consumer is the browser (rendering, audio synthesis) or downstream service (rate limiter, DB writer).",
+    "sse_backpressure": {
+      "tcp_level": "TCP receive window provides coarse backpressure. If the client socket buffer fills, the sender's TCP stack stops receiving ACKs and stalls.",
+      "application_level": [
+        "fetch + ReadableStream: `await reader.read()` pulls chunks one at a time. The stream's internal high-water-mark and consumer pull-rate naturally regulate flow. Each `pull()` callback is the backpressure signal.",
+        "EventSource: no application-level backpressure. Browser buffers events in an internal queue until JS reads them. If the event loop is blocked (e.g., long render), events pile up."
+      ]
+    },
+    "websocket_backpressure_2026": {
+      "classic_websocket": "NO native backpressure. The `WebSocket` interface only exposes `bufferedAmount` (queue depth of outgoing data). Incoming messages are always dispatched to the message event regardless of consumer speed. Heavy traffic can OOM the tab.",
+      "websocketstream_chromium_only": "Promise-based wrapper around WebSocket that returns a `{readable, writable}` Streams pair. Reads pull from the socket — backpressure flows automatically. Chromium-only in 2026.",
+      "webtransport": "HTTP/3-based. Provides unidirectional and bidirectional streams with native backpressure. Datagrams for unreliable messages. Better cross-browser support than WebSocketStream but still narrower than WebSocket."
+    },
+    "llm_specific_patterns": [
+      {
+        "pattern": "Token bucket on server",
+        "description": "Server emits tokens at the model rate, but flushes to network at the consumer's pull rate. Simple to implement: keep a queue and only controller.enqueue when the previous chunk has been awaited."
+      },
+      {
+        "pattern": "Coalescing / micro-batching",
+        "description": "Buffer N ms of tokens (e.g., 50ms or 8 tokens) before flushing. Reduces HTTP/SSE overhead and improves perceived smoothness for chat UIs."
+      },
+      {
+        "pattern": "Client-side backpressure via pause/resume",
+        "description": "When the consumer tab is hidden or audio queue is full, send a control message (over parallel channel or via WebSocket) to pause generation. Anthropic and OpenAI expose server-side cancellation APIs that stop the upstream model when the client aborts the HTTP request via AbortController."
+      },
+      {
+        "pattern": "AbortController cancellation",
+        "description": "AbortController.abort() on the fetch() call closes the underlying HTTP connection, sending TCP FIN to the server. Servers detect this, cancel upstream model call, free GPU. This is the practical backpressure mechanism for one-shot SSE in 2026."
+      }
+    ],
+    "moderation_backpressure": {
+      "note": "OpenAI docs explicitly warn: streaming makes whole-output moderation harder because partial completions are harder to evaluate. Scores arrive only after the full output is available."
+    }
+  },
+  "production": {
+    "deployment_checklist": [
+      "Send `Content-Type: text/event-stream` and `Cache-Control: no-cache, no-transform`.",
+      "Send a comment line `: heartbeat\\n\\n` every 15-30s to defeat idle-timeout proxies (HTML spec explicitly recommends this).",
+      "Set `X-Accel-Buffering: no` if behind nginx (default buffers SSE).",
+      "Set appropriate buffering on CDNs (Cloudflare: stream responses; Fastly: enable streaming; AWS CloudFront: increase origin read timeout).",
+      "Configure LB connection idle timeout ≥ model generation max time (often 5-10 minutes for long generations).",
+      "Send terminal event with explicit event name (Anthropic `message_stop`) or sentinel (OpenAI `data: [DONE]`).",
+      "Return meaningful HTTP status (401, 429, 503) BEFORE streaming starts for non-fatal errors. Once the body is open, use SSE `event: error` named events.",
+      "Honor `Last-Event-ID` header on reconnect to replay missed events.",
+      "Cap max connection duration (OpenAI WS mode uses 60 minutes; Anthropic SSE has no hard cap but proxies may)."
+    ],
+    "auth": [
+      "Send auth in `Authorization: Bearer ...` header on the POST. SSE does not support custom headers on EventSource but does on fetch.",
+      "For browser EventSource GET streams, put a short-lived signed token in the query string and validate on the server.",
+      "For WebSocket, send auth as the first sub-protocol message OR as a sub-protocol header (common pattern: `Sec-WebSocket-Protocol: bearer, <token>`)."
+    ],
+    "scaling": [
+      "SSE is stateless on the server side: any replica that receives the initial POST can stream the response. Model calls often hold state upstream (model vendor session, prompt cache) — design for that.",
+      "WebSocket requires either sticky sessions at the LB or an external pub/sub (Redis, NATS) to route messages to the replica holding the conversation.",
+      "OpenAI WS Mode sidesteps this by keeping previous-response state in a connection-local cache (in-memory only, ZDR-compatible)."
+    ],
+    "observability": [
+      "Log SSE chunk counts, byte sizes, time-to-first-token (TTFT), inter-token latency (ITL), total tokens.",
+      "Track stream abort rate (proxy resets, client aborts, idle timeouts).",
+      "Track reconnect events from clients (EventSource does this transparently).",
+      "Server: instrument `flush` calls vs kernel buffer size to detect head-of-line blocking."
+    ],
+    "security": [
+      "Validate `Origin` header for cross-site WebSocket and SSE to prevent CSWSH (Cross-Site WebSocket Hijacking).",
+      "Strip or rotate any leaked auth tokens in event payloads.",
+      "OpenAI stream_options.include_obfuscation pads payloads to normalize chunk sizes — mitigation for token-rate side-channel attacks on shared links.",
+      "Set tight CORS allowlist for fetch-based SSE clients."
+    ],
+    "platform_specific_notes": {
+      "nginx": "Set `proxy_buffering off;` and `proxy_cache off;` in the location block. Pass `X-Accel-Buffering: no` header.",
+      "cloudflare": "Default proxies SSE well. Be aware of the 100s streaming timeout on free tier; use Workers for custom backends.",
+      "aws_alb": "Default idle timeout is 60s. Increase to match max generation time.",
+      "vercel_edge": "Streams natively; use `ReadableStream` in the Response body.",
+      "cloudflare_workers": "Use `TransformStream` to pipe upstream SSE through the worker without buffering."
+    },
+    "common_pitfalls": [
+      "Forgetting `Cache-Control: no-cache` — browsers may cache the response.",
+      "Forgetting comment-line heartbeats — connections dropped after 30-60s behind corporate proxies.",
+      "Returning a chunked transfer-encoding response where chunks don't align with event boundaries — spec says lines must end with LF/CRLF and block ends with double LF.",
+      "Sending UTF-8 BOMs in data field — decoder strips a single leading BOM per the spec, but multiple can confuse parsers.",
+      "Trying to send a `data: [DONE]` over WebSocket — that's an OpenAI SSE sentinel, not part of any WS subprotocol."
+    ]
+  },
+  "key_takeaways_2026": [
+    "OpenAI Chat Completions and Responses default to SSE; WebSocket Mode is opt-in for tool-heavy agents (~40% latency win for 20+ tool calls).",
+    "Anthropic Messages streams over SSE only, using named SSE events (event: message_start) with explicit `type` fields and a `message_stop` terminal instead of `data: [DONE]`.",
+    "EventSource auto-reconnects with Last-Event-ID replay; for POST-driven LLM APIs use fetch + ReadableStream with a manual SSE parser.",
+    "Classic `WebSocket` has no backpressure — use AbortController for cancellation backpressure or move to WebSocketStream/WebTransport when support allows.",
+    "Send a `: heartbeat` comment line every ~15s to keep SSE alive behind proxies; set `X-Accel-Buffering: no` behind nginx.",
+    "WebTransport (HTTP/3) is the next-gen bidirectional transport with native backpressure; broader support than WebSocketStream but narrower than classic WebSocket.",
+    "OpenAI WS Mode introduces `stream_id` for multiplexing up to 16 concurrent responses per connection and forks via `previous_response_id` — the production pattern for long-running agentic loops in 2026."
+  ]
+}

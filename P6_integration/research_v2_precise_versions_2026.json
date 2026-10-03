@@ -1,0 +1,366 @@
+{
+  "topic": "Precise Tool Versions (Sep 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/envoyproxy/envoy/releases",
+    "https://github.com/prometheus/prometheus/releases",
+    "https://github.com/grafana/grafana/releases",
+    "https://github.com/open-telemetry/opentelemetry-collector/releases",
+    "https://github.com/kubernetes/kubernetes/releases",
+    "https://github.com/kubernetes-sigs/karpenter/releases",
+    "https://github.com/kedacore/keda/releases",
+    "https://github.com/grafana/tempo/releases",
+    "https://github.com/grafana/loki/releases",
+    "https://github.com/grafana/mimir/releases",
+    "https://github.com/open-telemetry/opentelemetry-java/releases",
+    "https://github.com/open-telemetry/opentelemetry-python/releases",
+    "https://github.com/open-telemetry/opentelemetry-js/releases"
+  ],
+  "versions": {
+    "envoy": {
+      "version": "v1.39.1",
+      "release_date": "2026-08-27",
+      "highlights": [
+        "13 security fixes including HTTP/3 UAF (CVE-2026-73512), HTTP/2 abnormal termination on trailers (CVE-2026-73513), ext_authz UAF (CVE-2026-50572)",
+        "URL normalization: strip path parameters per RFC 3986 section 3.3 (CVE-2026-73511) and dot/dotdot segments (CVE-2026-73551)",
+        "RBAC path matching now respects route's ignore_path_parameters_in_path_matching (CVE-2026-73553)",
+        "safe_regex charset mode switched from UTF-8 to Latin1 (CVE-2026-73552)",
+        "Bug fixes: filter manager body frame forwarding, ext_proc lifetime bugs, OpenSSL memory leak in SSL_get0_peer_certificates, OpenSSL now uses tcmalloc",
+        "Docker images: envoyproxy/envoy:v1.39.1"
+      ]
+    },
+    "prometheus": {
+      "version": "v3.15.0",
+      "release_date": "2026-09-24",
+      "highlights": [
+        "FEATURE: Scrape targets via Unix Domain Sockets",
+        "FEATURE: Implement OM2.0 (OpenMetrics 2.0) scrape format",
+        "FEATURE: --auto-gomemlimit.refresh-interval flag for dynamic GOMEMLIMIT updates",
+        "FEATURE: runtime.log_level configuration for changing log level on reload",
+        "ENHANCEMENT: XOR2 float chunk encoding stabilized; deprecated --enable-feature=xor2-encoding flag",
+        "ENHANCEMENT: zstd-compressed scrape responses support via feature flag zstd-scrape",
+        "ENHANCEMENT: Native histograms support in remote-write send-batch latency panel",
+        "ENHANCEMENT: More tracing spans on scrapes, API queries and rule evaluations",
+        "BUGFIX: PromQL info() enrichment for composite expressions and @ modifier/offset handling",
+        "BUGFIX: TSDB chunk ID overflow wrapping (modulo 2^23)",
+        "CHANGE: Deprecated --log.level; use runtime.log_level configuration"
+      ]
+    },
+    "grafana": {
+      "version": "v13.2.3",
+      "release_date": "2026-09-29",
+      "highlights": [
+        "Security: Fix CVE-2026-13719, CVE-2026-13720, CVE-2026-81841 (cross-version security release on 13.2.3, 13.1.7, 13.0.10, 12.4.12)",
+        "Latest stable release of the v13.2 line released on the research date",
+        "Part of active LTS release branches: 13.2.x (current), 13.1.x, 13.0.x, 12.4.x"
+      ]
+    },
+    "opentelemetry_collector": {
+      "version": "v0.162.0 / v1.68.0 (stable)",
+      "release_date": "2026-09-28",
+      "highlights": [
+        "BREAKING: queuebatch processor renamed to queue_batch processor",
+        "BREAKING: cmd/mdatagen generated processor lifecycle tests now assert context propagation unchanged by default (disable with skip_context_propagation: true)",
+        "ENHANCEMENT: pkg/confighttp keepalive configuration enabled by default with new pkg.confighttp.PrioritizeNewKeepalive feature gate",
+        "ENHANCEMENT: pkg/exporterhelper partition idle timeout now configurable (default 90s) via batch::partition::idle_timeout",
+        "ENHANCEMENT: Multi-batcher partition LRU cache size configurable and metrics exported (otelcol_exporter_queue_batch_partition_cache_size)",
+        "ENHANCEMENT: pprofile dictionary merging speedup O(N+L) vs previous O(N*L^2)",
+        "ENHANCEMENT: receiverhelper stops allocating discarded span links in long-lived-context receivers",
+        "BUGFIX: receiver/otlp error handler preserves HTTP status code when Content-Type unsupported",
+        "BUGFIX: pkg/exporterhelper drops only oversized item when splitting batch instead of discarding everything behind it"
+      ]
+    },
+    "opentelemetry_java_sdk": {
+      "version": "v1.66.0",
+      "release_date": "2026-09-11",
+      "highlights": [
+        "API fixes: Baggage.fromContext/fromContextOrNull handles null context, OtelEncodingUtils ArrayIndexOutOfBoundsException fix for invalid hex",
+        "SDK Traces/Logs: Record processed spans/logs before export completes; reject new ones on shutdown in self-observability",
+        "SDK Metrics: Improved explicit bucket histogram contention performance",
+        "OTLP exporter: Respects Retry-After header in HTTP senders; new setEnabledProtocols option; rejects mixing keyManager and sslContext in TlsConfigHelper",
+        "OTLP exporter: Fix OkHttpGrpcSender mTLS on platform default trust store; suppress instrumentation of exporter requests in JdkHttpSender",
+        "OTLP exporter: Accepts RFC 1123 hostnames in EndpointUtil.validateEndpoint",
+        "BREAKING: Declarative config: generated model POJO setters renamed from with<Prop> to set<Prop>",
+        "Prometheus: Aligns UCUM byte unit conversions with spec; removes default host log warning"
+      ]
+    },
+    "opentelemetry_python_sdk": {
+      "version": "v1.45.0 / 0.66b0",
+      "release_date": "2026-09-25",
+      "highlights": [
+        "ADDED: opentelemetry-exporter-otlp-json-http: new OTLP JSON HTTP exporter package",
+        "ADDED: Stable AlwaysRecordSampler",
+        "ADDED: Top-level log_level field wired into declarative configuration; OTel SeverityNumber mapped to Python logging level",
+        "ADDED: Extended attribute values (None, heterogeneous sequences, nested Mappings) support everywhere",
+        "ADDED: Declarative config wires attribute_limits and log_record_limits into providers",
+        "ADDED: enabled() support on Logger API, SDK, and LogRecordProcessor",
+        "ADDED: max_request_size argument to OTLP HTTP exporters (default 64 MiB; 0 to disable)",
+        "CHANGED: opentelemetry-exporter-otlp-proto-http switched to urllib3 backend, refactored to use shared otlp-common and http-transport packages",
+        "CHANGED: SimpleSpanProcessor drops spans ended after shutdown() instead of passing to exporter",
+        "BREAKING: subclasses of Logger must implement enabled() method",
+        "FIXED: ProcessResourceDetector no longer emits process.command_args/process.command_line by default (security: may contain sensitive info)",
+        "FIXED: BoundedList iterator, Attributes lock contention, Context in-place mutation prevention"
+      ]
+    },
+    "opentelemetry_nodejs_sdk": {
+      "version": "v2.11.0 (stable) / experimental v0.222.0",
+      "release_date": "2026-08-31",
+      "highlights": [
+        "FEAT: context-async-hooks AsyncLocalStorageContextManager.attach() — delegates to native AsyncLocalStorage.withScope() returning RunScope on Node.js 25.9+",
+        "FEAT: sdk-trace: configure force flush timeout per call",
+        "BUGFIX: sdk-metrics: ignore Infinity in exponential histograms",
+        "PERF: sdk-metrics: reuse single DataView for exponential histogram bit reads",
+        "BREAKING in experimental v0.222.0: sdk-node fail-fast on Propagator/MeterProvider/TracerProvider/Resource creation from config file",
+        "BREAKING in experimental v0.221.0: instrumentation-http/instrumentation-fetch/instrumentation-xml-http-request now emit only stable HTTP semantic conventions (no semconvStabilityOptIn option)",
+        "BREAKING in experimental v0.221.0: instrumentation-grpc now emits only stable network semantic conventions (server.address/server.port only)",
+        "Semconv v1.43.0 released; v1.42.0 added stable K8s and container resource attributes (k8s.pod.*, k8s.deployment.*, container.*)"
+      ]
+    },
+    "kubernetes": {
+      "version": "v1.37.1 (stable latest); v1.38.0-alpha.1 (pre-release)",
+      "release_date": "2026-09-23 (v1.37.1); 2026-09-29 (v1.38.0-alpha.1)",
+      "highlights": [
+        "v1.37.1 is the latest stable patch release on the research date (v1.37.0 released 2026-08-26)",
+        "v1.36.5 / v1.35.9 / v1.34.12 patch releases on 2026-09-23 for currently supported release branches",
+        "v1.38.0-alpha.1 released 2026-09-29 — first alpha of next minor",
+        "All supported branches at v1.30+ receive patches: v1.34, v1.35, v1.36, v1.37 (v1.30, v1.31, v1.32, v1.33 are EOL)"
+      ]
+    },
+    "karpenter": {
+      "version": "v1.14.1",
+      "release_date": "2026-08-21",
+      "highlights": [
+        "v1.14.1 is a cherrypick release from v1.14.0 (released 2026-07-11)",
+        "v1.14.0 Major Features: DRA (Dynamic Resource Allocation) allocator implementation, integration and consumable capacity + partitionable devices support",
+        "v1.14.0: Support for CapacityBuffer API (v1beta1), Balanced consolidation policy implementation",
+        "v1.14.0: Account for instance type requirements during daemonset scheduling",
+        "v1.14.0: Added NormalizedLabelValues for label normalization, offering overrides and multi-allocatable scheduling support",
+        "v1.14.0: Memory optimizations in cluster cost tracking; NodeClaim launch timeout configurable",
+        "Backported patch releases: v1.11.2, v1.10.1, v1.9.1, v1.8.3, v1.7.2, v1.6.4, v1.5.5, v1.4.2 (2026-07-08) — fix: prevent negative pod grace period when Node Repair"
+      ]
+    },
+    "keda": {
+      "version": "v2.21.0",
+      "release_date": "2026-09-23",
+      "highlights": [
+        "SECURITY: CVE-2026-77524 / GHSA-637c-6jxx-4rwm — explicit service account token audience enforcement to prevent TriggerAuthentication privilege escalation (Vault/operator/projected token paths)",
+        "BREAKING: Azure Pipelines scaler adds scaleOnInFlight (default true) — queue length now includes unfinished jobs already assigned to an agent",
+        "BREAKING: Temporal scaler removes deprecated buildId, selectAllActive, selectUnversioned settings; migrate to workerDeploymentName/workerDeploymentBuildId",
+        "NEW SCALERS: Azure Cosmos DB Change Feed, ClickHouse, GCP Cloud Spanner scalers",
+        "NEW: StreamMetricSpec RPC in external scaler proto for dynamic HPA target updates",
+        "NEW: External scaler gRPC client metrics (keda_scaler_http_requests_total, request duration)",
+        "NEW: Prometheus OAuth2 client credentials authentication, Kafka Kerberos credential-cache support, Azure Pipelines service-principal auth",
+        "NEW: Controller sharding by label selectors",
+        "DEPRECATION: Liiklus scaler deprecated (upstream unmaintained), removal planned for later release",
+        "Improvements: deterministic cancellation, refresh handling, K8s API timeouts, external-scaler connection cleanup"
+      ]
+    },
+    "tempo": {
+      "version": "v3.0.3 (stable latest); v3.1.0-rc.1 (release candidate)",
+      "release_date": "2026-08-13 (v3.0.3); 2026-09-17 (v3.1.0-rc.1)",
+      "highlights": [
+        "v3.1.0-rc.1 highlights: Query-based trace redaction via TraceQL selector",
+        "TraceQL metrics: arithmetic operations and sampling-aware extrapolation with with(extrapolate=true) hint",
+        "Service graphs: traces_service_graph_connection_info presence gauge for topology detection under heavy sampling",
+        "Experimental span pruning for trace-by-ID v2 endpoint (default-off, configurable per-tenant)",
+        "Kafka connectivity: rack-aware fetching (KIP-392), additional SASL mechanisms, mTLS, gzip compression for Azure Event Hubs",
+        "Experimental trace diff and summaries via API, tempo-cli, and MCP",
+        "vParquet5 by default for new blocks; vParquet3 writes refused (existing blocks still readable)",
+        "BREAKING: Redis cache rewritten — Redis Cluster default, Sentinel support removed, TLS settings changed",
+        "BREAKING: Trace-by-ID sharding uses new blocks_per_shard config (replaces query_shards)",
+        "Security fix: cross-tenant redaction via tenant_id body field bypass (prevented in backend-scheduler)",
+        "v3.0.3 includes Go 1.26.5 and dependency security updates (grpc v1.82.1, golang.org/x/net v0.56.0, x/text v0.39.0)"
+      ]
+    },
+    "loki": {
+      "version": "v3.7.8 (stable latest)",
+      "release_date": "2026-09-17",
+      "highlights": [
+        "Security: Updated google.golang.org/grpc to v1.83.2 (HIGH severity)",
+        "Security: Updated containerd/containerd/v2 to v2.2.8 (MEDIUM)",
+        "Security: Updated golang.org/x/net to v0.56.0, golang.org/x/crypto to v0.56.0",
+        "Loki Operator v0.11.0 released 2026-08-18 — BREAKING: removed support for experimental LogQL variants() queries, enabled multi-variant queries",
+        "Operator v0.11.0: support private VPC S3 endpoints in endpoint validation, watch object storage Services for NetworkPolicy updates",
+        "v3.7.7 (2026-08-27): flag to ignore missing chunks during deletion of logs with line filter",
+        "v3.6.x line still maintained in parallel (v3.6.17 also released 2026-09-17)"
+      ]
+    },
+    "mimir": {
+      "version": "mimir-3.2.1 (stable latest)",
+      "release_date": "2026-09-10",
+      "highlights": [
+        "mimir-3.2.0 (2026-08-19) — major MQE (Mimir Query Engine) release with 702 PRs",
+        "FEATURE: PromQL duration arithmetic helpers min()/max() renamed to min_of()/max_of() (change)",
+        "FEATURE: histogram_quantiles experimental PromQL function support",
+        "FEATURE: Native histogram trim operators </ (trim upper) and >/ (trim lower)",
+        "FEATURE: Experimental scalar common subexpression elimination",
+        "FEATURE: Splitting, caching and spinning off subqueries from instant queries",
+        "FEATURE: AWS Signature Version 4 (SigV4) for shared Mimir API client commands",
+        "FEATURE: Multiple named cost attribution trackers per tenant via additional_cost_attribution_trackers",
+        "FEATURE: Native histogram variant of MimirRequestLatency",
+        "FEATURE: kafkatool dump find-duplicates command",
+        "CHANGE: Remote execution enabled by default — all queriers must be on Mimir 3.1 before upgrading",
+        "CHANGE: Hedging of query requests to ingesters disabled by default",
+        "CHANGE: Query shards always rounded up to next power of two",
+        "CHANGE: compactor split-and-merge-shards rounded up to next power of two",
+        "CHANGE: Default concurrency -querier.max-concurrent reduced to 8",
+        "EXPERIMENTAL: xor2 encoding, label-based access control (LBAC) for metric read queries, WarpStream-aware Kafka producer, streaming label/value search HTTP endpoints",
+        "BUGFIX mimir-3.2.1 (2026-09-10): Go 1.26.7 update — addresses CVE-2026-33818, CVE-2026-39821, CVE-2026-46600, CVE-2026-56853, CVE-2026-56858-60, CVE-2026-56862"
+      ]
+    }
+  },
+  "llm_serving_implications": {
+    "envoy_v1_39_1": {
+      "relevance": "Envoy is the data-plane proxy for most LLM serving stacks (used as Ingress, gateway, sidecar via Istio, or as standalone inference gateway).",
+      "implications": [
+        "MCP (Model Context Protocol) filtering, A2A, OpenAI, Anthropic JSON parsers in v1.39.0 make Envoy a first-class LLM-protocol L7 filter — relevant for tool-call routing, prompt redaction, and structured-output validation",
+        "MCP router with elicitation and server-to-client request routing supports multi-agent and tool-augmented inference at the edge",
+        "Wuffs-backed streaming JSON parser with bounded field capture enables OOM-safe LLM response streaming parsing",
+        "MCP JSON REST Bridge: per-route tool config and locally-generated tools/list responses enable Envoy as an MCP gateway",
+        "HTTP/3 and ext_proc lifetime fixes (v1.39.1) reduce crash risk for long-lived LLM streaming connections (SSE, chunked transfer)",
+        "tcmalloc heap profiling fix (v1.39.1) makes OpenSSL allocations visible — important for diagnosing memory pressure under high-concurrency LLM serving",
+        "TLS group formatters for identifying post-quantum key exchange align with future PQC migration for LLM API security"
+      ]
+    },
+    "prometheus_v3_15_0": {
+      "relevance": "Prometheus is the canonical metrics backend for LLM serving telemetry (TTFT, TPOT, request rate, GPU utilization, queue depth, error rate).",
+      "implications": [
+        "Native histograms stabilized for LLM latency distributions (TTFT/TPOT p50/p95/p99) without the bucketing overhead — enables high-cardinality inference path tracking (model_id, prompt_template, cache_status)",
+        "OM2.0 scrape format enables Examplar support from LLM app instrumentation — supports attaching prompt/response exemplars to histogram buckets for trace-to-metric correlation",
+        "XOR2 encoding (now stable) reduces TSDB on-disk size for high-volume inference metric streams",
+        "Unix Domain Socket scrape support simplifies sidecar-based LLM inference scrape patterns (e.g., Triton, vLLM metrics endpoints)",
+        "runtime.log_level and auto-gomemlimit.refresh-interval improve operational stability for Prometheus scrapers in LLM control-plane deployments",
+        "Mixed @/offset reference fixes in PromQL info() enable correct metadata queries across inference batch boundaries"
+      ]
+    },
+    "grafana_v13_2_3": {
+      "relevance": "Grafana is the standard observability UI for LLM serving dashboards and alerting.",
+      "implications": [
+        "Grafana 13.2 is the current active release as of research date — full LTS support for LLM dashboard authoring",
+        "Recent CVE patches (CVE-2026-13719, CVE-2026-13720, CVE-2026-81841) on 13.2.3 are critical security fixes — Grafana instances exposed to LLM serving endpoints should be upgraded immediately",
+        "Unified Storage features and Grafana 13 plugin ecosystem support Drilldown experiences for LLM cost/perf analytics",
+        "P6 should pin Grafana to >=13.2.3 to inherit security fixes while using existing dashboard JSON"
+      ]
+    },
+    "opentelemetry_collector_v0_162": {
+      "relevance": "OpenTelemetry Collector is the standard telemetry pipeline for LLM traces, metrics, and logs (OpenLLMetry, OpenInference-compatible).",
+      "implications": [
+        "Stable v1.68.0 / v0.162.0 is the appropriate collector target for production LLM telemetry pipelines",
+        "queue_batch rename (BREAKING from queuebatch) requires config migration in Helm charts and collector ConfigMaps",
+        "Partition idle timeout (default 90s, configurable) improves handling of bursty LLM inference traffic — long tail token generation no longer holds partition resources indefinitely",
+        "Partition LRU cache size metric (otelcol_exporter_queue_batch_partition_cache_size) enables SLO-driven capacity planning for high-fanout LLM tenants (per-prompt-key, per-model, per-user partitioning)",
+        "OTLP receiver error handler preserves HTTP status code — important when chaining auth extensions (e.g., OIDC for LLM API keys) where 401 must not be reported as 500",
+        "pprofile (continuous profiling) dictionary merging speedup enables low-overhead CPU/GPU profiling for LLM serving workloads"
+      ]
+    },
+    "opentelemetry_java_sdk_v1_66_0": {
+      "relevance": "Primary SDK for JVM-based LLM serving components (Java inference runtimes, Spring AI gateways, Kafka Streams preprocessors).",
+      "implications": [
+        "OTLP exporter Retry-After support improves resilience for LLM telemetry backpressure under inference load spikes",
+        "Explicit bucket histogram contention performance — important for high-frequency LLM metrics (per-token latency, queue depth) from JVM workloads",
+        "SpanProcessor/LogRecordProcessor self-observability now records processed spans/logs before export completes — accurate `otel.sdk.processor.*.processed` metrics during graceful shutdown",
+        "Baggage null-context and percent-encoding fixes prevent context-loss bugs in distributed LLM inference chains",
+        "Zipkin exporter removal — LLM stacks using Zipkin must migrate to OTLP"
+      ]
+    },
+    "opentelemetry_python_sdk_v1_45_0": {
+      "relevance": "Python is the lingua franca for LLM/ML — OpenLLMetry, OpenInference, LangChain, LlamaIndex, vLLM, transformers all use Python.",
+      "implications": [
+        "OTLP JSON HTTP exporter enables easy LLM telemetry export without gRPC dependency footprint — easier integration with serverless LLM functions",
+        "SimpleSpanProcessor post-shutdown drop semantics fix critical issue for LLM serving: spans from a completing inference request during collector shutdown are no longer lost; counted with error.type=already_shutdown",
+        "max_request_size on OTLP HTTP exporters (64 MiB default) prevents OOM when LLM traces include large prompt/response payloads — can be tuned up for long-context LLM traces",
+        "BREAKING: subclasses of Logger must implement enabled() — affects custom LLM observability instrumentations; OpenLLMetry 0.41+ already adapted",
+        "Stable AlwaysRecordSampler ensures every LLM inference span is recorded (vs probabilistic) for evaluation/debugging pipelines",
+        "urllib3 backend for OTLP HTTP — better proxy/intercept compatibility for LLM corporate environments using mitmproxy/Burp",
+        "ProcessResourceDetector no longer emits command_args/command_line by default — privacy/security improvement when LLM app command lines contain sensitive args (API keys, customer IDs)",
+        "enabled() on Logger API lets LLM instrumentation cheaply skip expensive log construction when log level is below threshold — performance win for high-volume LLM event logging"
+      ]
+    },
+    "opentelemetry_js_v2_11_0": {
+      "relevance": "JavaScript/TypeScript SDK is used for Node.js-based LLM gateways (e.g., AI Gateway proxies, OpenAI-compatible API servers, Vercel AI SDK apps).",
+      "implications": [
+        "AsyncLocalStorageContextManager.attach() with native RunScope on Node.js 25.9+ enables proper async-context propagation for streaming LLM responses (SSE, WebSockets)",
+        "Per-call force flush timeout configuration lets LLM gateways control how long to wait for trace flush during graceful shutdown of long-running streaming responses",
+        "Instrumentation-http only emitting stable HTTP semantic conventions simplifies dashboarding — no need to maintain dual-semconv panels",
+        "Instrumentation-http redacts sensitive query parameters on incoming (server) spans — protects LLM API keys passed in query strings",
+        "Jaeger propagator deprecation (planned removal in SDK 3.x ~Sep 2026) — must migrate to W3C tracecontext; affects legacy LLM tracing setups"
+      ]
+    },
+    "kubernetes_v1_37_1": {
+      "relevance": "Kubernetes is the substrate for nearly all production LLM serving stacks.",
+      "implications": [
+        "v1.37 is the current stable minor; v1.34, v1.35, v1.36 still receive patches — choose based on ecosystem support windows (kubelet, CSI drivers, GPU operator, etc.)",
+        "v1.38 alpha available — early evaluation of next-gen features (likely relevant for AI/ML workloads given KEP-3960 GA trajectory on DRA)",
+        "P6 stack should run on v1.30+ supported branch; v1.30-v1.33 are EOL — minimum supported = v1.34",
+        "Patch upgrades (e.g., v1.37.0 → v1.37.1) are drop-in for control-plane and node components"
+      ]
+    },
+    "karpenter_v1_14_1": {
+      "relevance": "Karpenter is the standard node autoscaler for LLM/GPU serving on Kubernetes (manages GPU node pools, spot instance diversification).",
+      "implications": [
+        "DRA (Dynamic Resource Allocation) allocator is GA in v1.14 — enables first-class GPU/NIC sharing for LLM workloads where multiple models share a single GPU (MIG, MPS, time-slicing)",
+        "CapacityBuffer API (v1beta1) — pre-warm GPU node capacity for predictable LLM inference cold-start",
+        "Balanced consolidation policy — cost-vs-stability tradeoff for spot-instance LLM workloads",
+        "Account for instance type requirements during daemonset scheduling — critical for GPU daemonsets (NVIDIA device plugin, DCGM exporter) which must land on GPU nodes",
+        "v1.14.x cherrypick available for production stability"
+      ]
+    },
+    "keda_v2_21_0": {
+      "relevance": "KEDA scales LLM serving workloads based on external metrics (GPU utilization, queue depth, request rate, custom Prometheus metrics).",
+      "implications": [
+        "SECURITY: CVE-2026-77524 (service account token audience enforcement) is CRITICAL — must upgrade v2.21.0 for KEDA deployments using Vault/Metrics API/Prometheus/Loki/Datadog Cluster Agent TriggerAuthentication",
+        "NEW: Azure Cosmos DB Change Feed scaler — relevant for LLM chat-history-driven batch processing",
+        "NEW: ClickHouse scaler — relevant for LLM observability backends using ClickHouse",
+        "NEW: GCP Cloud Spanner scaler — relevant for managed LLM services on GCP",
+        "NEW: Prometheus OAuth2 client credentials — enables KEDA against OAuth-protected Cortex/Mimir/Thanos for LLM telemetry-driven scaling",
+        "NEW: Kafka Kerberos credential-cache support — relevant for enterprise LLM event streams",
+        "BREAKING: Temporal scaler rename (buildId → workerDeploymentBuildId) — affects LLM agent orchestration backends using Temporal",
+        "Controller sharding by label selectors enables scaling KEDA itself to thousands of ScaledObjects across multi-tenant LLM serving"
+      ]
+    },
+    "tempo_v3_0_3_v3_1_rc": {
+      "relevance": "Tempo is the cost-effective distributed tracing backend for LLM inference tracing (chain-of-thought, RAG retrieval, tool calls).",
+      "implications": [
+        "v3.1 query-based trace redaction (TraceQL selector) enables bulk redaction of PII prompts/responses for GDPR/CCPA compliance on LLM traces",
+        "TraceQL metrics with sampling-aware extrapolation (`with(extrapolate=true)`) gives accurate LLM latency/throughput metrics from sampled traces — critical for token-level cost analysis",
+        "Span pruning on trace-by-ID v2 endpoint reduces response payload size — important for long-context LLM traces (millions of tokens)",
+        "vParquet5 default improves trace compression for high-volume LLM telemetry",
+        "Experimental trace diff via MCP enables direct comparison of LLM traces from Claude/Cursor etc.",
+        "Service graph connection_info gauge — topology detection under heavy LLM trace sampling"
+      ]
+    },
+    "loki_v3_7_8": {
+      "relevance": "Loki stores LLM serving logs (request/response bodies, system events, model output logs, RAG retrieval logs).",
+      "implications": [
+        "v3.7.8 is the current stable; should be deployed with all required gRPC/containerd security updates applied",
+        "Operator v0.11.0 multi-variant queries enable complex LLM log queries (e.g., group by prompt_template + model_id + status)",
+        "LogQL v3 variants() removed in operator — upgrade considerations for existing dashboards",
+        "Stable for high-volume LLM log ingestion — well-suited for cost-effective retention of verbose inference logs"
+      ]
+    },
+    "mimir_3_2_1": {
+      "relevance": "Mimir is the horizontally-scalable Prometheus-compatible metrics backend for LLM serving telemetry at scale.",
+      "implications": [
+        "MQE (Mimir Query Engine) v3.2 adds experimental PromQL histogram_quantiles and trim operators — enables accurate LLM latency quantile aggregation at scale",
+        "Native histograms throughout Mimir — critical for LLM TTFT/TPOT distributions without bucketing overhead at high cardinality",
+        "Remote execution enabled by default (BREAKING) — upgrade from Mimir 3.1 is required for queriers; ensure all queriers on 3.1 first",
+        "AWS SigV4 for Mimir API client — enables IAM-based access for LLM serving on AWS",
+        "Cost attribution trackers per tenant — enables LLM cost analytics per customer/team/project",
+        "XOR2 encoding (experimental) and label-based access control (LBAC) — important for multi-tenant LLM serving",
+        "Compactor shards always rounded to power of two — query/compactor alignment for large-scale LLM metric streams",
+        "mimir-3.2.1 includes Go 1.26.7 + critical CVE fixes — upgrade required for security"
+      ]
+    },
+    "p6_integration_recommendations": [
+      "Pin minimum versions: Envoy >=1.39.1, Prometheus >=3.15.0, Grafana >=13.2.3, OTel Collector >=v0.162.0, K8s >=v1.34, Karpenter >=v1.14.1, KEDA >=v2.21.0 (security), Tempo >=v3.0.3, Loki >=v3.7.8, Mimir >=3.2.1, OTel Python >=1.45.0, OTel Java >=1.66.0, OTel JS >=2.11.0",
+      "KEDA v2.21.0 is a mandatory security upgrade for any TriggerAuthentication using Vault/boundServiceAccountToken (CVE-2026-77524)",
+      "Mimir 3.2.x upgrade requires sequential upgrade to 3.1 first for querier compatibility (remote execution default change)",
+      "Use OTel Collector v0.162.0 / v1.68.0 stable channel (not contrib) for production LLM telemetry pipelines",
+      "Adopt OpenTelemetry GenAI semantic conventions (federated to semantic-conventions-genai) for LLM-specific spans/metrics",
+      "For Python-based LLM serving (vLLM, TGI client, LangChain apps): enable SimpleSpanProcessor with post-shutdown drop semantics — v1.45.0 ensures clean shutdown telemetry",
+      "For Node.js LLM gateways (OpenAI-compatible proxies, AI Gateway): migrate off JaegerPropagator to W3C tracecontext (deprecation in SDK 2.x, removal in 3.x ~Sep 2026)",
+      "For Karpenter GPU serving pools: leverage DRA allocator and CapacityBuffer API for predictable LLM cold-starts"
+    ]
+  }
+}

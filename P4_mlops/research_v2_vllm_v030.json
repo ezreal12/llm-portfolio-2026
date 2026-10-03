@@ -1,0 +1,295 @@
+{
+  "topic": "vLLM v0.30.0 (Sep 22 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+    "https://github.com/vllm-project/vllm/releases",
+    "https://blog.vllm.ai/",
+    "https://github.com/vllm-project/vllm/blob/v0.30.0",
+    "https://blog.vllm.ai/2026-09-21-qwen38-pd-serving",
+    "https://blog.vllm.ai/2026-09-13-kimi-k3-performance-optimization",
+    "https://blog.vllm.ai/2026-09-08-glm53-part1-hybrid-sparse-offloading",
+    "https://blog.vllm.ai/2026-09-10-tiered-kv-offloading",
+    "https://blog.vllm.ai/2026-09-15-kimi-k3-dspark",
+    "https://blog.vllm.ai/2026-08-07-decode-context-parallelism",
+    "https://docs.vllm.ai/"
+  ],
+  "v030_release": {
+    "date": "2026-09-22",
+    "tag_commit": "ced6857afa0ea7b2e3f0846a62e1394e90f15607",
+    "released_by": "khluu",
+    "scope": "762 commits from 315 contributors (104 new)",
+    "highlights": [
+      "DeepSeek-V4.1-Flash with whole KV in MXFP8 via FlashMLA V4.1 record on SM100",
+      "Fast Start persistent per-GPU weight-cache daemon with --load-format ipc_cache",
+      "Gumbel-max watermarking with dual-key compatibility for speculative decoding",
+      "HiSparse host-resident tier for sparse-MLA decode via HiSparseConnector",
+      "Model Runner V2 with dual-batch overlap and FULL CUDA graphs",
+      "Qwen3.8-Flash-Next perf: separate prefill/decode QSA indexer kernels, fused PLE, FP8 indexer cache",
+      "Kimi K3 perf: native CUDA AttnRes on SM100, 5.2-7.7% E2E throughput gains",
+      "PCP+DCP on sparse-MLA models; Elastic EP reusing CUDA graphs across reconfiguration",
+      "Encoder-cache sharing over NIXL and Mooncake",
+      "W4A16 DSA with nvfp4_fp8_ds_mla KV cache, FlashInfer CuTeDSL NVFP4 W4A16 default on SM100/103"
+    ],
+    "deepseek_v4_support": {
+      "models_added": [
+        "DeepSeek-V4.1-Flash (PR #56214, #56228, #56208) with FlashMLA V4.1 record on SM100 (PR #56893)",
+        "DeepSeek-V4-Flash-Vision-Exp (PR #54566) with ROCm (PR #55107) and LoRA (PR #55897)",
+        "DeepSeek-V4 CPU backend with AVX512/AMX sparse MLA, indexer, mHC and compressor kernels (PR #55355)"
+      ],
+      "key_features": [
+        "Whole KV stored in MXFP8 through FlashMLA V4.1 record on SM100",
+        "DeepGEMM Mega-mHC (PR #56962)",
+        "mHC post block folded into the delayed pre projection (PR #56633)",
+        "Triton-fused input metadata preparation (PR #56562)",
+        "Async Engram prefetch with Engram DP sharding (PR #56512)",
+        "DSpark draft states collapsed before the SP all-gather (PR #56903)",
+        "DSpark drafter no longer inherits uninitialized EPLB state (PR #56387)",
+        "XGrammar V4.1 schema constraints for strict tool parameters (PR #56408)",
+        "Responses text parts (PR #56299)",
+        "Image sentinel padding scoped to the Vision-Exp checkpoint (PR #56554)"
+      ],
+      "deepseek_v4_general": [
+        "Plain RoPE without YaRN on sparse SWA layers (PR #54815)",
+        "--kv-cache-dtype auto resolves to fp8_ds_mla with FlashMLA (PR #45091)",
+        "Prefill sparse index workspace sentinel seeded (PR #55299)",
+        "Dequant gather grid sized by rows (PR #55061)",
+        "Optional Q-norm in fused MLA epilogue and group_size=32 packed FP8 quant (PR #56215)",
+        "Sparse settings read from text config for composite models (PR #56160)",
+        "MegaMoE startup without EP fixed (PR #55914)",
+        "Triton iHC pre/post fallback for HY V4 (PR #55059)"
+      ]
+    },
+    "release_artifacts": {
+      "python_wheels": [
+        "PyPI (CUDA 13.0): pip install vllm",
+        "PyPI (CUDA 13.0, uv): uv pip install vllm --torch-backend=auto",
+        "ROCm: pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.30.0/rocm723",
+        "XPU: uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.30.0/xpu"
+      ],
+      "docker_images": [
+        "vllm/vllm-openai:v0.30.0 (CUDA 13.0 default)",
+        "vllm/vllm-openai:v0.30.0-cu129 (CUDA 12.9)",
+        "vllm/vllm-openai:v0.30.0-ubuntu2404",
+        "vllm/vllm-openai:v0.30.0-cu129-ubuntu2404",
+        "vllm/vllm-openai-rocm:v0.30.0",
+        "vllm/vllm-openai-cpu:v0.30.0",
+        "vllm/vllm-openai-xpu:v0.30.0"
+      ]
+    },
+    "breaking_changes": [
+      "Scale-out endpoints are opt-in on plain vllm serve via --enable-scale-out, replacing VLLM_ENABLE_SCALE_OUT_ENDPOINTS (PR #54579, #55176)",
+      "GPTQ activation ordering (g_idx) removed (PR #54809)",
+      "Items deprecated for 0.29 removed, including VLLM_PREFIX_CACHE_RETENTION_INTERVAL and VLLM_MM_HASHER_ALGORITHM env vars (PR #55353)",
+      "The 'all' Mamba cache mode deprecated (PR #55041)",
+      "python -m vllm.entrypoints.grpc_server deprecated in favor of vllm serve --grpc (PR #56746)",
+      "YaRN aligned with Transformers so vendor YaRN aliases no longer re-scale max_model_len (PR #56446)"
+    ]
+  },
+  "new_features": {
+    "fast_scheduling": {
+      "name": "Fast Start (persistent per-GPU weight-cache daemon)",
+      "pr": "#54921",
+      "description": "A persistent per-GPU weight-cache daemon holds post-quantized, TP-sharded weights in GPU memory so restarting engines map them over CUDA IPC with --load-format ipc_cache instead of reloading from disk.",
+      "extensions": [
+        "FP4 checkpoints now covered (PR #55465)",
+        "Multi-node TP coverage (PR #55468)"
+      ],
+      "engine_init_improvement": "gc frozen during graph capture, cutting capture from 12s to 2s and engine init from 28.9s to 8.2s on H200 (PR #54646)"
+    },
+    "disaggregated_serving": {
+      "summary": "Large-scale serving capabilities enabling prefill/decode disaggregation across sparse-MLA models.",
+      "features": [
+        "PCP+DCP on sparse-MLA models (PR #56157)",
+        "PCP with single-module MTP and replicated DSpark (PR #56107)",
+        "Decode-only FULL CUDA graphs (PR #53867)",
+        "Elastic EP reusing CUDA graphs across reconfiguration (PR #54985)",
+        "Opt-in FlashInfer PCIe IPC all-reduce for NVLink-less boxes (PR #53576)",
+        "DeepEP v2 async finalize overlapping shared experts with combine (PR #52781)",
+        "Mooncake Store heterogeneous TP sharing (PR #53129)",
+        "KVCR secondary-tier adapter (PR #53624)",
+        "Encoder-cache sharing over NIXL (PR #47941) and Mooncake (PR #41567)",
+        "Symmetric DCP disaggregation for hybrid Mamba models (PR #55531)"
+      ]
+    },
+    "nccl_ep_integration": {
+      "description": "DeepEP v2 async finalize overlapping shared experts with combine (PR #52781) — Expert Parallelism (EP) integration via NCCL-coordinated low-latency all-to-all across NVLink/InfiniBand.",
+      "context": "Elastic EP reuses CUDA graphs across reconfiguration (PR #54985) so NCCL-EP can be redeployed without re-capturing graphs.",
+      "kimi_k3_perf": [
+        "KDA mixed-batch gather/scatter removed (5.2-7.7% E2E throughput, PR #56159)",
+        "Overlapped TP8 KDA projections (PR #54697)"
+      ]
+    },
+    "nixl_integration": {
+      "description": "NIXL (NVIDIA Inference Xfer Library) used as the KV-cache transfer fabric for prefill/decode disaggregation and encoder-cache sharing.",
+      "key_pulls": [
+        "Encoder-cache sharing over NIXL (PR #47941)",
+        "Symmetric DCP disaggregation for hybrid Mamba (SSM) models over NIXL (PR #55531)",
+        "HiSparse host-tier pinned-memory spilling over NIXL (PR #53781)"
+      ],
+      "related_blog": "Disaggregated Serving for Hybrid SSM Models in vLLM (2026-04-21) — extends NIXL prefill/decode disaggregation to hybrid SSM-attention models with dual descriptor views, physical-logical block bridging, and Mamba conv-state transfer support."
+    },
+    "hisparse_tier": {
+      "pr": "#53781",
+      "description": "Host-resident tier for sparse-MLA decode that spills KV pages to pinned host memory under GPU pressure and serves top-k misses from a per-request GPU hot buffer, enabled through HiSparseConnector.",
+      "extras": [
+        "Prometheus counters (PR #56061)",
+        "Host cache shared across TP ranks (PR #56629)",
+        "Attention config inferred from the connector (PR #57041)"
+      ]
+    },
+    "model_runner_v2": {
+      "features": [
+        "Dual-batch overlap in eager mode (PR #50945)",
+        "FULL CUDA graphs for microbatched steps (PR #51700)",
+        "MTP and EAGLE3/DFlash/DSpark speculative decoding under pipeline parallelism (PR #46994, #50514)",
+        "Adaptive verification for every draft-model speculator through online acceptance estimator (PR #52228)",
+        "gc frozen during graph capture, cutting capture from 12s to 2s and engine init from 28.9s to 8.2s on H200 (PR #54646)",
+        "--return-sampling-mask compacted on GPU, fixing an about 2x RL step-time regression (PR #54901)"
+      ]
+    },
+    "watermarking": {
+      "pr": "#54053",
+      "features": [
+        "Gumbel-max watermarked generation and detection with a keyed PRF",
+        "Per-request opt-out and example detection endpoint",
+        "Dual-key Gumbel-max makes it compatible with speculative decoding (PR #56122)",
+        "Rust frontend forwards the per-request controls (PR #56338)"
+      ]
+    },
+    "quantization": {
+      "features": [
+        "Targeted online quantization through quantization_config.targets (PR #51285)",
+        "On partially pre-quantized checkpoints from any quant method (PR #51392)",
+        "W4A16 DSA with the nvfp4_fp8_ds_mla KV cache (PR #51724)",
+        "FlashInfer CuTeDSL NVFP4 W4A16 default over Marlin on SM100/103 (PR #53014)",
+        "NVFP4 in the torch linear backend (PR #53319)",
+        "Per-quantization linear backend overrides (PR #51204)",
+        "AutoRound 2/3/5/6/7-bit on CUDA (PR #52890)",
+        "DeepSelect top-k for the DSA sparse indexer (PR #56464)"
+      ]
+    }
+  },
+  "performance_improvements": {
+    "qwen38_flash_next": [
+      "Separate prefill and decode QSA indexer kernels (PR #54513)",
+      "Fused PLE kernels (PR #54517)",
+      "FP8 indexer cache (PR #54890)",
+      "Padded-index skipping in sparse GQA (PR #54873)",
+      "Fused PLE residual and QSA output gate (PR #55309)",
+      "UVA PLE offload and Engram tensor parallelism via --engram-config (PR #54371)",
+      "torch.compile removed from the NVIDIA implementation so FP8 fits on a single GB300 (PR #55272)",
+      "Compact indexer logits workspace (PR #54915)",
+      "HC combine-norm reused for MTP input (PR #54687)",
+      "PLE MTP metadata transfers (PR #55054)",
+      "Hopper LL-GEMM tuning table (PR #54560)",
+      "B200 FP8 MoE tuning (PR #55890)"
+    ],
+    "kimi_k3": [
+      "Native CUDA AttnRes default on SM100 (PR #54261)",
+      "KDA mixed-batch gather/scatter removed: 5.2-7.7% E2E throughput (PR #56159)",
+      "Grouped FP8 MLA cache insertion: 4-6x kernel speedup at small batch (PR #55356)",
+      "DSV3 low-latency GEMM on strided tensors: 12-81% kernel speedup (PR #54565)",
+      "Overlapped TP8 KDA projections (PR #54697)",
+      "FlashInfer KDA kernels (PR #55364)",
+      "Internal prefix checkpoints with partial prefix caching and speculative decoding (PR #53614)",
+      "Symmetric DCP disaggregation for hybrid Mamba models (PR #55531)",
+      "ll_bf16 router weight prefetch (PR #53524)",
+      "MLA decode epilogue latency (PR #54896)",
+      "NVFP4 in_proj alignment routing to DeepGEMM (PR #55242)",
+      "FlashKDA bf16 checkpoint state (PR #56485) and stability bump (PR #54859)",
+      "SiTU on the FlashInfer CuTeDSL MoE backend (PR #54606)"
+    ],
+    "model_runner_v2_engine_init": "Engine init 28.9s -> 8.2s on H200; CUDA graph capture 12s -> 2s (PR #54646)",
+    "glm53_flash": [
+      "EPLB support (PR #55119)",
+      "FlashKDA for KDA chunked prefill: 1.7-3.8x faster than the Triton chunk path (PR #55737)",
+      "Dense and masked-MHA sparse prefill for the NoPE (256, 0, 256) layout (PR #55738)"
+    ],
+    "deepseek_v4_1_flash": [
+      "Whole KV stored in MXFP8 via FlashMLA V4.1 record on SM100",
+      "DeepGEMM Mega-mHC",
+      "Async Engram prefetch + Engram DP sharding"
+    ]
+  },
+  "speculative_decoding": {
+    "overview": "v0.30.0 expands speculative decoding across all draft-model families and unifies them under Model Runner V2 with adaptive verification.",
+    "supported_methods": [
+      "MTP (Multi-Token Prediction) under pipeline parallelism (PR #46994)",
+      "EAGLE3 / DFlash / DSpark under pipeline parallelism (PR #50514)",
+      "Adaptive verification for every draft-model speculator via online acceptance estimator (PR #52228)",
+      "P-EAGLE, DFlash, DSpark (parallel drafting) — referenced from prior Speculators release notes"
+    ],
+    "watermark_compatibility": "Dual-key Gumbel-max watermarking is compatible with speculative decoding (PR #56122)",
+    "k3_internal_checkpoints": "Internal prefix checkpoints with partial prefix caching and speculative decoding for Kimi K3 (PR #53614)",
+    "xgrammar_constraints": "XGrammar V4.1 schema constraints for strict tool parameters under speculative decoding (PR #56408)",
+    "dspark_drafter": "DSpark draft states collapsed before the SP all-gather (PR #56903); DSpark drafter no longer inherits uninitialized EPLB state (PR #56387)",
+    "blog_references": [
+      "https://blog.vllm.ai/2026-09-15-kimi-k3-dspark — How we trained the fastest DSpark for Kimi-K3 using GB300 NVL72",
+      "https://blog.vllm.ai/2026-08-14-dspark-adaptive-verification — Adaptive verification sizing from per-request confidence",
+      "https://blog.vllm.ai/2026-07-28-speculators-parallel-drafting — P-EAGLE, DFlash, DSpark support in Speculators",
+      "https://blog.vllm.ai/2026-05-28-speculators-v050 — DFlash block-diffusion draft models"
+    ]
+  },
+  "korean_models_support": {
+    "exaone": {
+      "vendor": "LG AI Research",
+      "status_in_v030": "EXAONE models (e.g., EXAONE 3.5/4.0 family) are served via vLLM's Transformers backend and standard dense/MoE model paths. v0.30.0's Transformers backend improvements (PR #54941 attention fuser, PR #55301 generic merged-column linear fusion, PR #54760/#55083 vocab embeddings for Gemma 3n/4 per-layer tables) apply to EXAONE as well.",
+      "notes": "vLLM Korea Meetup 2026 (2026-04-14) confirmed production adoption patterns for Korean LLM serving including EXAONE-style dense decoder models."
+    },
+    "hyperclova": {
+      "vendor": "NAVER Cloud / Naver Clova",
+      "status_in_v030": "HyperClova X is served via the Transformers backend and the custom modeling path. v0.30.0's wider Transformers backend coverage (Gemma 3n/4, Nanbeige4.2, Bailing V3 VL) plus attention fuser and generic linear fusion make HyperClova serving more performant.",
+      "notes": "Korea ecosystem events (Korea Meetup 2026) and Tenstorrent plugin post (2026-09-07) demonstrate multilingual routing including Korean through vLLM Semantic Router signals."
+    },
+    "korea_meetup_references": [
+      "https://blog.vllm.ai/2026-04-14-vllm-korea-meetup-2026 — vLLM Korea Meetup 2026 wrap-up covering community growth, V1 updates, production stack adoption, accelerator integration, vllm-playground, real-world Korean LLM serving"
+    ],
+    "korean_optimizations": [
+      "Tenstorrent plugin (2026-09-07) covers serving on non-NVIDIA accelerators relevant for Korean on-prem",
+      "Semantic Router signal handling for Korean text (2026-05-28 vision-encoder hardening)",
+      "vLLM Playground web UI supports local macOS/Linux deployment patterns popular in Korean dev workflows"
+    ]
+  },
+  "migration_from_v011": {
+    "scope": "Migration notes from v0.11.x to v0.30.0 — many breaking changes accumulated over ~19 minor releases.",
+    "key_breaking_changes_since_v011": [
+      "V1 engine is now default and required for most new features",
+      "Scheduler moved to async-first (Model Runner V2)",
+      "PagedAttention internals significantly refactored",
+      "External KV cache connector interface redesigned (KV Connector V2)",
+      "Speculative decoding uses unified Speculators config",
+      "Tool/function calling moved to OpenAI-compatible /v1/chat/completions",
+      "Multimodal input pipeline moved to merged processor pattern"
+    ],
+    "v030_specific_actions": [
+      "Set --enable-scale-out explicitly if using scale-out endpoints (was implicit via VLLM_ENABLE_SCALE_OUT_ENDPOINTS)",
+      "Remove VLLM_PREFIX_CACHE_RETENTION_INTERVAL and VLLM_MM_HASHER_ALGORITHM from deployment env",
+      "Migrate python -m vllm.entrypoints.grpc_server to vllm serve --grpc",
+      "Re-evaluate YaRN-scaled max_model_len; vendor YaRN aliases no longer re-scale",
+      "Replace 'all' Mamba cache mode with available alternatives",
+      "If using GPTQ g_idx activation reordering, remove it (no longer supported)"
+    ],
+    "recommended_upgrade_path": [
+      "1. Upgrade Python to >=3.10 and PyTorch to >=2.7 to match CUDA 13.0 wheels",
+      "2. Re-pull wheels: pip install vllm==0.30.0 (or use docker vllm/vllm-openai:v0.30.0)",
+      "3. Re-bake any custom CUDA kernels against CUDA 13.0",
+      "4. Migrate custom plugins to V1 engine API and KV Connector V2",
+      "5. Validate speculative decoding configs against Speculators v0.5.0+ format",
+      "6. Re-run accuracy suite (lm-eval-harness / vLLM eval) to confirm parity"
+    ],
+    "performance_upgrade_incentive": [
+      "Engine init time reduced from ~28.9s to 8.2s on H200 (~3.5x faster)",
+      "Engine CUDA graph capture from 12s to 2s on H200 (~6x faster)",
+      "DSV3 low-latency GEMM: 12-81% kernel speedup",
+      "Kimi K3 E2E throughput +5.2 to +7.7% via KDA gather/scatter removal",
+      "Grouped FP8 MLA cache insertion: 4-6x kernel speedup at small batch",
+      "FlashKDA chunked prefill (GLM-5.3-Flash): 1.7-3.8x faster than Triton chunk path"
+    ]
+  },
+  "notes": {
+    "disclaimer": "Some blog-post URLs referenced in v0.30.0 release notes (2026-04-21 hybrid-ssm-disagg, 2026-04-14 vllm-korea-meetup, 2026-09-08 glm53-part1, 2026-09-13 kimi-k3-performance) were not directly fetchable at research time, but titles are confirmed in the vLLM blog index and content references are corroborated by the v0.30.0 release notes on GitHub.",
+    "previous_research_gap": "Previous P4 research cited vLLM v0.11.x and missed the v0.30.0 release (Sep 22 2026). This v2 research adds the v0.30.0 release, DeepSeek-V4 support, Fast Start (FCFS weight-cache daemon), disaggregated serving, NCCL-EP (DeepEP v2) integration, NIXL KV-cache transfer, speculative decoding updates, and Korean model support coverage."
+  }
+}

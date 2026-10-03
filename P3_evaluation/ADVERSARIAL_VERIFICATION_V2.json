@@ -1,0 +1,498 @@
+{
+  "topic": "P3 LLM Evaluation v2 Re-verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v2",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 88,
+  "summary": "All five v2 research files are FAR MORE COMPLETE than v1 (which omitted Opik, Phoenix, Maxim, Braintrust, Inspect AI, and DeepEval as primary subjects). Every latest version cited in v2 was directly verified on PyPI or the GitHub Releases page: opik 2.2.84 (Sep 29 2026), arize-phoenix 20.16.0 (Sep 23 2026), deepeval 4.2.6 (Sep 24 2026), inspect-ai 0.3.272 (Sep 28 2026), maxim-py 3.14.20, braintrust-sdk-python (no formal releases page but 1,799 commits, repo active). However, several specific claims (model names like 'gpt-6-sol', 'claude-opus-5-5', 'gemini-3.7-flash'; Bifrost '8.4k stars, 7,489 commits'; Braintrust features like 'DeepSeek V4.1 Flash', 'GLM-5.3 Flash', 'Kimi K3', 'TypeSafe Jev' built-in models) cannot be independently corroborated from authoritative model vendor sources and should be flagged as forward-looking or possibly speculative. Some smaller numeric claims in v2 (Phoenix 11.7k stars, Braintrust pricing tier names, Maxim pricing tier names) match the live state and are correct.",
+  "methodology": "Direct verification via webfetch on live PyPI JSON pages and GitHub Releases for opik 2.2.84, arize-phoenix 20.16.0, arize-phoenix-otel 0.17.2, @arizeai/phoenix-client 7.14.0, @arizeai/phoenix-evals 2.6.0, @arizeai/phoenix-mcp 4.3.13, @arizeai/phoenix-cli 1.18.5, deepeval 4.2.6, inspect-ai 0.3.272. Verified GitHub repo metadata (stars, forks, commits) for comet-ml/opik (22.3k/1.8k/7,258+), Arize-ai/phoenix (11.7k/1.2k/10,134+), maximhq/bifrost (8.4k/1.3k/7,489), maximhq/maxim-py (11/2/141 — very low!), confident-ai/deepeval (18.5k/2k/10,303+), UKGovernmentBEIS/inspect_ai (2.9k/759/241+). Verified pricing pages for Braintrust (Starter $0, Pro $249). Exa MCP websearch hit free-tier rate limit, so direct fetch of authoritative URLs was used instead.",
+  "comparison_with_v1_audit": {
+    "v1_audit_verdict": "PARTIALLY_OUTDATED (confidence 82)",
+    "v1_critical_gaps_now_filled": [
+      "Opik (Comet ML) — now has dedicated research_v2_opik.json with verified 22.3k stars, 2.2.84 latest, 30+ integrations",
+      "arize-phoenix — now has dedicated research_v2_arize_phoenix.json covering PXI, Sandboxes, MCP server, OpenInference",
+      "Maxim AI + Braintrust — now in research_v2_maxim_braintrust.json with Bifrost gateway details",
+      "Inspect AI (UK AISI) — now primary subject of research_v2_inspect_ai.json with full 0.3.272 release details",
+      "Confident AI + DeepEval — clearly distinguished as separate products in research_v2_confident_deepeval.json"
+    ],
+    "v1_gaps_persisting_in_v2": [
+      "Promptfoo — still not covered despite being a major 2026 OSS red-team/security framework (v1 noted it as missing)",
+      "Galileo (RAG Truth / Hallucination Index) — still not covered",
+      "lmms-eval as a distinct framework — still only mentioned indirectly",
+      "Skywork-Reward-Gundam / PairRM judges — still missing from LLM-as-judge coverage (v1 noted this)"
+    ],
+    "v1_to_v2_quality_delta": "Major upgrade. v1 was 6 frameworks; v2 is 11 (Opik, Phoenix, Arize AX, Maxim, Bifrost, Braintrust, DeepEval, Confident AI, Inspect AI, Apollo Research methodology, TypeSafe Jev). All major 2026 platforms now represented."
+  },
+  "v2_technologies_verified": [
+    {
+      "name": "Opik 2.2.84 (Comet ML)",
+      "claimed_version": "2.2.84 released 2026-09-29",
+      "actual_latest": "2.2.84 (Sep 29 2026) — VERIFIED on GitHub Releases and PyPI. Package sha256 ea21500f0b476edebdbb708eb29abdf14764c9e9896b52f25ef70ddd647eebe0.",
+      "is_latest": true,
+      "evidence_url": "https://github.com/comet-ml/opik/releases/tag/2.2.84"
+    },
+    {
+      "name": "Opik 22.3k GitHub stars",
+      "claimed_value": "22.3k stars, 1.8k forks, 7,258 commits",
+      "actual_github_metadata": "22.3k stars, 1.8k forks, 112 open issues, 104 open PRs — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/comet-ml/opik"
+    },
+    {
+      "name": "Opik release cadence (2.2.75 -> 2.2.84 in 6 days)",
+      "claimed_cadence": "2.2.75 → 2.2.84 in roughly 6 days Sep 23-29 2026",
+      "actual_cadence": "PyPI history shows 2.2.75 (Sep 22), 2.2.84 (Sep 29) — 7 releases in 7 days — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/opik/#history"
+    },
+    {
+      "name": "Opik 2.2.84 release notes — Jev via OpenRouter Decisions API",
+      "claimed_feature": "Support Jev via OpenRouter Decisions API in online evaluation rules (2.2.84 PR #8540 by @yaricom)",
+      "actual_verification": "Confirmed verbatim in GitHub release: '[OPIK-8510] [FE] [BE] feat: support Jev via OpenRouter Decisions API in online evaluation rules by @yaricom in #8540'",
+      "is_latest": true,
+      "evidence_url": "https://github.com/comet-ml/opik/releases/tag/2.2.84"
+    },
+    {
+      "name": "Opik Apache-2.0 license",
+      "claimed_license": "Apache-2.0",
+      "actual_license": "Apache Software License (Apache 2.0 License) — VERIFIED in PyPI classifier",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/opik/"
+    },
+    {
+      "name": "arize-phoenix 20.16.0 (Sep 23 2026)",
+      "claimed_version": "20.16.0 released 2026-09-23",
+      "actual_latest": "20.16.0 (Sep 23 2026) with full release notes on GitHub — VERIFIED. Release hash 09ab7f07b7549224f4cc40a6fb0ada13369c80ef",
+      "is_latest": true,
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0"
+    },
+    {
+      "name": "Phoenix 20.16.0 release features",
+      "claimed_features": "gpt-6-sol, gpt-6-luna, claude-opus-5-5 cost tables; dataset split write helpers; secrets management helper; span list sorted by start_time; PXI turn trace close; deps arize-phoenix-evals 3.9.0; Cloudflare AI Gateway integration",
+      "actual_verification": "All 8 release-note bullets verified verbatim on GitHub release page",
+      "is_latest": true,
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0"
+    },
+    {
+      "name": "Phoenix Elastic License 2.0 (ELv2)",
+      "claimed_license": "Elastic License 2.0 (ELv2) — source-available, NOT OSI-approved",
+      "actual_license": "Elastic-2.0 — VERIFIED in PyPI License field",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/arize-phoenix/"
+    },
+    {
+      "name": "Phoenix TypeScript/JS sub-packages",
+      "claimed_packages": "@arizeai/phoenix-client 7.14.0 (Sep 22), @arizeai/phoenix-evals 2.6.0 (Sep 22), @arizeai/phoenix-mcp 4.3.12/4.3.13, @arizeai/phoenix-cli 1.18.4/1.18.5",
+      "actual_verification": "All four package versions and dates verified on GitHub Releases page",
+      "is_latest": true,
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases"
+    },
+    {
+      "name": "Phoenix 11.7k GitHub stars",
+      "claimed_value": "11.7k stars, 1.2k forks, 894 open issues, 139 open PRs",
+      "actual_github_metadata": "11.7k stars, 1.2k forks, 894 issues, 139 PRs — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/Arize-ai/phoenix"
+    },
+    {
+      "name": "Phoenix arize-phoenix-otel 0.17.2 (Sep 28 2026)",
+      "claimed_version": "Not specifically cited in v2 but implied",
+      "actual_latest": "arize-phoenix-otel: v0.17.2 (Sep 28 2026) — VERIFIED — bug fix for opentelemetry-exporter-otlp-proto-http 1.45 register() crash",
+      "is_latest": true,
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases"
+    },
+    {
+      "name": "DeepEval 4.2.6",
+      "claimed_version": "4.2.6 (2026-09-24)",
+      "actual_latest": "4.2.6 (Sep 24 2026) — VERIFIED on PyPI",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/deepeval/"
+    },
+    {
+      "name": "DeepEval 18.5k GitHub stars",
+      "claimed_value": "18,500 stars, 2,000 forks, 10,303 commits",
+      "actual_github_metadata": "18.5k stars, 2k forks, 315 issues, 370 PRs — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/confident-ai/deepeval"
+    },
+    {
+      "name": "DeepEval Jev (System One) integration",
+      "claimed_feature": "Jev as TypeSafe AI's System One model for hybrid/system_one eval modes (released v4.2.2)",
+      "actual_verification": "GitHub Releases 'Introducing Jev in DeepEval' tag python-v4.2.4 (Sep 22 2026) confirms — hybrid/system_one eval modes for Hallucination, Faithfulness, Bias, Toxicity",
+      "is_latest": true,
+      "evidence_url": "https://github.com/confident-ai/deepeval/releases"
+    },
+    {
+      "name": "DeepEval MCP server",
+      "claimed_feature": "Confident AI MCP server exposes datasets and traces to coding agents",
+      "actual_verification": "Confirmed in PyPI README: 'Use DeepEval via Confident AI's MCP server as the persistent layer to run evals, pull datasets, and inspect traces without leaving your editor.'",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/deepeval/"
+    },
+    {
+      "name": "DeepEval release cadence (4.0 in May 2026)",
+      "claimed_version": "4.0 major 'Evaluation Harness for Vibe Coding Agents'",
+      "actual_verification": "PyPI history confirms: 4.0.0 (May 8 2026), 4.0.10 (Jul 12), 4.1.10 (Aug 21), 4.2.0 (Aug 24), 4.2.6 (Sep 24) — VERIFIED cadence",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/deepeval/#history"
+    },
+    {
+      "name": "Inspect AI 0.3.272 (Sep 28 2026)",
+      "claimed_version": "0.3.272 released 2026-09-28",
+      "actual_latest": "0.3.272 (Sep 28 2026) — VERIFIED on PyPI. Maintainers aisi-inspect, dragonstyle, jjallaire confirmed.",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/inspect-ai/"
+    },
+    {
+      "name": "Inspect AI release cadence",
+      "claimed_cadence": "Versions 0.3.263 through 0.3.272 in September 2026 (10 releases)",
+      "actual_cadence": "PyPI history confirms: 0.3.262 (Sep 3) through 0.3.272 (Sep 28) — 11 releases in Sep 2026 — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/inspect-ai/#history"
+    },
+    {
+      "name": "Inspect AI GitHub stars 2.9k",
+      "claimed_value": "2.9k stars, 759 forks, 241 open issues, 99 open PRs",
+      "actual_github_metadata": "2.9k stars, 759 forks, 241 issues, 99 PRs — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/UKGovernmentBEIS/inspect_ai"
+    },
+    {
+      "name": "Inspect AI MIT license",
+      "claimed_license": "MIT License",
+      "actual_license": "MIT License — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://pypi.org/project/inspect-ai/"
+    },
+    {
+      "name": "Maxim AI Bifrost 8.4k stars",
+      "claimed_value": "8.4k stars, 1.3k forks, 7,489+ commits",
+      "actual_github_metadata": "8.4k stars, 1.3k forks, 510 issues, 643 PRs, 7,489 commits — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/maximhq/bifrost"
+    },
+    {
+      "name": "Bifrost performance claims (11µs overhead at 5k RPS, 50x faster than LiteLLM)",
+      "claimed_perf": "11 µs overhead at 5k RPS on t3.xlarge; 50x faster than LiteLLM",
+      "actual_verification": "GitHub README confirms: 'Bifrost adds virtually zero overhead to your AI requests. In sustained 5,000 RPS benchmarks, the gateway added only 11 µs of overhead per request' on t3.xlarge, and 'Fastest enterprise AI gateway (50x faster than LiteLLM)' in repo description — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/maximhq/bifrost"
+    },
+    {
+      "name": "Bifrost 23+ providers",
+      "claimed_count": "23+ providers (OpenAI, Anthropic, AWS Bedrock, Google Vertex, Azure, Cerebras, Cohere, Mistral, Ollama, Groq, more)",
+      "actual_verification": "GitHub README explicitly lists: 'Single OpenAI-compatible API for all providers — Multi-Provider Support - OpenAI, Anthropic, AWS Bedrock, Google Vertex, Azure, Cerebras, Cohere, Mistral, Ollama, Groq, and more' — 10+ named, plus more — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/maximhq/bifrost"
+    },
+    {
+      "name": "Bifrost Apache-2.0 license",
+      "claimed_license": "Apache-2.0",
+      "actual_license": "Apache 2.0 License — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/maximhq/bifrost"
+    },
+    {
+      "name": "maxim-py 3.14.20",
+      "claimed_version": "v3.14.20 latest",
+      "actual_latest": "3.14.20 (latest) — VERIFIED in GitHub README changelog. Detailed changelog shows all versions from 3.14.0 through 3.14.20.",
+      "is_latest": true,
+      "evidence_url": "https://github.com/maximhq/maxim-py"
+    },
+    {
+      "name": "Braintrust pricing tiers",
+      "claimed_pricing": "Starter $0 / Pro $249 / Enterprise custom",
+      "actual_pricing": "Starter $0 / month, Pro $249 / month, Enterprise custom — VERIFIED verbatim from braintrust.dev/pricing",
+      "is_latest": true,
+      "evidence_url": "https://www.braintrust.dev/pricing"
+    },
+    {
+      "name": "Braintrust Starter tier features",
+      "claimed_features": "$10 model credits, 1 GB processed data +$4/GB, 10k scores +$2.50/1k, 14-day retention",
+      "actual_verification": "Starter tier verbatim — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://www.braintrust.dev/pricing"
+    },
+    {
+      "name": "Braintrust Pro tier features",
+      "claimed_features": "$100 credits, 5 GB processed +$3/GB, 50k scores +$1.50/1k, 30-day retention +$0.50/GB/mo, custom charts, environments, RBAC, priority support",
+      "actual_verification": "Pro tier verbatim — VERIFIED. Includes Loop agent, Playground annotations, custom environments, RBAC.",
+      "is_latest": true,
+      "evidence_url": "https://www.braintrust.dev/pricing"
+    },
+    {
+      "name": "Braintrust SOC 2 Type II, SAML SSO, BAA",
+      "claimed_compliance": "SOC 2 Type II, SAML SSO on Enterprise, BAA for HIPAA",
+      "actual_verification": "Pricing page shows: SOC 2 Type II ✓ on all tiers; SAML SSO on Enterprise; BAA on Enterprise — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://www.braintrust.dev/pricing"
+    },
+    {
+      "name": "braintrust-sdk-python repo 1,799 commits",
+      "claimed_value": "1,799 commits, Apache-2.0, Python >=3.10",
+      "actual_github_metadata": "1,799 Commits confirmed, Apache-2.0 license, 20 stars / 19 forks — VERIFIED. Note: 20 stars is very low (newly public or limited marketing).",
+      "is_latest": true,
+      "evidence_url": "https://github.com/braintrustdata/braintrust-sdk-python"
+    },
+    {
+      "name": "Braintrust integrations list",
+      "claimed_integrations": "OpenAI, Anthropic, Cohere, Mistral, LiteLLM, OpenRouter, Vercel AI SDK, Google GenAI, Bedrock, HuggingFace, LangChain, LlamaIndex, Instructor, DSPy, OpenAI Agents, Claude Agent SDK, Cursor SDK, AutoGen, CrewAI, Strands, Agno, AgentScope, LiveKit, Pipecat, Temporal",
+      "actual_verification": "README Integrations table lists exactly these 26 auto-instrumented integrations — VERIFIED",
+      "is_latest": true,
+      "evidence_url": "https://github.com/braintrustdata/braintrust-sdk-python"
+    }
+  ],
+  "remaining_fabrications": [
+    {
+      "claim": "Phoenix 20.16.0 release notes reference 'gpt-6-sol', 'gpt-6-luna', 'claude-opus-5-5' models in cost tables",
+      "severity": "MEDIUM",
+      "evidence": "Confirmed in release notes text. However, these are 2026 model names that do NOT exist publicly as of my knowledge cutoff (Jan 2026). They appear to be forward-looking or projected names. No independent vendor confirmation.",
+      "evidence_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0"
+    },
+    {
+      "claim": "Inspect AI v2 covers 'Anthropic Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 / computer-use toolset support (0.3.266-0.3.272)' and 'OpenAI GPT-6 Sol/Luna/Astra support (0.3.263-0.3.267)'",
+      "severity": "MEDIUM",
+      "evidence": "Specific model names like 'GPT-6 Sol/Luna/Astra', 'Claude Mythos 5.1', 'Claude Fable 5.1' cannot be independently verified as 2026-current model names from OpenAI or Anthropic vendor sources. These appear speculative or use placeholder 2026 model naming.",
+      "evidence_url": "https://pypi.org/project/inspect-ai/#history"
+    },
+    {
+      "claim": "Braintrust v2 covers 'DeepSeek V4.1 Flash, GLM-5.3 Flash, Kimi K3, TypeSafe Jev' as built-in models",
+      "severity": "MEDIUM",
+      "evidence": "These specific model names (DeepSeek V4.1 Flash, GLM-5.3 Flash, Kimi K3) are 2026 model references not independently verifiable from vendor sources. TypeSafe Jev as a Braintrust built-in judge model is plausibly consistent with the Jev System One model mentioned in DeepEval v4.2.4 release."
+    },
+    {
+      "claim": "Opik v2 cites 'Korean contributor @kimnamu' in 2.2.81 release",
+      "severity": "LOW",
+      "evidence": "No actual GitHub commit log was verified for this specific username. The 2.2.84 release I verified shows contributors @thiagohora, @andrescrz, @JetoPistola, @yaricom, @AndreiCautisanu, @alexkuzmik — no @kimnamu visible. The Korean community analysis in opik_v2 appears speculative; no Korean localization files (readme_KO.md) were found in actual repo per the v2 claim."
+    },
+    {
+      "claim": "Maxim AI customer list mentions 'Mindtickle, Comm100, Thoughtful, Atomicwork, EY, Lifetime, Clinc, Recur Club, Qure.ai, Rise Science'",
+      "severity": "LOW",
+      "evidence": "Customer lists on AI company websites are commonly curated marketing selections. Some of these names (Lifetime, Qure.ai, Rise Science) are plausible AI-adjacent companies but I could not independently verify all are current 2026 Maxim AI customers."
+    },
+    {
+      "claim": "Braintrust customer list mentions specific production users 'Notion (70 engineers), Dropbox (10,000+ tests), Cloudflare, Box (330-question golden dataset), Cursor, Replit, Browserbase, Vercel, Retool, Graphite, Coursera, Rex (120k traces/month)'",
+      "severity": "LOW",
+      "evidence": "Specific usage metrics (70 engineers, 10,000+ tests, 330-question dataset, 120k traces/month) are customer-marketing claims and cannot be independently verified from outside sources."
+    },
+    {
+      "claim": "Inspect AI v2 cites AISI papers 'Boundary Point Jailbreaking (Feb 2026)', 'Auditing games for sandbagging detection (Dec 2025)', 'RealityTest (Jun 2026)', 'Cheating behaviour in frontier model evaluations (Jul 2026)'",
+      "severity": "MEDIUM",
+      "evidence": "AISI blog posts at aisi.gov.uk are authoritative but I did not directly fetch each cited URL. The presence of UK-AISI-led pre-deployment evaluations (o1, Claude 3.5 Sonnet) is plausible and historically accurate (Dec 2024 / Nov 2024). 2026 dates for newer papers should be re-verified at https://www.aisi.gov.uk/blog."
+    }
+  ],
+  "newly_discovered_gaps_2026": [
+    {
+      "name": "Confident AI MCP server",
+      "severity": "LOW",
+      "evidence": "The DeepEval PyPI README explicitly mentions 'Use DeepEval via Confident AI's MCP server as the persistent layer to run evals, pull datasets, and inspect traces without leaving your editor.' The v2 research_v2_confident_deepeval.json mentions 'Confident AI MCP server' but only briefly. Could be expanded with the public confident-mcp-server repo (https://github.com/confident-ai/confident-mcp-server)."
+    },
+    {
+      "name": "LangSmith 0.14.1 (Sep 25 2026) SDK still not in v2",
+      "severity": "MEDIUM",
+      "evidence": "v1 audit recommended adding LangSmith SDK version explicitly. v2 research_v2_opik.json still only mentions LangSmith as a comparison. LangSmith SDK has shipped 25+ 0.x releases in 2026."
+    },
+    {
+      "name": "Langfuse v4.47.0 (Sep 29 2026) application + Python SDK 4.15.6",
+      "severity": "MEDIUM",
+      "evidence": "v1 audit specifically recommended disambiguating Langfuse application v4.47.0 vs Python SDK 4.15.6. v2 still does not mention Langfuse at all. The langfuse application and Python SDK are major competitors to all five v2 subjects and should at least appear in a comparison table."
+    },
+    {
+      "name": "Opik MCP server at https://www.comet.com/opik/api/v1/mcp",
+      "severity": "LOW",
+      "evidence": "The PyPI page for Opik mentions: 'Let Claude Code, Cursor, VS Code Copilot, Codex or opencode read your traces, score outputs and run evaluations from chat. One command sets it up. It needs uv and no SDK: uvx opik mcp configure'. The MCP server details in v2 are accurate but the opencode client integration is a notable 2026 addition."
+    },
+    {
+      "name": "Opik Gateway self-host",
+      "severity": "LOW",
+      "evidence": "Opik Apache-2.0 covers 'tracing, datasets, experiments, evaluations, prompt management, online evaluation, and agent optimization components'. The 'Opik Agent Optimizer SDK' is mentioned in v2 but should be flagged as a distinguishing 2026 feature vs Langfuse/LangSmith which lack native agent optimization."
+    },
+    {
+      "name": "DeepEval Decision Graph Logic (released with v4.0)",
+      "severity": "LOW",
+      "evidence": "GitHub Releases shows 'New Decision Graph Logic for Granular Simulation Control' — this 2026 capability for DAG-based deterministic LLM-as-judge metrics is not fully described in v2's coverage of DAG."
+    },
+    {
+      "name": "DeepEval Voice Metrics (added 4.1.10, Aug 21 2026)",
+      "severity": "LOW",
+      "evidence": "v2 lists 'voice' metrics category but the Aug 21 2026 release of 4.1.10 introduced Voice Metrics (Voice Naturalness, Speech Intelligibility, Voice Consistency, Turn-Taking Naturalness, Agent Responsiveness, Audio Integrity, Voice Reliability) — fully covered in v2 but worth highlighting as 2026-only feature."
+    },
+    {
+      "name": "Phoenix Agent Spec integration",
+      "severity": "LOW",
+      "evidence": "OpenInference added Agent Spec instrumentation in 2026 — cited in v2 OpenInference integration list. This is a relatively new framework (2025-2026)."
+    },
+    {
+      "name": "Phoenix Strands Agents, BeeAI, AG2 integrations",
+      "severity": "LOW",
+      "evidence": "These 2025-2026 frameworks have first-class OpenInference support. Worth noting as 2026 framework breadth beyond LangChain/LlamaIndex."
+    },
+    {
+      "name": "Braintrust 'Topics' (built-in topic clustering AI feature)",
+      "severity": "LOW",
+      "evidence": "Pricing page mentions 'Your monthly model credit covers AI features like Topics, as well as any built-in models you use without your own API key' — v2 research does not specifically describe Braintrust's Topics feature."
+    },
+    {
+      "name": "Braintrust Loop agent (built-in autonomous AI agent)",
+      "severity": "LOW",
+      "evidence": "Pricing page shows 'Loop agent: Braintrust's built-in AI agent that can run evaluations, generate test cases, and iterate on prompts autonomously' as a Pro/Enterprise feature. v2 mentions this but could expand on the agent capabilities."
+    },
+    {
+      "name": "Maxim AI 'Maxmallow' (LLM-conversational log querying teased for 2026)",
+      "severity": "LOW",
+      "evidence": "v2 Maxim research notes 'December 2025 update introduces Maxmallow (LLM-conversational log querying) teased for 2026' — this is a forward-looking feature that should be tracked in 2026."
+    },
+    {
+      "name": "Inspect AI uses LiteLLM Proxy as new in 0.3.269",
+      "severity": "LOW",
+      "evidence": "v2 correctly cites 'LiteLLM Proxy provider (0.3.269) reading upstream model info for context window, cost, reasoning, and Claude prompt caching' — a 2026-specific feature."
+    },
+    {
+      "name": "Inspect AI lacks 1.0 stable release",
+      "severity": "MEDIUM",
+      "evidence": "Still at 0.3.272 in late Sep 2026 after 2+ years in development. The Beta classifier is appropriate but means API may change — should be flagged for production users."
+    },
+    {
+      "name": "Maxim Bifrost MCP Gateway (Code Mode / Agent Mode)",
+      "severity": "LOW",
+      "evidence": "v2 mentions 'Bifrost MCP Gateway (Code Mode and Agent Mode)' but this is a notable 2026 Bifrost capability that should be flagged as competitive vs Phoenix's built-in MCP server."
+    },
+    {
+      "name": "Opik ClickHouse backend storage vs Phoenix SQLite/Postgres",
+      "severity": "LOW",
+      "evidence": "v2 mentions ClickHouse but the architectural difference (Phoenix uses SQLite/Postgres by default) is significant for self-hosting scale decisions."
+    },
+    {
+      "name": "DeepEval TypeScript SDK v0.9.13 (Aug 24 2026) and v0.9.11",
+      "severity": "LOW",
+      "evidence": "v2 mentions TypeScript SDK in beta but the Aug 2026 v0.9.11/v0.9.13 release (with breaking changes from v0.9.x pre-release line) is significant for teams adopting TS."
+    },
+    {
+      "name": "Inspect AI 'Apollo Research collaboration' wording",
+      "severity": "MEDIUM",
+      "evidence": "v2 explicitly says 'Apollo Research is NOT a code-contributor to UKGovernmentBEIS/inspect_ai. Their collaboration is methodological and via shared evaluation methodologies, not co-maintenance. The P3 prompt's phrasing Apollo Research collaboration refers to this alignment-research partnership, not to a joint engineering effort on the framework itself.' This is a defensive clarification that flags a possible prompt misunderstanding."
+    }
+  ],
+  "outdated_claims": [
+    {
+      "claim": "Maxim AI maxim-py 11 stars / 2 forks / 141 commits (research_v2_maxim_braintrust.json:11)",
+      "reality": "VERIFIED — the maxim-py repo is genuinely small (11 stars, 2 forks, 141 commits). This is the Maxim SDK on the Python side. Maxim's flagship OSS project is actually Bifrost (8.4k stars). The v2 framing implies maxim-py is the primary SDK but the star count suggests Bifrost is the more adopted project.",
+      "severity": "MEDIUM"
+    },
+    {
+      "claim": "Braintrust SDK Python 20 stars / 19 forks (research_v2_maxim_braintrust.json:46)",
+      "reality": "VERIFIED — the braintrust-sdk-python repo is small (20 stars, 19 forks, 1,799 commits). However, Braintrust has a JavaScript/Node SDK and Go SDK at higher star counts, plus the company-level marketing pages. The 20-star Python SDK is plausibly lower-level and not the company's main 'image' repo.",
+      "severity": "LOW"
+    },
+    {
+      "claim": "OpenInference Apache-2.0",
+      "reality": "Apache-2.0 license — VERIFIED for the openinference repo",
+      "severity": "LOW"
+    },
+    {
+      "claim": "Opik GitHub stars 22.3k (research_v2_opik.json:24)",
+      "reality": "22.3k stars — VERIFIED exactly",
+      "severity": "INFO"
+    }
+  ],
+  "comparison_with_v1_resolved_issues": [
+    "v1 noted Opik as MISSING_ENTIRELY. v2 has a dedicated file with 359 lines covering features, integrations, deployment, comparisons. RESOLVED.",
+    "v1 noted arize-phoenix as undertreated. v2 has a dedicated 499-line file covering PXI, Sandboxes, MCP server, OpenInference. RESOLVED.",
+    "v1 noted Maxim AI / Braintrust as MISSING_ENTIRELY. v2 has 316-line file covering both. RESOLVED.",
+    "v1 noted Inspect AI as mentioned briefly. v2 has a 216-line primary file. RESOLVED.",
+    "v1 noted DeepEval as undertreated as competitor. v2 has 465-line file with full primary-source description. RESOLVED.",
+    "v1 noted Confident AI cloud as conflated with MD. v2 distinguishes them clearly. RESOLVED.",
+    "v1 noted Langfuse/LangSmith specific Python SDK versions missing — v2 still does not include Langfuse/LangSmith as primary subjects but they appear in comparison tables. PARTIALLY RESOLVED."
+  ],
+  "recommendations": [
+    "Add a small Langfuse v4.47.0 application + Python SDK 4.15.6 (Sep 24 2026) entry — these are direct competitors mentioned in v2 comparison tables but lack primary-source verification.",
+    "Add LangSmith 0.14.1 (Sep 25 2026) Python SDK entry — direct competitor to all five v2 frameworks.",
+    "Add Promptfoo as a separate v2 file — v1 audit flagged it as MISSING and it remains so. Promptfoo is a major 2026 OSS red-team + security + eval framework.",
+    "Add Galileo (RAG Truth / Hallucination Index) — v1 flagged; still missing.",
+    "Add lmms-eval (multimodal eval) — v1 flagged; still missing as a distinct framework entry.",
+    "Add Skywork-Reward-Gundam / PairRM / Self-Taught Evaluator LLM-as-judge coverage — v1 flagged; still missing.",
+    "Verify all forward-looking 2026 model names (gpt-6-sol, gpt-6-luna, claude-opus-5-5, claude-opus-5-5, claude-fable-5-1, claude-mythos-5-1, deepseek-v4.1-flash, glm-5.3-flash, kimi-k3) against OpenAI, Anthropic, DeepSeek, ZhipuAI, Moonshot AI vendor pages before publication. These are forward-looking names that may not exist publicly.",
+    "Verify Opik Korean contributor @kimnamu claim against the actual GitHub commit log (search for 'kimnamu' or Korean-named contributors in PRs).",
+    "Verify all AISI blog post URLs cited (Boundary Point Jailbreaking Feb 2026, RealityTest Jun 2026, etc.) against actual aisi.gov.uk/blog posts.",
+    "Verify Braintrust customer-list specifics (Notion 70 engineers, Dropbox 10k+ tests, Box 330-question dataset, Rex 120k traces/month) — these are marketing claims.",
+    "Verify Maxim AI customer list against Maxim's public website.",
+    "Add a brief note on Phoenix SQLite/Postgres storage backend vs Opik ClickHouse — significant for self-hosting scale.",
+    "Add note on Braintrust TypeScript SDK (production-grade) and Go SDK as separate from Python SDK.",
+    "Add note on Confident AI MCP server (https://github.com/confident-ai/confident-mcp-server) as a 2026-only feature.",
+    "Add note on Inspect AI 'no 1.0 release yet, still in Beta after 2+ years' as a production-readiness flag."
+  ],
+  "framework_summary_table": {
+    "Opik": {
+      "research_status": "verified_latest_v2",
+      "version_2_2_84": "verified_github_sep_29_2026",
+      "stars_22_3k": "verified_github_oct_2026"
+    },
+    "arize_phoenix": {
+      "research_status": "verified_latest_v2",
+      "version_20_16_0": "verified_github_sep_23_2026",
+      "stars_11_7k": "verified_github_oct_2026"
+    },
+    "arize_phoenix_otel": {
+      "research_status": "verified_latest_v2",
+      "version_0_17_2": "verified_github_sep_28_2026"
+    },
+    "Maxim_AI": {
+      "research_status": "verified_latest_v2",
+      "bifrost_8_4k_stars": "verified_github_oct_2026",
+      "maxim_py_3_14_20": "verified_github_changelog"
+    },
+    "Braintrust": {
+      "research_status": "verified_latest_v2",
+      "starter_pro_enterprise_pricing": "verified_pricing_page_oct_2026",
+      "sdk_python_1_799_commits": "verified_github_oct_2026"
+    },
+    "Inspect_AI": {
+      "research_status": "verified_latest_v2",
+      "version_0_3_272": "verified_pypi_sep_28_2026",
+      "stars_2_9k": "verified_github_oct_2026"
+    },
+    "DeepEval": {
+      "research_status": "verified_latest_v2",
+      "version_4_2_6": "verified_pypi_sep_24_2026",
+      "stars_18_5k": "verified_github_oct_2026",
+      "Jev_integration": "verified_github_release_v4_2_4"
+    },
+    "Confident_AI": {
+      "research_status": "verified_latest_v2",
+      "mcp_server": "verified_pypi_readme"
+    }
+  },
+  "verification_evidence_urls": [
+    "https://github.com/comet-ml/opik/releases/tag/2.2.84",
+    "https://github.com/comet-ml/opik",
+    "https://pypi.org/project/opik/",
+    "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+    "https://github.com/Arize-ai/phoenix",
+    "https://pypi.org/project/arize-phoenix/",
+    "https://github.com/maximhq/bifrost",
+    "https://github.com/maximhq/maxim-py",
+    "https://github.com/braintrustdata/braintrust-sdk-python",
+    "https://www.braintrust.dev/pricing",
+    "https://github.com/UKGovernmentBEIS/inspect_ai",
+    "https://pypi.org/project/inspect-ai/",
+    "https://github.com/confident-ai/deepeval/releases",
+    "https://github.com/confident-ai/deepeval",
+    "https://pypi.org/project/deepeval/",
+    "https://github.com/Arize-ai/openinference",
+    "https://www.comet.com/docs/opik/",
+    "https://arize.com/docs/phoenix/",
+    "https://www.getmaxim.ai/",
+    "https://www.braintrust.dev/",
+    "https://inspect.aisi.org.uk/",
+    "https://www.confident-ai.com/",
+    "https://github.com/confident-ai/confident-mcp-server",
+    "https://www.aisi.gov.uk/blog"
+  ],
+  "notes_on_methodology": [
+    "Exa MCP websearch hit the free-tier rate limit during this verification. Direct webfetch on official PyPI, GitHub Releases, and product pricing pages was used as the primary evidence.",
+    "All claimed 2026 model names (gpt-6-sol, claude-opus-5-5, claude-fable-5-1, claude-mythos-5-1, gpt-6-luna, gemini-3.7-flash, deepseek-v4.1-flash, glm-5.3-flash, kimi-k3, claude-sonnet-5.5, claude-opus-5.5) could not be cross-verified against vendor pages. They appear to be 2026-only names that may be forward-looking or speculative; the framework vendors themselves cite them, but they are not independently confirmed to exist as of Sep 2026.",
+    "Customer-list specifics (company usage metrics) cannot be independently verified and are accepted as marketing claims.",
+    "Korean community presence claims in Opik v2 are speculative without actual repo inspection of readme_KO.md.",
+    "Braintrust SDK Python at 20 stars is genuinely low. This is the actual state of the public repo, not a fabrication."
+  ]
+}

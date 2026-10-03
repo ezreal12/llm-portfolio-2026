@@ -1,0 +1,332 @@
+{
+  "topic": "NVIDIA Dynamo & LMCache (2026)",
+  "research_date": "2026-09-29",
+  "version": "v3",
+  "sources": [
+    "https://github.com/ai-dynamo/dynamo",
+    "https://github.com/LMCache/LMCache",
+    "https://github.com/ai-dynamo/nixl",
+    "https://github.com/ai-dynamo/dynamo/releases",
+    "https://github.com/LMCache/LMCache/releases",
+    "https://docs.nvidia.com/dynamo/",
+    "https://docs.lmcache.ai/",
+    "https://github.com/ai-dynamo/modelexpress",
+    "https://blog.lmcache.ai/en/2025/09/18/nvidia-dynamo-integrates-lmcache-accelerating-llm-inference/",
+    "https://github.com/kvcache-mooncake/mooncake"
+  ],
+  "nvidia_dynamo": {
+    "github": "https://github.com/ai-dynamo/dynamo",
+    "github_org": "https://github.com/ai-dynamo",
+    "latest_version": "v1.5.0",
+    "release_date": "2026-09-21",
+    "previous_versions": [
+      "v1.4.2",
+      "v1.4.1 (with model-specific branches: k-exaone-2.0-750b-post.1, solar-open2-250b-post.1, a.x-k2-post.1)",
+      "v1.0 (production-ready, March 2026)"
+    ],
+    "stars": 8200,
+    "forks": 1600,
+    "language": "Rust (core) + Python (extensions)",
+    "license": "Apache-2.0",
+    "description": "Datacenter-scale distributed inference serving framework. Orchestration layer above inference engines (vLLM, SGLang, TensorRT-LLM) that turns them into a coordinated multi-node inference system. Disaggregated serving, intelligent routing, multi-tier KV caching, and automatic scaling for LLM, reasoning, multimodal, and video generation workloads.",
+    "disaggregated_serving": {
+      "concept": "Splits prefill (compute-bound, context ingestion) and decode (memory-bound, token generation) into independently scalable GPU pools. Each phase runs on hardware tuned for its workload, maximizing GPU utilization.",
+      "support_matrix": {
+        "vLLM": "supported",
+        "SGLang": "supported",
+        "TensorRT-LLM": "supported"
+      },
+      "topologies": [
+        "Aggregated (prefill + decode on same worker)",
+        "Disaggregated 1P1D (1 prefill worker + 1 decode worker)",
+        "Disaggregated 1P:2D (1 prefill + 2 decode workers for load balancing)"
+      ],
+      "key_results": [
+        "7x higher throughput per GPU (DeepSeek R1 on GB200 NVL72 with Dynamo vs B200 without, InferenceX)",
+        "750x higher throughput (DeepSeek-R1 on GB300 NVL72, InferenceXv2)",
+        "80% fewer SLA breaches (Planner autoscaling at 5% lower TCO, Alibaba APSARA 2025)"
+      ],
+      "k8s_deployment": "DynamoGraphDeploymentRequest (DGDR) CRD — single YAML specifying model, hardware, and SLA. AISimulate estimates candidate configs, Planner optimizes topology, Dynamo deploys.",
+      "docs": "https://docs.nvidia.com/dynamo/dev/knowledge-base/concepts/system-architecture/disaggregated-serving"
+    },
+    "nixl_integration": {
+      "purpose": "NIXL (NVIDIA Inference Xfer Library) handles KV cache transfer between prefill and decode workers, plus model weight streaming. Point-to-point acceleration across CPU/GPU memory and storage types via modular plug-in architecture.",
+      "nixl_repo": "https://github.com/ai-dynamo/nixl",
+      "nixl_stars": 1300,
+      "transports_supported": [
+        "UCX (primary transport, tested with UCX 1.23.x)",
+        "InfiniBand (rc_mlx5 / rc verbs)",
+        "RDMA",
+        "NVLink (intra-node)",
+        "TCP (fallback)"
+      ],
+      "dynamo_uses": [
+        "KV cache transfer prefill → decode (NixlConnector)",
+        "ModelExpress weight streaming GPU-to-GPU via NIXL/NVLink (7x faster cold-start)",
+        "Multimodal image decode transfer to encode worker (single NIXL transfer in v1.5.0)",
+        "KV-aware routing event propagation"
+      ],
+      "nixl_plugins": [
+        "UCX (GPU memory transport)",
+        "POSIX (file system)",
+        "GDS (GPU Direct Storage, cuFile)",
+        "MOONCAKE (RDMA for MooncakeStore)",
+        "HF3FS (Huawei FusionStore)",
+        "AZURE_BLOB",
+        "OBJ (S3-compatible)",
+        "GUSLI",
+        "UCCL"
+      ],
+      "version_in_dynamo_v1_4_1": "NIXL v1.3.2 (UCX v1.21.0)",
+      "pypi_package": "nixl (installs both CUDA 12 and CUDA 13 backends)",
+      "docs_nixl": "https://github.com/ai-dynamo/nixl/blob/main/docs/nixl.md"
+    },
+    "router_and_kvbm": {
+      "kv_aware_routing": "Routes requests based on worker load AND KV cache overlap. Eliminates redundant prefill computation — 2x faster TTFT (Baseten benchmark on Qwen3-Coder 480B). In v1.5.0, worker selection is pluggable via custom scorers/pickers, and consumes Mooncake shared-cache events for SGLang HiCache.",
+      "kv_block_manager_kvbm": "Offloads KV cache across GPU → CPU → SSD → remote storage. Extends effective context length beyond GPU memory. Note: KVBM deprecated in v1.5.0, removal targeted for v1.6.0. Now replaced by GPU Memory Service V1 (GMS V1) with checkpoint lifecycle.",
+      "storage_tier_offload": "S3/Azure blob support + global KV events for cluster-wide cache visibility (1.0 feature)."
+    },
+    "engines_supported": {
+      "vllm": {
+        "version_in_v1_5_0": "v0.28.0",
+        "container": "nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.5.0"
+      },
+      "sglang": {
+        "version_in_v1_5_0": "v0.5.18",
+        "container": "nvcr.io/nvidia/ai-dynamo/sglang-runtime:1.5.0"
+      },
+      "tensorrt_llm": {
+        "version_in_v1_5_0": "v1.3.0rc25",
+        "container": "nvcr.io/nvidia/ai-dynamo/tensorrtllm-runtime:1.5.0"
+      }
+    },
+    "planner": "SLA-driven autoscaler. Profiles workloads and right-sizes prefill/decode pools. Meets latency targets at minimum TCO. 80% fewer SLA breaches per Alibaba APSARA 2025 benchmark.",
+    "modelexpress": "GPU-to-GPU weight streaming via NIXL/NVLink. 7x faster cold-start for new replicas (DeepSeek-V3 on H200).",
+    "grove": "K8s operator for topology-aware gang scheduling on NVL72 racks.",
+    "aisimulate": "Performance modeling — predicts serving behavior and searches deployment configurations offline (renamed from AIConfigurator in v1.5.0). Ships as standalone package v0.12.0.",
+    "frontend": {
+        "api": "OpenAI-compatible HTTP API at /v1/chat/completions",
+        "openai_features": ["tool calling (streaming, guided)", "guided JSON", "thinking/reasoning controls", "multimodal (image, audio, video)"],
+        "k8s_gateway_plugin": "KV-aware routing inside the standard Kubernetes Gateway API (GAIE)"
+      },
+    "fault_tolerance": "Canary health checks + in-flight request migration. Workers fail; user requests don't.",
+    "new_in_v1_5_0": [
+      "Pluggable Router worker selection policies (custom scorers/pickers)",
+      "Dynamo Router consumes Mooncake shared-cache events (SGLang HiCache)",
+      "Tiered KV indexing (Mooncake tier + disk tier with locality gating)",
+      "Conditional disaggregation bypass — short requests go straight to decode",
+      "Frontend image decoding (libjpeg-turbo, FFmpeg) → encode worker via NIXL",
+      "vLLM-Omni realtime audio streaming + dynamic LoRA",
+      "K8s nvidia.com/v1beta1 CRD storage version, Rust EPP (replaces Go EPP)",
+      "TLS/mTLS for TCP request plane and NATS transport",
+      "GPU Memory Service V1 with checkpoint lifecycle",
+      "SGLang RL rollout contract (experimental)"
+    ],
+    "new_in_v1_0": [
+      "Zero-config deploy (DGDR beta): model + HW + SLA in one YAML",
+      "Agentic inference: per-request hints for priority, expected output length, speculative prefill",
+      "LangChain + NeMo Agent Toolkit integrations",
+      "Multimodal Encode/Prefill/Decode with embedding cache (30% faster TTFT on image)",
+      "Video generation: FastVideo + SGLang Diffusion (real-time 1080p on single B200)",
+      "K8s Inference Gateway plugin (KV-aware routing)",
+      "Storage-tier KV offload: S3/Azure blob + global KV events"
+    ],
+    "adopters": [
+      "Moonshot AI (Kimi K2 10x speedup on GB200)",
+      "Mistral AI (Mistral Large 3, 10x faster on GB200 NVL72)",
+      "Baseten (2x faster inference, Qwen3-Coder 480B)",
+      "Alibaba APSARA (production SLA benchmarks)",
+      "CoreWeave, Dell (PowerScale + NIXL integration, 19x faster TTFT)",
+      "WEKA (KV cache storage partnership)",
+      "Reflection AI, SK Telecom, Baseten, Datadog, Gcore, Microsoft, Intel, DaoCloud, Amazon, Yandex Cloud"
+    ]
+  },
+  "lmcache": {
+    "github": "https://github.com/LMCache/LMCache",
+    "latest_version": "v0.5.6rc2",
+    "release_date": "2026-09-28",
+    "nightly_builds": "2026-09-29 nightlies available for CUDA 12.9, CUDA 13.0, ROCm 7.2, Moore Threads MUSA",
+    "stars": 11900,
+    "forks": 2000,
+    "language": "Python (core) + C++/CUDA (csrc, raw_block Rust)",
+    "license": "Apache-2.0",
+    "pypi_package": "lmcache",
+    "description": "KV cache management layer for LLM inference. Turns KV cache from temporary state into reusable 'AI-native knowledge' that can be stored persistently, reused across serving engines, monitored, and transformed. Vendor-neutral, engine-independent, no fate-sharing with the inference engine process.",
+    "kv_cache_reuse": {
+      "concept": "LMCache decouples KV cache lifecycle from the inference engine. The LMCache daemon manages KV cache as a standalone process — cache survives even if the inference engine crashes (no fate-sharing). Reduces TTFT and improves throughput for long-context agentic, multi-turn, and RAG workloads.",
+      "tiered_storage": [
+        "GPU memory",
+        "CPU RAM",
+        "Local disk (SSD)",
+        "Redis / Valkey",
+        "Mooncake (MooncakeStore via RDMA)",
+        "InfiniStore",
+        "S3-compatible object storage",
+        "NIXL (transfer layer)",
+        "GDS (GPU Direct Storage)"
+      ],
+      "non_prefix_reuse": "Extends KV reuse beyond prefix caching. CacheBlend selectively recomputes a few tokens for quality recovery while reusing KV blocks at any prompt position.",
+      "observability": [
+        "Kubernetes-style metrics (health, performance)",
+        "KV-cache-specific metrics (request-level and token-level prefix cache hits, lifecycle, KV cache performance)",
+        "Management metrics (per-user usage)"
+      ],
+      "transformation": "Pluggable SERDE interface for compression, token dropping, custom serialization (research-friendly).",
+      "p2p_sharing": "Multi-node P2P CPU memory sharing (production since 2026/01).",
+      "multiprocess_architecture": "Released 2026/04 — boosts MoE inference performance by 10x via new MP architecture."
+    },
+    "vllm_integration": {
+      "engine_support": [
+        "vLLM (primary integration, first-class)",
+        "SGLang (via LMCache connector)",
+        "TensorRT-LLM (LMCache connector)",
+        "TGI, lmdeploy"
+      ],
+      "vllm_v1_multimodal": "vLLM V1 multimodal models supported since 2025/07 (turbo-boost to multimodal).",
+      "vllm_connectors": [
+        "LMCacheConnector (vLLM v0/v1)",
+        "LMCacheMultiprocessConnector (vLLM v1, multiprocess mode)"
+      ],
+      "config_example": "LMCache is enabled via `enable_prefix_caching` and LMCache config in vLLM engine args; `KV_CONNECTOR` env var selects the LMCache connector backend.",
+      "day_1_model_support": "gpt-oss (20B/120B) supported on day 1 (2025/08).",
+      "models_supported": [
+        "Qwen3 family",
+        "Llama 3.x",
+        "gpt-oss (20B/120B)",
+        "DeepSeek-V3 / R1",
+        "Mixtral, Mistral",
+        "GPT-NeoX, OPT, Falcon (legacy)"
+      ],
+      "vllm_version_compat": "Tracked per release; current supports vLLM v0.10+ and vLLM V1."
+    },
+    "pd_disaggregation": {
+      "concept": "Native support for prefill/decode disaggregation. KV cache transfers from prefill workers to decode workers over NVLink, RDMA, or TCP via NIXL transport.",
+      "integration_with_dynamo": "NVIDIA Dynamo integrates LMCache (announced 2025/09). LMCache serves as the KV cache layer beneath Dynamo's disaggregated serving topology. DGDR + Dynamo Platform deployments can use LMCache as the offload backend.",
+      "guide": "LMCache provides local and Kubernetes Dynamo integration guide (#5257, included in v0.5.6rc2)."
+    },
+    "ecosystem_partners": [
+      "vLLM (first-class engine integration)",
+      "NVIDIA Dynamo (orchestration)",
+      "SGLang (HiCache + LMCache connector)",
+      "Mooncake (RDMA storage backend)",
+      "Redis / Valkey (KV backend)",
+      "CoreWeave (production deployment, Cohere)",
+      "AMD ROCm (gfx942 MI300X/MI325X, gfx950 MI350X/MI355X)",
+      "Moore Threads MUSA",
+      "Ascend (Huawei)",
+      "Arm",
+      "PyTorch Foundation (joined 2025/10)",
+      "Tensormesh (founding supporter)"
+    ],
+    "key_features": [
+      "Engine-independent deployment (standalone daemon, no fate-sharing)",
+      "Persistent tiered KV cache offloading and reuse",
+      "Production-level KV cache observability (K8s metrics + KV-specific metrics)",
+      "Pluggable storage and transport backends via unified interface",
+      "Non-prefix KV reuse (CacheBlend)",
+      "PD disaggregation and KV transfer via NIXL",
+      "Pluggable KV transformation (SERDE interface)",
+      "Multi-node P2P CPU memory sharing"
+    ],
+    "recent_updates_2026": [
+      "2026/05: Agentic workload benchmark on AMD MI300X",
+      "2026/04: New multiprocess (MP) architecture — 10x MoE inference boost",
+      "2026/03: LMCache at GTC 2026",
+      "2026/01: Multi-node P2P CPU memory sharing to production",
+      "2025/11: LMCache x CoreWeave for Cohere",
+      "2025/10: Joined PyTorch Foundation; Tensormesh unveiled",
+      "2025/09: NVIDIA Dynamo integrates LMCache",
+      "2025/08: 5,000+ GitHub stars; gpt-oss day-1 support",
+      "2025/07: LMCache + Redis blog; multimodal vLLM V1 support",
+      "2025/06: Cross-hardware (AMD, Arm, Ascend)"
+    ],
+    "citation_paper": "Cheng et al. (2025) 'LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference', arXiv:2510.09665",
+    "research_papers": [
+      "CacheGen (SIGCOMM 2024) — KV cache compression/streaming",
+      "CacheBlend (EuroSys 2025) — fast LLM serving for RAG with cached knowledge fusion"
+    ]
+  },
+  "comparison_with_mooncake": {
+    "mooncake_overview": {
+      "repo": "https://github.com/kvcache-mooncake/mooncake",
+      "origin": "Moonshot AI (originated for Kimi inference)",
+      "focus": "KV cache-centric disaggregated architecture with a distributed KV cache pool (MooncakeStore) that uses RDMA for high-throughput, low-latency transfer between prefill and decode nodes."
+    },
+    "architectural_differences": {
+      "lmcache": {
+        "scope": "Vendor-neutral KV cache management layer. Pluggable into multiple serving engines (vLLM, SGLang, TensorRT-LLM). Engine-independent daemon process.",
+        "deployment": "Standalone process running alongside inference engine. No fate-sharing with engine.",
+        "storage_backends": "Pluggable: CPU RAM, local SSD, Redis, Mooncake, InfiniStore, S3, NIXL, GDS.",
+        "reuse_strategy": "Prefix + non-prefix (CacheBlend) KV reuse across requests, sessions, engine instances.",
+        "primary_interface": "LMCacheConnector in vLLM; LMCache engine module."
+      },
+      "mooncake": {
+        "scope": "Distributed KV cache pool + transfer library. Originally designed as the backend for Moonshot AI's Kimi serving stack; now used by SGLang HiCache and Dynamo (v1.5.0).",
+        "deployment": "Distributed store (MooncakeStore) runs as a service with metadata + data planes. RDMA-first transport.",
+        "storage_backends": "GPU/CPU memory + RDMA; less pluggable than LMCache.",
+        "reuse_strategy": "Cross-instance KV transfer primarily for PD disaggregation; less focus on persistent cross-session reuse.",
+        "primary_interface": "MooncakeStore transfer engine (C++/Python)."
+      }
+    },
+    "complementarity": {
+      "lmcache_with_mooncake_backend": "LMCache lists Mooncake as a supported storage backend. LMCache can offload KV cache to a MooncakeStore pool, combining LMCache's reuse logic with Mooncake's RDMA transfer speeds.",
+      "dynamo_integration": "NVIDIA Dynamo v1.5.0 (2026/09) added native consumption of Mooncake shared-cache events for SGLang HiCache routing (#11239), and routes vLLM storage KV events to a disk tier with locality gating (#11571). This means Dynamo Router can leverage Mooncake's distributed event stream as a KV index.",
+      "real_world_use": "Moonshot AI's Kimi K2 with Dynamo on GB200 (10x speedup) likely uses Mooncake as the underlying KV transport + LMCache-style reuse semantics at the orchestration layer."
+    },
+    "nixl_role": {
+      "unifying_transport": "NIXL (NVIDIA Inference Xfer Library, https://github.com/ai-dynamo/nixl) provides a unified transport abstraction. NIXL has a dedicated Mooncake plugin (`src/plugins/mooncake/README.md`) that wraps MooncakeStore as one of its backends alongside UCX, POSIX, GDS, HF3FS, AZURE_BLOB, OBJ, GUSLI, UCCL.",
+      "dynamo_nixl": "Dynamo uses NIXL directly for prefill→decode KV transfer and ModelExpress weight streaming.",
+      "lmcache_nixl": "LMCache supports NIXL as a transport backend for KV transfer.",
+      "takeaway": "NIXL is the common transport layer; Mooncake is one storage/transfer backend; LMCache is the cache management layer that can use NIXL (and therefore Mooncake-via-NIXL) underneath."
+    },
+    "decision_criteria": {
+      "choose_lmcache_when": [
+        "Vendor neutrality is important (switch engines without losing KV cache)",
+        "Need engine-independent daemon (no fate-sharing)",
+        "Want pluggable storage backends (Redis, S3, Mooncake, NIXL, GDS, etc.)",
+        "Need production-grade observability for KV cache",
+        "Multi-turn / RAG / agentic workloads with prefix + non-prefix reuse"
+      ],
+      "choose_mooncake_when": [
+        "RDMA-first deployment with tight coupling to GPU memory",
+        "Already standardized on SGLang HiCache or Moonshot-style stack",
+        "Need a distributed KV cache pool as a service"
+      ],
+      "use_both_when": [
+        "Run NVIDIA Dynamo (v1.5.0+) which natively consumes Mooncake events",
+        "Use LMCache as the persistent cache layer with Mooncake as the RDMA backend",
+        "LMCache for cross-session reuse, Mooncake for cross-node transfer"
+      ]
+    }
+  },
+  "portfolio_p4_mlops_relevance": {
+    "category": "Distributed LLM Inference Optimization",
+    "replaces_or_complements": [
+      "Standalone vLLM deployments (single-node only)",
+      "Hand-rolled disaggregation scripts"
+    ],
+    "key_value_props": [
+      "Open-source datacenter-scale inference (no vendor lock-in)",
+      "Disaggregated prefill/decode for 7-750x throughput gains",
+      "KV cache reuse via LMCache reduces TTFT for long-context agentic workloads",
+      "NIXL provides unified RDMA/NVLink transport across vendors"
+    ],
+    "deployment_modes": [
+      "Local dev (file-based discovery, single GPU)",
+      "Kubernetes (Dynamo Platform + DGDR CRD, zero-config deploy)",
+      "Slurm / HPC (etcd or NATS JetStream discovery)"
+    ],
+    "observability_integration": [
+      "Native Prometheus metrics",
+      "OpenTelemetry tracing",
+      "v1.5.0: request-trace records to native S3 sink",
+      "LMCache: K8s-style metrics + KV-specific metrics"
+    ],
+    "cicd_relevance": [
+      "Pre-built container images on nvcr.io per release tag",
+      "Helm charts for Dynamo Platform",
+      "PyPI packages: ai-dynamo, lmcache, nixl",
+      "AIPerf benchmarking integration for regression testing"
+    ]
+  }
+}

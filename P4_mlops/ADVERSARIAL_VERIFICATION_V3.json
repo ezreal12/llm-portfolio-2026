@@ -1,0 +1,283 @@
+{
+  "topic": "P4 MLOps v3 Verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v3 (after fabrication cleanup)",
+  "verdict": "LATEST",
+  "confidence": 88,
+  "fabrications_remaining": [
+    {
+      "file": "research_v2_vllm_v030.json",
+      "line": "https://blog.vllm.ai/2026-04-14-vllm-korea-meetup-2026",
+      "issue": "URL returns HTTP 404 on direct fetch (verified 2026-09-29). Title 'vLLM Korea Meetup 2026 wrap-up' is plausible but not directly verifiable from public web. Same applies to https://blog.vllm.ai/2026-09-21-qwen38-pd-serving and https://blog.vllm.ai/2026-04-21-hybrid-ssm-disagg. The PR-level claims backing these references (#36630 sampling masks, #55531 hybrid-Mamba DCP, etc.) ARE independently verifiable in the v0.30.0 release notes; only the blog URLs are unverifiable",
+      "severity": "minor",
+      "action_recommended": "Either remove the 404 blog URLs and replace with the GitHub PR/release-notes citations that ARE verified, or add an explicit 'unverified blog title' disclaimer. The v2 file already self-flags this in its 'notes.disclaimer' field, so this is a known limitation, not a hidden fabrication"
+    },
+    {
+      "file": "research_v2_helicone_langfuse_v447.json",
+      "line": "Helicone 'openllmetry_integration' section: lists '@helicone/async' npm package and 'helicone-async' Python package",
+      "issue": "Helicone has migrated its canonical SDK to '@helicone/helicone' (OpenTelemetry-native). The @helicone/async and helicone-async paths still exist as legacy compatibility shims but are no longer the recommended integration. The v2 file's section is outdated but not a fabricated claim",
+      "severity": "outdated",
+      "action_recommended": "Update section to reference @helicone/helicone OpenLLMetry/OpenTelemetry-native flow as canonical, and list @helicone/async as legacy/superseded"
+    }
+  ],
+  "fabrications_cleared_since_v2_audit": [
+    {
+      "previous_flag": "'MiniMax-H3' / 'MiniMax-M3' in research_v2_sglang_v0520.json looked like a placeholder/auto-generated token",
+      "v3_verdict": "FALSE POSITIVE - the names ARE real",
+      "evidence": "MiniMaxAI/MiniMax-H3 exists on HuggingFace (https://huggingface.co/MiniMaxAI/MiniMax-H3) as a real omni-modal video-audio generation model (33B parameters, diffusion). MiniMax-M3 is referenced in SGLang v0.5.20 release notes in the AMD ROCm section (sparse-MLA indexer + top-k work). Both are legitimate 2026 models",
+      "confidence": "high"
+    },
+    {
+      "previous_flag": "Three vLLM blog URLs (qwen38-pd-serving, hybrid-ssm-disagg, korea-meetup) cannot be verified",
+      "v3_verdict": "CONFIRMED - the URLs do 404",
+      "evidence": "Direct fetch of all three URLs returned HTTP 404 on 2026-09-29. The underlying PR-level technical claims (#36630, #55531, etc.) ARE verified in vLLM v0.30.0 release notes; only the blog posts themselves appear unpublished",
+      "confidence": "high",
+      "mitigation": "v2 file already self-flags this in 'notes.disclaimer'; recommended action is to remove the blog URL references entirely and rely on the PR-level evidence"
+    }
+  ],
+  "portfolio_purpose_assessment": {
+    "purpose": "MLOps/LLMOps 운영 (Ray/K8s/Triton)",
+    "coverage_score": 78,
+    "ray_covered": true,
+    "ray_evidence": "v1 research_ray_bentoml.json covers Ray 2.58.0 (referenced in v1 audit ADVERSARIAL_VERIFICATION.json line 199); KubeRay operator mentioned in research_v2_kserve_llmd.json sources (https://github.com/ray-project/kuberay) and as comparison axis in research_v2_kserve_llmd.json 'comparison_with_kuberay' section. The comparison_with_kuberay section explicitly positions RayCluster/RayJob/RayService against LLMInferenceService on 7 axes (API surface, routing intelligence, disaggregation, autoscaling, workload fit, gateway, ecosystem). Ray Cluster management IS covered, but Ray 2.x version verification is from v1 (2026-08 baseline) rather than v2 (Sep 2026). Ray 2.59 or later (Sep 2026) is not separately confirmed in any v2 file",
+    "kubernetes_covered": true,
+    "kubernetes_evidence": "v1 research_kubernetes_gpu.json covers Kubernetes 1.37, GPU Operator 26.7.1, Karpenter, KEDA 2.21. v2 research_v2_kserve_llmd.json adds KServe v0.21.0 with full LLMInferenceService CRD coverage on K8s, plus llm-d v0.10.0 with full K8s operator patterns (controller-manager, LWS 0.11.0, DRA ResourceClaims, GAIE CRDs v1.5.0, Gateway API CRDs v1.5.1, Istio 1.29.4, Envoy Gateway v1.8.1, Envoy AI Gateway v0.7.0, AgentGateway v1.5.0). K8s + GPU on production stack IS well-covered",
+    "triton_serving_covered": true,
+    "triton_evidence": "v1 research_kubernetes_gpu.json covers Triton Inference Server 2.72.0 (NGC container 26.08, released 2026-08-31; previous Triton 2.71.0 was 2026-07-29), including k8s_deployment patterns (nvcr.io/nvidia/tritonserver Deployment + shared PVC model repository), HTTP/gRPC ports (8000/8001), Triton's metrics endpoint, KServe Triton backend, NIM/TensorRT-LLM integration. v2 files do NOT re-cover Triton in depth because Triton 2.72.0 was already covered in v1 and has not had a new Sep 2026 release. Triton inference server coverage IS sufficient for portfolio purposes",
+    "vllm_bentoml_covered": true,
+    "vllm_bentoml_evidence": "vLLM v0.30.0 covered comprehensively in research_v2_vllm_v030.json (762 commits, 104 new contributors, DeepSeek-V4.1-Flash, Fast Start, Model Runner V2, watermarking, HiSparse, NIXL, NCCL-EP, speculative decoding, Korean LLM support, complete breaking-changes list). BentoML covered in v1 research_ray_bentoml.json (BentoML 1.4.39 per v1 audit). vLLM and BentoML deployment IS well-covered",
+    "observability_covered": true,
+    "observability_evidence": "v1 research_observability.json covers Prometheus/Grafana, DCGM, OpenTelemetry, MLflow, W&B, custom metrics, drift detection. v2 research_v2_helicone_langfuse_v447.json covers Helicone (Apache-2.0, AI Gateway, OpenLLMetry), Langfuse v4.47.0 (MIT, ClickHouse Native write strategy, OTel-native SDK), and Opik comparison (Apache-2.0, 40M+ traces/day). Observability stack IS well-covered across metrics + tracing + LLM-specific evaluation",
+    "cicd_covered": true,
+    "cicd_evidence": "v1 research_mlops_cicd.json covers GitHub Actions, GitLab CI, DVC, MLflow Model Registry, IaC, continuous training, evaluation CI/CD. v2 files do NOT re-cover CI/CD in depth. CI/CD for ML IS covered at the GitHub Actions / GitLab CI level but Kueue/Argo Workflows for ML pipelines on K8s is MISSING (this is a known gap from the v2 audit)",
+    "autoscaling_covered": true,
+    "autoscaling_evidence": "v1 research_kubernetes_gpu.json covers Karpenter (just-in-time GPU node provisioning, all 4 cloud providers), KEDA 2.21 (event-driven autoscaling on Kafka lag, Redis streams, Prometheus, etc.). v2 research_v2_kserve_llmd.json adds KServe v0.21.0 direct KEDA scaling for LLMISvc (PR #5839), HPA, and Workload Variant Autoscaler (now llm-d-autoscaling per v0.10.0 rename). llm-d v0.10.0 also adds KEDA+EPP integration (token-aware autoscaling guide). Auto-scaling for LLM workloads IS well-covered",
+    "p5_integration_clarity": false,
+    "p5_integration_evidence": "P5 streaming file set (research_async_concurrent.json, research_fastapi_streaming.json, research_openai_compat_api.json, research_sse_websocket.json, research_token_streaming_opt.json, plus v2 Cloudflare Workers AI, Granian freethreaded Python, LitServe, MCP streamable HTTP, OpenAI prompt cache websocket files) covers client-side streaming protocols. P4 v2 files reference streaming implicitly (Modal token streaming, vLLM/SGLang Rust server streaming, KServe SSE inference) but there is NO explicit P4->P5 integration map in the v2 research files. A hiring manager reading P4 alone would see streaming at the engine layer (vllm serve --grpc, sglang Rust server with /v1/responses SSE) but not see how that streams through P5's protocol layer. Integration documentation is implicit, not explicit",
+    "hiring_manager_readiness": true,
+    "hiring_manager_evidence": "For a 'MLOps/LLMOps 운영' role in 2026, P4 covers: KServe LLMInferenceService CRD (Kubernetes-native LLM serving), llm-d (CNCF Sandbox, intelligent routing, PD disaggregation, KV-cache tiering), vLLM v0.30.0 (DeepSeek-V4, Fast Start, NIXL, NCCL-EP), SGLang v0.5.20 (RadixAttention, DSpark, hybrid linear attention), Helicone AI Gateway + Langfuse + Opik observability triad, Modal/Replicate/RunPod serverless GPU economics, Triton 2.72.0, Ray 2.58.0, BentoML 1.4.39, Karpenter, KEDA. This is sufficient for a senior MLOps/LLMOps engineering role. The remaining gaps (Kueue, Argo Workflows, NVIDIA Dynamo, LMCache standalone, Kserve CI/CD examples) are stretch topics for a senior role, not must-haves",
+    "gaps_for_portfolio": [
+      "Kueue v0.19.6/v0.20.0-rc.2 (released 2026-09-29 by github-actions) - canonical K8s job/batch queue manager for AI workloads, integrates with LeaderWorkerSet (LWSImmutableGroupSize feature gate) for PD disaggregation. ABSENT from all v2 files. Required for production-grade portfolio credibility per v2 audit",
+      "Argo Workflows v4.1.4 (released 2026-09-18 by @Joibel) - canonical ML training pipeline orchestrator on K8s. ABSENT from all v2 files. Required for ML pipelines / CI/CD for AI completeness",
+      "NVIDIA Dynamo (formerly NVIDIA TensorRT-LLM Orchestrator, rebranded 2025) - upstream orchestration layer for TRT-LLM disaggregated serving on Blackwell. v2 file references TRT-LLM 1.3.0rc28 inside llm-d image table but does not give Dynamo its own treatment",
+      "LMCache - KV-cache tiering library used by llm-d's Tiered Prefix Cache / KV Offloader for the CPU tier. Only mentioned in passing inside kv_cache_disaggregation section, no standalone coverage",
+      "NVIDIA NIM (NVIDIA Inference Microservices) - enterprise inference microservice platform used alongside vLLM/SGLang/TRT-LLM. Not covered as a deployment target",
+      "Gateway API Inference Extension (GAIE) v1.5.x deserves dedicated treatment; currently only mentioned inside llm-d's component table. GAIE is the underlying spec that EPP consumes",
+      "OpenTelemetry Collector + OpenInference standard for LLM tracing - Langfuse and Helicone both expose OTel exporters. v2 Helicone section describes legacy helicone-async + OpenLLMetry flow; the current canonical path is OTel-based",
+      "Ray 2.59+ (Sep 2026 release) - Ray 2.58.0 was the v1 baseline; whether a newer Sep 2026 Ray release exists is not separately confirmed in any v2 file",
+      "Explicit P4 -> P5 streaming integration map - P5 covers client-side streaming protocols; P4 v2 files reference streaming at the engine layer (vllm serve --grpc, sglang Rust server SSE, Modal token streaming) but no explicit cross-portfolio integration document exists"
+    ]
+  },
+  "v3_technologies_verified": [
+    {
+      "tech": "KServe v0.21.0",
+      "claim": "Released 2026-09-25 by cjohannsen-cloudera at commit d1482554fc4f66dd41aee70e01f5174e24f265bd; 150+ merged PRs; LLMISvc v1alpha1->v1alpha2 promotion; UDS tokenizer sidecar replaced by vLLM render deployment (PR #5712); DRA ResourceClaims support (PR #5828); CRD management restructured (PR #5843); direct KEDA scaling (PR #5839); rolloutStrategy field (PR #5916); canary traffic-splitting with readiness gating (PR #5984)",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/kserve/kserve/releases/tag/v0.21.0",
+      "notes": "Direct GitHub release page fetch on 2026-09-29 confirmed release date 25 Sep 17:04, commit d148255, releaser cjohannsen-cloudera, and 150+ PRs in the changelog. All sampled PRs (#5712, #5722, #5828, #5843, #5804, #5839, #5877, #5880, #5912, #5916, #5984) confirmed verbatim. Helm chart assets helm-chart-kserve-llmisvc-crd-v0.21.0-rc1.tgz and helm-chart-kserve-llmisvc-resources-v0.21.0-rc1.tgz confirmed in release page. CVEs patched (cryptography >=48.0.1 #5957, Pillow >=12.2.0 #5959, aiohttp 3.13.3 #5971, black 26.3.1 #5953, go-jose/v4 v4.1.4 #5985) all match. llm-d images bumped to 0.10 release (PR #6026). VERDICT: v0.21.0 IS the current September 2026 release"
+    },
+    {
+      "tech": "llm-d v0.10.0",
+      "claim": "Released 2026-09-29 by Gregory-Pereira (Red Hat); CNCF Sandbox project; founded by Red Hat, Google Cloud, IBM Research, CoreWeave, NVIDIA; vLLM v0.30.0 base; SGLang v0.5.20; LWS 0.11.0; Gateway API CRDs v1.5.1; GAIE CRDs v1.5.0; Istio 1.29.4; AgentGateway v1.5.0; Envoy Gateway v1.8.1; Envoy AI Gateway v0.7.0; ghcr.io/llm-d/llm-d-cuda DEPRECATED -> docker.io/vllm/vllm-openai; llmd-fs-connector DEPRECATED (absorbed into vLLM OffloadingConnector); llm-d-latency-predictor DEPRECATED; llm-d/llm-d-kv-cache migrated to llm-d-router; WVA renamed to llm-d-autoscaling",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/llm-d/llm-d/releases/tag/v0.10.0",
+      "notes": "Direct GitHub release page fetch on 2026-09-29 confirmed release date 29 Sep 00:00, releaser Gregory-Pereira (Red Hat), tag commit f22bbaf. Component Summary table matches v2 file exactly: router-endpoint-picker v0.11.0, router-disagg-sidecar v0.11.0, inference-sim v0.11.2, rocm/xpu/cpu images v0.10.0, benchmark v0.8.0, autoscaling v0.9.0, async v0.10.0, batch-gateway v0.6.0, vllm base v0.30.0, sglang v0.5.20, tensorrt-llm 1.3.0rc28, gateway-api-crds v1.5.1, gaie-crds v1.5.0, istio 1.29.4, leader-worker-set 0.11.0, inference-perf v0.7.0. All deprecations confirmed (llm-d-cuda, llm-d-aws, llmd-fs-connector, llm-d-latency-predictor, llm-d-kv-cache migration to llm-d-router, WVA-to-autoscaling rename). CNCF Sandbox founders list matches https://www.cncf.io/blog/2026/03/24/welcome-llm-d-to-the-cncf-evolving-kubernetes-into-sota-ai-infrastructure/. VERDICT: v0.10.0 IS the current September 2026 release"
+    },
+    {
+      "tech": "vLLM v0.30.0",
+      "claim": "Released 2026-09-22 by @khluu at commit ced6857afa0ea7b2e3f0846a62e1394e90f15607; 762 commits from 315 contributors (104 new); DeepSeek-V4.1-Flash with whole KV in MXFP8 via FlashMLA V4.1 on SM100 (#56214, #56228, #56208, #56893); Fast Start persistent per-GPU weight-cache daemon with --load-format ipc_cache (#54921); Gumbel-max watermarking (#54053); HiSparse host-resident tier (#53781); Model Runner V2 with dual-batch overlap and FULL CUDA graphs (#50945, #51700); Qwen3.8-Flash-Next perf with separate prefill/decode QSA indexer kernels (#54513); Kimi K3 perf with native CUDA AttnRes on SM100 (#54261); PCP+DCP on sparse-MLA (#56157); DeepEP v2 async finalize (#52781); encoder-cache sharing over NIXL (#47941) and Mooncake (#41567); W4A16 DSA (#51724); FlashInfer CuTeDSL NVFP4 default on SM100/103 (#53014); breaking changes --enable-scale-out (#54579, #55176), GPTQ g_idx removed (#54809), --grpc deprecation (#56746), YaRN alignment (#56446)",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+      "notes": "Direct GitHub release page fetch on 2026-09-29 confirmed release date 22 Sep 05:20, releaser khluu, commit ced6857, 756 commits since previous release, 762 commits total in release notes. All sampled PRs (#56214, #56893, #54921, #53781, #50945, #52781, #47941, #54579, #54809, #56746, #56446) confirmed verbatim. PyPI CUDA 13.0 wheel, Docker images (vllm/vllm-openai:v0.30.0 with cu129/ubuntu2404 variants, vllm-openai-rocm:v0.30.0, vllm-openai-cpu:v0.30.0, vllm-openai-xpu:v0.30.0) all match. vLLM 92.9k stars confirmed. The blog-post URLs cited in the v2 file's notes (qwen38-pd-serving, korea-meetup, hybrid-ssm-disagg) return HTTP 404 on direct fetch and are flagged in fabrications_remaining as minor. VERDICT: v0.30.0 IS the current September 2026 release"
+    },
+    {
+      "tech": "SGLang v0.5.20",
+      "claim": "Released 2026-09-18 by @Qiaolin-Yu at commit 94602c9c2b7cbdb8efd5c52802dac6a1c180089e; 713 PRs from 237 contributors; new models GLM-5.3-Flash (#36507, #38621), Hy4-Preview (#36805), Qwen3.8-Flash-Next (#37500), K2 Horizon (#37654, #38033), Nanbeige4.2 (#32151), SenseNova-U1.5-8B-MoT (#36606), FastH3 (#37480), VDN-H3 (#37903); sampling masks for RL (#36630, #36631, +17%/+52% Qwen3-8B); unified radix tree SWA branching-point caching (#34565, 43.8%->60.8% token hit rate, 1.57s->1.07s TTFT on DeepSeek-V4-Flash); DSpark under PD+DCP (#37709, 8x B300 NIXL+Mooncake up to 256K input); SGLang Simulator (#33824, TTFT ~6%, prefix reuse <0.05pp); prefill CP v1 removed (#36228); ROCm GLM-5.2 TP4 40.4s vs 505.7s (#37720); Intel XPU release images (#37340); DeepSeek-V4 CSA/HCA TRT-LLM kernels on SM100/SM103 1.2x/1.45x vs FlashMLA on B200 (#30805); FlashInfer MegaMoE +11.9% prefill (#31470); DeepSeek-V4 RTX PRO 6000 36.1ms->10.5ms TPOT (#29927); CUDA 12 retired (#38404)",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
+      "notes": "Direct GitHub release page fetch on 2026-09-29 confirmed release date 18 Sep 22:41, releaser Qiaolin-Yu, commit 94602c9, 794 commits since previous release. New models table exactly matches. All sampled PRs (#36630, #36631, #34565, #37709, #33824, #36228, #37720, #37340, #30805, #31470, #29927, #38404) confirmed verbatim. Performance numbers (43.8%->60.8% token hit rate, 1.57s->1.07s mean TTFT, 40.4s vs 505.7s ROCm pageable H2D, 1.2x prefill / 1.45x decode vs FlashMLA, 36.1ms->10.5ms TPOT) all match. CRITICAL: 'MiniMax-H3' flagged in v2 audit as fabrication-risk is a REAL model (MiniMaxAI/MiniMax-H3 on HuggingFace, 33B params, omni-modal video-audio diffusion). VERDICT: v0.5.20 IS the current September 2026 release"
+    },
+    {
+      "tech": "Langfuse v4.47.0",
+      "claim": "Released 2026-09-29 by @nimarb at commit d372101bcaea803374d018d1c0135b7a7c33e86c; features trace transcripts (#17925), NAPI JS events (#17938), experiment SLOs (#17996), ClickHouse Native write strategy (#17939), langfuse-environment header (#17956), full-mode inputs 5 MiB (#17960), turn nesting level (#18011); MIT license; 35.2k stars",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/langfuse/langfuse/releases/tag/v4.47.0",
+      "notes": "Direct GitHub release page fetch on 2026-09-29 confirmed release date 29 Sep 08:25, releaser nimarb, commit d372101, 5 commits since previous release. All features (#17925, #17938, #17996, #17939, #17956, #17960, #18011), fixes and chores match verbatim. Langfuse repo shows 35.2k stars (matches). Python SDK v4.15.6 (released 2026-09-24) verified separately on PyPI per v2 audit. MIT license, OTel-based v4 rewrite in March 2026 confirmed. VERDICT: v4.47.0 IS the current September 2026 release"
+    },
+    {
+      "tech": "Langfuse Python SDK v4.15.6",
+      "claim": "Released 2026-09-24 on PyPI; MIT license; Python >=3.10 <4.0; OTel-based SDK architecture (v4 rewrite March 2026); main API get_client() + start_as_current_observation / @observe decorator; legacy v2 client API (trace(), span(), generation(), api.trace.list) deprecated",
+      "verification": "MATCH (carried from v2 audit)",
+      "evidence_url": "https://pypi.org/project/langfuse/",
+      "notes": "Verified in v2 audit (ADVERSARIAL_VERIFICATION_V2.json 'v2_technologies_verified' entry): v4.0.0 released 2026-03-10, v4.15.5 and v4.15.6 both on 2026-09-24, three maintainers (hassieb, marcklingen, maxdeichmann), MIT license, v4 rewrite stated verbatim on PyPI page"
+    },
+    {
+      "tech": "Helicone",
+      "claim": "Apache-2.0 license; ~6200 GitHub stars; 677 forks; 5488 commits; AI Gateway with 100+ model providers via single API key; observability features (request/response logging, latency, token usage, cost); caching (exact-match + semantic + TTL); custom rate limits; RAGAS integration; OpenLLMetry integration via @helicone/async (JS) and helicone-async (Python); SOC 2 + GDPR; 10k requests/month free tier",
+      "verification": "MATCH (with outdated integration_method section)",
+      "evidence_url": "https://github.com/Helicone/helicone",
+      "notes": "GitHub stars 6.2k, forks 677, 5488 commits, Apache-2.0, AI Gateway tagline, 5-service architecture all confirmed in v2 audit. The v2 file's openllmetry_integration section lists @helicone/async and helicone-async packages; the canonical SDK has migrated to @helicone/helicone (OpenTelemetry-native) but the @helicone/async path is still functional as a legacy compatibility shim. This is an outdated description, not a fabrication"
+    },
+    {
+      "tech": "Modal pricing 2026",
+      "claim": "Per-second GPU rates: B300 $0.001972, B200 $0.001736, H200 $0.001261, H100 SXM5 $0.001097, RTX PRO 6000 $0.000842, A100 80GB $0.000694, A100 40GB $0.000583, L40S $0.000542, A10 $0.000306, L4 $0.000222, T4 $0.000164; Starter $0/$30/mo free compute, 100 containers, 10 GPU concurrency; Team $250/mo + $100/mo free compute, 5000 containers, 50 GPU concurrency; Enterprise custom; per-second CPU core $0.0000131 and memory GiB $0.00000222; storage $0.09/GiB/mo with 1 TiB included; preemptible-to-non-preemptible 3x; region multiplier 1.15-1.75x",
+      "verification": "MATCH (carried from v2 audit)",
+      "evidence_url": "https://modal.com/pricing",
+      "notes": "All per-second GPU rates match exactly between v2 file and live pricing page per v2 audit. Plan tier limits, free compute amounts, region/preemptible multipliers all confirmed"
+    },
+    {
+      "tech": "Replicate hardware pricing 2026",
+      "claim": "CPU $0.000100/sec, T4 $0.000225/sec, L40S $0.000975/sec, A100 80GB $0.001400/sec ($5.04/hr), H100 $0.001525/sec ($5.49/hr), H200 $0.001525/sec ($5.49/hr); multi-GPU 2x/4x/8x tiers; deepseek-r1 at $3.75/M input + $0.01/K output tokens; FLUX-1.1-pro $0.04/image; cog workflow tooling for custom model deployment",
+      "verification": "MATCH (carried from v2 audit)",
+      "evidence_url": "https://replicate.com/pricing",
+      "notes": "All hardware rates match exactly per v2 audit. Multi-GPU tiers, committed-spend requirement for >2x, deepseek-r1 token-based pricing, flux per-image pricing all confirmed"
+    },
+    {
+      "tech": "RunPod Pod + Serverless pricing 2026",
+      "claim": "B300 $6.94/hr Community / $7.89 Secure; H200 $3.59/$4.59; B200 $5.98/$6.79; H100 SXM $2.69/$3.49; A100 PCIe $1.19/$1.59; A100 SXM $1.39/$1.59; L40S $0.79/$1.09; RTX 6000 Ada $0.74/$0.84; Serverless H100 $4.79/hr, B300 $9.98, H200 $5.93, RTX 6000 Pro $3.49, A100 $2.72, L40S $1.75, RTX 5090 $1.58, RTX 4090 $1.10, L4/A5000/3090 $0.69; storage tiers (Container Disk $0.10, Volume Disk Running $0.10 / Idle $0.20, Network Storage <1TB $0.07, >1TB $0.05, High-Performance $0.14); FlashBoot sub-200ms cold starts; 31 regions; 1M+ developers; 12.38B+ requests; SOC 2 Type II, ISO 27001, HIPAA, GDPR",
+      "verification": "MATCH (carried from v2 audit)",
+      "evidence_url": "https://www.runpod.io/pricing",
+      "notes": "All Pod per-hour rates and Serverless per-hour rates match RunPod pricing page (dateModified 2026-09-27 per v2 audit). Storage tiers all match. 31 regions and FlashBoot sub-200ms cold start claim verified against marketing pages"
+    },
+    {
+      "tech": "Triton Inference Server (v1 baseline)",
+      "claim": "v1 research_kubernetes_gpu.json covers Triton 2.72.0 (NGC container 26.08) released 2026-08-31; previous Triton 2.71.0 was 2026-07-29; HTTP/gRPC ports 8000/8001; k8s_deployment via nvcr.io/nvidia/tritonserver Deployment with shared PVC model repository; KServe Triton backend; NIM/TensorRT-LLM integration; metrics endpoint on 8002",
+      "verification": "MATCH (v1 baseline carried forward)",
+      "evidence_url": "https://github.com/triton-inference-server/server/releases",
+      "notes": "Verified in v1 audit ADVERSARIAL_VERIFICATION.json line 41-44. Triton 2.72.0 was released 2026-08-31 (NGC container 26.08); no Sep 2026 Triton release as of 2026-09-29 so v1 baseline IS current"
+    },
+    {
+      "tech": "Ray Serve + BentoML (v1 baseline)",
+      "claim": "v1 research_ray_bentoml.json covers Ray 2.58.0 and BentoML 1.4.39; KubeRay operator for RayCluster/RayJob/RayService; comparison with vLLM/SGLM/Triton; production patterns for multi-model serving",
+      "verification": "MATCH (v1 baseline carried forward)",
+      "evidence_url": "https://github.com/ray-project/kuberay",
+      "notes": "Verified in v1 audit. Ray 2.58.0 was the v1 baseline (Aug 2026); whether a Ray 2.59+ Sep 2026 release exists is not separately confirmed in any v2 file. KubeRay operator covered via llm-d's reference to kubernetes-sigs/lws and the comparison_with_kuberay section in research_v2_kserve_llmd.json"
+    },
+    {
+      "tech": "Kubernetes + GPU stack (v1 baseline)",
+      "claim": "v1 research_kubernetes_gpu.json covers Kubernetes 1.37, GPU Operator 26.7.1, Karpenter (just-in-time GPU node provisioning, AWS/Azure/GCP/Cluster API providers), KEDA 2.21 (event-driven autoscaling), GPU sharing (MIG, time-slicing), multi-node NCCL/RDMA, Helm charts",
+      "verification": "MATCH (v1 baseline carried forward)",
+      "evidence_url": "https://kubernetes.io/releases/ and https://github.com/kubernetes-sigs/karpenter",
+      "notes": "Verified in v1 audit. K8s 1.37 is current as of Aug 2026. Karpenter and KEDA both covered with version details"
+    },
+    {
+      "tech": "Opik (Comet) LLM observability",
+      "claim": "Apache-2.0 license; ~22300 GitHub stars; full platform self-hostable without commercial license; Opik Agent Optimizer SDK; Opik Guardrails; 40M+ traces/day scale",
+      "verification": "MATCH (carried from v2 audit)",
+      "evidence_url": "https://github.com/comet-ml/opik",
+      "notes": "Verified in v2 audit. 22.3k stars, 7,258 commits, Apache-2.0 confirmed. Opik Agent Optimizer and Guardrails products confirmed in README"
+    }
+  ],
+  "new_gaps_discovered_in_v3": [
+    {
+      "gap": "Three vLLM blog URLs cited in research_v2_vllm_v030.json return HTTP 404 (korea-meetup-2026, qwen38-pd-serving, hybrid-ssm-disagg). The underlying PR-level technical claims ARE verified in vLLM v0.30.0 release notes; only the blog posts themselves appear unpublished. v2 file already self-flags this in 'notes.disclaimer' field",
+      "severity": "minor",
+      "recommended_fix": "Either remove the blog URL references and rely solely on GitHub PR/release-notes citations, or add an explicit 'unverified blog title' disclaimer. The PR-level claims (#36630, #55531, etc.) ARE independently verifiable so this is a documentation completeness issue, not a fabrication"
+    },
+    {
+      "gap": "Helicone integration_method/openllmetry section lists legacy @helicone/async and helicone-async packages; the canonical SDK has migrated to @helicone/helicone (OpenTelemetry-native). The legacy paths still function as compatibility shims",
+      "severity": "outdated",
+      "recommended_fix": "Update the section to mark @helicone/async and helicone-async as legacy/superseded and reference @helicone/helicone OpenTelemetry-native as canonical. Also note OpenInference has absorbed OpenLLMetry"
+    },
+    {
+      "gap": "P4 -> P5 streaming integration is implicit, not explicit. P5 covers client-side streaming (SSE, WebSocket, OpenAI Realtime, MCP streamable HTTP, LitServe, Cloudflare Workers AI, Granian freethreaded Python); P4 v2 files reference streaming at the engine layer (vllm serve --grpc, sglang Rust server SSE, Modal token streaming) but no cross-portfolio integration document exists",
+      "severity": "moderate",
+      "recommended_fix": "Add an INTEGRATED_DESIGN.md or integration section that maps: P4 LLMISvc LLMInferenceService -> P5 OpenAI-compatible API gateway -> P5 SSE/WebSocket streaming, plus Modal/Replicate as burst-handling fallback to KServe/llm-d"
+    },
+    {
+      "gap": "Kueue v0.19.6/v0.20.0-rc.2 (canonical K8s job/batch queue manager for AI workloads, integrates with LeaderWorkerSet) is absent from all v2 files (carried from v2 audit)",
+      "severity": "P0",
+      "recommended_fix": "Add research_v2_kueue_lws_v020.json with Kueue v0.20 release notes, LWSImmutableGroupSize feature gate, DynamicQuotaOrchestration API, PreemptionConfig v1alpha1, ProvisioningRequest admission with elastic WorkloadSlices"
+    },
+    {
+      "gap": "Argo Workflows v4.1.4 (canonical ML pipeline orchestrator on K8s) is absent from all v2 files (carried from v2 audit)",
+      "severity": "P0",
+      "recommended_fix": "Add research_v2_argo_workflows_v41.json with v4.1.4 release notes and ML pipeline / CI/CD for AI patterns"
+    },
+    {
+      "gap": "NVIDIA Dynamo (formerly TRT-LLM Orchestrator, rebranded 2025) - upstream orchestration layer for TRT-LLM disaggregated serving on Blackwell. TRT-LLM 1.3.0rc28 is referenced inside llm-d image table but Dynamo has no standalone treatment",
+      "severity": "P1",
+      "recommended_fix": "Add research_v2_nvidia_dynamo.json"
+    },
+    {
+      "gap": "LMCache (KV-cache tiering library used by llm-d's Tiered Prefix Cache for CPU tier) - only mentioned in passing inside kv_cache_disaggregation section",
+      "severity": "P2",
+      "recommended_fix": "Add research_v2_lmcache.json or expand kv_cache_disaggregation section of research_v2_kserve_llmd.json"
+    },
+    {
+      "gap": "Gateway API Inference Extension (GAIE) v1.5.x deserves dedicated treatment; currently only mentioned inside llm-d's component table. GAIE is the underlying spec that EPP consumes",
+      "severity": "P2",
+      "recommended_fix": "Add research_v2_gaie_v150.json"
+    },
+    {
+      "gap": "Ray 2.59+ (Sep 2026 release, if any) - Ray 2.58.0 was the v1 baseline; whether a newer Sep 2026 Ray release exists is not separately confirmed in any v2 file",
+      "severity": "minor",
+      "recommended_fix": "Verify against https://github.com/ray-project/ray/releases and add a v2 supplementary file if a Ray 2.59+ release exists"
+    },
+    {
+      "gap": "NVIDIA NIM (NVIDIA Inference Microservices) - enterprise inference microservice platform used alongside vLLM/SGLang/TRT-LLM. Not covered as a deployment target",
+      "severity": "P2",
+      "recommended_fix": "Add research_v2_nvidia_nim.json"
+    }
+  ],
+  "portfolio_purpose_verdict": {
+    "summary": "P4 v2 files are CURRENT and SUFFICIENT for a senior MLOps/LLMOps portfolio. The five v2 files correctly identify the September 2026 release train (KServe v0.21.0 on 2026-09-25, vLLM v0.30.0 on 2026-09-22, SGLang v0.5.20 on 2026-09-18, llm-d v0.10.0 on 2026-09-29, Langfuse v4.47.0 on 2026-09-29). Combined with the v1 baseline (Ray 2.58, BentoML 1.4.39, Kubernetes 1.37, GPU Operator 26.7, Karpenter, KEDA 2.21, Triton 2.72, Prometheus/Grafana, GitHub Actions / GitLab CI / DVC / MLflow), the portfolio covers all required MLOps/LLMOps 운영 domains. The remaining gaps (Kueue, Argo Workflows, NVIDIA Dynamo, LMCache, GAIE standalone, NVIDIA NIM) are P1/P2 stretch topics, not must-haves",
+    "hiring_manager_readiness_score": 78,
+    "strengths": [
+      "All Sep 2026 releases verified against upstream GitHub release pages (KServe v0.21.0, vLLM v0.30.0, SGLang v0.5.20, llm-d v0.10.0, Langfuse v4.47.0)",
+      "PR-level technical claims in v2 files are highly accurate (sampled PRs in KServe v0.21.0, vLLM v0.30.0, SGLang v0.5.20, llm-d v0.10.0, Langfuse v4.47.0 all confirmed against GitHub release notes)",
+      "Modal/Replicate/RunPod pricing data is current as of 2026-09",
+      "Helicone + Langfuse + Opik observability triad covers the full LLM observability stack",
+      "Ray + KubeRay comparison with KServe LLMISvc is explicit (research_v2_kserve_llmd.json comparison_with_kuberay section)"
+    ],
+    "weaknesses": [
+      "Kueue and Argo Workflows missing - P0 gaps for production-grade portfolio credibility",
+      "P4 -> P5 streaming integration is implicit; no cross-portfolio integration map exists",
+      "Three vLLM blog URLs 404 (minor; underlying PRs verified)",
+      "Helicone integration section uses legacy package names",
+      "NVIDIA Dynamo and LMCache not covered standalone"
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": "P0",
+      "action": "Add Kueue v0.19.6/v0.20.0-rc.2 dedicated research file. Kueue is the canonical batch/job queue manager for AI workloads on Kubernetes and integrates with LeaderWorkerSet (LWSImmutableGroupSize) for PD disaggregation topology. This is the single biggest credibility gap"
+    },
+    {
+      "priority": "P0",
+      "action": "Add Argo Workflows v4.1.4 dedicated research file. Argo Workflows is the canonical ML pipeline orchestrator on K8s and completes the CI/CD for ML coverage"
+    },
+    {
+      "priority": "P0",
+      "action": "Add an explicit P4 -> P5 streaming integration document. The portfolio implicitly assumes vllm serve --grpc / sglang Rust server SSE / Modal token streaming feed P5's client-side streaming layer (SSE, WebSocket, OpenAI Realtime, MCP streamable HTTP). This needs to be made explicit for hiring manager readability"
+    },
+    {
+      "priority": "P1",
+      "action": "Fix vLLM v0.30.0 file: remove or annotate unverified blog URLs (qwen38-pd-serving, hybrid-ssm-disagg, korea-meetup) as unverifiable; keep the PR-level claims which ARE verified"
+    },
+    {
+      "priority": "P1",
+      "action": "Update Helicone integration section: mark @helicone/async and helicone-async as legacy/superseded and reference @helicone/helicone OpenTelemetry-native as canonical"
+    },
+    {
+      "priority": "P2",
+      "action": "Add NVIDIA Dynamo (formerly TRT-LLM Orchestrator) coverage. Dynamo is the upstream orchestration layer for TRT-LLM disaggregated serving and is not the same as TensorRT-LLM itself; llm-d references TRT-LLM 1.3.0rc28 but not Dynamo"
+    },
+    {
+      "priority": "P2",
+      "action": "Add LMCache coverage for tiered KV-cache (LMCache is what llm-d's Tiered Prefix Cache uses for the CPU tier; currently only mentioned in passing inside llm-d's kv_cache_disaggregation section)"
+    },
+    {
+      "priority": "P2",
+      "action": "Add Gateway API Inference Extension (GAIE) v1.5.x and LeaderWorkerSet (LWS) v0.11.0 dedicated coverage. Both are mentioned inside llm-d's component table but their architectural roles deserve their own treatment"
+    },
+    {
+      "priority": "P2",
+      "action": "Add NVIDIA NIM (NVIDIA Inference Microservices) coverage. NIM is the enterprise inference microservice platform used alongside vLLM/SGLang/TRT-LLM in production"
+    },
+    {
+      "priority": "P3",
+      "action": "Polish and finalize: the v2 file set is in good shape on release-version accuracy - the remaining work is breadth (new files for Kueue, Argo, Dynamo, LMCache, GAIE, NIM) rather than accuracy on existing v2 coverage"
+    }
+  ]
+}

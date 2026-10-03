@@ -1,0 +1,600 @@
+{
+  "topic": "FlashInfer v0.7.0 & CUTLASS 4.8.0 Sep 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    {
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.0",
+      "title": "Release v0.7.0 — flashinfer-ai/flashinfer",
+      "publisher": "GitHub (flashinfer-ai)",
+      "date": "2026-09-22",
+      "type": "official_release",
+      "used_for": ["flashinfer_v070.highlights", "unified_moe_api", "primts_python_moe", "autotuner_v2", "experimental_path", "dependency_changes"]
+    },
+    {
+      "url": "https://github.com/NVIDIA/cutlass/releases/tag/v4.8.0",
+      "title": "CUTLASS 4.8.0 — NVIDIA/cutlass",
+      "publisher": "GitHub (NVIDIA)",
+      "date": "2026-09-22",
+      "type": "official_release",
+      "used_for": ["cutlass_v480.rubin_sm107", "cutlass_v480.fp8_mma", "cutlass_v480.fp4_mma", "cutlass_v480.sparsity", "cutlass_v480.b_collector_reuse", "cutlass_v480.cute_dsl_extensions", "cutlass_v480.cpp_sm107"]
+    },
+    {
+      "url": "https://flashinfer.ai/2026/09/22/flashinfer-v07.html",
+      "title": "Accelerate LLM Inference with Open Kernels and Smarter Autotuning with FlashInfer v0.7",
+      "publisher": "FlashInfer Blog",
+      "date": "2026-09-22",
+      "type": "blog_announcement",
+      "used_for": ["flashinfer_v070.overview", "primts_python_moe.motivation", "unified_moe_api.megamoe_throughput", "experimental_path.policy"]
+    },
+    {
+      "url": "https://flashinfer.ai/2026/09/22/autotuner-v2.html",
+      "title": "FlashInfer Autotuner v2: Tune the Way You Serve",
+      "publisher": "FlashInfer Blog",
+      "date": "2026-09-22",
+      "type": "blog_technical_post",
+      "used_for": ["autotuner_v2.methodology", "autotuner_v2.benchmarks", "autotuner_v2.vllm_validation"]
+    },
+    {
+      "url": "https://flashinfer.ai/2026/09/22/mega-moe.html",
+      "title": "MegaMoE in FlashInfer: Fused Expert-Parallel MoE Kernels",
+      "publisher": "FlashInfer Blog",
+      "date": "2026-09-22",
+      "type": "blog_technical_post",
+      "used_for": ["unified_moe_api.megamoe", "performance_benchmarks.megamoe", "performance_benchmarks.split_path"]
+    },
+    {
+      "url": "https://docs.flashinfer.ai/",
+      "title": "FlashInfer 0.7.0 documentation",
+      "publisher": "FlashInfer",
+      "date": "2026-09-22",
+      "type": "official_documentation",
+      "used_for": ["framework_integration.api_surface", "flashinfer_v070.prims_ts_attention_apis", "flashinfer_v070.moe_apis"]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/pull/54049",
+      "title": "[feat] FlashInfer CuteDSL MegaMoE integration — vllm-project/vllm#54049",
+      "publisher": "GitHub (vllm-project)",
+      "date": "2026-08-27 (open as of 2026-09-29)",
+      "type": "framework_integration_pr",
+      "used_for": ["framework_integration.vllm.pr_54049", "performance_benchmarks.vllm_prefill_results"]
+    },
+    {
+      "url": "https://github.com/Dao-AILab/flash-attention/releases",
+      "title": "Releases — Dao-AILab/flash-attention",
+      "publisher": "GitHub (Dao-AILab)",
+      "date": "2026-09-23 (fa4-v4.0.0.beta32)",
+      "type": "official_release_index",
+      "used_for": ["flashattention_comparison.fa4_state"]
+    }
+  ],
+  "flashinfer_v070": {
+    "release_meta": {
+      "version": "v0.7.0",
+      "release_date": "2026-09-22T01:15:35Z",
+      "tag_commit": "4d75a33f19aaf48b44d5b1c5dbca33bc1eca5c58",
+      "signed_by": "aleozlx (Alex Yang) — GPG 5E5BC1FBFCE3737D",
+      "pre_releases": ["v0.7.0rc3 (2026-09-16)", "v0.7.0rc4 (2026-09-21)"],
+      "previous_release": "v0.6.18.post1 (2026-09-05)",
+      "asset_facts": "flashinfer_cubin-0.7.0 wheel ~1.46 GB; per-arch SM100a JIT cache wheels ~250–260 MB; cu129/cu130/cu134 × x86_64/aarch64 matrix; flashinfer-jit-cache is now a thin shim depending on architecture-specific provider wheels"
+    },
+    "primts_python_moe": {
+      "purpose": "Bring TRT-LLM Gen MoE kernels into FlashInfer as readable Python source built on CUTLASS DSL Primitives (typed Python over Blackwell hardware ops: TMA, tensor-core MMAs, tensor memory, barriers) and Task Scheduling (warp-specialized kernels expressed as load/MMA/online-softmax/reduction/epilogue tasks with declared resources and a schedule).",
+      "apis_introduced_or_extended": [
+        "flashinfer.fused_moe.prims_ts_bf16_moe",
+        "flashinfer.fused_moe.prims_ts_bf16_routed_moe",
+        "flashinfer.fused_moe.prims_ts_fp4_block_scale_moe",
+        "flashinfer.fused_moe.prims_ts_fp4_block_scale_routed_moe",
+        "flashinfer.fused_moe.prims_ts_fp8_block_scale_moe",
+        "flashinfer.fused_moe.prims_ts_fp8_block_scale_routed_moe",
+        "flashinfer.fused_moe.prims_ts_fp8_per_tensor_scale_moe",
+        "flashinfer.fused_moe.prims_ts_bf16_moe (BF16 path)"
+      ],
+      "precision_coverage": [
+        "BF16",
+        "FP8 per-tensor and FP8 block-scaled",
+        "NVFP4 (block-16 scaled) and MXFP4 (block-scaled)"
+      ],
+      "trtllm_reuse": "Reuses TRT-LLM Gen routing and finalization components; entry points follow related API conventions but supported shapes/layouts/options/output behavior are entry-point specific (not universally interchangeable via import swap).",
+      "qualification_status": "Accuracy qualification targets B200; B300 qualification still pending. Supported configurations have backend-specific restrictions.",
+      "attention_side": "PrimTS attention gains paged block-sparse attention, variable-window attention, and a unified plan()/run() contract for reusable wrappers. New namespace flashinfer.attention.prims_ts exposes batch_prefill, batch_prefill_with_paged_kv_cache, batch_decode_with_paged_kv_cache, block_sparse_attention, block_sparse_attention_with_paged_kv_cache, batch_mla_decode_with_paged_kv_cache, prims_ts_batch_decode_with_kv_cache, plus the workspace-size helpers.",
+      "build_dependency": "Requires nvidia-cutlass-dsl ≥ 4.7.0a0 (CUDA extras [cu12]/[cu13]); base requirement remains ≥ 4.6.2a0. Kernels compile at JIT time (JIT-only, outside prebuilt packages).",
+      "pull_requests": ["#4361", "#4474", "#4599", "#4829"],
+      "experimental_status": "Prims-TS is experimental and opt-in; warning emitted on first use; opt-in via flashinfer.experimental namespace or via FLASHINFER_ALLOW_EXPERIMENTAL_AUTO_BACKENDS=1."
+    },
+    "autotuner_v2": {
+      "core_problem": "v1 ranked tactics by GPU device time only. Host launch costs vary by tactic, so the device-time winner can lose the full eager call (e.g., on SM100 bmm_fp8 at M=8, N=K=8192: ~8 µs device time vs ~330 µs eager end-to-end). CUDA Graph replay changes costs again, so different policies can produce different winners.",
+      "design_pillars": [
+        "MeasurementPolicy: explicit eager vs CUDA-Graph measurement modes; default 'auto' preserves legacy v1 behavior.",
+        "Two-level identity: environment identity (cache schema, GPU, FlashInfer/CUDA versions, backend/compiler versions, measurement policy) and operation identity (custom op, runner class, shape bucket, runner-specific extras such as layout/activation/quantization/expert structure).",
+        "Atomic publication of per-operation entries via temporary-file + rename.",
+        "Acceptance: validate_or_trust() runner hook to reject stale/invalid hits, returning a miss instead of a wrong hit.",
+        "Rank convergence: process-group measurement reduction across ranks, or autotune_v2_reload() after a framework-owned barrier."
+      ],
+      "selection_quality_benchmarks": {
+        "eager_matched_workloads": 276,
+        "eager_median_regret": {"v1": "1.390%", "v2": "0.418%"},
+        "eager_mean_regret": {"v1": "96.08%", "v2": "0.958%"},
+        "eager_p90_regret": {"v1": "303.8%", "v2": "2.66%"},
+        "eager_workloads_above_100pct_regret": {"v1": 59, "v2": 0},
+        "cudagraph_matched_workloads": 281,
+        "cudagraph_median_regret": {"v1": "0.0565%", "v2": "0.00646%"},
+        "cudagraph_mean_regret": {"v1": "0.346%", "v2": "0.215%"},
+        "cudagraph_workloads_above_1pct_regret": {"v1": 27, "v2": 10}
+      },
+      "persistence_cost": {
+        "first_lookup_and_hydration_us": "52.8–137.2",
+        "steady_state_lookup_us": "9.2–11.8",
+        "steady_state_io_audit": "0 filesystem operations and 0 JSON calls over 600 lookups",
+        "v2_over_v1_median_dispatch_latency_ratio_range": "0.997 to 1.007 (≤0.72% gap)",
+        "fresh_cache_tuning_ratio_v2_over_v1_median": "1.007 across 24 GPU-by-operation pairs on B200/GB300"
+      },
+      "vllm_validation": {
+        "model": "Qwen3-8B-FP8",
+        "topology": "TP2 on B200",
+        "cold_start_tuning_window_s": 128,
+        "warm_restart_tuning_window_s": 1,
+        "cold_total_startup_s": 410.7,
+        "warm_total_startup_s": 165.3,
+        "source": "flashinfer-ai/flashinfer issue #3920 comment 5590875709"
+      },
+      "rank_agreement_on_four_gb200_with_noisy_timing": {
+        "no_coordination": {"observed_keys": 7, "keys_with_divergence": 7},
+        "reduced_measurements": {"observed_keys": 4, "keys_with_divergence": 0},
+        "barrier_and_reload": {"observed_keys": 4, "keys_with_divergence": 0}
+      },
+      "implementation_changes_driven_by_measurement": [
+        "Hot-path string construction moved out of lookup; decoded entries promoted into memory.",
+        "SM100 MoE runner key gained activation/weight layout/quantization/expert structure fields; CuTe DSL MoE key completed; GEMM key gained input/output dtypes.",
+        "Cold-L2 probe fill kernel (100–120 µs) is now completed and synchronized before the diagnostic timing window opens."
+      ],
+      "pull_request": "#4361",
+      "rfc": "#3920"
+    },
+    "unified_moe_api": {
+      "status": "MoELayer is now an official FlashInfer API; lower-level kernel entry points supported alongside it.",
+      "quantconfig": {
+        "purpose": "QuantConfig gives weights, activations, and output explicit QuantFormat fields.",
+        "examples": [
+          "QuantConfig(weight=QuantFormat.MXFP4) → MXFP4 weights with BF16 activations (W4A16).",
+          "QuantConfig(weight=QuantFormat.MXFP4, activation=QuantFormat.MXFP8) → W4A8.",
+          "QuantFormat supports MXFP4, MXFP8, NVFP4, FP8 block-scaled, FP8 per-tensor, BF16."
+        ]
+      },
+      "backend_coverage": [
+        "Quantization-specific CUTLASS runners",
+        "cuTile BF16 and NVFP4 MoE",
+        "CuTe-DSL BF16 MoE on Hopper",
+        "Prims-TS Python-source MoE (experimental)",
+        "TRT-LLM Gen prebuilt MoE (existing path, still available)",
+        "DeepGEMM MegaMoE (existing fused path)"
+      ],
+      "expert_parallel_layer": {
+        "class": "flashinfer.moe_ep.MoEEpLayer",
+        "split_backend": "SplitConfig(comm=NcclEpConfig(), kernel=split_kernel_config) — separates dispatch, expert compute, combine.",
+        "mega_backend": "MegaConfig(megakernel=megakernel_config, quantize_input=True, preprocess_weights=True) — fused single persistent kernel per forward pass using NVSHMEM symmetric memory, overlaps comm with compute.",
+        "supported_precisions": ["NVFP4 (W4A4, block-16)", "MXFP8 (W8A8, block-32)", "BF16 unquantized (MegaMoE)"],
+        "supported_quant_combinations_split": ["fp4t (split NVFP4 TRT-LLM)", "fp4c (split NVFP4 CuteDSL)", "w4a8 (split W4A8 CuteDSL)"],
+        "combine_format_choices": ["BF16", "MXFP8", "NVFP4"]
+      },
+      "nccl_ep_cuda_graph_capture": "Reusable handle with per-step update(); validated through vLLM on four B200 GPUs.",
+      "pull_requests": ["#5200", "#4952", "#5061", "#4610", "#4646", "#4878", "#4386", "#4529", "#4387", "#4795"]
+    },
+    "experimental_path": {
+      "marker": "@flashinfer_experimental_api",
+      "namespace": "flashinfer.experimental",
+      "auto_selection_guard": "FLASHINFER_ALLOW_EXPERIMENTAL_AUTO_BACKENDS=1 — without it, auto selection excludes experimental backends.",
+      "graduation_policy": "Each feature needs an owner, a tracking issue, and a graduation plan; default intent is graduation within four weeks; may graduate, continue incubating with maintainer approval, or be removed.",
+      "ci": "Experimental work uses a focused CI lane; stable-core changes retain normal review and compatibility requirements.",
+      "build_rule": "Experimental implementations are JIT-only, outside prebuilt packages.",
+      "pull_request": "#4880"
+    },
+    "additional_v070_features": {
+      "deepseek_v4_minimax_m3_sparse_attention": [
+        "Blackwell gains paged FP8/MXFP4 indexer logits and more top-K choices, including a CUB backend with variable-length support.",
+        "DeepSeek-V4 Flash sparse MLA supports an NVFP4 KV cache on SM120/SM121 via kv_cache_format='nvfp4'.",
+        "MiniMax-M3 sparse attention gains source-distributed CAKE-generated kernels on SM100/SM103; reported 2.45× geometric-mean speedup over the MiniMax baseline across 11 comparable prefill/decode/speculative/boundary cases on B200."
+      ],
+      "linear_attention": [
+        "Kimi K3: speculative-verification entry point compatible with vLLM's recurrent verifier; CuTe-DSL recurrent prefill on B200/B300 and SM120; experimental RecurrentKDAPrefillWrapper with planning and graph-safe prefix checkpoints.",
+        "Qwen 3.6: experimental fused GDN decode steps on SM120 combining projection, convolution, gating, and recurrent state updates.",
+        "Nemotron-H: source-built Mamba SSD-combined and selective-state-update backends on B200/GB300."
+      ],
+      "diffusion_video": [
+        "Video Sparse Attention gains generated SM100/SM103 kernels; block-64 path adds a native CuTe-DSL implementation with Sage FP8 support.",
+        "SM120 gains a generated Sage block-sparse backend and an optimized NVFP4 attention path for Cosmos workloads.",
+        "MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300; PrimTS block-sparse attention adds proxy compensation for Sol-Attn workloads."
+      ],
+      "communication": [
+        "PcieIpcAllReduceWorkspace: CUDA-IPC all-reduce for 2/4/8 ranks on PCIe machines without NVLink.",
+        "Blackwell fused all-gather matmul gains backend='cake' and a prepared callable for packed-QKV workloads; tensor parallelism up to 8 GPUs."
+      ],
+      "dependency_changes": {
+        "nvidia-cudnn-frontend": "≥1.25.0 → ≥1.29.0",
+        "apache-tvm-ffi": "≥0.1.6,!=0.1.8,!=0.1.8.post0,<0.2 → ≥0.1.11,<0.2",
+        "nccl4py": "≥0.3.1 → ≥0.4.1; plus nccl-extensions ≥0.1.0",
+        "nvidia-cutlass-dsl": "≥4.6.2a0 (base) → CUDA extras [cu12]/[cu13] require ≥4.7.0a0"
+      },
+      "removed_apis": {
+        "comm.trtllm_custom_all_reduce": "use comm.trtllm_allreduce_fusion",
+        "comm.trtllm_create_ipc_workspace_for_all_reduce": "use comm.trtllm_create_ipc_workspace_for_all_reduce_fusion",
+        "BatchDecodeMlaWithPagedKVCacheWrapper": "use mla.BatchMLAPagedAttentionWrapper"
+      },
+      "known_issue": "CUTLASS gemm_fp8_nt_groupwise on SM100/SM103 can intermittently produce incorrect output for M ≤ 32 with scale_granularity_mnk=(1,128,128); tracked in #4396. No documented switch to disable only this CUTLASS fast path."
+    }
+  },
+  "cutlass_v480": {
+    "release_meta": {
+      "version": "v4.8.0",
+      "release_date": "2026-09-22T03:37:00Z",
+      "tag_commit": "098de2a652cf8f00fd70b2df54051c7eccbb855a",
+      "signed_by": "Junkai-Wu — GPG B5690EEEBB952194",
+      "previous_release": "v4.7.1 (2026-08-26); dev preview was v4.8.0dev (2026-08-27)",
+      "optimal_cuda_toolkit": "CUDA 13.4 GA with R615 driver (R610 from 13.4 Developer Preview is not sufficient for Rubin/SM107 execution)"
+    },
+    "rubin_sm107": {
+      "scope": "Initial Rubin SM107 support to accelerate dense GEMMs.",
+      "headers_added": [
+        "include/cute/arch/mma_sm107_umma.hpp — Rubin Tensor Core MMA instructions",
+        "include/cute/atom/mma_traits_sm107.hpp — corresponding CuTe MMA traits"
+      ],
+      "cu_cpp_examples": [
+        "examples/cute/rubin/rubin_fp8.cu — Dense FP8 GEMM",
+        "examples/cute/rubin/rubin_fp8_blockscaled.cu — Block-scaled FP8 GEMM",
+        "examples/cute/rubin/rubin_fp8_blockscaled.cu (mixed-precision entry) — Mixed-precision block-scaled FP8/FP4 GEMM",
+        "examples/cute/rubin/rubin_fp4_blockscaled.cu — Block-scaled FP4 GEMM"
+      ],
+      "smem_tmem": {
+        "shared_memory_capacity_sm107": "327 KiB (was SM100 baseline 228 KiB); launch support for oversized shared-memory configurations",
+        "tmem_capacity_sm107": "576 columns per SM (extended from 512); 1SM and 2SM TMEM allocators updated for Rubin's exclusive allocation path",
+        "tmem_capacity_operator_api": "288 KB (Operator API exposure)"
+      },
+      "cu_targets": "Enabled existing SM100-compatible GEMM collective builders and convolution collective builders for new sm_107a and sm_107f targets.",
+      "unit_tests": [
+        "test/unit/gemm/device/sm107_gemm_f32_f32_f32_simt_align1_multi_cluster_shape.cu — SIMT GEMM",
+        "test/unit/gemm/device/sm107_gemm_f8_f8_f8_tensor_op_f32_alignx.cu — Dense FP8 GEMM",
+        "test/unit/gemm/device/sm107_gemm_f8_f8_f8_tensor_op_f32_blockwise.cu — Block-scaled FP8 GEMM",
+        "test/unit/gemm/device/sm107_gemm_f4_f4_f32_tensor_op_f32_2sm_256x192.cu — Block-scaled FP4 GEMM",
+        "test/unit/gemm/device/sm107_gemm_umma.cu — Mixed-precision, complex, and 9xBF16 GEMM"
+      ]
+    },
+    "fp8_mma": {
+      "instruction": "Higher-throughput FP8 Tensor Core MMA with MMA_K=64 (vs prior FP8 baseline MMA_K=16/32).",
+      "scope": "Available in both CuTe DSL and CuTe DSL extensions (cute_ext); also exposed in Primitives layer.",
+      "operator_api_kernel": "Dense GEMMs: FP8xFP8 added with preliminary Rubin support (preview, may need additional perf tuning).",
+      "examples_added_rubin": [
+        "Dense FP8 GEMM with B collector reuse (CuTe)",
+        "Block-scaled FP8 GEMM (CuTe)",
+        "Mixed-precision block-scaled FP8/FP4 GEMM (CuTe)",
+        "Higher-throughput FP8 (MMA_K=64) blockscaled GEMM with UE5M3 scale-factor (CuTe extension)"
+      ]
+    },
+    "fp4_mma": {
+      "instruction": "Higher-throughput FP4 Tensor Core MMA with MMA_K=128.",
+      "scope": "Available in both CuTe DSL and CuTe DSL extensions (cute_ext); also exposed in Primitives layer.",
+      "sparsity_tie_in": "2:4 FP4 sparsity supported in Primitives layer for the same MMA_K=128 instruction path.",
+      "scale_factor_support": "UE5M3 / block-32 scale factors for NVFP4; blockscaled dense and grouped GEMM examples added.",
+      "operator_api_kernel": "Blockscaled GEMM: {MXFP4, NVFP4}x{MXFP4, NVFP4} including UE5M3 scale-factor support for NVFP4, with preliminary Rubin support (preview).",
+      "examples_added_rubin": [
+        "Dense blockscaled GEMM with FP4/FP6/FP8 mixed precision and UE5M3 / block-32 scale-factor support (CuTe)",
+        "Grouped blockscaled GEMM with B collector reuse (CuTe)",
+        "Block-scaled FP4 GEMM (CuTe)",
+        "FP4 blockscaled GEMM (CuTe extension)",
+        "Higher-throughput FP4 (MMA_K=128) blockscaled GEMM with UE5M3 scale-factor (CuTe extension)"
+      ]
+    },
+    "b_collector_reuse": {
+      "definition": "Rubin architectural optimization that reuses the B-buffer (operand tile loaded into shared/TMEM) across multiple MMAs/iterations, reducing SMEM traffic and improving arithmetic intensity.",
+      "applies_to": [
+        "Rubin (CuTe): Dense GEMM for legacy data type with B collector reuse; Grouped GEMM with B collector reuse; Grouped blockscaled GEMM with B collector reuse; Blockwise GEMM.",
+        "Rubin (CuTe extension): Grouped GEMM with B collector reuse.",
+        "Operator API: Dense and blockscaled GEMMs utilize 'B-buffer reuse' as one of the listed Rubin features alongside higher SMEM (328KB) and TMEM capacity (288KB)."
+      ]
+    },
+    "sparsity": {
+      "feature": "2:4 sparsity support for FP4 (Primitives layer, tied to the MMA_K=128 FP4 instruction).",
+      "supported_format": "Structured 2-out-of-4 sparsity pattern (one non-zero in every pair, with consecutive non-zeros in every group of four) — yields 2× effective throughput on the supported paths.",
+      "where": "Listed under Primitives '2:4 sparsity support for FP4'. Not yet listed for FP8 or other dtypes in the v4.8.0 release notes."
+    },
+    "cute_dsl_extensions": {
+      "ctv_map_inference": "CTA-V maps now inferred automatically for cute_ext TMA load/store/multicast/reduce-store; overrides still supported.",
+      "async_atomic_tma": "Added asynchronous atomic TMA reduce-store and sparse MMA operations.",
+      "reusable_helpers": "Added reusable cute_ext GEMM mainloop and TMA epilogue helpers.",
+      "tmem_buffer_planning": "Added opt-in TMEM accumulator-buffer planning, including overlapping ping-pong storage for capacity-constrained kernels.",
+      "device_tma_perf": "Improved device-side TMA descriptor updates and grouped GEMM performance via SMEM-staged updates, workspace reuse, and reduced prologue/synchronization overhead.",
+      "compiler_pipeline_preview": "Opt-in preview of the cute_ext compiler pipeline for ordinary Cute DSL kernels, env: CUTE_DSL_USE_EXTENSION_COMPILER=1. Pipeline planned to become default no earlier than 4.10. PTX/SASS may differ; behavior and performance expected preserved."
+    },
+    "operator_api_changes": [
+      "Dense and blockscaled GEMMs gain preliminary Rubin support (preview, may need additional perf tuning).",
+      "Operators can now be ranked by estimated performance when nvMatmulHeuristics is available (currently Blackwell only; not yet Rubin).",
+      "Standalone kernel implementations exposed through cutlass.kernels, in addition to cutlass.operators.",
+      "Custom Epilogue fusions now support per-row or per-column reductions.",
+      "IndexPtrGroupedGemmArguments added for Grouped GEMM with contiguous-offset/index-pointers; GroupedGemmArguments deprecated."
+    ],
+    "blackwell_and_ampere_examples_added": {
+      "blackwell_dense": ["Back-to-back GEMM", "Blockscaled GEMM", "Persistent GEMM with alpha/beta scaling", "CLC scheduler/dynamic persistent GEMM", "GLU GEMM", "Mixed input GEMM", "Planar complex GEMM", "Input transform GEMM", "GeForce pingpong dense GEMM", "Blackwell Ultra blockscaled GEMM"],
+      "blackwell_conv": ["Implicit-Gemm Fprop Conv", "Blockscaled Implicit-Gemm Fprop Conv", "GeForce Implicit-Gemm Fprop Conv", "GeForce Blockscaled Implicit-Gemm Fprop Conv"],
+      "blackwell_attention": ["GQA Decode"],
+      "blackwell_grouped": ["Unscaled and blockscaled grouped GEMM"],
+      "blackwell_other": ["Top-K"],
+      "ampere": ["SIMT GEMM"]
+    },
+    "platform_support_changes": [
+      "CuTe DSL now supports x86_64 Windows",
+      "CuTe DSL AoT supports new host target QNX 8.0",
+      "Notebooks restructured under examples/python/CuTeDSL/cute/notebooks; new primitives notebooks under examples/python/CuTeDSL/notebooks",
+      "Numpy is no longer a default dependency"
+    ],
+    "bug_fixes_and_improvements": [
+      "nvidia-cuda-nvdisasm moved to optional [sass] extra; resolves from bundled wheel or local CUDA Toolkit (CUDA_HOME/CUDA_PATH).",
+      "IKET profiler protobuf requirement reduced from 6.30 → 4.21 (preparation for making IKET optional).",
+      "Improved JAX PyTree input/output aliasing for cutlass.jax.cutlass_call.",
+      "Fixed cute.autovec_copy regression where dynamic-stride tensors emitted per-element instead of vectorized copies (issue #3463).",
+      "Fixed TVM-FFI env stream detection for GPU tensors in tuple (issue #3444).",
+      "Fixed GPU link-libraries compile-option order so it is stable across processes (issue #3564).",
+      "Fixed preprocessor IndexError on staged bool() with no arguments (issue #3506).",
+      "Rejected cute.compile on @cute.kernel with a user error instead of an ICE (issue #3429).",
+      "Fixed CuTe DSL crashing the Python interpreter in a REPL (issue #3413).",
+      "Fixed cuDNN Frontend FROST SDPA backward compilation failure (issue #3594).",
+      "Fixed SIGABRTs in TVM-FFI launch for cuDNN Frontend SM100 ragged SDPA kernel (issue #3595)."
+    ],
+    "tested_against_packages": [
+      {"name": "FlashAttention", "ref": "main @ 8d3a3b8"},
+      {"name": "Quack", "ref": "main @ 35266c3"},
+      {"name": "FlashInfer", "ref": "main @ 5d0c89e"},
+      {"name": "cuDNN-Frontend", "ref": "develop @ e0317d1"},
+      {"name": "PyTorch", "ref": "main @ 7d5f021"},
+      {"name": "TensorRT-LLM", "ref": "main @ c295dd9"}
+    ],
+    "profiler_tool_changes": [
+      "IKET Profiler: Rubin kernels (sm107) can now be profiled.",
+      "IKET Profiler: Can dump timing data only for a specific cluster to reduce overhead (previously profiled all clusters).",
+      "IKET Profiler: Task Scheduling can instrument schedules with IKET ranges when constructing TaskManager (iket_enable_profiling=True); individual pipeline stages may generate separate ranges (iket_profiling_stages)."
+    ]
+  },
+  "flashattention_comparison": {
+    "fa2_baseline": "Standard FlashAttention 2 (Dao-AILab) — production attention kernel on Ampere/Hopper; widely deployed baseline.",
+    "fa3_baseline": "FlashAttention 3 — Hopper-optimized attention (warp-specialization, FP8 attention path); commonly used on H100/H200.",
+    "fa4_state": "Dao-AILab/flash-attention is actively shipping fa4-v4.0.0 beta releases through September 2026 — latest as of 2026-09-23 is fa4-v4.0.0.beta32, with active work on [CuTe, SM100] Sparse MLA bwd (in-kernel recompute-P + token-chunked backward, PR #2816), SM100 sparse MLA improvements (1..128 Q heads via in-kernel TMA padding, PR #2883), SM100 HD256 2-CTA seqused support (PR #2810), and C++20 build for PyTorch 2.13+ (PR #2879).",
+    "positioning_flashinfer_vs_flashattention": [
+      "FlashInfer v0.7.0 is an inference-kernel library, not a single algorithm: it ships attention, MoE, GEMM, sampling, norm, RoPE, top-K and comm kernels, with autotuning, on top of cuDNN/TRT-LLM/CUTLASS/DeepGEMM backends.",
+      "FlashAttention 2/3/4 are purpose-built attention kernels (fwd/bwd for training and inference prefill/decode).",
+      "On Blackwell (SM100/SM103/SM120), FlashInfer 0.7.0 attention backends include trtllm_batch_decode, xqa, fmha_v2 (SM120), trtllm_fmha_v2, plus PrimTS (readable Python implementation) and Blackwell/Rubin block-sparse paths.",
+      "FlashAttention 4 (fa4-v4.0.0.beta) and FlashInfer v0.7.0 are independently evolved — CUTLASS 4.8.0 explicitly tests against both FlashAttention main and FlashInfer main."
+    ],
+    "shared_test_matrix": "CUTLASS 4.8.0 lists FlashAttention main (8d3a3b8) and FlashInfer main (5d0c89e) as tested-against packages, indicating both are upstream consumers of CUTLASS DSL primitives; both libraries will consume Rubin's FP8 MMA_K=64 / FP4 MMA_K=128 / B-collector-reuse features as they mature.",
+    "reference_url": "https://github.com/Dao-AILab/flash-attention/releases"
+  },
+  "framework_integration": {
+    "vllm": {
+      "tier": "primary",
+      "existing_moe_backend_aliases": [
+        "flashinfer_cutedsl",
+        "flashinfer_moe_ep_cutedsl",
+        "flashinfer_moe_ep_mega_cutedsl"
+      ],
+      "open_pr": {
+        "number": 54049,
+        "title": "[feat] FlashInfer CuteDSL MegaMoE integration",
+        "author": "jdebache",
+        "opened": "2026-08-27",
+        "status": "Open as of 2026-09-29; review requested from code owners; CodeRabbit review posted 2026-09-05; CI run triggered 2026-09-17 (Buildkite #89650); rebase conflicts surfaced 2026-09-10; force-pushed 2026-09-21",
+        "scope": "Generalizes PR #49636 beyond DeepSeekV4; adds FlashInfer MoE-EP backend with CuTeDSL and DeepGEMM MegaMoE, NVFP4 and MXFP4 quantization paths; routes ModelOpt, compressed-tensors, INC, and MXFP4 weights through the direct adapter; adds adapter warmup and CUDA graph cleanup; adds padding-aware DSv4 top-k and sources fused-output reduction state from the quantization method.",
+        "server_flag_baseline": "--moe-backend flashinfer_cutedsl",
+        "server_flag_candidate": "--moe-backend flashinfer_moe_ep_cutedsl",
+        "benchmark_setup": "4×GB200 (DeepSeek-V4-Pro: 8×B200); TP1/DP4/EP4 (TP1/DP8/EP8 for Pro); --max-model-len 8192 --max-num-seqs 128 --max-num-batched-tokens 16384 --gpu-memory-utilization 0.9 --no-enable-prefix-caching --no-enable-flashinfer-autotune; benchmark: vllm bench serve --dataset-name random --random-input-len 4096 --random-output-len 1 --num-prompts 1024 --num-warmups 256 --max-concurrency 128 --request-rate inf --ignore-eos",
+        "results_mistral_large_3": {
+          "gsm8k_accuracy_delta_pp": 0.0000,
+          "request_throughput_delta": "+12.50% (13.4555 → 15.1372 req/s)",
+          "mean_ttft_delta": "-11.53%",
+          "median_ttft_delta": "-11.22%",
+          "p99_ttft_delta": "-12.03%"
+        },
+        "results_mistral_small_4": {
+          "gsm8k_accuracy_delta_pp": "+0.6823",
+          "request_throughput_delta": "+32.05% (65.5500 → 86.5584 req/s)",
+          "mean_ttft_delta": "-24.26%",
+          "p99_ttft_delta": "-23.48%"
+        },
+        "results_glm_5_2": {
+          "gsm8k_accuracy_delta_pp": "+0.6065",
+          "request_throughput_delta": "+6.80% (11.2963 → 12.0641 req/s)",
+          "mean_ttft_delta": "-6.07%",
+          "p90_ttft_delta": "-8.27%"
+        },
+        "results_deepseek_v4_flash_vs_previous_megamoe": {
+          "note": "No change expected — baseline already uses MegaMoE from PR #49636.",
+          "gsm8k_accuracy_delta_pp": "+0.2274",
+          "request_throughput_delta": "-0.19%"
+        },
+        "results_deepseek_v4_pro_8xb200": {
+          "config": "TP1/DP8/EP8; ISL 8192 ±25%, OSL 1, concurrency 24, 5 reps × 256 requests",
+          "gsm8k_accuracy_delta_pp": "-0.0758",
+          "request_throughput_delta": "+8.60% (6.3401 → 6.8855 req/s)",
+          "p90_ttft_delta": "-20.26%",
+          "p99_ttft_delta": "-24.44%"
+        },
+        "review_caveats_from_coderabbit": [
+          "Add legacy alias flashinfer_moe_ep_mega_cutedsl to MoEBackend Literal in vllm/config/kernel.py",
+          "Forward w13_input_scale / w2_input_scale before deletion; derive epilogue input_norm_const/fc1_norm_const/fc1_alpha/fc2_alpha via ModelOpt-to-FlashInfer scale conversion in vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py",
+          "Resolve top-k ID dtype mismatch in dsv4_topk.py between HAS_PADDING branch and uint32 dtype",
+          "Ensure encoder_cudagraph_manager.clear() runs in ROCm path in v1/worker/gpu_model_runner.py"
+        ]
+      },
+      "merged_integration_signals": [
+        "vllm cold-startup figures (410.7s → 165.3s with Autotuner v2 cache reuse on Qwen3-8B-FP8 TP2/B200) come from FlashInfer issue #3920",
+        "FlashInfer CI tests against vLLM main per CUTLASS 4.8.0 tested-against-packages list (TensorRT-LLM main c295dd9 listed; vLLM indirectly via the FlashInfer release notes)"
+      ],
+      "flashinfer_v070_testing_with": "CUTLASS 4.8.0 tested against FlashInfer main (5d0c89e) and PyTorch main (7d5f021) and TensorRT-LLM main (c295dd9); the FlashInfer release notes pin nvidia-cutlass-dsl ≥4.7.0a0 for [cu12]/[cu13] extras and require nccl4py ≥0.4.1 + nccl-extensions ≥0.1.0."
+    },
+    "sglang": {
+      "tier": "primary",
+      "integration_signals": [
+        "FlashInfer Autotuner v2 article explicitly thanks Po-Han Huang (NVIDIA, SGLang Engineering Lead) for SGLang framework leadership and integration guidance, and Lee Nau (NVIDIA, SGLang) for iterative design feedback and integration guidance.",
+        "FlashInfer release v0.7.0 explicitly removed comm.trtllm_custom_all_reduce in favor of comm.trtllm_allreduce_fusion — a breaking change that downstream serving frameworks (SGLang, vLLM, TRT-LLM) must adopt.",
+        "NCCL-EP Python packages (nccl4py ≥0.4.1 + nccl-extensions ≥0.1.0) are the same transport foundation used for expert-parallel serving in SGLang.",
+        "CUTLASS 4.8.0 PR explicitly cites SGLang as part of the integration audience (Autotuner v2 article acknowledges Lee Nau)."
+      ],
+      "open_work": "Specific FlashInfer v0.7.0 → SGLang PR reference not enumerated in the public release notes; PR landing is expected to follow the v0.7.0 release window."
+    },
+    "tensorrt_llm": {
+      "tier": "primary",
+      "integration_signals": [
+        "FlashInfer v0.7.0's headline Prims-TS Python MoE backend explicitly brings TRT-LLM Gen MoE kernels into FlashInfer as Python source while reusing TRT-LLM Gen routing and finalization.",
+        "Quantization-specific CUTLASS runners, cuTile BF16 and NVFP4 MoE, and CuTe-DSL BF16 MoE on Hopper are unified behind the official MoELayer API, alongside existing TRT-LLM Gen prebuilt MoE paths (flashinfer.fused_moe.trtllm_*_moe entry points remain).",
+        "Megakernel split path includes split NVFP4 TRT-LLM ('fp4t') as one of the three tested backend options.",
+        "Removed APIs in v0.7.0 include comm.trtllm_custom_all_reduce (replaced by comm.trtllm_allreduce_fusion), directly affecting TRT-LLM-Gen-derived IPC workspaces.",
+        "CUTLASS 4.8.0 release notes explicitly list TensorRT-LLM main (c295dd9) as a tested-against package."
+      ]
+    },
+    "pytorch": {
+      "tier": "secondary",
+      "integration_signals": [
+        "CUTLASS 4.8.0 tested against PyTorch main (7d5f021).",
+        "PyTorch is a downstream consumer via torch.utils.cpp_extension and as the host framework for FlashInfer JIT-compiled kernels.",
+        "FlashAttention 4 build moved to C++20 for PyTorch 2.13+ (fa4-v4.0.0.beta32 PR #2879)."
+      ]
+    },
+    "cudnn_frontend": {
+      "tier": "secondary",
+      "integration_signals": [
+        "FlashInfer v0.7.0 bumps nvidia-cudnn-frontend from ≥1.25.0 to ≥1.29.0.",
+        "CUTLASS 4.8.0 tested against cuDNN-Frontend develop (e0317d1).",
+        "Fixed cuDNN Frontend FROST SDPA backward compilation failure (CUTLASS issue #3594) and SIGABRTs in TVM-FFI launch for cuDNN Frontend SM100 ragged SDPA kernel (CUTLASS issue #3595)."
+      ]
+    },
+    "flash_attention": {
+      "tier": "peer_dependency",
+      "integration_signals": [
+        "CUTLASS 4.8.0 tested against FlashAttention main (8d3a3b8).",
+        "FlashAttention 4 (fa4-v4.0.0.beta32 released 2026-09-23) is actively iterated in parallel."
+      ]
+    }
+  },
+  "performance_benchmarks": {
+    "megamoe_1x8_sm100_deepseek_v4_flash_ep8": {
+      "workload": "DeepSeek-V4-Flash, EP8 on 1×8 SM100",
+      "configurations": {
+        "native": "vLLM's own DeepGEMM MegaMoE (MX checkpoint)",
+        "fi_dg": "Same DeepGEMM MegaMoE kernel routed through FlashInfer moe_ep (MX checkpoint)",
+        "fi_cutedsl": "FlashInfer NVFP4 CuteDSL MegaMoE backend (NVFP4 cast checkpoint)"
+      },
+      "prefill_8k_tok_per_s": {"native": 38986, "fi_dg": 40225, "fi_dg_ratio": 1.032, "fi_cutedsl": 46584, "fi_cutedsl_ratio": 1.195},
+      "decode_1k_tok_per_s": {"native": 30845, "fi_dg": 31494, "fi_dg_ratio": 1.021, "fi_cutedsl": 32741, "fi_cutedsl_ratio": 1.061},
+      "100k_isl_1k_tok_per_s": {"native": 29632, "fi_dg": 30230, "fi_dg_ratio": 1.020, "fi_cutedsl": 32913, "fi_cutedsl_ratio": 1.111},
+      "32k_isl_32_tok_per_s": {"native": 35700, "fi_dg": 36597, "fi_dg_ratio": 1.025, "fi_cutedsl": 42028, "fi_cutedsl_ratio": 1.177},
+      "ttft_at_100k_isl_1k_s": {"native": 49.3, "fi_cutedsl": 42.2},
+      "ttft_at_32k_isl_32_s": {"native": 15.1, "fi_cutedsl": 12.8},
+      "itl_p50_at_100k_isl_1k_ms": {"native": 56.1, "fi_cutedsl": 51.9},
+      "itl_p50_at_32k_isl_32_ms": {"native": 226.5, "fi_cutedsl": 191.2}
+    },
+    "megamoe_1x8_sm100_deepseek_v4_pro_ep8": {
+      "workload": "DeepSeek-V4-Pro, EP8 on 1×8 SM100",
+      "prefill_8k_tok_per_s": {"native": 15240, "fi_dg": 15630, "fi_dg_ratio": 1.026, "fi_cutedsl": 20074, "fi_cutedsl_ratio": 1.317},
+      "decode_1k_tok_per_s": {"native": 12897, "fi_dg": 13157, "fi_dg_ratio": 1.020, "fi_cutedsl": 15368, "fi_cutedsl_ratio": 1.192},
+      "100k_isl_1k_tok_per_s": {"native": 12223, "fi_dg": 12453, "fi_dg_ratio": 1.019, "fi_cutedsl": 15053, "fi_cutedsl_ratio": 1.231},
+      "32k_isl_32_tok_per_s": {"native": 14117, "fi_dg": 14435, "fi_dg_ratio": 1.023, "fi_cutedsl": 18250, "fi_cutedsl_ratio": 1.293},
+      "ttft_at_100k_isl_1k_s": {"native": 122.3, "fi_cutedsl": 95.0},
+      "ttft_at_32k_isl_32_s": {"native": 38.4, "fi_cutedsl": 29.5},
+      "itl_p50_at_100k_isl_1k_ms": {"native": 134.3, "fi_cutedsl": 111.8},
+      "itl_p50_at_32k_isl_32_ms": {"native": 573.9, "fi_cutedsl": 441.3}
+    },
+    "megamoe_1x4_sm103_deepseek_v4_flash_ep4": {
+      "workload": "DeepSeek-V4-Flash, EP4/TP4 on 1×4 SM103",
+      "prefill_8k_tok_per_s": {"native": 47412, "fi_dg": 49145, "fi_dg_ratio": 1.037, "fi_cutedsl": 56432, "fi_cutedsl_ratio": 1.190},
+      "decode_1k_tok_per_s": {"native": 32313, "fi_dg": 32936, "fi_dg_ratio": 1.019, "fi_cutedsl": 34396, "fi_cutedsl_ratio": 1.064},
+      "100k_isl_1k_tok_per_s": {"native": 35575, "fi_dg": 36389, "fi_dg_ratio": 1.023, "fi_cutedsl": 38632, "fi_cutedsl_ratio": 1.086},
+      "32k_isl_32_tok_per_s": {"native": 43615, "fi_dg": 44846, "fi_dg_ratio": 1.028, "fi_cutedsl": 50360, "fi_cutedsl_ratio": 1.155},
+      "ttft_at_100k_isl_1k_s": {"native": 40.4, "fi_cutedsl": 35.2},
+      "ttft_at_32k_isl_32_s": {"native": 12.4, "fi_cutedsl": 10.6},
+      "itl_p50_at_100k_isl_1k_ms": {"native": 47.1, "fi_cutedsl": 44.7},
+      "itl_p50_at_32k_isl_32_ms": {"native": 184.9, "fi_cutedsl": 159.0}
+    },
+    "kernel_microbench_1x8_sm100_deepseek_v4_flash": {
+      "workload": "DeepSeek-V4-Flash geometry, 1×8 SM100 — tok/rank vs relative speedup",
+      "rows": [
+        {"tok_per_rank": 512, "dg_tok_per_s": 154.7, "nvfp4_bf16_ratio": 0.82, "nvfp4_ikr_ratio": 0.81, "nvfp4_combine_nvfp4_ratio": 0.92, "nvfp4_combine_mxfp8_ratio": 0.89},
+        {"tok_per_rank": 1024, "dg_tok_per_s": 233.5, "nvfp4_bf16_ratio": 1.00, "nvfp4_ikr_ratio": 0.99, "nvfp4_combine_nvfp4_ratio": 1.18, "nvfp4_combine_mxfp8_ratio": 1.13},
+        {"tok_per_rank": 2048, "dg_tok_per_s": 379.1, "nvfp4_bf16_ratio": 1.13, "nvfp4_ikr_ratio": 1.13, "nvfp4_combine_nvfp4_ratio": 1.39, "nvfp4_combine_mxfp8_ratio": 1.32},
+        {"tok_per_rank": 4096, "dg_tok_per_s": 680.0, "nvfp4_bf16_ratio": 1.18, "nvfp4_ikr_ratio": 1.18, "nvfp4_combine_nvfp4_ratio": 1.61, "nvfp4_combine_mxfp8_ratio": 1.44},
+        {"tok_per_rank": 8192, "dg_tok_per_s": 1320.4, "nvfp4_bf16_ratio": 1.20, "nvfp4_ikr_ratio": 1.21, "nvfp4_combine_nvfp4_ratio": 1.71, "nvfp4_combine_mxfp8_ratio": 1.49}
+      ],
+      "crossover_tokens_per_rank": "between ~512 and ~1024 — below: deep_gemm_mega usually wins or stays at parity; above: CuteDSL variants pull ahead."
+    },
+    "kernel_microbench_1x8_sm100_deepseek_v4_pro": {
+      "workload": "DeepSeek-V4-Pro geometry, 1×8 SM100",
+      "rows": [
+        {"tok_per_rank": 512, "dg_tok_per_s": 376.9, "nvfp4_bf16_ratio": 0.96, "nvfp4_ikr_ratio": 0.95, "nvfp4_combine_nvfp4_ratio": 1.00, "nvfp4_combine_mxfp8_ratio": 0.99},
+        {"tok_per_rank": 1024, "dg_tok_per_s": 492.1, "nvfp4_bf16_ratio": 1.12, "nvfp4_ikr_ratio": 1.11, "nvfp4_combine_nvfp4_ratio": 1.18, "nvfp4_combine_mxfp8_ratio": 1.15},
+        {"tok_per_rank": 2048, "dg_tok_per_s": 899.1, "nvfp4_bf16_ratio": 1.44, "nvfp4_ikr_ratio": 1.35, "nvfp4_combine_nvfp4_ratio": 1.57, "nvfp4_combine_mxfp8_ratio": 1.53},
+        {"tok_per_rank": 4096, "dg_tok_per_s": 1591.8, "nvfp4_bf16_ratio": 1.56, "nvfp4_ikr_ratio": 1.54, "nvfp4_combine_nvfp4_ratio": 1.69, "nvfp4_combine_mxfp8_ratio": 1.65},
+        {"tok_per_rank": 8192, "dg_tok_per_s": 3144.2, "nvfp4_bf16_ratio": 1.64, "nvfp4_ikr_ratio": 1.62, "nvfp4_combine_nvfp4_ratio": 1.83, "nvfp4_combine_mxfp8_ratio": 1.82}
+      ]
+    },
+    "kernel_microbench_1x4_sm103_deepseek_v4_flash": {
+      "workload": "DeepSeek-V4-Flash geometry, 1×4 SM103 — EP4 assigns 2× experts/rank vs EP8, so crossover moves to ~1024–2048 tok/rank",
+      "rows": [
+        {"tok_per_rank": 512, "dg_tok_per_s": 197.5, "nvfp4_bf16_ratio": 0.85, "nvfp4_ikr_ratio": 0.86, "nvfp4_combine_nvfp4_ratio": 0.91, "nvfp4_combine_mxfp8_ratio": 0.90},
+        {"tok_per_rank": 1024, "dg_tok_per_s": 229.4, "nvfp4_bf16_ratio": 0.88, "nvfp4_ikr_ratio": 0.88, "nvfp4_combine_nvfp4_ratio": 0.98, "nvfp4_combine_mxfp8_ratio": 0.95},
+        {"tok_per_rank": 2048, "dg_tok_per_s": 364.5, "nvfp4_bf16_ratio": 1.10, "nvfp4_ikr_ratio": 1.09, "nvfp4_combine_nvfp4_ratio": 1.32, "nvfp4_combine_mxfp8_ratio": 1.25},
+        {"tok_per_rank": 4096, "dg_tok_per_s": 610.3, "nvfp4_bf16_ratio": 1.14, "nvfp4_ikr_ratio": 1.15, "nvfp4_combine_nvfp4_ratio": 1.53, "nvfp4_combine_mxfp8_ratio": 1.38},
+        {"tok_per_rank": 8192, "dg_tok_per_s": 1123.3, "nvfp4_bf16_ratio": 1.14, "nvfp4_ikr_ratio": 1.15, "nvfp4_combine_nvfp4_ratio": 1.61, "nvfp4_combine_mxfp8_ratio": 1.40}
+      ]
+    },
+    "transport_comparison_1x8_sm100": {
+      "note": "Identity-kernel comm-only comparison from the latest split-path measurements; barrier-cold e2e p50 microseconds. Flash = DeepSeek-V4-Flash geometry; Pro = DeepSeek-V4-Pro geometry.",
+      "rows": [
+        {"tok_per_rank": 8, "flash_nccl_ep_ht_us": 315.9, "flash_nccl_ep_ll_us": 113.0, "flash_nixl_ep_ll_us": 127.8, "pro_nccl_ep_ht_us": 229.1, "pro_nccl_ep_ll_us": 124.4, "pro_nixl_ep_ll_us": 82.7},
+        {"tok_per_rank": 64, "flash_nccl_ep_ht_us": 315.2, "flash_nccl_ep_ll_us": 144.2, "flash_nixl_ep_ll_us": 87.2, "pro_nccl_ep_ht_us": 799.2, "pro_nccl_ep_ll_us": 599.4, "pro_nixl_ep_ll_us": 98.4},
+        {"tok_per_rank": 512, "flash_nccl_ep_ht_us": 315.9, "flash_nccl_ep_ll_us": 186.9, "flash_nixl_ep_ll_us": 165.0, "pro_nccl_ep_ht_us": 367.3, "pro_nccl_ep_ll_us": 239.0, "pro_nixl_ep_ll_us": 258.6},
+        {"tok_per_rank": 2048, "flash_nccl_ep_ht_us": 1973.5, "flash_nccl_ep_ll_us": 413.3, "pro_nccl_ep_ht_us": 2193.3, "pro_nccl_ep_ll_us": 640.6},
+        {"tok_per_rank": 8192, "flash_nccl_ep_ht_us": 3154.8, "flash_nccl_ep_ll_us": 1372.8, "pro_nccl_ep_ht_us": 3953.8, "pro_nccl_ep_ll_us": 2355.0}
+      ],
+      "caveats": "nixl_ep LL is — at 2048 and 8192 tok/rank because max_tokens_per_rank is capped at 1024."
+    },
+    "accuracy_gate_gsm8k_200_questions": {
+      "setup_1x8_sm100_flash": {"native": 0.965, "fi_dg": 0.965, "fi_cutedsl": 0.965, "delta": 0.000},
+      "setup_1x8_sm100_pro": {"native": 0.880, "fi_dg": 0.880, "fi_cutedsl": 0.890, "delta": 0.010},
+      "setup_1x4_sm103_flash": {"native": 0.965, "fi_dg": 0.965, "fi_cutedsl": 0.975, "delta": 0.010},
+      "interpretation": "fi_cutedsl runs an NVFP4-cast checkpoint; native/fi_dg run the original MX checkpoint. Deltas of 0–1 pp on a 200-question GSM8K run are a quality check for the reported configurations, not a broad accuracy claim."
+    },
+    "minimax_m3_sparse_attention_2_45x": {
+      "source": "FlashInfer v0.7.0 release notes",
+      "claim": "B200 kernel benchmark reports a 2.45× geometric-mean speedup over the MiniMax baseline across 11 comparable prefill, decode, speculative, and boundary cases.",
+      "configuration": "SM100/SM103 source-distributed CAKE-generated kernels",
+      "pull_requests": ["#4365", "#4811", "#4621", "#4442", "#4955", "#4355"]
+    },
+    "vllm_integration_pr_54049_summary": {
+      "mistral_large_3": {"throughput": "+12.50%", "ttft_p99": "-12.03%"},
+      "mistral_small_4": {"throughput": "+32.05%", "ttft_p99": "-23.48%"},
+      "glm_5_2": {"throughput": "+6.80%", "ttft_p90": "-8.27%"},
+      "deepseek_v4_flash_vs_previous_megamoe": {"throughput": "-0.19% (no expected change)"},
+      "deepseek_v4_pro_8xb200": {"throughput": "+8.60%", "ttft_p99": "-24.44%"}
+    },
+    "autotuner_v2_summary": {
+      "eager_median_regret_reduction": "1.390% → 0.418%",
+      "eager_high_regret_tail_eliminated": "59 → 0 workloads above 100% regret",
+      "cudagraph_median_regret_reduction": "0.0565% → 0.00646%",
+      "vllm_warm_restart_tuning_window": "128s → 1s (Qwen3-8B-FP8 TP2/B200)",
+      "vllm_warm_restart_total_startup": "410.7s → 165.3s"
+    }
+  },
+  "research_notes": {
+    "primts_text_sources_with_qualifications": [
+      "FlashInfer 0.7.0 release highlights state PrimTS Python MoE kernels are for 'kernels built with the CUTLASS DSL Primitives and Task Scheduling APIs'; accuracy qualification targets B200 only.",
+      "Prims-TS is experimental/opt-in and JIT-only; supported shapes/layouts/options/output behavior are entry-point specific.",
+      "PrimTS attention already had FMHA prefill/decode/MLA decode before v0.7.0; v0.7.0 adds paged block-sparse, variable-window, and unified plan()/run() wrappers."
+    ],
+    "cutlass_text_sources_with_qualifications": [
+      "Rubin/SM107 execution requires the R615 driver shipped with CUDA Toolkit 13.4 GA; the R610 driver from the 13.4 Developer Preview is insufficient.",
+      "Operator API Rubin GEMMs are explicitly marked as preliminary/preview and may need additional perf tuning.",
+      "2:4 sparsity is currently listed only for FP4 in Primitives; no FP8 sparsity announcement in the v4.8.0 release notes.",
+      "Optimal code generation requires CUDA 13.4; older toolchains are supported but not optimal."
+    ],
+    "open_questions_remaining": [
+      "Specific SGLang integration PR for FlashInfer v0.7.0 not enumerated in the public release notes — only acknowledged via Autotuner v2 article authorship.",
+      "vLLM PR #54049 still open as of 2026-09-29; not merged. Reported numbers are pre-merge, not independently reproduced.",
+      "No public FlashAttention 3 (Sept 2026) vs FlashInfer v0.7.0 vs CUTLASS 4.8.0 head-to-head benchmark found; CUTLASS 4.8.0 only enumerates independent testing against each library main."
+    ]
+  }
+}

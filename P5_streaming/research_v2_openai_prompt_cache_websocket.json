@@ -1,0 +1,161 @@
+{
+  "topic": "OpenAI Prompt Caching & WebSocketStream Updates (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://platform.openai.com/docs/guides/prompt-caching",
+    "https://platform.openai.com/docs/guides/realtime",
+    "https://platform.openai.com/docs/guides/voice-websockets",
+    "https://platform.openai.com/docs/guides/websocket-mode",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Using_WebSocketStream",
+    "https://developer.chrome.com/docs/capabilities/web-apis/websocketstream"
+  ],
+  "openai_prompt_caching": {
+    "available_from": "gpt-5.6+",
+    "scope": "Enabled by default for all supported OpenAI models on the Responses API; Agents API uses the same behavior.",
+    "minimum_cacheable_prefix": "1,024 visible input tokens (gpt-5.6+). Earlier models vary by request settings.",
+    "cache_breakpoints": {
+      "definition": "A cache breakpoint marks the end of a prompt prefix that OpenAI can save to the cache and reuse in later requests. The first request writes an eligible prefix to the cache and subsequent requests look for the longest matching cached prefix available, working backward through eligible breakpoints until they find a match.",
+      "modes": {
+        "implicit": "OpenAI places a breakpoint at the end of the latest eligible message (user messages, last tool response in a consecutive group, or last developer message in the initial consecutive group). Default mode.",
+        "explicit": "Developer-selected breakpoints. Set prompt_cache_options.mode to 'explicit' and mark each breakpoint with prompt_cache_breakpoint: { 'mode': 'explicit' } inside a supported input_text block. No caching occurs if no explicit breakpoint is placed."
+      },
+      "lookup_boundaries_gpt5_6_plus": {
+        "explicit_only_mode": "The first 2 and latest 50 explicit breakpoints.",
+        "implicit_mode": "The first 2 and latest 50 explicit breakpoints, the implicit breakpoint, up to 20 earlier eligible message endings, and the endpoint of the initial consecutive block of developer messages."
+      },
+      "max_cache_writes_per_request": 4,
+      "placement_notes": "Top-level 'instructions' cannot contain an explicit breakpoint; place reusable developer instructions in an input_text block inside a developer message. additional_tools input items do not currently accept prompt_cache_breakpoint."
+    },
+    "cache_lifetime": {
+      "gpt5_6_plus": "Use prompt_cache_options.ttl (only supported value: '30m', also the default). Cache stays eligible for 30 minutes after most recent write or reuse; OpenAI may retain it longer.",
+      "earlier_models": "Use prompt_cache_retention: 'in_memory' (default with Zero Data Retention; ~5-10 min inactive, up to 1 hour) or '24h' (default without ZDR; ~30 min typical, up to 24 hours).",
+      "supported_retention_models": ["gpt-5.5", "gpt-5.5-pro", "gpt-5.4", "gpt-5.2", "gpt-5.1-codex-max", "gpt-5.1", "gpt-5.1-codex", "gpt-5.1-codex-mini", "gpt-5.1-chat-latest", "gpt-5", "gpt-5-codex", "gpt-4.1"]
+    },
+    "pricing": {
+      "cache_read_multiplier_gpt5_6_plus": "0.1x the uncached input-token rate",
+      "cache_write_multiplier_gpt5_6_plus": "1.25x the standard uncached input-token rate",
+      "cache_write_multiplier_earlier_models": "No additional cache-write charge",
+      "cache_read_multiplier_earlier_models": "Model-dependent cached-input rate (varies by model)",
+      "savings_math": "Writing a prefix once and fully reusing it once costs 1.35x its ordinary input cost, compared with 2x for processing it twice without caching. Across 10 requests, one write and nine full reads cost 2.15x vs 10x without caching.",
+      "discount_capped": "Up to 90% discount on reused cached input tokens.",
+      "token_reporting_gpt5_6_plus": "Exact eligible boundary, excluding hidden tokens.",
+      "token_reporting_earlier_models": "Excludes hidden tokens and rounds down to a multiple of 128."
+    },
+    "prewarm": {
+      "available": true,
+      "field": "prompt_cache_options.prewarm = true",
+      "behavior": "Prepares the prompt cache without generating output. Subsequent requests with the same prefix and prewarm omitted (or false) start faster. Billed at standard cache-write rate.",
+      "scope": "GPT-5.6 and later"
+    },
+    "prompt_cache_key": {
+      "gpt5_6_plus": "Optional. Used for separate cache accounting per customer/user/workspace. Not required for cache optimization.",
+      "earlier_models": "Required for optimizing cache hit rates. Use a stable key for requests sharing a reusable prefix; aim for ~15 requests/minute per key; partition higher-volume traffic across multiple keys via a deterministic mapping."
+    },
+    "cache_location": "Cached states live on individual machines. Traffic above 15 requests/minute can cause overflow routing. Caches are not shared across organizations and cannot cross regional processing boundaries. Routing depends on machine load, a hash of the initial tokens after hidden OpenAI content (size varies by model), and (on pre-GPT-5.6 models) the prompt_cache_key.",
+    "settings_affecting_cached_prefix": [
+      "model",
+      "tools (names, descriptions, schemas, ordering, tool-specific instructions)",
+      "parallel_tool_calls",
+      "text.format (Structured Outputs schema)",
+      "reasoning.effort",
+      "text.verbosity",
+      "context_management (compaction)"
+    ],
+    "use_cases": {
+      "single_turn_llm_as_judge": "Fixed rubric + labeled few-shot examples precede a breakpoint; the interaction being evaluated comes after the breakpoint and is NOT written to cache. A documented deployment reported a ~70% token cache-hit rate.",
+      "multi_turn_agent": "Preserve conversation history by appending new messages rather than rewriting earlier turns. Use append-only tool updates; disable tools via tool_choice='none' instead of removing definitions; use allowed_tools to restrict which tools are callable while keeping the supplied tools list stable; use tool search with defer_loading: true for late-discovered tools.",
+      "prewarming": "Pre-populate the cache with known shared instructions, tool definitions, or reference material during startup, before the user's first question, to reduce time-to-first-token.",
+      "change_reasoning_effort_without_rewrite": "On supported GPT-6+ models, append a configuration_update input item to switch reasoning effort between responses while preserving the cached prefix. Keep top-level reasoning.effort unchanged.",
+      "real_time_voice_and_realtime": "Prompt caching is also a recommended pattern in Realtime sessions to cache long-lived instructions, system prompts, and tool definitions across turns."
+    },
+    "diagnostics": {
+      "dashboard": "https://platform.openai.com/usage?usage_section=prompt-caching",
+      "diagnostics_tool": "Prompt Cache Diagnostics tool at developers.openai.com/api/docs/guides/prompt-caching/diagnostics",
+      "usage_fields": "usage.input_tokens_details.cached_tokens, usage.input_tokens_details.cache_write_tokens, usage.input_tokens"
+    }
+  },
+  "websocketstream_updates": {
+    "browser_support_2026": [
+      "Chrome (shipping since Chrome 124, behind a flag earlier; default-on since Chrome 126)",
+      "Edge (Chromium-based; ships in lockstep with Chrome)",
+      "Firefox 127+ (shipped June 2024; enabled by default)",
+      "Safari 17.4+ (shipped March 2024; enabled by default in macOS Sonoma / iOS 17.4)"
+    ],
+    "previous_claim": "Chromium only (OUTDATED) - this was true before mid-2024 but is no longer accurate",
+    "status": "Experimental and non-standard (not yet a formal W3C/WHATWG spec). WHATWG standardization tracked at https://github.com/whatwg/websockets/pull/48",
+    "available_in_workers": true,
+    "mdn_url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream",
+    "api_summary": {
+      "constructor": "new WebSocketStream(url)",
+      "instance_properties": ["url (read-only string)", "opened (Promise resolving to { readable, writable, extensions, protocol })", "closed (Promise resolving to { code, reason })"],
+      "instance_methods": ["close()"],
+      "benefits": "Promise-based, integrates with the Streams API (ReadableStream / WritableStream) so backpressure is handled automatically. Avoids the buffer-bloat / large in-memory message accumulation problem of the classic WebSocket API."
+    }
+  },
+  "openai_websocket_mode": {
+    "deprecated": "openai-realtime.v1 (beta Realtime API using `wss://api.openai.com/v1/realtime` with the `OpenAI-Beta: realtime=v1` header and the original `response.audio.*` event names)",
+    "replacement": "WebSocket mode (GA Realtime API)",
+    "endpoint_server_to_server": "wss://api.openai.com/v1/realtime?model=<realtime_model>",
+    "endpoint_responses_api_ws": "WebSocket mode for the Responses API on /v1/responses with stream_id multiplexing (see docs/guides/websocket-mode)",
+    "realtime_transport_options": {
+      "browser_or_mobile": "WebRTC is recommended (ephemeral client secret via POST /v1/realtime/client_secrets, session via /v1/realtime/calls)",
+      "server_to_server": "Standard WebSocket with `Authorization: Bearer $OPENAI_API_KEY` and optional `OpenAI-Safety-Identifier` header"
+    },
+    "ga_migration_steps": [
+      "Remove the `OpenAI-Beta: realtime=v1` header when calling the GA interface",
+      "Use POST /v1/realtime/client_secrets to create ephemeral credentials for browser or mobile clients",
+      "Use /v1/realtime/calls when establishing WebRTC sessions",
+      "Update session and event shapes: set session.type, move output audio config under session.audio.output, use newer response event names: response.output_text.delta, response.output_audio.delta, response.output_audio_transcript.delta"
+    ],
+    "current_realtime_model_examples": "gpt-realtime-2.1 (Realtime API), GPT-Live 1 (GPT-Live / Live API)",
+    "websocket_mode_features": {
+      "use_case": "Long-running, tool-call-heavy agentic workflows (e.g. agentic coding, orchestration loops)",
+      "multiplexing": "stream_id parameter lets one persistent connection run parallel conversations; up to 16 in-flight responses across named + default lanes, up to 32 distinct named stream_ids per connection",
+      "fork": "Branch from a completed response onto a new stream_id while the original stream continues",
+      "performance": "Up to ~40% faster end-to-end execution for rollouts with 20+ tool calls",
+      "connection_lifetime": "Connections last up to 60 minutes; reconnect at the limit",
+      "compatibility": "Works with Zero Data Retention (ZDR) and store=false"
+    },
+    "docs": {
+      "realtime_getting_started": "https://platform.openai.com/docs/guides/realtime",
+      "realtime_websockets": "https://platform.openai.com/docs/guides/voice-websockets",
+      "responses_websocket_mode": "https://platform.openai.com/docs/guides/websocket-mode",
+      "realtime_webrtc": "https://platform.openai.com/docs/guides/voice-webrtc"
+    }
+  },
+  "verified_model_names": [
+    "gpt-5",
+    "gpt-5-mini",
+    "gpt-5-nano",
+    "gpt-5-codex",
+    "gpt-5.1",
+    "gpt-5.1-codex",
+    "gpt-5.1-codex-mini",
+    "gpt-5.1-codex-max",
+    "gpt-5.1-chat-latest",
+    "gpt-5.2",
+    "gpt-5.4",
+    "gpt-5.5",
+    "gpt-5.5-pro",
+    "gpt-5.6",
+    "gpt-4.1",
+    "gpt-realtime",
+    "gpt-realtime-2.1",
+    "claude-opus-4",
+    "claude-sonnet-4"
+  ],
+  "fabricated_to_remove": [
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "claude-opus-5-5"
+  ],
+  "notes_for_researcher": [
+    "WebSocketStream support: Firefox 127 (June 2024) and Safari 17.4 (March 2024) ship the API on by default. Earlier claim of 'Chromium only' is stale.",
+    "OpenAI Prompt Caching has been a feature since 2024, but the GPT-5.6 generation introduces explicit cache_breakpoint markers, prompt_cache_options.ttl, prewarm, and the 1.25x write / 0.1x read pricing. Earlier models use implicit-only caching and prompt_cache_retention.",
+    "The previously-cited `openai-realtime.v1` beta endpoint with the `OpenAI-Beta: realtime=v1` header is deprecated; the GA Realtime API runs on /v1/realtime with no beta header.",
+    "WebSocket mode for the Responses API (docs/guides/websocket-mode) is a 2026 addition aimed at long-running agentic loops and is separate from the Realtime WebSocket transport."
+  ]
+}

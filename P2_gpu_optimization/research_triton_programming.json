@@ -1,0 +1,266 @@
+{
+  "topic": "Triton Kernel Programming for LLMs 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "Triton 3.8.0 Release Notes",
+      "url": "https://github.com/triton-lang/triton/releases/tag/v3.8.0",
+      "type": "release_notes",
+      "date": "2026-08-28"
+    },
+    {
+      "title": "Triton 3.7.0 Release Notes",
+      "url": "https://github.com/triton-lang/triton/releases/tag/v3.7.0",
+      "type": "release_notes",
+      "date": "2026-05-07"
+    },
+    {
+      "title": "Triton Documentation - Welcome",
+      "url": "https://triton-lang.org/main/index.html",
+      "type": "official_docs",
+      "date": "2026"
+    },
+    {
+      "title": "Fused Attention Tutorial (Flash Attention v2 in Triton)",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html",
+      "type": "official_tutorial",
+      "date": "2026"
+    },
+    {
+      "title": "Layer Normalization Triton Tutorial",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/05-layer-norm.html",
+      "type": "official_tutorial",
+      "date": "2026"
+    },
+    {
+      "title": "vLLM Triton Attention Backend Deep Dive",
+      "url": "https://blog.vllm.ai/2026/03/04/vllm-triton-backend-deep-dive/",
+      "type": "engineering_blog",
+      "date": "2026-03-04"
+    },
+    {
+      "title": "The Anatomy of a Triton Attention Kernel (paper)",
+      "url": "https://arxiv.org/abs/2511.11581",
+      "type": "paper",
+      "date": "2025"
+    },
+    {
+      "title": "FlashAttention Official Repository (Tri Dao)",
+      "url": "https://github.com/Dao-AILab/flash-attention",
+      "type": "official_repo",
+      "date": "2026"
+    },
+    {
+      "title": "TensorRT-LLM Architecture Overview",
+      "url": "https://nvidia.github.io/TensorRT-LLM/architecture/overview.html",
+      "type": "official_docs",
+      "date": "2025-09-15"
+    },
+    {
+      "title": "GPU Performance Portability needs Autotuning (paper)",
+      "url": "https://arxiv.org/abs/2505.03780",
+      "type": "paper",
+      "date": "2025"
+    }
+  ],
+  "triton_3x_features": {
+    "current_version": "Triton 3.8.0 (released August 28, 2026)",
+    "release_cadence": "Approximately every 6-8 weeks; 3.4 -> 3.5 -> 3.6 -> 3.7 -> 3.8 in 2026",
+    "language_model": "Python-embedded DSL with a block/tiled IR that lowers through MLIR to LLVM (NVIDIA) or AMDGPU/HIP backends. Memory is described via tensors, blocks, and (in 3.x) tensor descriptors; thread-block grids are 1D/2D/3D programs with explicit `tl.program_id` mapping.",
+    "compiler_pipeline": "Triton Python -> TTIR -> TTGIR (GPU dialect with layouts/mma) -> LLVM-IR (per-backend) -> PTX/Cubin for NVIDIA, HSACO for AMD. Tensor cores are scheduled through `tl.dot` which lowers to WGMMA (Hopper), MMAv5/tcgen05 (Blackwell), or AMD MFMA/wmma. The compiler performs warp-specialization, TMA descriptor lowering, layout conversion / removal, pipelining, and pipelined TMA loads when profitable.",
+    "syntax_highlights_3x": {
+      "tile_programming": "Programs are JIT-decorated Python functions; memory loads/stores via `tl.load` / `tl.store` / `tl.make_tensor_descriptor`; math via `tl.dot`, `tl.exp2`, `tl.maximum`, `tl.where`, etc.",
+      "tensor_descriptors": "Host- or device-allocated TMA descriptors (via `tl.make_tensor_descriptor` / `triton.tools.tensor_descriptor.TensorDescriptor`) replace `tl.make_block_ptr` (deprecated in 3.7, removed from IR in 3.8). Enables async TMA loads, multicast, im2col, and tensor-memory allocation on Hopper/Blackwell.",
+      "autotune": "`@triton.autotune(configs=..., key=[...], prune_configs_by=...)` plus an autotuning listener (3.8) that logs the selected config, timings, tuning duration, and disk-cache status. `do_bench_proton` and `do_bench_cudagraph_proton` reduce benchmark bias from CPU launch overhead.",
+      "fp8_fp4_scaled_dot": "`tl.dot_scaled` (now in interpreter 3.8) for block-scaled matmul (MXFP4, NVFP4, MXFP8, FP4/FP8 packed) with hardware upcasts and E4M3 scale-factor-16.",
+      "tl_topk": "Added `descending=False` argument in 3.8 to return the smallest values.",
+      "squeeze_unsqueeze": "`tl.squeeze` / `tl.unsqueeze` (3.7) for shape manipulation.",
+      "tl_cat": "`tl.cat(can_reorder=False)` (3.7) with broadcast support for non-reordering concatenation.",
+      "constexpr_from_jit": "JIT functions can return `constexpr` values (3.7) to propagate compile-time info across call boundaries.",
+      "out_of_tree_plugins": "TTIR/TTGIR passes, Triton dialect plugins, custom Python DSL ops, AxisInfo extension, and plugin version checks (3.7-3.8).",
+      "gluon_lower_level": "Gluon is the lower-level programming model exposed in 3.x for explicit layout, MMA, and TMEM control. Variadic JIT functions, 3D dot FMA, shared-memory atomic add, TMA atomics, async local stores, AMD scaled upcasts, Cluster Launch Control (CLC), and an experimental Triton-to-Gluon translator (Hopper, AMD) are all in 3.8."
+    },
+    "optimizations": {
+      "warp_specialization": "Nested-loop support, partition scheduling, mixed TMA/non-TMA AutoWS, multibuffering accumulator (3.7). On Hopper and Blackwell this yields large decode and prefill speedups by overlapping producer/consumer warps.",
+      "tma_and_multicast": "TMA+multicast support, `tcgen05.mma` + multicast, TMA index translation moved from mid-end to lowering, `tma.store_wait(read_only=...)` (3.8).",
+      "multi_cta_cluster": "Generic multi-CTA support extended to layout conversion, reductions, local gather/scatter, TMA gather/scatter, and multicast with barrier insertion in 3.8.",
+      "low_precision_dtypes": "New input combinations: NVFP4-by-NVFP4, MXFP4-by-MXFP4, tensor-valued scales, scaled NVFP4 outputs, MXFP8 activations with Hopper-swizzled MXFP4 weights, microscaled activations with dense FP16/BF16 weights (3.8).",
+      "warp_pipelining_amd": "Warp-pipeline path on AMD with Gluon and LLVM lowering, warp-pipeline ping-pong and MXGEMM refactors, scaled WMMA 32x16, FP32 WMMA, buffer atomics on RDNA4 (3.7-3.8).",
+      "sanitizers": "FpSan (floating-point sanitizer) covers dot, scaled-dot, WGMMA, MMAv5; supports NVIDIA + AMD gfx942/gfx950/gfx1250 (3.8). GSan (data race detector) and ConSan (concurrency sanitizer with AMD support and multi-CTA/TMA/multicast/CLC coverage) are also in 3.8.",
+      "perf_infra": "Proton profiling: reduced CUDA graph profiling overhead, retained graph executables across replays, added `do_bench_proton` helpers; ROCm profiler migrated from roctracer to rocprofiler-sdk.",
+      "new_hardware": "Initial NVIDIA Rubin (SM107) support with MMA updates, multicast barrier arrival, Rubin-specific Gluon module; four-lane FP8/FP4 ops (`add4`, `sub4`, `mul4`, `fma4`) for Rubin (3.8)."
+    },
+    "breaking_changes_3_8": [
+      "Tensor descriptor IR: `!tt.tensordesc<tensor<...>>` must use new `!tt.tensordesc<..., #layout>` form.",
+      "Block pointers are now Python-frontend only; `tt.make_tensor_ptr` and `tt.advance` IR ops were removed.",
+      "Gluon tensor-memory loads infer register layouts automatically; explicit layout arg should be omitted.",
+      "Blackwell `float2` module replaced by native `add2`, `sub2`, `mul2`, `fma2`.",
+      "`tl.dot` output dtype now defaults to accumulator dtype when `out_dtype` is omitted (was `tl.float32`).",
+      "Removed `TRITON_PREFER_TMEM_16x256_LAYOUT` env var."
+    ]
+  },
+  "triton_vs_cuda": {
+    "productivity": "Triton writes GPU kernels in ~50-200 lines of Python; equivalent hand-CUDA kernels (e.g., FlashAttention-3) are ~70,000 lines of CUDA. The vLLM Triton paged-attention kernel is ~800 lines vs. ~70k for FA3 (vLLM blog 2026-03-04). This 100x reduction is the primary reason Triton dominates attention, RMSNorm, rotary, MoE, and paged KV ops in serving stacks.",
+    "performance": "On NVIDIA Hopper H100, the vLLM Triton attention backend reaches 100.7% of FlashAttention-3 for long decode requests (same source code). On AMD MI300, the same Triton kernel achieves ~5.8x over earlier ROCm implementations. Triton kernels typically reach 80-110% of equivalent CUDA kernels; FlashAttention-3 and CUTLASS-tuned GEMMs can outperform Triton by 5-15% in absolute peak FLOPs because they use hand-tuned async pipelines and low-level MMA scheduling.",
+    "portability": "Triton lowers through MLIR to NVIDIA (Hopper, Blackwell, Rubin SM107) and AMD (CDNA3/CDNA4/CDNA5 = gfx942/950/1250, plus RDNA3/3.5/4) from a single source. CUDA requires per-vendor rewrites (or AMD's HIP).",
+    "tradeoffs": [
+      "When to choose Triton: attention, layer/rms norm, rotary embedding, paged KV cache ops, MoE routing/group GEMM, activations, fused softmax/dropout, fused elementwise + reduction, fused sampling. Anything where you want a portable kernel fast and don't need absolute peak.",
+      "When to choose CUDA/CUTLASS: maximum-throughput GEMM for specific shape/dtype (e.g., FP4/NVFP4 scaled GEMM where hand-tuned warp-specialization beats Triton auto-scheduling), custom Hopper/Blackwell async-pipeline patterns not yet lowered by Gluon, kernels that need direct access to TMEM/layouts beyond Gluon's surface, or vendor extensions.",
+      "When to choose FlashAttention CUDA kernels: training-time autograd where backward is highly tuned (FA3) or where you need FA-4 in CuTeDSL. For inference-only forward, Triton is typically preferred for portability.",
+      "Maintainability vs peak: ~800 lines vs ~70,000 lines is decisive for serving teams; CUDA still wins when every microsecond matters per token at the largest batch sizes."
+    ]
+  },
+  "flashattention": {
+    "fa2_triton": "The OpenAI kernel team's Triton tutorial implements Flash Attention v2 (Tri Dao, 2023). Inner loop: `for start_n in tl.range(lo, hi, BLOCK_N, warp_specialize=True)` loads K, V via tensor descriptors, computes `qk = tl.dot(q, k)`, online softmax with running `m_i, l_i, acc`, then `acc = tl.dot(p.to(dtype), v, acc)`. HEAD_DIM in {16, 32, 64, 128, 256}. TMA descriptors via `triton.tools.tensor_descriptor.TensorDescriptor`. Autotuned configs: BLOCK_M in {64, 128}, BLOCK_N in {32, 64, 128}, num_stages in {2,3,4}, num_warps in {4,8}. Reported TFLOPS on the tutorial: ~165 FP16 forward @ N_CTX=16384, d=64; ~178 FP16 @ d=128, batch 4 head 32 (Hopper-class).",
+    "fa3_status": "FlashAttention-3 is CUDA-only (Hopper H100/H800), FP16/BF16 fwd+bwd + FP8 fwd. ~1.5-2x faster than FA-2 on H100. The Triton implementation is FA-2 (no FA-3 port in mainline Triton as of 3.8). vLLM uses Triton for its attention backend and FlashAttention-3 via flash-attn as a separate backend; the Triton backend achieves ~100.7% of FA-3 on H100 long decode per the vLLM blog.",
+    "fa4_cutedsl": "FlashAttention-4 is written in CuTeDSL (NVIDIA CUTLASS Python DSL) and targets Hopper + Blackwell (H100, B200). pip install flash-attn-4 (cu13 extra on CUDA 13). NOT Triton.",
+    "triton_amd_flashattention": "ROCm Flash-Attention ships a Triton backend via the `aiter` package. Set `FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE` at install. Supports CDNA (MI200, MI300) and RDNA GPUs, fp16/bf16/fp32, causal mask, varlen, MQA/GQA, dropout, rotary embeddings, ALiBi, paged attention, FP8 (via FA-3 interface). `FLASH_ATTENTION_TRITON_AMD_AUTOTUNE=TRUE` for autotune.",
+    "paged_attention_triton": "vLLM's Triton paged attention kernel uses Q-block tiling (multiple query tokens + heads per kernel instance), parallel tiled softmax (the '3D kernel' that splits KV traversal across kernel instances and reduces in a second kernel), and persistent kernels (fixed launch grid = #SMs, dynamic work assignment via GPU-resident metadata) for CUDA graph reuse.",
+    "performance_numbers": {
+      "vllm_triton_paged_attn_microbench": "Triton paged attention in vLLM: ~800 LoC vs FA3 ~70k LoC; same source on H100 and MI300.",
+      "fp16_decode_causal_false_d128_n16384_tflops": 178.338,
+      "fp16_forward_causal_false_d128_n16384_tflops": 178.338,
+      "fp8_forward_causal_false_d128_n16384_tflops": 137.337,
+      "fp16_backward_causal_false_d128_n16384_tflops": 101.196,
+      "layer_norm_backward_triton_vs_torch": "Triton reaches 947 GB/s vs Torch 590 GB/s at N=15872 (BF16 backward)."
+    }
+  },
+  "kv_cache_optimization": {
+    "paged_kv_layouts": "Standard vLLM layout: KV cache is a `[num_blocks, block_size, num_kv_heads, head_dim]` tensor with a per-sequence block table. Triton kernels load with `desc_k.load([offset_y, 0])` where the offset is `(batch_idx * N_CTX + start_n) * stride`. For Hopper/Blackwell, TMA descriptors enable async loads with multicast (TMA+multicast supported in 3.7-3.8).",
+    "block_sizes": "Common block sizes: 16, 32, 64, 128 tokens. Larger blocks improve compute density but increase fragmentation; smaller blocks reduce fragmentation but hurt `tl.dot` tile efficiency. vLLM/Triton autotunes over {BLOCK_M, BLOCK_N}.",
+    "kv_layout_swizzling": "Hopper swizzled MXFP4 weights are first-class in 3.8 (`#9854`). Blackwell MX scale swizzling and small-batch MXFP4 split-K matmul are explicit matmul tuning improvements in 3.8.",
+    "kv_cache_dtype_quantization": "FP8 KV cache (E5M2 or E4M3) is now production-validated in vLLM (April 2026 blog). FP8 KV cache + FA-3 fixes yields memory savings and decode speedups; some attention layers should be skipped from quantization. Per-token/per-head scales stored alongside KV cache.",
+    "paged_attention_triton_kernel_pattern": "Per the vLLM Triton attention backend (2026-03-04 blog): launch grid spans (batch, KV heads). For GQA, multiple Q heads share one KV head. Q block = group of query tokens (and heads) processed per kernel instance to maximize `tl.dot` tile size. For decode (single query token), parallel tiled softmax splits KV-cache traversal across instances (3D kernel) and a second kernel reduces partials. Persistent kernels (fixed #instances = #SMs) read metadata from GPU memory to assign work dynamically, enabling CUDA graph replay.",
+    "cross_gpu_kv": "vLLM extends paged KV with PD disaggregation (NIXL/Mooncake Store connectors, async KV offloading, decode context parallelism that shards KV by sequence dimension across GPUs). Triton kernels treat KV cache as opaque paged memory, so these extensions compose cleanly.",
+    "stage_splitting": "Triton fused attention uses 2-3 stages: off-band (causal prefix or non-causal full sweep) and on-band (causal diagonal). For causal attention, STAGE=3 (both); for non-causal, STAGE=1 (full sweep only)."
+  },
+  "custom_kernels_examples": [
+    {
+      "name": "FlashAttention-2 forward (Triton)",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html",
+      "pattern": "`tl.range(..., warp_specialize=True)` inner loop; online softmax with m_i/l_i accumulators; `tl.dot(q, k)` + `tl.dot(p, v, acc)`; TMA via `make_tensor_descriptor`; FP8 storage with FP32 accum. HEAD_DIM in {16,32,64,128,256}. Autotuned configs sweep BLOCK_M, BLOCK_N, num_stages, num_warps.",
+      "notes": "Tutorial reports 165-178 TFLOPS FP16 forward on Hopper d=64-128, batch 4 head 32."
+    },
+    {
+      "name": "LayerNorm (Triton)",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/05-layer-norm.html",
+      "pattern": "One program per row. Pass 1: compute sum. Pass 2: compute sum of squared deviations. Pass 3: write `y = (x - mean) * rstd * w + b`. Backward uses GROUP_SIZE_M parallel reduction: `_layer_norm_bwd_dx_fused` accumulates `partial_dw, partial_db` to one of GROUP_SIZE_M buffers with `tl.atomic_cas` lock; `_layer_norm_bwd_dwdb` further reduces. Heuristic: `num_warps = min(max(BLOCK_SIZE // 256, 1), 8)`; GROUP_SIZE_M scales with N (96 for N<=8192, 128 for N<=4096, 256 for N<=1024).",
+      "notes": "Benchmark at N=15872: Triton 947 GB/s vs Torch 590 GB/s (BF16 backward)."
+    },
+    {
+      "name": "Fused Softmax (Triton tutorial)",
+      "pattern": "One program per row. Load BLOCK_SIZE row, compute max, subtract, exp2, divide by sum, store. Multi-pass for rows > BLOCK_SIZE (up to 64KB elements per program). Autotuned over num_warps.",
+      "notes": "Source: triton/python/tutorials/02-fused-softmax.py"
+    },
+    {
+      "name": "Persistent Matmul (Triton tutorial)",
+      "pattern": "Launch exactly #SMs program instances; each instance loops over output tiles. Better SM utilization than variable launch grid; eliminates launch overhead. vLLM uses this pattern for its persistent paged attention kernel.",
+      "notes": "Source: triton/python/tutorials/09-persistent-matmul.py"
+    },
+    {
+      "name": "Block-Scaled Matrix Multiplication (Triton tutorial)",
+      "pattern": "MXFP4/NVFP4/MXFP8 inputs with hardware scaling. `tl.dot_scaled` lowers to MMAv5 on Blackwell SM121 (3.8). Tensor-valued scales and per-block scales supported.",
+      "notes": "Source: triton/python/tutorials/10-block-scaled-matmul.py"
+    },
+    {
+      "name": "Rotary Embedding Kernel (common pattern)",
+      "pattern": "Two strategies: (a) store cos/sin tables and use a fused Triton kernel that reads Q/K blocks, applies `q_embed = q * cos + rotate_half(q) * sin` per head dim, writes back; (b) precompute rotary at QKV-projection time. vLLM's `flash_attn_with_kvcache` applies rotary inside the attention kernel at the cache-update position (seqlen cache position), avoiding an extra kernel. For inference prefill, the rotary kernel is fused with QKV projection; for decode, fused with attention KV cache update.",
+      "notes": "Pattern reused from flash-attention's `flash_attn_with_kvcache` interface."
+    },
+    {
+      "name": "Paged Attention (vLLM Triton backend)",
+      "url": "https://github.com/vllm-project/vllm/blob/main/vllm/v1/attention/ops/triton_unified_attention.py",
+      "pattern": "Q-block tiling across (batch, head). For prefill, single kernel iterates KV pages. For decode, '3D kernel' splits KV traversal with parallel tiled softmax; second kernel reduces partials. Persistent kernel variant (PR pending) keeps launch grid constant for CUDA graph replay.",
+      "notes": "On H100 long decode: 100.7% of FA-3; on MI300: ~5.8x over earlier ROCm impl."
+    },
+    {
+      "name": "Group GEMM (Triton tutorial)",
+      "pattern": "Multiple GEMMs of varying sizes grouped into one launch. Used in MoE expert kernels (e.g., DeepSeek, Mixtral). Each program handles one (M, N, K) tile; group IDs index into per-group metadata.",
+      "notes": "Source: triton/python/tutorials/08-grouped-gemm.py"
+    }
+  ],
+  "vllm_triton_integration": {
+    "backend_selection": "vLLM V1 exposes an 'attention backends' abstraction (`vllm/v1/attention/backends/`). Triton attention backend lives at `vllm/v1/attention/backends/triton_attn.py` with kernels in `vllm/v1/attention/ops/triton_unified_attention.py`. Selection logic: default on AMD ROCm, Intel XPU, FP32 (FA doesn't), StepFun audio (ALiBi sqrt), sink tokens / GPT-OSS on pre-Hopper (e.g., A100), small head dims, encoder/decoder attention, multimodal prefix attention. Always-on fallback when FA/FlashInfer/etc. fail to import.",
+    "performance_portability": "Same Triton source runs on NVIDIA H100, AMD MI300, Intel XPU. Tile shapes and execution layouts chosen by Triton autotuner. Per the IBM Research paper 'GPU Performance Portability needs Autotuning' (arxiv 2505.03780), autotuning is what closes the gap to hand-tuned kernels.",
+    "cuda_graph_compat": "vLLM wraps attention kernels in CUDA graphs to amortize launch overhead. Variable launch grids interact poorly with CUDA graphs; the persistent kernel variant (fixed #instances = #SMs, dynamic work assignment via GPU metadata) keeps launch grids constant and enables graph replay even as workload size shrinks.",
+    "benchmark_highlights": "Llama 3.1 8B, batch 1, input 500 tokens, varying output length on H100 and MI300. Triton attention backend = 100.7% of FA-3 on long decode H100, ~5.8x over earlier ROCm on MI300 (same Triton source).",
+    "additional_triton_use_in_vllm": "Beyond attention, vLLM uses Triton kernels for RMSNorm, rotary embedding, fused samplers, MoE grouped GEMM, and quantization (FP8/NVFP4) ops. vLLM's multi-LoRA path includes 'fused MoE LoRA kernels, Triton compiler fixes, Split-K and CTA swizzling optimizations' (Feb 2026 blog).",
+    "code_path": "`vllm-project/vllm/blob/main/vllm/v1/attention/backends/triton_attn.py` and `vllm/v1/attention/ops/triton_unified_attention.py`."
+  },
+  "tensorrt_llm_triton": {
+    "primary_strategy": "TensorRT-LLM is built primarily on custom CUDA/CUTLASS kernels (not Triton). The execution backend is the `ModelEngine` invoked by `PyExecutor`. Per the architecture overview: 'Handles the loading and highly efficient execution of the language model on the GPU hardware'.",
+    "components": {
+      "kv_cache_manager": "Owns KV-cache layout, allocation, and reuse.",
+      "model_engine": "TensorRT-built engines (C++/CUDA) plus PyTorch-native kernels for some ops.",
+      "scheduler": "InFlightBatching scheduler with optional Overlap Scheduler for CPU/GPU overlap (up to 22% end-to-end throughput uplift with CUDA Graph padding).",
+      "sampler": "Custom CUDA sampling kernels.",
+      "paged_attention_ifb": "Native paged attention + In-Flight Batching."
+    },
+    "triton_in_trtllm": "TensorRT-LLM does not use Triton as a primary kernel source. PyTorch backend ops occasionally go through Inductor/Triton for fused elementwise/reductions, but the hot path (attention, GEMM, MoE, KV-cache) is CUDA/CUTLASS/AITER/TensorRT.",
+    "when_to_pick": {
+      "tensorrt_llm": "Maximum-throughput NVIDIA-only serving (H100, H200, B200, GB200, GB300); C++ engine build pipeline; TensorRT-optimized engines per checkpoint; InFlightBatching scheduler with PD disaggregation (NIXL); speculative decoding (EAGLE-3, MTP, N-Gram); production SLAs on Blackwell.",
+      "triton_kernel_centric_stack": "Cross-vendor serving (NVIDIA + AMD + Intel); research/experimentation speed; pure Python workflow; Triton autotuning over many shape variants; portable kernels that survive GPU generation changes."
+    },
+    "kernel_internals_blog": "TensorRT-LLM tech blogs emphasize DeepGEMM (FP8 MoE), Wide-EP scaling, XQA kernels, NVFP4/FP8 quantization, Overlap Scheduler, and CUDA Graph padding. None of the 11 featured tech blogs (Sept 2025 - Sept 2026) center Triton kernels."
+  },
+  "benchmarks": {
+    "flash_attention_2_torch_eager_vs_torch_compile_vs_triton": {
+      "context": "FA-2 forward, batch 4, head 32, d=128, causal=False",
+      "n_ctx_1024": {"triton_fp16_tflops": 160.563, "triton_fp8_tflops": 125.459},
+      "n_ctx_4096": {"triton_fp16_tflops": 174.884, "triton_fp8_tflops": 135.212},
+      "n_ctx_16384": {"triton_fp16_tflops": 178.338, "triton_fp8_tflops": 137.337}
+    },
+    "layer_norm_backward_bf16": {
+      "context": "M=4096, varying N; backward; BF16",
+      "torch_n_15872_gbps": 590.586,
+      "triton_n_15872_gbps": 947.582,
+      "speedup_at_n_15872": 1.60
+    },
+    "vllm_triton_paged_attention_vs_fa3_vs_cublas": {
+      "context": "Llama 3.1 8B, batch 1, input 500 tokens, H100, output tokens varying",
+      "triton_paged_attn_vs_fa3_long_decode": "100.7% (i.e., Triton ~= FA-3)",
+      "vllm_triton_paged_attn_loc": 800,
+      "flashattention3_cuda_loc": 70000,
+      "amd_mi300_speedup_vs_old_rocm": "5.8x"
+    },
+    "kernel_productivity_ratio": "~87x fewer LoC in Triton vs FA-3 CUDA for equivalent paged attention.",
+    "triton_vs_cublas_matmul": "Persistent matmul tutorial achieves comparable TFLOPS to cuBLAS for square tiles on H100 (when autotuned). For irregular shapes (e.g., grouped GEMM for MoE) Triton typically matches cuBLAS-style kernels within 5-10%.",
+    "triton_vs_cuda_gemm_for_peak": "CUTLASS-tuned kernels can exceed Triton by 5-15% on Hopper/Blackwell peak GEMM (FP16/BF16); Triton gap shrinks for FP8/MXFP8/NVFP4 where the compiler lowers to scaled MMA directly (3.7-3.8).",
+    "flash_attention_3_on_h100": "~1.5-2x FA-2; CUDA-only, no Triton port."
+  },
+  "torch_compile_triton": {
+    "integration": "PyTorch `torch.compile` defaults to the Inductor backend, which lowers eligible PyTorch graphs to Triton kernels. Used heavily in vLLM (e.g., 'torch.compile fusion' on GPT-OSS Blackwell path), Hugging Face transformers, and PyTorch native RL frameworks.",
+    "workflow": "torch.compile(mode='max-autotune', ...) uses Inductor's max-autotune to generate Triton kernels with shape-specialization, CUDA Graph capture, and automatic Triton autotune over tile sizes.",
+    "specific_use_cases": [
+      "Fused MLP blocks (matmul + bias + GELU/SiLU).",
+      "Fused layer/rms norm.",
+      "Fused rotary embedding.",
+      "Fused sampling (top-k, top-p, temperature).",
+      "Continuous batching attention meta-ops (separate from the attention kernel itself)."
+    ],
+    "interaction_with_triton": "Users can directly call `@triton.jit` kernels from `torch.compile`-compiled modules; Inductor will preserve them as opaque. PyTorch ships a Triton-mode `triton_kernel` path (`torch._inductor.kernel.flex.flex_kernel`) for hand-written Triton that integrates with compile pipeline. Helion (PyTorch team, 2026) is a higher-level Triton/tiled-PyTorch DSL used for experiments (e.g., portable paged attention in vLLM).",
+    "limitations": "torch.compile cannot generate optimized attention/MoE/grouped-GEMM kernels on par with hand-written Triton (or FA-3); it is best for elementwise/reductions/fused pointwise ops. For attention, vLLM uses Triton attention backend instead of torch.compile."
+  },
+  "best_practices": [
+    "Use `@triton.autotune` with a meaningful `key=` (problem shapes you want to specialize on) and `prune_configs_by=` to drop invalid configs early. Always include `num_warps` and `num_stages` in the config sweep; `num_stages` controls software pipelining depth.",
+    "For Hopper/Blackwell, prefer `tl.make_tensor_descriptor` (or `TensorDescriptor` on host) over `tl.make_block_ptr` (deprecated 3.7, IR removed 3.8). Tensor descriptors enable TMA + multicast and integrate with auto-warp-specialization.",
+    "Prefer `tl.exp2` over `tl.exp` for softmax; Flash Attention multiplies qk_scale by `1.44269504` (=1/log2(e)) once and uses exp2 throughout. Same numerical result, ~1 instruction cheaper on most hardware.",
+    "Choose BLOCK_M and BLOCK_N for `tl.dot` based on (a) head dim (must be >= BLOCK_N for K loads to be efficient), (b) page size (BLOCK_N <= page size for clean paged loads), and (c) occupancy (number of warps * BLOCK_M * BLOCK_N * dtype_size <= shared memory). Autotune over {64, 128, 256} for BLOCK_M and {32, 64, 128} for BLOCK_N as a starting point.",
+    "For decode (single query token), use the '3D kernel' (parallel tiled softmax) or persistent kernel pattern to expose KV-cache parallelism; otherwise decode will be SM-starved.",
+    "Use `tl.range(..., warp_specialize=True)` for the K/V iteration loop on Hopper/Blackwell to enable warp specialization (producer warps load TMA, consumer warps do MMA). In Hopper+Blackwell kernels this is typically the single largest perf win.",
+    "Accumulate softmax in FP32 even when Q/K/V are FP16/BF16/FP8. Use `tl.dot(..., out_dtype=tl.float32)` or explicit `.to(tl.float32)` on QK^T before softmax.",
+    "Use persistent kernels (fixed grid = #SMs) when wrapping the kernel in CUDA graphs. Read metadata from GPU memory to assign work dynamically. This eliminates 'wasted wave' inefficiency when CUDA graphs replay fixed launch grids on small workloads.",
+    "Mask the last partial block explicitly with `tl.where(cond, val, 0)` (or -inf for max, 0 for sum), or use tensor-descriptor boundary padding (3.8 fixed zero padding for block-pointer loads). Avoid relying on out-of-bounds loads to return zero in production code.",
+    "For backward pass on layer norm / softmax, use a parallel reduction strategy: `_layer_norm_bwd_dx_fused` accumulates `partial_dw, partial_db` to one of GROUP_SIZE_M buffers under an `tl.atomic_cas` lock; a second `_layer_norm_bwd_dwdb` kernel reduces. GROUP_SIZE_M scales inversely with N.",
+    "On Blackwell, use block-scaled matmul (`tl.dot_scaled`) for NVFP4/MXFP4/MXFP8; explicitly set `out_dtype=tl.float32` if you want the previous default behavior (3.8 changed the default).",
+    "Profile with Proton (`triton.testing.do_bench_proton`) instead of CUDA events; Proton handles CUDA graph replay bias, L2 cache flush, and groups metadata helpers under their owning Triton op.",
+    "Use FpSan (3.8) in CI to detect floating-point divergences between kernel variants and the reference implementation. FpSan supports NVIDIA + AMD gfx942/950/1250, including dot, scaled-dot, WGMMA, and MMAv5 paths.",
+    "Cache compiled kernels: Triton's disk cache (`TRITON_CACHE_DIR`) is keyed deterministically (3.8 fix #10494). The autotuning listener reports whether autotune results were cache hits. For production, pre-warm caches for known shape buckets.",
+    "When supporting multiple GPU vendors, use `@triton.heuristics` to set per-vendor constants (e.g., `waves_per_eu` for AMD, `maxnreg` for Blackwell with FP16 + HEAD_DIM=128). Avoid hard-coding vendor assumptions in tile shapes; rely on autotune.",
+    "For paged attention, group multiple query tokens and heads into a single Q block when prefill-heavy (improves `tl.dot` tile size + cache reuse); for decode, use parallel tiled softmax. The vLLM Triton attention blog (2026-03-04) shows these two regimes need different kernels.",
+    "Avoid `tl.atomic_*` in hot loops where possible. Use shared-memory accumulation + a single atomic at the end, or a parallel-reduction kernel.",
+    "For low-precision, prefer MX-format scaling (MXFP4/MXFP8) over per-tensor FP8 scales for new models; 3.7-3.8 bring full MMAv5 + scaled dot support including `tensor-valued scales`, `scaled NVFP4 outputs`, and microscaled activations.",
+    "When porting CUDA attention to Triton, keep `qk_scale *= 1.44269504` (RCP_LN2) once before the loop, and write `m_ij = tl.maximum(m_i, tl.max(qk, 1) * qk_scale)` to fold scaling into the max-reduction. Saves one scale op per loop iteration.",
+    "Use `tl.constexpr` aggressively for shape constants, dtypes, and `STAGE` flags. Triton specializes per constexpr, so different shapes get separately compiled and cached. Avoid `tl.constexpr` for values that vary per call (use regular args)."
+  ]
+}

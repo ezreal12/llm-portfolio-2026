@@ -1,0 +1,52 @@
+{
+  "ChatGPT": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "Excel": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "GPT": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "RPA": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "노코드": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "쇼핑몰": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "앱개발": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "웹사이트": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "자동화": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  },
+  "홈페이지": {
+    "listings": 0,
+    "titles": [],
+    "prices": []
+  }
+}

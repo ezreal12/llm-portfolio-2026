@@ -1,0 +1,504 @@
+{
+  "topic": "Kubernetes + GPU for LLM 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "Kubernetes Releases",
+      "url": "https://kubernetes.io/releases/",
+      "type": "official_docs"
+    },
+    {
+      "title": "NVIDIA GPU Operator (GitHub)",
+      "url": "https://github.com/NVIDIA/gpu-operator",
+      "type": "github_repo"
+    },
+    {
+      "title": "NVIDIA GPU Operator Docs",
+      "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html",
+      "type": "official_docs"
+    },
+    {
+      "title": "Time-Slicing GPUs in Kubernetes",
+      "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html",
+      "type": "official_docs"
+    },
+    {
+      "title": "vLLM Project (GitHub)",
+      "url": "https://github.com/vllm-project/vllm",
+      "type": "github_repo"
+    },
+    {
+      "title": "NVIDIA Triton Inference Server (GitHub)",
+      "url": "https://github.com/triton-inference-server/server",
+      "type": "github_repo"
+    },
+    {
+      "title": "NVIDIA TensorRT-LLM (GitHub)",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "type": "github_repo"
+    },
+    {
+      "title": "KServe (GitHub)",
+      "url": "https://github.com/kserve/kserve",
+      "type": "github_repo"
+    },
+    {
+      "title": "Karpenter (GitHub)",
+      "url": "https://github.com/kubernetes-sigs/karpenter",
+      "type": "github_repo"
+    },
+    {
+      "title": "KubeRay (GitHub)",
+      "url": "https://github.com/ray-project/kuberay",
+      "type": "github_repo"
+    },
+    {
+      "title": "Istio (GitHub)",
+      "url": "https://github.com/istio/istio",
+      "type": "github_repo"
+    },
+    {
+      "title": "Linkerd 2.x (GitHub)",
+      "url": "https://github.com/linkerd/linkerd2",
+      "type": "github_repo"
+    },
+    {
+      "title": "Prometheus Operator (GitHub)",
+      "url": "https://github.com/prometheus-operator/prometheus-operator",
+      "type": "github_repo"
+    },
+    {
+      "title": "NVIDIA DCGM Exporter (GitHub)",
+      "url": "https://github.com/NVIDIA/dcgm-exporter",
+      "type": "github_repo"
+    },
+    {
+      "title": "NVIDIA Multi-Process Service (MPS) Documentation",
+      "url": "https://docs.nvidia.com/deploy/mps/index.html",
+      "type": "official_docs"
+    },
+    {
+      "title": "AWS Karpenter Provider (GitHub)",
+      "url": "https://github.com/aws/karpenter-provider-aws",
+      "type": "github_repo"
+    }
+  ],
+  "k8s_version": {
+    "latest": "1.37.1",
+    "latest_release_date": "2026-09-15",
+    "latest_eol": "2027-10-28",
+    "supported_branches_2026": ["1.37", "1.36", "1.35"],
+    "eol_near_future": ["1.34 (EOL 2026-10-27)", "1.33 (EOL 2026-06-28)"],
+    "support_window": "Approximately 1 year of patch support per minor release (Kubernetes 1.19+)",
+    "key_features_relevant_for_llm": {
+      "1_30": "Sidecar containers GA (KEP-753), structured authorization configuration GA",
+      "1_31": "In-place pod resize beta (alpha since 1.27), honored taints for pod topology spread",
+      "1_32": "DRA (Dynamic Resource Allocation) graduated to GA — foundational for advanced GPU sharing and MIG scheduling",
+      "1_33": "n-ary resources GA, KEP-4832 user namespaces support",
+      "1_34": "Pod-level resource limits (memory/cpu), improved DRA for GPUs, tolerationSeconds defaults",
+      "1_35": "Improved Pod scheduling for multi-GPU workloads, DRA enhancements",
+      "1_36": "Sidecar containers graduated, additional DRA maturity",
+      "1_37": "Latest stable — preferred target for new LLM serving clusters in 2026"
+    },
+    "recommended_for_llm_serving": "1.35+ (minimum to leverage GA DRA features); 1.36 or 1.37 preferred for production",
+    "notes": "Dynamic Resource Allocation (DRA) is the most consequential Kubernetes feature for GPU/LLM workloads in 2026 — it enables structured sharing of GPUs (MIG, fractional, time-slicing) with proper isolation semantics at the scheduler level rather than via post-scheduling device plugins.",
+    "url": "https://kubernetes.io/releases/"
+  },
+  "gpu_operator": {
+    "github_url": "https://github.com/NVIDIA/gpu-operator",
+    "docs_url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html",
+    "helm_chart": "nvidia/gpu-operator (Helm repo: https://helm.ngc.nvidia.com/nvidia)",
+    "purpose": "Automates the lifecycle of NVIDIA software components (drivers, container runtime, device plugin, DCGM exporter, GFD, MIG manager, validator) on GPU nodes",
+    "managed_components": [
+      "NVIDIA Device Plugin",
+      "NVIDIA Container Runtime (nvidia-container-toolkit)",
+      "DCGM + DCGM-Exporter",
+      "GPU Feature Discovery (GFD)",
+      "NVIDIA Driver (with NVIDIADriver CRD — GA in 2026 roadmap)",
+      "MIG Manager",
+      "Node Feature Discovery",
+      "KubeVirt GPU passthrough (optional)",
+      "DRA Driver for NVIDIA GPUs (integrated as managed component in 2026 roadmap)"
+    ],
+    "install_snippet": "helm repo add nvidia https://helm.ngc.nvidia.com/nvidia && helm repo update && helm install --wait --generate-name -n gpu-operator --create-namespace nvidia/gpu-operator",
+    "monitoring_components": [
+      "DCGM exposes ~140 GPU metrics (utilization, memory, temperature, ECC errors, MIG instance metrics, power, XID errors)",
+      "GFD labels nodes with GPU topology (nvidia.com/gpu.product, nvidia.com/gpu.memory, nvidia.com/gpu.count, etc.)",
+      "ServiceMonitor / PodMonitor manifests bundled for Prometheus Operator"
+    ],
+    "gpu_operator_version": "v26.x line (v26.7.1 referenced in docs for time-slicing examples)",
+    "platform_support": "EKS, AKS, GKE, OpenShift, on-prem bare-metal (RHEL, Ubuntu, Rocky); RHEL 10 and KubeVirt on Ubuntu 24.04 added in 2026 roadmap",
+    "2026_roadmap": [
+      "RHEL 10 support",
+      "KubeVirt + Ubuntu 24.04 support",
+      "NVIDIADriver CRD promotion to GA",
+      "NVIDIA DRA Driver (github.com/NVIDIA/k8s-dra-driver-gpu) integrated as managed component"
+    ]
+  },
+  "deployment_patterns": {
+    "vllm": {
+      "github": "https://github.com/vllm-project/vllm",
+      "docs": "https://docs.vllm.ai",
+      "stars": "92.9k+ (mid-2026)",
+      "key_features_2026": [
+        "Disaggregated prefill/decode/encode execution",
+        "Tensor, pipeline, data, expert, context parallelism for distributed inference",
+        "Multi-LoRA support for dense and MoE models",
+        "OpenAI-compatible API + Anthropic Messages API + gRPC",
+        "Quantization: FP8, MXFP8/MXFP4, NVFP4, INT8, INT4, GPTQ, AWQ, GGUF, ModelOpt, TorchAO",
+        "Speculative decoding: n-gram, suffix, EAGLE, DFlash",
+        "200+ model architectures supported"
+      ],
+      "k8s_deployment": "vLLM ships a container image (vllm/vllm-openai) and is typically deployed as a Deployment with one model per pod, behind a Service. Multi-replica scaling via HPA with custom or external metrics (vLLM exposes Prometheus metrics via /metrics endpoint). For tensor-parallel across nodes, use --tensor-parallel-size matching number of GPUs, with NCCL rendezvous via headless service or Ray.",
+      "helm_charts": [
+        "vllm-project/vllm (community) — charts/vllm in repo",
+        "lmdeploy / vllm-kserve (via KServe vLLM backend)"
+      ]
+    },
+    "triton": {
+      "github": "https://github.com/triton-inference-server/server",
+      "current_release": "2.72.0 (corresponds to 26.08 NGC container)",
+      "features": [
+        "TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL backends",
+        "Dynamic batching + sequence batching + implicit state management",
+        "HTTP/REST + gRPC + C API + Java API",
+        "Model Ensemble + Business Logic Scripting (BLS)",
+        "Model Analyzer for config tuning"
+      ],
+      "k8s_deployment": "Provided as nvcr.io/nvidia/tritonserver container; deployed as Deployment with shared PVC for model repository. Reference deployments for GCP, AWS, NVIDIA FleetCommand in repo at deploy/{gcp,aws,fleetcommand}/README.md. Supports both HTTP (8000) and gRPC (8001).",
+      "helm_charts": [
+        "NVIDIA official Triton Helm chart (search 'triton-inference-server' on NGC/Artifact Hub)",
+        "KServe Triton backend"
+      ]
+    },
+    "tensorrt_llm": {
+      "github": "https://github.com/NVIDIA/TensorRT-LLM",
+      "stars": "14.7k+",
+      "current_release": "1.3.0rc30 line (2026)",
+      "features": [
+        "Optimized kernels (in-house + FlashAttention, FlashInfer)",
+        "Disaggregated serving",
+        "Expert parallelism at scale (multi-node)",
+        "Speculative decoding (EAGLE, n-gram, MTP for DeepSeek)",
+        "Multi-block attention (HGX H200)",
+        "KV cache reuse optimizations",
+        "Blackwell (B200, GB200) native support",
+        "Day-0 model support for GPT-OSS, EXAONE 4.0, DeepSeek"
+      ],
+      "k8s_deployment": "Typically deployed as Triton backend (tritonserver + tensorrt_llm backend) or via NIM (NVIDIA Inference Microservice). AWS reference architecture: blog 'Scaling your LLM inference workloads — multi-node deployment with TensorRT-LLM and Triton on Amazon EKS'.",
+      "helm_charts": [
+        "NVIDIA NIM (NGC) — primary packaged deployment",
+        "Custom Helm chart wrapping triton + tensorrt_llm"
+      ]
+    },
+    "kserve": {
+      "github": "https://github.com/kserve/kserve",
+      "stars": "6k+",
+      "status": "CNCF Incubating",
+      "role": "Higher-level abstraction — InferenceService CRD wraps vLLM, Triton, llm-d, PyTorch, TensorFlow, etc.",
+      "llm_specific": "KServe v0.13+ added dedicated LLM serving (LLMInferenceService / llmisvc controller) with vLLM and llm-d backends, OpenAI-compatible protocol, Hugging Face integration, model caching, KV cache offloading, request-based autoscaling",
+      "install_modes": [
+        "Standard Kubernetes (lightweight, no canary)",
+        "Knative (serverless, scale-to-zero, canary)",
+        "ModelMesh (high-density, frequently-changing models)"
+      ],
+      "helm_chart": "kserve/kserve (charts/ in repo) or kserve-crd / kserve-runtimes sub-charts"
+    },
+    "ray_serve": {
+      "operator": "https://github.com/ray-project/kuberay",
+      "stars": "2.7k+",
+      "crds": ["RayCluster", "RayJob", "RayService"],
+      "ray_service": "Manages Ray Serve deployment graphs with zero-downtime upgrades",
+      "raycluster_autoscaling": "KubeRay autoscaler adds/removes worker pods based on pending Ray tasks; integrates with Prometheus + Grafana for observability, Volcano/YuniKorn/Kueue for queuing, Nginx ingress",
+      "helm_chart": "kuberay/ray-cluster, kuberay/ray-service in helm-chart/ subdir"
+    }
+  },
+  "autoscaling": {
+    "karpenter": {
+      "core_repo": "https://github.com/kubernetes-sigs/karpenter",
+      "providers": [
+        "AWS (github.com/aws/karpenter-provider-aws) — most mature, GA",
+        "Azure (Azure/karpenter-provider-azure)",
+        "GCP (cloudpilot-ai/karpenter-provider-gcp)",
+        "Cluster API (kubernetes-sigs/karpenter-provider-cluster-api) — for on-prem / custom clouds",
+        "Alibaba, IBM Cloud, Hetzner, Huawei, OCI, Proxmox, Linode, Bizfly, Clever, Exoscale, UpCloud"
+      ],
+      "design": "Watches unschedulable pods, evaluates constraints (resources, nodeSelector, affinity, topology spread, tolerations), provisions right-sized nodes, consolidates & deprovisions underutilized nodes",
+      "gpu_support": "First-class — EC2Accelerator/instance-type GPU selectors, capacity-type=spot/on-demand, consolidation-aware bin-packing, multi-arch (amd64/arm64)",
+      "v1_release": "Karpenter v1.0 GA in 2024; v1.x line current in 2026 with DRA-aware scheduling, kwok-based testing harness",
+      "advantages_vs_cluster_autoscaler": [
+        "Group-less (no node groups required)",
+        "Bin-packs pods before choosing instance type",
+        "Sub-minute node provisioning",
+        "Native consolidation + drift detection",
+        "Works across 13+ cloud providers via separate provider repos"
+      ]
+    },
+    "cluster_autoscaler": {
+      "status": "Still maintained; legacy choice. CA scales node groups (ASG/MIG/VMSS) and is slower + less flexible than Karpenter for dynamic GPU workloads.",
+      "github": "https://github.com/kubernetes/autoscaler"
+    },
+    "pod_autoscaling": {
+      "HPA": "Scale on custom Prometheus metrics (queue depth, kv-cache utilization, request latency) via Prometheus Adapter or KEDA",
+      "KEDA": "Event-driven autoscaling (https://github.com/kedacore/keda) — scales on external metrics (Kafka lag, Redis streams, RabbitMQ, Prometheus) — useful for LLM request burst absorption",
+      "vllm_metrics_for_hpa": "vllm:num_requests_waiting, vllm:gpu_cache_usage_perc, vllm:time_to_first_token_seconds, vllm:request_success_total"
+    }
+  },
+  "helm_charts": {
+    "summary": "Most LLM serving components ship official or widely-used community Helm charts. Below are the primary charts and repositories verified in 2026.",
+    "charts": [
+      {
+        "name": "nvidia/gpu-operator",
+        "repo": "https://helm.ngc.nvidia.com/nvidia",
+        "github": "https://github.com/NVIDIA/gpu-operator",
+        "purpose": "NVIDIA GPU Operator (drivers, device plugin, DCGM, GFD, DRA driver)"
+      },
+      {
+        "name": "nvidia-dcgm-exporter",
+        "repo": "https://helm.ngc.nvidia.com/nvidia",
+        "github": "https://github.com/NVIDIA/dcgm-exporter (deployment/ subdir contains chart)",
+        "purpose": "Standalone DCGM Prometheus exporter"
+      },
+      {
+        "name": "vllm",
+        "repo": "https://github.com/vllm-project/vllm/tree/main/charts",
+        "github": "https://github.com/vllm-project/vllm",
+        "purpose": "Community vLLM Helm chart (single-pod and distributed)"
+      },
+      {
+        "name": "kserve (kserve-crd, kserve-runtimes, kserve-controller)",
+        "repo": "https://github.com/kserve/kserve/tree/master/charts",
+        "github": "https://github.com/kserve/kserve",
+        "purpose": "KServe InferenceService CRD and runtime controllers"
+      },
+      {
+        "name": "kuberay/ray-cluster, kuberay/ray-service",
+        "repo": "https://github.com/ray-project/kuberay/tree/master/helm-chart",
+        "github": "https://github.com/ray-project/kuberay",
+        "purpose": "RayCluster, RayJob, RayService operators"
+      },
+      {
+        "name": "kube-prometheus-stack",
+        "repo": "https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack",
+        "github": "https://github.com/prometheus-community/helm-charts",
+        "purpose": "Prometheus Operator + Alertmanager + Grafana dashboards (incl. node-exporter, kube-state-metrics)"
+      },
+      {
+        "name": "karpenter (karpenter-oci, karpenter-ibm, etc.)",
+        "repo": "https://github.com/kubernetes-sigs/karpenter",
+        "github": "https://github.com/kubernetes-sigs/karpenter",
+        "purpose": "Node autoscaler (provider-specific Helm charts under each provider repo)"
+      },
+      {
+        "name": "istiod (and addons)",
+        "repo": "https://github.com/istio/istio/tree/master/manifests/charts",
+        "github": "https://github.com/istio/istio",
+        "purpose": "Istio control plane + gateway"
+      },
+      {
+        "name": "linkerd-control-plane + linkerd-viz",
+        "repo": "https://github.com/linkerd/linkerd2/tree/main/charts",
+        "github": "https://github.com/linkerd/linkerd2",
+        "purpose": "Linkerd 2.x service mesh"
+      },
+      {
+        "name": "nvidia-nim (NVIDIA NIM microservices)",
+        "repo": "https://helm.ngc.nvidia.com/nvidia",
+        "github": "https://github.com/NVIDIA/NIM",
+        "purpose": "Packaged inference microservices (TensorRT-LLM, Triton, vLLM backed)"
+      }
+    ]
+  },
+  "gpu_sharing": {
+    "strategies": {
+      "mig": {
+        "description": "Multi-Instance GPU — hardware-level partition of A100/H100/B200 into up to 7 isolated instances (e.g., 1g.5gb, 3g.20gb, 7g.40gb) with separate SM, memory, and L2 caches",
+        "support": "A100, H100, H200, B200 (Hopper/Blackwell); not on consumer GPUs (RTX, Tesla T4)",
+        "kubernetes": "MIG manager in GPU Operator auto-configures MIG profiles. Resources advertised as nvidia.com/mig-1g.5gb etc. Pod requests specific MIG slice.",
+        "use_case": "Strong isolation for multi-tenant or mixed-workload clusters, e.g., one A100 partitioned into 7 × 1g.5gb replicas",
+        "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-operator-mig.html"
+      },
+      "time_slicing": {
+        "description": "Single GPU advertised as N 'replicas' to scheduler; processes interleave on same hardware with no memory or fault isolation",
+        "support": "All NVIDIA GPUs (incl. legacy/consumer), typically 4–16 replicas",
+        "kubernetes": "Configured via ConfigMap referenced by GPU Operator's ClusterPolicy; pods request nvidia.com/gpu and one or more replicas; nodes labelled nvidia.com/gpu.product=<model>-SHARED and nvidia.com/gpu.replicas=N",
+        "limitation": "DCGM-Exporter cannot attribute metrics to containers when time-slicing is active",
+        "use_case": "Cost optimization for dev/CI workloads, low-utilization inference endpoints, batch jobs",
+        "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html"
+      },
+      "mps": {
+        "description": "NVIDIA Multi-Process Service — daemon-based cooperative sharing; clients share GPU context with reduced context-switch cost and support for memory/SM partitioning, priority, dynamic resource adjustment",
+        "support": "All NVIDIA GPUs; MPS v3 introduces scriptable module verbs, named servers/namespaces, file-based TOML config, memory partitioning",
+        "kubernetes": "Run nvidia-cuda-mps-control as a privileged DaemonSet; set CUDA_MPS_ACTIVE_THREAD_PERCENTAGE env in pods. Not yet a first-class GPU Operator mode (manual setup).",
+        "use_case": "Latency-sensitive multi-tenant scenarios where MIG isn't available (e.g., H100 with MIG off but MPS on) and time-slicing's preemptive context switches are too coarse",
+        "url": "https://docs.nvidia.com/deploy/mps/index.html"
+      },
+      "dra": {
+        "description": "Dynamic Resource Allocation (KEP-1287) — GA in Kubernetes 1.32; expresses GPU/MIG/fractional requests as structured 'ResourceClaims' with driver-specific configuration",
+        "support": "Kubernetes 1.32+; NVIDIA DRA Driver (github.com/NVIDIA/k8s-dra-driver-gpu) is the reference implementation, integrated as a managed component of GPU Operator in 2026",
+        "use_case": "First-class GPU sharing with scheduler-level enforcement, replacing the legacy device-plugin-only model for advanced sharing scenarios"
+      }
+    },
+    "comparison_table": {
+      "mig": "Hardware isolation; fixed profiles; A100/H100/B200 only; best isolation",
+      "time_slicing": "Software multiplexing; any GPU; no isolation; good for dev/batch",
+      "mps": "Cooperative sharing; any GPU; low overhead; good for inference tenants",
+      "dra": "Scheduler-level structured allocation; emerging 2026 standard; complements MIG/time-slicing"
+    }
+  },
+  "multi_node": {
+    "patterns": [
+      {
+        "name": "Tensor parallelism",
+        "description": "Single model split across N GPUs (intra-node via NVLink/NVSwitch, inter-node via NCCL over InfiniBand or RoCE)",
+        "k8s": "vLLM --tensor-parallel-size=N; TensorRT-LLM trtllm-build with TP=N; Triton config.pbtx instance_group. NCCL rendezvous typically via environment variables (NCCL_SOCKET_IFNAME, NCCL_IB_HCA) or Ray.",
+        "resource_request": "Pod requests nvidia.com/gpu=N; scheduler pins to single node with N GPUs, OR across N nodes with proper anti-affinity + DRA claims"
+      },
+      {
+        "name": "Pipeline parallelism",
+        "description": "Different layers of model on different GPUs; data flows through pipeline stages",
+        "k8s": "vLLM --pipeline-parallel-size=N; TensorRT-LLM PP=N; requires high-bandwidth interconnect (NVLink intra-node, InfiniBand inter-node)"
+      },
+      {
+        "name": "Expert parallelism",
+        "description": "MoE models — different experts on different GPUs with all-to-all communication; specialized by NVIDIA in TensorRT-LLM 2026 blog series"
+      },
+      {
+        "name": "Data parallelism",
+        "description": "Full model replica per GPU serving independent request batches; aggregate throughput with prefix caching"
+      },
+      {
+        "name": "Disaggregated prefill/decode",
+        "description": "Separate pools for prompt processing vs token generation; communicate via KV cache transfer (NIXL, Mooncake); vLLM and TensorRT-LLM both support in 2026",
+        "k8s": "Two Deployments or Ray actors; KV transfer over RDMA (InfiniBand) requires GPUDirect RDMA operator config"
+      }
+    ],
+    "k8s_primitives_for_multi_node": {
+      "headless_services": "Enable stable DNS for NCCL rendezvous (master.rank=0 -> svc[0])",
+      "pod_group_with_gang_scheduling": "Volcano / Kueue / Scheduler Plugins — all pods in TP group must start together",
+      "topology_spread_constraints": "Spread across nodes/racks/zones for HA",
+      "rdma_nic_share": "GPUDirect RDMA via GPU Operator's GPUDirect RDMA configuration; requires SR-IOV or special NIC drivers",
+      "dra": "DRA ResourceClaims can request multiple GPUs with topology constraints — emerging 2026 best practice"
+    },
+    "tuning_notes": [
+      "Set NCCL_SOCKET_IFNAME=eth0 (or appropriate net)",
+      "Set NCCL_IB_HCA=mlx5 (or appropriate HCA) for InfiniBand",
+      "Set NCCL_DEBUG=INFO for first runs to validate topology",
+      "Use UCX (UCX_TLS=rc,cuda_copy,gdr_copy) for high-throughput inter-node",
+      "Pin GPU clocks, disable auto-boost for consistent perf benchmarks"
+    ]
+  },
+  "service_mesh": {
+    "use_cases_for_llm": [
+      "mTLS between LLM gateway and vLLM/Triton pods",
+      "Traffic splitting for canary rollouts of new model versions",
+      "Per-route rate limiting for expensive inference endpoints",
+      "Uniform observability (request rate, latency, errors) via Envoy/Istio access logs",
+      "Retries / circuit breakers for streaming endpoints"
+    ],
+    "istio": {
+      "github": "https://github.com/istio/istio",
+      "stars": "38.4k+",
+      "components": ["Envoy sidecar or Ambient Mesh ztunnel (Rust)", "Istiod control plane"],
+      "ambient_mesh": "2026 stable — sidecar-free mode using node-level ztunnel; significantly lower latency overhead for LLM workloads (every byte of sidecar overhead matters at token-throughput)",
+      "llm_caveats": [
+        "Streaming (SSE) responses: ensure HTTP/1.1 (not HTTP/2 with default Envoy buffering) or configure streaming properly",
+        "Long-lived connections for inference: tune keep-alive timeouts",
+        "Token-by-token metrics: enable Envoy wasm/access_log filters that record per-token timing"
+      ],
+      "install": "istioctl install --set profile=ambient"
+    },
+    "linkerd": {
+      "github": "https://github.com/linkerd/linkerd2",
+      "stars": "11.5k+",
+      "components": ["linkerd2-proxy (Rust)", "Controller", "Viz extension"],
+      "advantages": "Lighter-weight than Istio; Rust-based proxy has very low latency overhead — preferred for latency-sensitive LLM inference",
+      "install": "linkerd install | kubectl apply -f -"
+    },
+    "gateway_api": "Both Istio and Linkerd support Kubernetes Gateway API as the next-gen replacement for Ingress. NVIDIA NIM and KServe LLMInferenceService both integrate with Gateway API for inference routing."
+  },
+  "observability": {
+    "stack_components": [
+      "Prometheus Operator (https://github.com/prometheus-operator/prometheus-operator) — manages Prometheus, Alertmanager, ThanosRuler CRDs",
+      "kube-prometheus-stack Helm chart — full stack including Grafana, node-exporter, kube-state-metrics",
+      "NVIDIA DCGM-Exporter (https://github.com/NVIDIA/dcgm-exporter) — Prometheus exporter for ~140 GPU metrics",
+      "vLLM /metrics endpoint — request latency, tokens/sec, KV cache utilization",
+      "Triton metrics endpoint (http://<pod>:8002/metrics) — request count, latency, GPU utilization",
+      "TensorRT-LLM built-in metrics via Triton's metrics service",
+      "Plausible-2026: OpenTelemetry Collector with GPU-aware receivers (otelcol-contrib)"
+    ],
+    "key_gpu_metrics": [
+      "DCGM_FI_DEV_GPU_UTIL — GPU utilization (%)",
+      "DCGM_FI_DEV_FB_USED / DCGM_FI_DEV_FB_FREE — framebuffer memory used / free",
+      "DCGM_FI_DEV_GPU_TEMP — temperature",
+      "DCGM_FI_DEV_POWER_USAGE — power draw (W)",
+      "DCGM_FI_DEV_XID_ERRORS — XID error count (ECC/critical)",
+      "DCGM_FI_DEV_SM_CLOCK — SM clock frequency",
+      "DCGM_FI_PROF_PIPE_TENSOR_ACTIVE / FP32_ACTIVE / FP16_ACTIVE — kernel-level utilization"
+    ],
+    "grafana_dashboards": [
+      "NVIDIA DCGM-Exporter dashboard (https://grafana.com/grafana/dashboards/12239) — official",
+      "vLLM dashboard — community-maintained",
+      "KServe / Triton — community dashboards",
+      "KubeRay — built-in dashboard (alpha)"
+    ],
+    "logging": [
+      "Fluent Bit / Loki / Grafana stack for pod logs",
+      "vLLM structured JSON logs (--log-config)",
+      "Triton structured logs to stdout"
+    ],
+    "tracing": [
+      "OpenTelemetry SDK in vLLM (--otel-traces-endpoint), Triton (OpenTelemetry tracing backend)",
+      "Jaeger / Tempo for trace storage",
+      "KServe payload logging for inference request/response traces"
+    ]
+  },
+  "cost_optimization": {
+    "spot_instances": {
+      "description": "Use cloud spot/preemptible instances for fault-tolerant inference workloads (smaller models, batch inference, dev/staging)",
+      "k8s": "Karpenter supports capacity-type=spot; pods need appropriate tolerations; use pod disruption budgets",
+      "considerations": [
+        "Cold-start latency from spot reclamation — keep warm pool of on-demand for critical traffic",
+        "vLLM/Triton checkpoint-to-load time matters: cache model weights on node-local NVMe",
+        "Leader-worker setup where leader is on-demand, workers are spot"
+      ]
+    },
+    "autoscaling": {
+      "scale_to_zero": "Knative + KServe serverless mode allows scaling to zero pods when idle (cold-start penalty)",
+      "scale_down_aggressive": "Karpenter consolidation removes underutilized nodes within minutes",
+      "request_based_hpa": "HPA on vLLM queue depth / TTFT metrics"
+    },
+    "model_optimizations": [
+      "Quantization (FP8, INT8, INT4, AWQ, GPTQ) — 2-4× memory reduction, modest perf gain",
+      "Speculative decoding (EAGLE, n-gram) — 1.5-3× throughput for compatible workloads",
+      "Prefix caching — amortize system prompt cost across requests",
+      "Continuous batching (default in vLLM/Triton) — higher utilization vs static batching"
+    ],
+    "gpu_sharing_for_cost": [
+      "MIG — dedicate fractions of expensive H100/B200 to tenants/jobs",
+      "Time-slicing — pack dev/CI workloads on fewer physical GPUs",
+      "MPS — share GPU among cooperative inference tenants"
+    ],
+    "scheduling_strategies": [
+      "Topology-aware bin-packing via Karpenter",
+      "Pod (anti-)affinity to maximize packing density",
+      "Spot fallback via Karpenter consolidation + capacity-type priority"
+    ],
+    "observability_for_cost": [
+      "Track $/1k tokens (input + output)",
+      "GPU utilization per workload via DCGM",
+      "Per-tenant cost attribution via vLLM/Triton metric labels",
+      "Kubecost or OpenCost for cluster cost allocation"
+    ]
+  },
+  "key_takeaways_2026": [
+    "Kubernetes 1.32+ is required for production LLM serving to leverage DRA (Dynamic Resource Allocation) — the foundational primitive for advanced GPU sharing",
+    "GPU Operator (v26.x line) is the standard way to manage NVIDIA drivers, device plugin, DCGM, MIG, and the new DRA driver on K8s",
+    "Three primary serving stacks: vLLM (general-purpose LLM), Triton Inference Server (multi-framework, includes TensorRT-LLM backend), and KServe (higher-level CRD wrapping both)",
+    "Karpenter (with cloud-specific providers) has effectively replaced Cluster Autoscaler for dynamic GPU workloads due to faster provisioning, consolidation, and per-pod right-sizing",
+    "GPU sharing options are complementary: MIG for hard isolation on supported hardware, time-slicing for cheap dev/CI, MPS for cooperative inference, DRA as the emerging scheduler-level standard",
+    "Multi-node inference works but requires InfiniBand/RoCE + NCCL tuning + gang scheduling (Volcano/Kueue) + either RDMA operator or DRA",
+    "Service mesh (Istio Ambient or Linkerd) is recommended for production, but sidecar overhead matters for token-throughput — Ambient ztunnel or Linkerd's Rust proxy are preferred",
+    "Observability stack: Prometheus Operator + kube-prometheus-stack + NVIDIA DCGM-Exporter + Grafana dashboard 12239 is the de-facto baseline; add OpenTelemetry tracing for LLM-specific spans"
+  ]
+}

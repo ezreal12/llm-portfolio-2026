@@ -1,0 +1,464 @@
+{
+  "topic": "TruLens 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://www.trulens.org/",
+      "title": "TruLens: Evals and Tracing for AI Agents (homepage)",
+      "publisher": "TruEra / Snowflake"
+    },
+    {
+      "url": "https://github.com/truera/trulens",
+      "title": "truera/trulens GitHub repository",
+      "publisher": "TruEra / Snowflake"
+    },
+    {
+      "url": "https://pypi.org/project/trulens/",
+      "title": "trulens on PyPI (2.14.0)",
+      "publisher": "PyPI"
+    },
+    {
+      "url": "https://www.trulens.org/getting_started/core_concepts/rag_triad/",
+      "title": "The RAG Triad (core concept)",
+      "publisher": "TruEra / Snowflake"
+    },
+    {
+      "url": "https://www.trulens.org/component_guides/evaluation/feedback_implementations/custom_feedback_functions/",
+      "title": "Custom Metrics (feedback implementations)",
+      "publisher": "TruEra / Snowflake"
+    },
+    {
+      "url": "https://www.trulens.org/getting_started/quickstarts/quickstart/",
+      "title": "TruLens Quickstart (RAG from scratch with feedback functions)",
+      "publisher": "TruEra / Snowflake"
+    },
+    {
+      "url": "https://aimultiple.com/rag-evaluation-tools",
+      "title": "RAG Evaluation Tools: Weights & Biases vs Ragas vs DeepEval (benchmark)",
+      "publisher": "AIMultiple (Dilmegani & Sari, updated Mar 23 2026)"
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/snowflake-acquires-truera-to-bring-llm-ml-observability-to-data-cloud/",
+      "title": "Snowflake to Acquire TruEra AI Observability Platform",
+      "publisher": "Snowflake"
+    },
+    {
+      "url": "https://www.snowflake.com/en/engineering-blog/benchmarking-LLM-as-a-judge-RAG-triad-metrics/",
+      "title": "Benchmarking LLM-as-a-Judge on RAG Triad Metrics",
+      "publisher": "Snowflake Engineering Blog"
+    },
+    {
+      "url": "https://arxiv.org/abs/2510.08847",
+      "title": "Agent GPA: trace-judge benchmark (TRAIL/GAIA)",
+      "publisher": "arXiv"
+    }
+  ],
+  "version_info": {
+    "latest_version": "2.14.0",
+    "released_on_pypi": "2026-09-03",
+    "previous_2_x_releases_2026": [
+      "2.14.0 (Sep 3, 2026)",
+      "2.13.1 (Aug 20, 2026)",
+      "2.13.0 (Aug 14, 2026)",
+      "2.12.0 (Aug 6, 2026) — multi-turn conversation tracking",
+      "2.11.0 (Aug 4, 2026)",
+      "2.10.0 (Jul 28, 2026)",
+      "2.9.0 (Jul 23, 2026)",
+      "2.8.1 (May 14, 2026)",
+      "2.8.0 (Apr 30, 2026)",
+      "2.7.2 (Apr 9, 2026)",
+      "2.7.1 (Mar 10, 2026)",
+      "2.7.0 (Feb 19, 2026)",
+      "2.6.0 (Feb 3, 2026)",
+      "2.5.3 (Jan 15, 2026)"
+    ],
+    "python_support": ">=3.10, <4.0 (including 3.10–3.14)",
+    "license": "MIT",
+    "current_status": "Actively maintained by Snowflake (post-acquisition, May 2024). OpenTelemetry-native. 3.6k GitHub stars, 348 forks.",
+    "installation_core": "pip install trulens",
+    "providers_packages": [
+      "trulens-providers-openai (OpenAI / Azure OpenAI)",
+      "trulens-providers-litellm (Anthropic, Cohere, Mistral via LiteLLM)",
+      "trulens-providers-google (Google Gemini)",
+      "trulens-providers-bedrock (AWS Bedrock)",
+      "trulens-providers-cortex (Snowflake Cortex)",
+      "trulens-providers-huggingface (HuggingFace)",
+      "trulens-providers-langchain (LangChain models)",
+      "trulens-providers-orcarouter (OpenAI-compatible gateway)"
+    ],
+    "apps_packages": [
+      "trulens-apps-langchain (LangChain / LangGraph)",
+      "trulens-apps-llamaindex (LlamaIndex)"
+    ],
+    "v1_migration_note": "v1.x FeedbackFunction-style API is deprecated; current API uses trulens.core.Metric with Selector and Provider implementations."
+  },
+  "feedback_functions": {
+    "overview": "Feedback functions are LLM-as-judge metrics that score spans/records. With the new (v2) Metric API, a feedback function is composed of (a) a Provider implementation, (b) Selectors that map Provider argument names to span attributes, and (c) optional custom criteria, instructions, examples, and scale bounds.",
+    "relevance_metric": {
+      "purpose": "How relevant is a piece of context to the user query, or how relevant is the final answer to the query (Answer Relevance).",
+      "scoring_scheme_trulens": "0–3 Likert normalized to 0.0–1.0 (0.0, 0.33, 0.67, 1.0).",
+      "scoring_rubric": [
+        "0 — Irrelevant to the query",
+        "1 — Relevant to some of the query",
+        "2 — Relevant to most of the query",
+        "3 — Relevant to the entirety of the query"
+      ],
+      "code_example": "from trulens.core import Metric, Selector\n\nf_context_relevance = Metric(\n    name=\"Context Relevance\",\n    implementation=provider.context_relevance,\n    selectors={\n        \"input\": Selector.select_record_input(),\n        \"context\": Selector.select_context(),\n    },\n)",
+      "citation": "https://www.trulens.org/getting_started/core_concepts/feedback_functions/, https://aimultiple.com/rag-evaluation-tools"
+    },
+    "groundedness_metric": {
+      "purpose": "Decomposes the LLM response into atomic claims and verifies that every claim is supported by the retrieved context.",
+      "approach": "Claim decomposition + per-claim evidence search within context. Reported F1 0.81 on LLM-AggreFact holdout (11k examples), ahead of Bespoke-MiniCheck-7B.",
+      "code_example": "f_groundedness = Metric(\n    name=\"Groundedness\",\n    implementation=provider.groundedness,\n    selectors={\n        \"context\": Selector.select_context(),\n        \"response\": Selector.select_record_output(),\n    },\n)",
+      "citation": "https://www.snowflake.com/en/engineering-blog/benchmarking-LLM-as-a-judge-RAG-triad-metrics/"
+    },
+    "qa_relevance_metric": {
+      "purpose": "Verifies that the final response helpfully addresses the original question (the 'Answer Relevance' leg of the RAG triad).",
+      "code_example": "f_answer_relevance = Metric(\n    name=\"Answer Relevance\",\n    implementation=provider.relevance_with_cot_reasons,\n    selectors={\n        \"prompt\": Selector.select_record_input(),\n        \"response\": Selector.select_record_output(),\n    },\n)",
+      "citation": "https://www.trulens.org/getting_started/core_concepts/rag_triad/"
+    },
+    "categories_of_stock_metrics": {
+      "agentic": [
+        "LogicalConsistency (reasoning coherence, hallucinations, unsupported assertions)",
+        "ExecutionEfficiency (redundant steps, retries, wasted compute)",
+        "PlanAdherence (execution followed the stated plan)",
+        "PlanQuality (intrinsic plan quality — strategy not outcome)",
+        "ToolSelection (right tool for each subtask)",
+        "ToolCalling (argument validity and output interpretation)",
+        "ToolQuality (external tool/service reliability)"
+      ],
+      "rag_retrieval": [
+        "Context Relevance",
+        "Groundedness",
+        "Answer Relevance",
+        "Comprehensiveness"
+      ],
+      "safety": [
+        "Harmfulness",
+        "Toxicity",
+        "Maliciousness",
+        "Stereotyping"
+      ],
+      "quality": [
+        "Coherence",
+        "Conciseness",
+        "Sentiment",
+        "Language match"
+      ],
+      "groundtruth": [
+        "Agreement (vs. labelled gold)",
+        "Ranking (NDCG, MRR)",
+        "Precision / Recall"
+      ],
+      "custom": [
+        "Any Python function",
+        "Any LLM-as-judge prompt",
+        "Any span attribute"
+      ]
+    },
+    "metric_api_anatomy": {
+      "fields": ["name", "implementation (provider method)", "selectors (dict arg-name -> Selector)", "criteria (optional rubric)", "additional_instructions (optional)", "examples (optional few-shot tuples)", "min_score_val", "max_score_val"],
+      "provider_classes": ["LLMProvider (generic)", "OpenAI", "Azure OpenAI", "Bedrock", "HuggingFace", "Google", "LangChain", "LiteLLM", "Cortex", "OrcaRouter"],
+      "judge_models_swap_in": "Judge model can be swapped by changing the Endpoint passed to a Provider — no eval rewrite needed."
+    }
+  },
+  "rag_triad": {
+    "origin": "Innovated by TruEra (predecessor company) to evaluate hallucinations along each edge of the RAG architecture.",
+    "definition": "Three evaluations that, when satisfactory, give confidence the app is hallucination-free up to the limit of its knowledge base.",
+    "components": {
+      "context_relevance": {
+        "edge_in_rag": "Query -> Retriever -> Retrieved context chunks",
+        "question": "Is each chunk of context relevant to the input query?",
+        "rationale": "First step of any RAG; irrelevant context is later woven into hallucinations."
+      },
+      "groundedness": {
+        "edge_in_rag": "Context + Query -> LLM -> Final response",
+        "question": "Is the final response supported by the retrieved context?",
+        "rationale": "LLMs tend to extrapolate; claim-by-claim verification catches stray assertions."
+      },
+      "answer_relevance": {
+        "edge_in_rag": "Response -> User",
+        "question": "Does the final response helpfully answer the original question?",
+        "rationale": "Even a grounded response can be off-topic."
+      }
+    },
+    "putting_it_together": "If context is relevant, the answer is grounded in that context, and the answer is relevant to the query, then the RAG is hallucination-free assuming the vector DB facts are correct.",
+    "production_usage": "Walmart Global Tech cites the RAG triad in production (medium.com/walmart GlobalTech/deploying-rags-in-production-part-2).",
+    "code_example_full": "from trulens.core import Metric, Selector\nfrom trulens.providers.openai import OpenAI\n\nprovider = OpenAI(model_engine=\"gpt-4o\")\n\nf_context_relevance = Metric(\n    name=\"Context Relevance\",\n    implementation=provider.context_relevance,\n    selectors={\n        \"input\": Selector.select_record_input(),\n        \"context\": Selector.select_context(),\n    },\n)\n\nf_groundedness = Metric(\n    name=\"Groundedness\",\n    implementation=provider.groundedness,\n    selectors={\n        \"context\": Selector.select_context(),\n        \"response\": Selector.select_record_output(),\n    },\n)\n\nf_answer_relevance = Metric(\n    name=\"Answer Relevance\",\n    implementation=provider.relevance_with_cot_reasons,\n    selectors={\n        \"prompt\": Selector.select_record_input(),\n        \"response\": Selector.select_record_output(),\n    },\n)",
+    "external_benchmark_results_2026": {
+      "groundedness_F1_LLM_AggreFact": "0.81 (ahead of Bespoke-MiniCheck-7B; 11k-example holdout)",
+      "context_relevance_NDCG_5": "0.932 (best of 5 tools; AIMultiple benchmark)",
+      "context_relevance_adversarial_win_loss": "4.2:1 (best of 5 tools)",
+      "source": "https://aimultiple.com/rag-evaluation-tools, https://www.snowflake.com/en/engineering-blog/benchmarking-LLM-as-a-judge-RAG-triad-metrics/"
+    }
+  },
+  "integrations": {
+    "framework_apps": {
+      "langchain": {
+        "package": "trulens-apps-langchain",
+        "wrapper_class": "TruChain",
+        "code_example": "from trulens.apps.langchain import TruChain\n\ntru_rag = TruChain(\n    rag_chain,\n    app_name=\"SupportAgent\",\n    app_version=\"v2\",\n    feedbacks=[f_groundedness, f_context_relevance],\n)\n\nwithtru_rag as recording:\n    rag_chain.invoke({\"question\": \"...\"})",
+        "quickstart_url": "https://github.com/truera/trulens/blob/main/examples/expositional/frameworks/langchain/langchain_quickstart.ipynb"
+      },
+      "langgraph": {
+        "package": "trulens-apps-langchain (includes LangGraph support)",
+        "wrapper_class": "TruGraph",
+        "code_example": "from trulens.apps.langgraph import TruGraph\n\napp = TruGraph(\n    graph,\n    app_name=\"SupportAgent\",\n    app_version=\"v2\",\n    feedbacks=[f_tool_selection, f_plan_adherence],\n)\n\nwithapp as recording:\n    graph.invoke({\"messages\": [msg]})",
+        "quickstart_url": "https://github.com/truera/trulens/blob/main/examples/expositional/frameworks/langchain/langgraph_quickstart.ipynb"
+      },
+      "llamaindex": {
+        "package": "trulens-apps-llamaindex",
+        "wrapper_classes": ["TruLlama", "TruLlamaWorkflow"],
+        "code_example": "from trulens.apps.llamaindex import TruLlama\n\napp = TruLlama(\n    query_engine,\n    app_name=\"DocsRAG\",\n    app_version=\"v1\",\n    feedbacks=[f_groundedness, f_context_relevance],\n)\n\nwithapp as recording:\n    query_engine.query(\"What changed in 2.8?\")",
+        "quickstart_url": "https://github.com/truera/trulens/blob/main/examples/expositional/frameworks/llamaindex/llama_index_quickstart.ipynb"
+      },
+      "openai_agents_sdk": {
+        "package": "trulens-apps-openai-agents (or via trulens-apps-langchain)",
+        "quickstart_url": "https://github.com/truera/trulens/blob/main/examples/expositional/frameworks/openai_agent_sdk/openai_agents.ipynb"
+      },
+      "mcp": {
+        "span_type": "SpanAttributes.SpanType.MCP",
+        "capability": "Capture tool name, args, output, latency for MCP servers"
+      },
+      "nemo_guardrails": {
+        "wrapper": "TruRails"
+      }
+    },
+    "llm_providers_judges": [
+      "OpenAI / Azure OpenAI (trulens-providers-openai)",
+      "LiteLLM — Anthropic, Cohere, Mistral, etc. (trulens-providers-litellm)",
+      "Anthropic (trulens-providers-anthropic)",
+      "Google Gemini / Vertex (trulens-providers-google)",
+      "AWS Bedrock (trulens-providers-bedrock)",
+      "Snowflake Cortex (trulens-providers-cortex)",
+      "HuggingFace (trulens-providers-huggingface)",
+      "Ollama (local)",
+      "OpenAI OSS models as judge"
+    ],
+    "vector_stores": [
+      "Chroma", "Pinecone", "Milvus", "Weaviate", "Qdrant",
+      "MongoDB Atlas", "FAISS"
+    ],
+    "logging_destinations": [
+      "Snowflake (OTLP exporter to Event Table)",
+      "PostgreSQL",
+      "SQLite",
+      "MLflow",
+      "Datadog"
+    ]
+  },
+  "custom_functions": {
+    "approaches": [
+      "1. Customize an existing stock metric (custom criteria / instructions / few-shot examples / output space / temperature / groundedness configuration).",
+      "2. Create a brand-new custom metric (any Python function, LLM prompt, or span attribute).",
+      "3. Extend an existing provider with new metric methods."
+    ],
+    "approach_1_customize_existing": {
+      "dimensions_of_a_judge_config": [
+        "provider + model",
+        "metric method (e.g. relevance_with_cot_reasons, groundedness)",
+        "criteria (rubric)",
+        "additional_instructions",
+        "examples (few-shot)",
+        "output space (min/max score)",
+        "generation settings (temperature, etc.)"
+      ],
+      "code_example": "from trulens.core import Metric, Selector\n\nf_relevance = Metric(\n    implementation=provider.relevance_with_cot_reasons,\n    name=\"Answer Relevance\",\n    selectors={\n        \"prompt\": Selector.select_record_input(),\n        \"response\": Selector.select_record_output(),\n    },\n    criteria=\"Score 3 only if the answer cites the policy section it used.\",\n    additional_instructions=\"A section number with no quote is partial credit.\",\n    examples=[\n        ({\"prompt\": \"Is water damage covered?\",\n          \"response\": \"Yes, section 4.2 covers burst pipes.\"}, 3),\n        ({\"prompt\": \"Is water damage covered?\",\n          \"response\": \"Yes, probably.\"}, 0),\n    ],\n    min_score_val=0,\n    max_score_val=3,\n)",
+      "a_b_testing_rubrics": "TruLens ships criteria_ab_test to A/B test two rubric variants (mentioned in homepage).",
+      "alignment_workflow": "Change one dimension at a time and validate every variant against human labels; see the LLM Judge Alignment guide for development + validation + held-out evaluation."
+    },
+    "approach_2_brand_new_python": {
+      "code_example": "from trulens.core import Metric, Selector\nfrom trulens.core.feedback import feedback\n\n@feedback\ndef my_metric(response: str) -> float:\n    return 1.0 if \"keyword\" in response else 0.0\n\nf_custom = Metric(\n    name=\"Keyword Hit\",\n    implementation=my_metric,\n    selectors={\"response\": Selector.select_record_output()},\n)"
+    },
+    "approach_3_extend_provider": "Subclass an existing Provider (e.g. OpenAI, Bedrock) and add a new method that returns a numeric or boolean score; wrap it in a Metric with Selectors.",
+    "selector_api_shortcuts": [
+      "Selector.select_record_input()",
+      "Selector.select_record_output()",
+      "Selector.select_context()",
+      "Selector.select_span(name=...)",
+      "Custom record-field selectors"
+    ]
+  },
+  "tracing": {
+    "backend": "OpenTelemetry-native. Every function call, LLM generation, retrieval, and tool invocation becomes a structured OTEL span.",
+    "interoperability": "Traces are portable to any OTLP-compatible backend: Jaeger, Grafana Tempo, Datadog, New Relic, Snowflake Event Table.",
+    "instrumentation_modes": [
+      "Decorator (@instrument) on any Python function",
+      "Auto-instrumentation for LangChain, LangGraph, LlamaIndex, OpenAI Agents SDK",
+      "Manual span attribute injection"
+    ],
+    "code_example": "from trulens.core.otel.instrument import instrument\nfrom trulens.otel.semconv.trace import SpanAttributes\n\nclass MyRAG:\n    @instrument(\n        span_type=SpanAttributes.SpanType.RETRIEVAL,\n        attributes={\n            SpanAttributes.RETRIEVAL.QUERY_TEXT: \"query\",\n            SpanAttributes.RETRIEVAL.RETRIEVED_CONTEXTS: \"return\",\n        },\n    )\n    def retrieve(self, query: str) -> list:\n        return self.vector_store.search(query)",
+    "span_types": ["RETRIEVAL", "GENERATION", "TOOL", "MCP", "RECORD_ROOT"],
+    "what_is_recorded_per_span": [
+      "latency",
+      "inputs",
+      "outputs",
+      "tokens",
+      "cost",
+      "OTEL attributes",
+      "metric/feedback results"
+    ],
+    "run_api": {
+      "purpose": "Replay a dataset of (question, optional ground-truth) rows through the instrumented app and compute the same metrics inline.",
+      "code_example": "from trulens.core.run import RunConfig\n\nrun = tru_rag.add_run(RunConfig(\n    run_name=\"nightly-v3\",\n    dataset_name=\"support_questions\",\n    source_type=\"DATAFRAME\",\n    dataset_spec={\"input\": \"question\"},\n))\nrun.start(input_df=questions)\nrun.compute_metrics([f_groundedness, f_answer_relevance, f_context_relevance])\nrun.get_status()  # RunStatus.COMPLETED"
+    },
+    "dashboard_views": [
+      "Trace waterfall (per-span durations, attributes)",
+      "Records tab",
+      "Leaderboard (compare app versions across metrics)",
+      "Compare (avg metric values by app version)",
+      "Trends",
+      "Hotspots (debug low-scoring spans)"
+    ],
+    "sampling": "Configurable per-span or per-record sampling via trulens.core.sampling to control cost of inline evals.",
+    "conversation_evaluation": "v2.12 added native tracking + evaluation of complete multi-turn conversations (conversation_id, conversation_evaluation guide).",
+    "observability_for_agents": {
+      "agent_gpa_metric": "95% of agent errors caught on TRAIL/GAIA traces (267 of 281 human-annotated errors vs 55% baseline trace judge).",
+      "reference": "https://arxiv.org/abs/2510.08847"
+    }
+  },
+  "vs_competitors": {
+    "context": "Independent benchmark by AIMultiple (Mar 23, 2026) over 1,460 questions and 14,600+ scored contexts under identical conditions (GPT-4o judge, default configs). Five tools tested: TruLens, WandB Weave, RAGAS, DeepEval, UpTrain.",
+    "head_to_head_benchmark_results": {
+      "NDCG_5_ranking_quality": {
+        "TruLens": 0.932,
+        "WandB Weave": 0.910,
+        "DeepEval": 0.923,
+        "Ragas": null,
+        "UpTrain": null
+      },
+      "Spearman_rho": {
+        "TruLens": 0.750,
+        "WandB Weave": 0.669
+      },
+      "MRR": {
+        "TruLens": 0.594
+      },
+      "top_1_accuracy_strict": {
+        "WandB Weave": 0.945,
+        "TruLens": 0.253,
+        "DeepEval": 0.781,
+        "Ragas": null
+      },
+      "adversarial_win_loss_ratio": {
+        "TruLens": "4.2:1",
+        "WandB Weave": "3.3:1",
+        "Ragas": "2.9:1",
+        "DeepEval": "2.6:1",
+        "UpTrain": "1.4:1"
+      },
+      "pairwise_accuracy": {
+        "WandB Weave": 0.944,
+        "TruLens": 0.927,
+        "DeepEval": 0.921,
+        "Ragas": 0.919,
+        "UpTrain": 0.910
+      },
+      "source": "https://aimultiple.com/rag-evaluation-tools"
+    },
+    "scoring_designs_compared": {
+      "TruLens": "4-point Likert (0,1,2,3) normalized to 0.0/0.33/0.67/1.0. Best ranking resolution.",
+      "RAGAS": "Dual-judge averaging of two 3-point scales => 5 possible values (0.0, 0.25, 0.5, 0.75, 1.0). Built-in resistance to prompt sensitivity.",
+      "WandB Weave": "Binary (0 or 1) integer scoring. Best Top-1 accuracy, worst resolution.",
+      "DeepEval": "G-Eval statement decomposition with continuous 0.0–1.0 output. Can under-score golden contexts (mean 0.46).",
+      "UpTrain": "Ternary (A=1.0, B=0.5, C=0.0). Cannot separate 'partial' from 'hard negative'."
+    },
+    "key_differentiators_vs_RAGAS": {
+      "trulens_strengths": [
+        "OTel-native tracing (portable to any OTLP backend) vs RAGAS being primarily a metrics dataset library",
+        "Dedicated agentic metrics (Tool Selection, Plan Adherence, Execution Efficiency, etc.)",
+        "Stock metrics catalog beyond RAG triad (comprehensiveness, conciseness, safety, quality)",
+        "Built-in app version leaderboard and compare UI",
+        "Inline + batch evaluation modes via the same Metric objects",
+        "Snowflake-owned with active 2026 development cadence"
+      ],
+      "ragas_strengths": [
+        "Dual-judge averaging yields 5-value scoring with built-in variance reduction",
+        "Synthetic test-set generation built in (TestsetGenerator)",
+        "Longer-established community and academic citations"
+      ]
+    },
+    "key_differentiators_vs_DeepEval": {
+      "trulens_strengths": [
+        "Higher NDCG@5 (0.932 vs 0.923) and stronger adversarial win:loss (4.2:1 vs 2.6:1)",
+        "OTel-native tracing + app-version leaderboard",
+        "Larger metric library including agentic and safety metrics"
+      ],
+      "deepeval_strengths": [
+        "Continuous (not bucketed) scores via G-Eval decomposition",
+        "pytest-style assertions + CI gating out of the box",
+        "Red-teaming and safety module (DeepTeam)"
+      ]
+    },
+    "summary": "On context relevance scoring specifically, TruLens leads on ranking quality (NDCG, Spearman, MRR) and adversarial robustness (4.2:1 win-loss vs nearest competitor 3.3:1). WandB Weave leads on Top-1 strict accuracy due to binary tie-breaking. RAGAS and DeepEval sit close behind on overall ranking quality. All five tools fail to distinguish factually wrong from factually correct contexts — TruLens recommends pairing context relevance with answer faithfulness metrics."
+  },
+  "production_deployment_patterns": {
+    "patterns": [
+      {
+        "name": "Inline live evaluation",
+        "description": "Wrap the instrumented app in a context manager; every recorded span fires the configured metrics inline and writes scores to the OTLP backend.",
+        "code_example": "from trulens.apps.app import TruApp\n\ntru_rag = TruApp(\n    rag,\n    app_name=\"SupportAgent\",\n    app_version=\"v3\",\n    feedbacks=[f_groundedness, f_answer_relevance, f_context_relevance],\n)\n\nwithtru_rag as recording:\n    rag.query(\"Which policy covers this claim?\")"
+      },
+      {
+        "name": "Batch evaluation over a dataset",
+        "description": "Replay stored (input, expected) rows through the instrumented app via the Run API; same metrics, but on a dataset, not live traffic.",
+        "code_example": "from trulens.core.run import RunConfig\n\nrun_config = RunConfig(\n    run_name=\"batch_eval_v1\",\n    dataset_name=\"eval_questions\",\n    source_type=\"TABLE\",\n    dataset_spec={\"input\": \"QUESTION\"},\n    invocation_max_workers=8,\n    metric_max_workers=4,\n)\nrun = tru_app.add_run(run_config=run_config)\nrun.start()\nrun.compute_metrics([relevance, groundedness])"
+      },
+      {
+        "name": "Versioned app comparison (Leaderboard)",
+        "description": "Tag app versions (v1, v2, v3...) and compare them in the Leaderboard/Compare tabs on the same set of metrics. Enables cost-vs-quality tradeoff analysis.",
+        "code_example": "tru_app_v1 = TruApp(rag_v1, app_name=\"SupportAgent\", app_version=\"v1\", feedbacks=[...])\ntru_app_v2 = TruApp(rag_v2, app_name=\"SupportAgent\", app_version=\"v2\", feedbacks=[...])"
+      },
+      {
+        "name": "Guardrails (blocking)",
+        "description": "Use runtime guardrails to short-circuit or block responses that fall below a metric threshold before they reach the user.",
+        "quickstart_url": "https://www.trulens.org/getting_started/quickstarts/blocking_guardrails/"
+      },
+      {
+        "name": "OTel-native export",
+        "description": "Export traces to Snowflake Event Table, Datadog, Jaeger, Grafana Tempo, or any OTLP-compatible backend. No vendor lock-in.",
+        "code_example": "trulens.core.session.TruSession().configure_default_snowflake_connection()"
+      },
+      {
+        "name": "Conversation-level evaluation",
+        "description": "v2.12+: tag spans with a conversation_id and run conversation-level evaluators across the full multi-turn thread.",
+        "quickstart_url": "https://www.trulens.org/getting_started/quickstarts/conversation_evaluation/"
+      },
+      {
+        "name": "Alignment with human labels",
+        "description": "Use trulens.benchmark.alignment_report and criteria_ab_test to tune rubrics/examples on a held-out human-labelled set before promoting the judge to production.",
+        "reference_url": "https://www.trulens.org/component_guides/evaluation/llm_judge_alignment/"
+      },
+      {
+        "name": "RLHF / RLAIF integration",
+        "description": "trulens.apps.rl.reward wraps TruLens metrics as TRL reward signals for fine-tuning.",
+        "quickstart_url": "https://www.trulens.org/cookbook/frameworks/trl/trulens_reward/"
+      },
+      {
+        "name": "Snowflake-native logging (server-side evaluation)",
+        "description": "When hosted in Snowflake, evaluations can be offloaded to server-side stored procedures to reduce client-side compute and consolidate traces in the AI Data Cloud.",
+        "reference_url": "https://www.trulens.org/component_guides/logging/where_to_log/log_in_snowflake/"
+      }
+    ],
+    "scalability_notes": [
+      "invocation_max_workers and metric_max_workers decouple app call latency from evaluation throughput.",
+      "Sampling module (trulens.core.sampling) controls eval rate to bound cost.",
+      "TruLens traces are OTLP-portable, so production deployments commonly fan out to multiple sinks (Datadog for live monitoring, Snowflake for long-term analytics).",
+      "Custom judge alignment (rubric A/B tests + alignment_report) is the recommended gate before promoting a new judge version."
+    ],
+    "adopters": [
+      "Walmart Global Tech (RAG triad in production)",
+      "Cisco",
+      "J.P. Morgan Chase",
+      "Equinix (reported 2 weeks to 2 hours iteration)",
+      "VMware by Broadcom",
+      "Hitachi Digital Services",
+      "Thomson Reuters",
+      "phData (17 custom metrics for Snowflake Cortex agents)",
+      "HID Global",
+      "Vaillant",
+      "KBC Group (early adopter + contributor)"
+    ],
+    "ownership": "Originally created by TruEra (founded 2019). Snowflake announced acquisition on May 22, 2024 and actively maintains the open-source project. Repo: github.com/truera/trulens."
+  }
+}

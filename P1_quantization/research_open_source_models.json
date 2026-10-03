@@ -1,0 +1,834 @@
+{
+  "topic": "Open Source LLMs for Quantization 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://aldricresearch.com/open-weight-llms-benchmarked-2026",
+      "title": "Open-Weight LLMs Benchmarked (2026): Llama 4 vs DeepSeek V3 vs Qwen 3 vs Mistral Large 3",
+      "date_accessed": "2026-09-29",
+      "key_finding": "DeepSeek V3 leads on coding/math; Qwen 3 235B leads on long-context; Llama 4 Maverick and Gemma 3 27B have highest tokens/sec on commodity hardware."
+    },
+    {
+      "url": "https://agentbrisk.com/blog/open-source-llm-comparison-2026/",
+      "title": "Open Source LLM Comparison 2026: Llama, Qwen, Mistral, DeepSeek Benchmarked",
+      "date_accessed": "2026-09-29",
+      "key_finding": "DeepSeek-V3 MMLU 88.5%, Qwen 2.5 72B MMLU 86.1%, Llama 3.3 70B MMLU 86.0%, Mistral Large 2 MMLU 84.0%; Qwen is Apache 2.0 with cleanest commercial license."
+    },
+    {
+      "url": "https://modelrefs.com/models/best-open-source-llms",
+      "title": "The Best Open-Source LLMs in 2026: Llama, Mistral, Qwen & DeepSeek Ranked",
+      "date_accessed": "2026-09-29",
+      "key_finding": "DeepSeek R2 (671B MoE, MIT license) leads reasoning; Llama 3.3 405B has deepest ecosystem; Qwen 3 235B best multilingual/coding; Mistral Large 3 is Apache 2.0 EU-sovereign."
+    },
+    {
+      "url": "https://computingforgeeks.com/open-source-llm-comparison/",
+      "title": "Open Source LLM Comparison Table (2026)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Qwen3.6-27B (Apache 2.0) achieves 77.2% SWE-bench Verified at 16.8 GB Q4_K_M — beats Qwen 3.5 397B MoE and fits a single consumer GPU."
+    },
+    {
+      "url": "https://mljourney.com/llama-vs-mistral-vs-qwen-which-open-source-llm-should-you-use-in-2026/",
+      "title": "Llama vs Mistral vs Qwen: Which Open-Source LLM Should You Use in 2026?",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Mixtral 8x7B is the only option delivering near-70B quality on a single 24GB RTX 4090 (Q4, ~26GB VRAM); Llama 3.3 70B Q4 needs ~42GB."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/phi-4-gguf",
+      "title": "Microsoft Phi-4 GGUF Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Phi-4 14B: MIT license, 16K context, MMLU 84.8; bartowski Q4_K_M GGUF is 9.05 GB — fits comfortably on 12GB+ GPUs."
+    },
+    {
+      "url": "https://huggingface.co/google/gemma-3-27b-it",
+      "title": "Google Gemma 3 27B IT Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Gemma 3 27B is multimodal (text+image), 128K context, MMLU 78.6 (PT) / 67.0 (5-shot, post-instruct variant), Gemma license, 145+ GGUF/AWQ quantizations available."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+      "title": "DeepSeek-V3 Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "DeepSeek-V3: 671B total / 37B active MoE, 128K context, MMLU 88.5, MIT code + custom Model License; supports SGLang, LMDeploy, TensorRT-LLM, vLLM (FP8/BF16)."
+    },
+    {
+      "url": "https://github.com/kakao/kanana",
+      "title": "Kakao Kanana GitHub Repository",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Kanana 1.5 family (2.1B to 32.5B) plus Kanana-1.5-15.7B-A3B MoE; 32K native context, 128K with YaRN; Korean-specialized with 2:3:1 KO:EN:multi tokenizer ratio."
+    },
+    {
+      "url": "https://github.com/LG-AI-EXAONE/K-EXAONE",
+      "title": "LG AI Research K-EXAONE GitHub Repository",
+      "date_accessed": "2026-09-29",
+      "key_finding": "K-EXAONE: 236B MoE / 23B active, 256K context, FP8-native training, supports llama.cpp >= b7737, vLLM >= 0.14.0, SGLang; NVFP4+GPTQ weights from FuriosaAI."
+    },
+    {
+      "url": "https://github.com/LG-AI-EXAONE/EXAONE-Deep",
+      "title": "LG AI Research EXAONE-Deep GitHub Repository",
+      "date_accessed": "2026-09-29",
+      "key_finding": "EXAONE Deep: 2.4B / 7.8B / 32B reasoning models with native AWQ (AutoAWQ) and GGUF (Q8_0, Q6_K, Q5_K_M, Q4_K_M, IQ4_XS) quantizations, TensorRT-LLM/vLLM/SGLang support."
+    },
+    {
+      "url": "https://huggingface.co/01-ai/Yi-1.5-34B",
+      "title": "01.AI Yi-1.5-34B Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Yi-1.5 (6B/9B/34B), Apache 2.0, context 4K/16K/32K, 13 community GGUF quantizations, supports vLLM and SGLang."
+    },
+    {
+      "url": "https://huggingface.co/openchat/openchat-3.5-0106",
+      "title": "OpenChat 3.5 0106 Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "OpenChat-3.5-0106: 7B (Mistral-based), Apache 2.0, 8K context, 21 GGUF quantizations, MT-Bench 7.8, HumanEval 71.3."
+    },
+    {
+      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "title": "Mistral Mixtral 8x7B Instruct Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Mixtral 8x7B: 47B total / 13B active MoE, Apache 2.0, 32K context, 51 community quantizations; runs at Q4 on single 24GB GPU."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "title": "Qwen2.5-7B-Instruct Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Qwen2.5 family (0.5B to 72B), Apache 2.0, 128K context (32K default, 128K with YaRN), 29+ languages, 427+ community quantizations."
+    },
+    {
+      "url": "https://docs.vllm.ai/en/v0.28.0/models/hardware_supported_models/cpu/",
+      "title": "vLLM CPU Intel Xeon Supported Models",
+      "date_accessed": "2026-09-29",
+      "key_finding": "vLLM officially supports Llama 3.1/3.2/3.3, Qwen3 (1.7B-30B-A3B including AWQ), QwQ-32B, Mixtral AWQ, Phi-4 reasoning, GLM-4, Gemma, DeepSeek-R1-Distill-Llama-70B with W8A8/AWQ/GPTQ."
+    },
+    {
+      "url": "https://qwen.readthedocs.io/en/v2.5/deployment/vllm.html",
+      "title": "vLLM Qwen Deployment Documentation",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Qwen2.5 supports AWQ, GPTQ, and FP8 E5M2 KV cache quantization on vLLM; serves Qwen2.5-7B-Instruct-AWQ and Qwen2.5-7B-Instruct-GPTQ-Int4 out-of-the-box."
+    },
+    {
+      "url": "https://www.myaihardware.com/tutorial/run-llama3-70b-consumer-gpu",
+      "title": "Run Llama 3 70B on a 24GB Consumer GPU With Q4 Quantization",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Llama 3.3 70B Q4_K_M is ~43 GB and does NOT fit on 24GB; requires layer offload (60-70/80 layers to GPU) at 8-12 tok/s; IQ2_XXS 19GB runs fully in VRAM at quality cost."
+    },
+    {
+      "url": "https://huggingface.co/bartowski/phi-4-GGUF",
+      "title": "bartowski Phi-4 GGUF Quantizations",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Phi-4 GGUF size ladder: Q4_K_M 9.05 GB, Q5_K_M 10.60 GB, Q6_K 12.03 GB, Q8_0 15.58 GB, F16 29.32 GB; supports llama.cpp b4456+."
+    },
+    {
+      "url": "https://tech-insider.org/llama-4-vs-qwen-vs-mistral-2026/",
+      "title": "Llama 4 vs Qwen 3.5 vs Mistral: Open LLMs 2026",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Llama 4 Scout: 109B/17B-active MoE, 10M-token context, fits single RTX 3090 at 4-bit; Llama 4 Maverick: 400B/109B, 256K context, dual-GPU minimum."
+    },
+    {
+      "url": "https://craftrigs.com/guides/every-major-llm-2026-gpu-guide/",
+      "title": "Every Major Open-Source LLM in 2026: What GPU Do You Need?",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Qwen 3.5-397B at Q3 dual RTX 5090 ~48 tok/s; DeepSeek V4 1T/32B-active requires Q2 minimum ~70GB; Llama 4 Scout 22 tok/s at Q4 on RTX 5090."
+    },
+    {
+      "url": "https://quantized.uk/quant-hub/phi-4/",
+      "title": "Phi-4 14B VRAM & Quant Guide",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Phi-4 Q4_K_M GGUF 9.1 GB + ~1.1 GB overhead at 4K context → ~10.2 GB total; AWQ INT4 fastest at 112 tok/s on RTX 4090 batch 1."
+    },
+    {
+      "url": "https://arxiv.org/abs/2404.01954",
+      "title": "HyperCLOVA X Technical Report",
+      "date_accessed": "2026-09-29",
+      "key_finding": "HyperCLOVA X: NAVER's Korean LLM family (HCX-L, HCX-S), 100K vocab morpheme-aware BPE; closed-source via NAVER Cloud CLOVA Studio as of 2024."
+    },
+    {
+      "url": "https://arxiv.org/abs/2601.01739",
+      "title": "K-EXAONE Technical Report (Journey to Frontier-Level Performance)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "K-EXAONE 236B/23B MoE, 6 languages (KO/EN/ES/DE/JA/VI), 150K SuperBPE vocab, FP8-native training, 256K context, KMMLU-Pro 67.3, KoBALT 61.8, Ko-LongBench 86.8."
+    }
+  ],
+  "models": {
+    "meta_llama": {
+      "summary": "Meta's open-weight flagship; Llama 3.x still widely used in 2026, Llama 4 family introduces MoE Scout/Maverick variants",
+      "variants": [
+        {
+          "name": "Llama 3.3 70B Instruct",
+          "params": "70B dense",
+          "context": "128K",
+          "license": "Llama 3 Community License (free under 700M MAU)",
+          "release": "Dec 2024",
+          "mml": 86.0,
+          "humaneval": 88.4,
+          "mt_bench": 9.1,
+          "quantization": {
+            "gguf": "Q4_K_M ~42.5 GB (bartowski), IQ2_XXS ~19.1 GB for 24GB GPU; Q5_K_M/Q8_0 widely available",
+            "awq": "AWQ INT4 ~40 GB; does not fit single 24GB VRAM",
+            "vllm": "Officially supported (LlamaForCausalLM), AWQ + W8A8 quant variants"
+          },
+          "fit_on_24gb": "Only via heavy 2-bit quant (IQ2_XXS ~19 GB) with quality loss; or Q4_K_M layer-offload to CPU/system RAM at 8-12 tok/s",
+          "best_use": "Default general-purpose open model; widest ecosystem of fine-tunes and tooling",
+          "source_urls": [
+            "https://www.myaihardware.com/tutorial/run-llama3-70b-consumer-gpu",
+            "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF",
+            "https://agentbrisk.com/blog/open-source-llm-comparison-2026/",
+            "https://docs.vllm.ai/en/v0.28.0/models/hardware_supported_models/cpu/"
+          ]
+        },
+        {
+          "name": "Llama 3.3 8B Instruct",
+          "params": "8B dense",
+          "context": "128K",
+          "license": "Llama 3 Community License",
+          "release": "Dec 2024",
+          "mml": 66.7,
+          "quantization": {
+            "gguf": "Q4_K_M ~5 GB; fits comfortably on 24GB GPU",
+            "awq": "AWQ INT4 available"
+          },
+          "fit_on_24gb": "Yes, very comfortably at Q4_K_M with room for long context",
+          "best_use": "Low-latency local inference, edge deployment",
+          "source_urls": ["https://docs.vllm.ai/en/v0.28.0/models/hardware_supported_models/cpu/"]
+        },
+        {
+          "name": "Llama 4 Scout",
+          "params": "109B total / 17B active MoE",
+          "context": "10M tokens (unique among open models)",
+          "license": "Llama license",
+          "release": "2025",
+          "quantization": {
+            "gguf": "Native 4-bit via Unsloth; 1.78-bit extreme compression available",
+            "vllm": "Supported"
+          },
+          "fit_on_24gb": "Yes at 4-bit on RTX 3090/5070 Ti at ~20 tok/s",
+          "best_use": "Long-context (10M tokens) workloads on consumer hardware",
+          "source_urls": [
+            "https://craftrigs.com/guides/every-major-llm-2026-gpu-guide/",
+            "https://tech-insider.org/llama-4-vs-qwen-vs-mistral-2026/"
+          ]
+        },
+        {
+          "name": "Llama 4 Maverick",
+          "params": "400B total / 109B active MoE",
+          "context": "256K",
+          "license": "Llama license",
+          "release": "2025",
+          "mml": 85.5,
+          "quantization": {"gguf": "Q3/Q4 required"},
+          "fit_on_24gb": "No — dual GPU minimum 80GB+",
+          "best_use": "Frontier-class reasoning and coding when budget allows multi-GPU",
+          "source_urls": [
+            "https://aldricresearch.com/open-weight-llms-benchmarked-2026",
+            "https://tech-insider.org/llama-4-vs-qwen-vs-mistral-2026/"
+          ]
+        },
+        {
+          "name": "Llama 3.1 405B Instruct",
+          "params": "405B dense",
+          "context": "128K",
+          "license": "Llama 3 Community License",
+          "release": "2024",
+          "mml": 88.6,
+          "humaneval": 89.0,
+          "mt_bench": 9.4,
+          "quantization": {"gguf": "Q4_K_M ~243 GB"},
+          "fit_on_24gb": "No",
+          "best_use": "Self-hosted frontier replacement; ~10x cheaper than GPT-5 API at scale",
+          "source_urls": [
+            "https://modelrefs.com/models/best-open-source-llms",
+            "https://gingerlabs.ai/resources/open-source-llm-comparison"
+          ]
+        }
+      ],
+      "quantization_friendliness": "Excellent — largest GGUF ecosystem (hundreds of bartowski/unquantized community quants), full vLLM support including AWQ/GPTQ/W8A8, official llama.cpp templates."
+    },
+    "mistral": {
+      "summary": "Mistral AI / Mixtral family: Apache 2.0 most permissive license; MoE architectures dominate inference efficiency",
+      "variants": [
+        {
+          "name": "Mixtral 8x7B Instruct",
+          "params": "47B total / 13B active MoE",
+          "context": "32K",
+          "license": "Apache 2.0",
+          "release": "Dec 2023",
+          "mml": 77.8,
+          "humaneval": 75.1,
+          "mt_bench": 8.3,
+          "quantization": {
+            "gguf": "Q4 ~26 GB (51 community quants available)",
+            "awq": "TheBloke AWQ variants available"
+          },
+          "fit_on_24gb": "Yes at Q4 (tight but fits); recommended for single-GPU near-70B quality",
+          "best_use": "Best near-70B quality on single 24GB GPU at ~55 tok/s",
+          "source_urls": [
+            "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+            "https://mljourney.com/llama-vs-mistral-vs-qwen-which-open-source-llm-should-you-use-in-2026/"
+          ]
+        },
+        {
+          "name": "Mixtral 8x22B",
+          "params": "141B total / 39B active MoE",
+          "context": "64K",
+          "license": "Apache 2.0",
+          "mml": 77.8,
+          "math": 41.7,
+          "quantization": {"gguf": "Q4 ~65 GB"},
+          "fit_on_24gb": "No — needs 80GB+ even at Q4",
+          "best_use": "Higher-quality MoE when single H100 available",
+          "source_urls": ["https://mljourney.com/llama-vs-mistral-vs-qwen-which-open-source-llm-should-you-use-in-2026/"]
+        },
+        {
+          "name": "Mistral Large 2 (123B)",
+          "params": "123B dense",
+          "context": "128K",
+          "license": "Mistral Research License (commercial restrictions)",
+          "humaneval": 92.1,
+          "math": 74.2,
+          "quantization": {"gguf": "Q4 ~74 GB"},
+          "fit_on_24gb": "No",
+          "best_use": "Code generation (highest HumanEval at 92.1); requires commercial license for self-hosting",
+          "source_urls": ["https://gingerlabs.ai/resources/open-source-llm-comparison"]
+        },
+        {
+          "name": "Mistral Large 3",
+          "params": "675B total / 41B active MoE",
+          "context": "256K",
+          "license": "Apache 2.0",
+          "release": "Dec 2025",
+          "quantization": {"vllm": "Supported via MistralForCausalLM"},
+          "fit_on_24gb": "No — multi-GPU at full precision; Q4 lowers bar but still 80GB+",
+          "best_use": "EU-sovereign enterprise deployment with Apache 2.0 + first-class EU AI Act docs",
+          "source_urls": [
+            "https://modelrefs.com/models/best-open-source-llms",
+            "https://aldricresearch.com/open-weight-llms-benchmarked-2026"
+          ]
+        },
+        {
+          "name": "Mistral Small 4",
+          "params": "119B total / 6B active MoE (4-of-128)",
+          "context": "256K",
+          "license": "Apache 2.0",
+          "release": "Mar 2026",
+          "quantization": {"gguf": "Fits single consumer GPU after quantization"},
+          "fit_on_24gb": "Yes (single RTX 3090/5070 with quant)",
+          "best_use": "Single-GPU enterprise with multimodal + reasoning + instruction in one model",
+          "source_urls": [
+            "https://computingforgeeks.com/open-source-llm-comparison/",
+            "https://tech-insider.org/llama-4-vs-qwen-vs-mistral-2026/"
+          ]
+        },
+        {
+          "name": "Mistral 7B v0.3",
+          "params": "7B dense",
+          "context": "32K",
+          "license": "Apache 2.0",
+          "mml": 64.2,
+          "humaneval": 30.5,
+          "mt_bench": 7.6,
+          "quantization": {"gguf": "Q4 ~5 GB", "awq": "TheBloke AWQ available"},
+          "fit_on_24gb": "Yes (fp16)",
+          "best_use": "Legacy — outperformed by Llama 3.1 8B on every benchmark; use only for compatibility",
+          "source_urls": ["https://gingerlabs.ai/resources/open-source-llm-comparison"]
+        }
+      ],
+      "quantization_friendliness": "Very good — Mistral architecture widely supported in llama.cpp/GPTQ/AWQ; MoE models have sparse activation that benefits quantization; official vLLM support."
+    },
+    "qwen": {
+      "summary": "Alibaba Qwen — best multilingual/coding open model; permissive Tongyi license (effectively Apache 2.0 for ≤72B) drives strong quantization ecosystem",
+      "variants": [
+        {
+          "name": "Qwen 2.5 72B Instruct",
+          "params": "72B dense",
+          "context": "128K",
+          "license": "Apache 2.0 (Tongyi for newer)",
+          "release": "Sep 2024",
+          "mml": 86.1,
+          "humaneval": 86.6,
+          "math": 83.1,
+          "mt_bench": 9.1,
+          "quantization": {"gguf": "Q4_K_M ~44 GB", "awq": "AWQ INT4 ~44 GB"},
+          "fit_on_24gb": "No — needs 2x 24GB or single H100 at Q4",
+          "best_use": "Coding + math-heavy workloads; strongest open model with fully permissive license",
+          "source_urls": [
+            "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+            "https://gingerlabs.ai/resources/open-source-llm-comparison"
+          ]
+        },
+        {
+          "name": "Qwen 2.5 14B Instruct",
+          "params": "14B dense",
+          "context": "128K",
+          "license": "Apache 2.0",
+          "mml": 79.7,
+          "humaneval": 74.4,
+          "math": 79.5,
+          "mt_bench": 8.7,
+          "quantization": {"gguf": "Q4_K_M ~9 GB"},
+          "fit_on_24gb": "Yes at Q4/Q8 (fp16 needs ~28GB)",
+          "best_use": "Best mid-tier math performance; ideal for analytical workloads on 24GB GPU",
+          "source_urls": ["https://gingerlabs.ai/resources/open-source-llm-comparison"]
+        },
+        {
+          "name": "Qwen 2.5 7B Instruct",
+          "params": "7.61B dense",
+          "context": "128K (32K native, YaRN to 128K)",
+          "license": "Apache 2.0",
+          "mml": 74.0,
+          "quantization": {
+            "gguf": "Q4_K_M ~5 GB; 427+ community quants available (largest GGUF ecosystem)",
+            "awq": "AWQ INT4 ~5 GB (Qwen2.5-7B-Instruct-AWQ)",
+            "gptq": "Qwen2.5-7B-Instruct-GPTQ-Int4 supported on vLLM"
+          },
+          "fit_on_24gb": "Yes, easily",
+          "best_use": "Best 7B-class default; excellent quantization coverage",
+          "source_urls": [
+            "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+            "https://qwen.readthedocs.io/en/v2.5/deployment/vllm.html"
+          ]
+        },
+        {
+          "name": "Qwen 3 235B (A22B)",
+          "params": "235B total / 22B active MoE",
+          "context": "256K",
+          "license": "Tongyi Qianwen (permissive)",
+          "mml_pro": 83.8,
+          "gpqa_diamond": 77.1,
+          "aime_24": 85.7,
+          "quantization": {"gguf": "AWQ available (community)"},
+          "fit_on_24gb": "No — multi-GPU",
+          "best_use": "Best multilingual + reasoning among large open MoE models",
+          "source_urls": [
+            "https://modelrefs.com/models/best-open-source-llms",
+            "https://aldricresearch.com/open-weight-llms-benchmarked-2026"
+          ]
+        },
+        {
+          "name": "Qwen3.6-27B (dense, Q2 2026)",
+          "params": "27B dense",
+          "context": "262K native, 1M via YaRN",
+          "license": "Apache 2.0",
+          "release": "Apr 2026",
+          "swe_bench_verified": 77.2,
+          "quantization": {"gguf": "Q4_K_M ~16.8 GB — fits single consumer GPU"},
+          "fit_on_24gb": "Yes, at Q4_K_M with tight headroom",
+          "best_use": "Best 2026 dense model that fits a 24GB card — beats Qwen 3.5 397B MoE flagship",
+          "source_urls": ["https://computingforgeeks.com/open-source-llm-comparison/"]
+        },
+        {
+          "name": "Qwen 3.5 397B (A17B)",
+          "params": "397B total / 17B active MoE",
+          "context": "256K",
+          "license": "Apache 2.0",
+          "swe_bench_verified": 76.4,
+          "gpqa_diamond": 77.2,
+          "aime_24": 85.7,
+          "quantization": {"gguf": "Q3/Q4 required"},
+          "fit_on_24gb": "No — 70-80GB dual-GPU at Q3/Q4",
+          "best_use": "Best open-weight 2026 leader overall (coding + reasoning + multilingual)",
+          "source_urls": [
+            "https://craftrigs.com/guides/every-major-llm-2026-gpu-guide/",
+            "https://aldricresearch.com/open-weight-llms-benchmarked-2026"
+          ]
+        },
+        {
+          "name": "Qwen3-Coder / Qwen3.8-27B",
+          "params": "27.8B dense VLM",
+          "context": "262K",
+          "license": "Apache 2.0 (Qwen3.8-27B)",
+          "release": "Aug 2026",
+          "quantization": {"gguf": "Q4 fits 24GB"},
+          "fit_on_24gb": "Yes",
+          "best_use": "Specialized coding + computer-use (OSWorld-Verified 84.3) + Vision",
+          "source_urls": ["https://computingforgeeks.com/open-source-llm-comparison/"]
+        }
+      ],
+      "quantization_friendliness": "Best in class — largest quantization ecosystem (Qwen2.5-7B has 427+ GGUF variants); full AWQ/GPTQ/FP8 support in vLLM; dense models quantize cleanly with minimal quality loss."
+    },
+    "deepseek": {
+      "summary": "DeepSeek — MoE reasoning/coding leader; MIT code license + custom Model License that permits commercial use",
+      "variants": [
+        {
+          "name": "DeepSeek-V3",
+          "params": "671B total / 37B active MoE",
+          "context": "128K",
+          "license": "MIT (code) + DeepSeek Model License (commercial use OK with caveats for US)",
+          "release": "Dec 2024",
+          "mml": 88.5,
+          "mml_pro": 75.9,
+          "humaneval_mul": 82.6,
+          "math_500": 90.2,
+          "quantization": {
+            "gguf": "Community quants available (Q2/Q3/Q4); 17+ GGUF variants",
+            "fp8": "Native FP8 weights shipped",
+            "vllm": "FP8 and BF16 modes; pipeline parallelism for multi-node"
+          },
+          "fit_on_24gb": "No — even Q4 needs 80-120GB; community Q2 ~70GB",
+          "best_use": "Best open coding + math; flagship for self-hosted frontier replacement",
+          "source_urls": ["https://huggingface.co/deepseek-ai/DeepSeek-V3"]
+        },
+        {
+          "name": "DeepSeek R1 (reasoning distill)",
+          "params": "Various (Llama-70B, Qwen-32B, etc. distillates)",
+          "context": "128K",
+          "license": "MIT",
+          "mml_pro": 84.0,
+          "gpqa_diamond": 71.5,
+          "aime_24": 79.8,
+          "quantization": {
+            "gguf": "Excellent community support; DeepSeek-R1-Distill-Llama-70B AWQ + W8A8 on vLLM",
+            "vllm": "Officially supported"
+          },
+          "fit_on_24gb": "Distill variants (1.5B/7B/8B/14B/32B) fit; 70B distill needs ~40GB Q4",
+          "best_use": "Reasoning tasks where you need inference-time chain-of-thought",
+          "source_urls": [
+            "https://docs.vllm.ai/en/v0.28.0/models/hardware_supported_models/cpu/",
+            "https://computingforgeeks.com/open-source-llm-comparison/"
+          ]
+        },
+        {
+          "name": "DeepSeek V3.2 / V4 Flash",
+          "params": "284B total / 13B active MoE (V4 Flash), V3.2 160K context",
+          "context": "1M (V4 Flash), 160K (V3.2)",
+          "license": "MIT",
+          "release": "V3.2 Apr 2026, V4 Flash Jul 2026",
+          "quantization": {"gguf": "Pre-quantized checkpoints shipped; UD-IQ3_XXS 103 GB"},
+          "fit_on_24gb": "No — 4-8 GPU H100 cluster recommended",
+          "best_use": "Reasoning at frontier; sparse attention lowers memory needs",
+          "source_urls": ["https://computingforgeeks.com/open-source-llm-comparison/"]
+        }
+      ],
+      "quantization_friendliness": "Good — native FP8 training and shipped FP8 weights; vLLM FP8/BF16 first-class; SGLang/LMDeploy/TensorRT-LLM all supported; community GGUF quants active."
+    },
+    "gemma": {
+      "summary": "Google Gemma — open weights with custom Gemma license; Gemma 3 is multimodal (text+image); small dense models that fit consumer GPUs",
+      "variants": [
+        {
+          "name": "Gemma 3 27B IT",
+          "params": "27B dense",
+          "context": "128K (text), 32K (1B variant)",
+          "license": "Gemma Terms of Use (custom, requires acceptance)",
+          "release": "Mar 2025",
+          "mml": 78.6,
+          "humaneval": 48.8,
+          "gpqa_diamond": 24.3,
+          "quantization": {
+            "gguf": "145+ community quantizations (largest for 27B class)",
+            "vllm": "Supported (GemmaForCausalLM)"
+          },
+          "fit_on_24gb": "Yes — Q4 ~17 GB fits comfortably",
+          "best_use": "Multimodal (image+text) on consumer GPU; balanced quality/efficiency",
+          "source_urls": [
+            "https://huggingface.co/google/gemma-3-27b-it",
+            "https://aldricresearch.com/open-weight-llms-benchmarked-2026"
+          ]
+        },
+        {
+          "name": "Gemma 3 12B / 4B / 1B",
+          "params": "12B / 4B / 1B dense",
+          "context": "128K (4B/12B), 32K (1B)",
+          "license": "Gemma ToU",
+          "release": "Mar 2025",
+          "quantization": {"gguf": "Extensive community support"},
+          "fit_on_24gb": "Yes at all sizes",
+          "best_use": "Edge deployment, laptops, mobile",
+          "source_urls": ["https://huggingface.co/google/gemma-3-27b-it"]
+        }
+      ],
+      "quantization_friendliness": "Good — official GemmaForCausalLM in vLLM; many GGUF quants; multimodal architecture adds complexity for vision tokens; works well with AWQ/GPTQ."
+    },
+    "phi": {
+      "summary": "Microsoft Phi — small models with strong reasoning; MIT license; ideal for laptop/edge quantization experiments",
+      "variants": [
+        {
+          "name": "Phi-4 (14B)",
+          "params": "14B dense",
+          "context": "16K",
+          "license": "MIT",
+          "release": "Dec 2024",
+          "mml": 84.8,
+          "humaneval": 82.6,
+          "math": 80.4,
+          "gpqa": 56.1,
+          "quantization": {
+            "gguf": "Q4_K_M 9.05 GB, Q5_K_M 10.60 GB, Q6_K 12.03 GB, Q8_0 15.58 GB (bartowski, full ladder from IQ2_XS 4.49GB to F32 58.64GB)",
+            "awq": "AWQ INT4 ~8.2 GB at 112 tok/s on RTX 4090"
+          },
+          "fit_on_24gb": "Yes — Q4_K_M ~10.2 GB total fits easily; even IQ4_XS 7.94 GB fits",
+          "best_use": "Best 14B reasoning for size; ideal for quantization research on consumer GPU",
+          "source_urls": [
+            "https://huggingface.co/microsoft/phi-4-gguf",
+            "https://huggingface.co/bartowski/phi-4-GGUF",
+            "https://huggingface.co/microsoft/phi-4",
+            "https://quantized.uk/quant-hub/phi-4/"
+          ]
+        },
+        {
+          "name": "Phi-4 Reasoning / Phi-3.5 Mini",
+          "params": "14B / 3.8B",
+          "context": "16K-128K",
+          "license": "MIT",
+          "mml": "Phi-3.5 Mini 69.0",
+          "quantization": {"gguf": "Phi-3.5 Mini Q4_K_M ~2.5 GB"},
+          "fit_on_24gb": "Yes (any quant)",
+          "best_use": "Laptop-class reasoning; Phi-3.5 Mini outperforms Mistral 7B on most benchmarks",
+          "source_urls": ["https://gingerlabs.ai/resources/open-source-llm-comparison"]
+        }
+      ],
+      "quantization_friendliness": "Excellent — MIT license + small size + outstanding quality make Phi-4 the most attractive quantization research target on consumer hardware; full GGUF ladder + AWQ + multiple community quantizers."
+    },
+    "openchat_yi_solar": {
+      "summary": "OpenChat, Yi, Solar — older but still-relevant open models with strong quantization support",
+      "variants": [
+        {
+          "name": "Yi-1.5 34B",
+          "params": "34B dense",
+          "context": "4K / 16K / 32K",
+          "license": "Apache 2.0",
+          "release": "May 2024",
+          "quantization": {
+            "gguf": "13 community quantizations",
+            "vllm": "Officially supported"
+          },
+          "fit_on_24gb": "Q4 ~20 GB fits; Q8 needs ~32GB",
+          "best_use": "Cost-efficient alternative to Llama 3 / Qwen at 30-40B tier",
+          "source_urls": ["https://huggingface.co/01-ai/Yi-1.5-34B"]
+        },
+        {
+          "name": "Yi-1.5 9B",
+          "params": "9B dense",
+          "context": "4K / 16K / 32K",
+          "license": "Apache 2.0",
+          "quantization": {"gguf": "Q4 ~6 GB"},
+          "fit_on_24gb": "Yes",
+          "best_use": "Top performer among similarly-sized open models at release",
+          "source_urls": ["https://huggingface.co/01-ai/Yi-1.5-34B"]
+        },
+        {
+          "name": "Solar (Upstage)",
+          "params": "10.7B / 22B (Solar family)",
+          "context": "4K",
+          "license": "Apache 2.0 (base), custom for instruct",
+          "quantization": {"gguf": "Available via community"},
+          "fit_on_24gb": "Yes at Q4",
+          "best_use": "Korean-aware early open model; superseded by K-EXAONE/Kanana for Korean",
+          "source_urls": ["https://huggingface.co/collections/OpenLLM-Korea/upstage-solar"]
+        },
+        {
+          "name": "OpenChat 3.5 (0106)",
+          "params": "7B (Mistral-based)",
+          "context": "8K",
+          "license": "Apache 2.0",
+          "release": "Jan 2024",
+          "mml": 65.8,
+          "humaneval": 71.3,
+          "mt_bench": 7.8,
+          "quantization": {
+            "gguf": "21 community GGUF quantizations",
+            "vllm": "Officially supported"
+          },
+          "fit_on_24gb": "Yes",
+          "best_use": "Strong 7B baseline; C-RLFT training; 24GB consumer GPU friendly",
+          "source_urls": ["https://huggingface.co/openchat/openchat-3.5-0106"]
+        }
+      ],
+      "quantization_friendliness": "Good — all Apache 2.0 (except some Solar variants); standard architectures well-supported in llama.cpp, vLLM, AWQ/GPTQ."
+    },
+    "korean_optimized": {
+      "summary": "Korean-specialized LLMs — critical for the user's portfolio (Korean tasks); 2025 saw leapfrogging with K-EXAONE 236B MoE",
+      "variants": [
+        {
+          "name": "K-EXAONE 236B-A23B (LG AI Research)",
+          "params": "236B total / 23B active MoE",
+          "context": "256K",
+          "license": "EXAONE AI Model License Agreement 1.1 - NC",
+          "release": "Dec 31, 2025",
+          "korean": "KMMLU-Pro 67.3, KoBALT 61.8, CLIcK 83.9, HRM8K 90.9, Ko-LongBench 86.8",
+          "languages": "KO, EN, ES, DE, JA, VI (6 languages with 150K SuperBPE vocab, ~30% efficiency gain)",
+          "quantization": {
+            "gguf": "Q4_K_M available; requires llama.cpp >= b7737",
+            "vllm": "Supported (vLLM >= 0.14.0) including MTP speculative decoding",
+            "sglang": "Supported (latest source build)",
+            "fp8": "Native FP8 training; NVFP4+GPTQ weights from FuriosaAI (May 2026)"
+          },
+          "fit_on_24gb": "No — 236B model needs multi-GPU even at Q4",
+          "best_use": "Korean frontier reasoning at frontier level; FP8-native training preserves quantization stability",
+          "source_urls": [
+            "https://github.com/LG-AI-EXAONE/K-EXAONE",
+            "https://arxiv.org/abs/2601.01739"
+          ]
+        },
+        {
+          "name": "EXAONE 4.0 32B / 1.2B (LG AI Research)",
+          "params": "32B / 1.2B dense",
+          "context": "Hybrid reasoning model",
+          "license": "EXAONE License 1.1 - NC",
+          "release": "Jul 2025",
+          "quantization": {"gguf": "TensorRT-LLM officially supported"},
+          "fit_on_24gb": "Yes at Q4 for 32B",
+          "best_use": "Mid-tier Korean model with hybrid reasoning/non-reasoning modes",
+          "source_urls": ["https://github.com/LG-AI-EXAONE/K-EXAONE"]
+        },
+        {
+          "name": "EXAONE-Deep (LG AI Research)",
+          "params": "2.4B / 7.8B / 32B dense reasoning models",
+          "context": "32K+",
+          "license": "EXAONE License 1.1 - NC",
+          "release": "Mar 2025",
+          "quantization": {
+            "gguf": "Full ladder: BF16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, IQ4_XS; available for 7.8B",
+            "awq": "AWQ via AutoAWQ >= 0.2.8",
+            "vllm": "GGUF quantization supported via vLLM GGUF documentation",
+            "tensorrt_llm": "TensorRT-LLM official support"
+          },
+          "fit_on_24gb": "Yes for 7.8B and 32B at Q4",
+          "best_use": "Korean reasoning with multiple quantization formats officially maintained",
+          "source_urls": ["https://github.com/LG-AI-EXAONE/EXAONE-Deep"]
+        },
+        {
+          "name": "Kanana 1.5 (Kakao)",
+          "params": "2.1B / 8B / 9.8B dense + 15.7B-A3B MoE / 32.5B Flag",
+          "context": "32K native, 128K with YaRN",
+          "license": "Kanana license",
+          "release": "May 2025 / Jul 2025 (1.5-15.7B-A3B)",
+          "korean": "Kanana-Flag-32.5B: KMMLU 62.10, HAE-RAE 90.47; Kanana-Essence-9.8b: KMMLU 50.57, HAE-RAE 84.98",
+          "quantization": {"gguf": "HuggingFace community quants available"},
+          "fit_on_24gb": "Yes for all variants at Q4",
+          "best_use": "Bilingual KO/EN with compute-efficient pretraining; first MoE (15.7B-A3B) uses 37% FLOPS vs dense 8B",
+          "source_urls": ["https://github.com/kakao/kanana"]
+        },
+        {
+          "name": "HyperCLOVA X (NAVER)",
+          "params": "HCX-L (large) / HCX-S (small) — exact params not disclosed",
+          "context": "8K",
+          "license": "Closed-source via NAVER Cloud CLOVA Studio (2024)",
+          "korean": "Best-in-class Korean cultural/linguistic performance in 2024",
+          "quantization": "Not applicable (API-only)",
+          "fit_on_24gb": "N/A",
+          "best_use": "Korean enterprise via NAVER Cloud API; not available for local quantization",
+          "source_urls": [
+            "https://arxiv.org/abs/2404.01954",
+            "https://huggingface.co/collections/OpenLLM-Korea/upstage-solar"
+          ]
+        },
+        {
+          "name": "EEVE-Korean / Polyglot-Ko / KORani / Solar-Ko",
+          "params": "5.8B - 13B",
+          "license": "Mostly Apache 2.0",
+          "release": "2023-2024",
+          "quantization": {"gguf": "Available via community"},
+          "fit_on_24gb": "Yes",
+          "best_use": "Legacy Korean models; superseded by K-EXAONE/EXAONE-Deep/Kanana 1.5",
+          "source_urls": ["https://arxiv.org/abs/2404.01954"]
+        }
+      ],
+      "quantization_friendliness": "Mixed — K-EXAONE and EXAONE-Deep have first-class AWQ/GGUF/vLLM/SGLang/TensorRT-LLM support from the LG team; Kanana relies on community GGUF quants; HyperCLOVA X is API-only. The Korean model landscape in 2025-2026 saw major leaps (K-EXAONE 236B MoE, EXAONE 4.0 hybrid reasoning) with strong quantization tooling to match."
+    }
+  },
+  "recommendations": {
+    "best_for_24gb_gpu": [
+      {
+        "model": "Qwen3.6-27B (Q4_K_M GGUF)",
+        "why": "16.8 GB Q4 fits 24GB with room for context; beats Qwen 3.5 397B MoE on SWE-bench Verified (77.2%); Apache 2.0; 262K native context",
+        "source": "https://computingforgeeks.com/open-source-llm-comparison/"
+      },
+      {
+        "model": "Mixtral 8x7B Instruct (Q4)",
+        "why": "Only option delivering near-70B quality on a single 24GB RTX 4090 at ~55 tok/s; Apache 2.0; MoE efficiency = most queries per GPU-hour",
+        "source": "https://mljourney.com/llama-vs-mistral-vs-qwen-which-open-source-llm-should-you-use-in-2026/"
+      },
+      {
+        "model": "Gemma 3 27B IT (Q4 GGUF)",
+        "why": "Multimodal (text+image), Q4 ~17 GB fits 24GB, 128K context, 145+ community GGUF quants",
+        "source": "https://huggingface.co/google/gemma-3-27b-it"
+      },
+      {
+        "model": "Phi-4 14B (Q4_K_M GGUF)",
+        "why": "9.05 GB + overhead = ~10.2 GB total; best 14B-class reasoning; MIT license; ideal for quantization research",
+        "source": "https://huggingface.co/bartowski/phi-4-GGUF"
+      },
+      {
+        "model": "Qwen 2.5 14B Instruct (Q4)",
+        "why": "Best mid-tier math performance (MATH 79.5); fits 24GB at Q4 (~9 GB); Apache 2.0",
+        "source": "https://gingerlabs.ai/resources/open-source-llm-comparison"
+      },
+      {
+        "model": "Llama 4 Scout (Q4 4-bit native)",
+        "why": "Only open model with 10M-token context that fits a single 24GB GPU at 4-bit; 22 tok/s on RTX 5090",
+        "source": "https://tech-insider.org/llama-4-vs-qwen-vs-mistral-2026/"
+      },
+      {
+        "model": "EXAONE-Deep 7.8B (Q4_K_M GGUF)",
+        "why": "Best Korean reasoning in its size class; officially quantized GGUF + AWQ from LG team",
+        "source": "https://github.com/LG-AI-EXAONE/EXAONE-Deep"
+      }
+    ],
+    "best_for_quantization_experiments": [
+      {
+        "model": "Phi-4 14B",
+        "why": "MIT + dense + 14B + full quant ladder (F32 → IQ2_XS) make it the cleanest quantization research target; bartowski/unslhead maintain multiple recipes",
+        "source": "https://huggingface.co/microsoft/phi-4-gguf"
+      },
+      {
+        "model": "Qwen 2.5 7B Instruct",
+        "why": "427+ community GGUF quants (largest ecosystem); AWQ + GPTQ + FP8 + KV-cache quant all supported on vLLM; cleanest baseline",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+      },
+      {
+        "model": "Llama 3.3 8B",
+        "why": "Industry-standard baseline; official AWQ/GPTQ/W8A8 vLLM support; Q4_K_M ~5 GB leaves massive headroom for QAT/LoRA/QLoRA experiments",
+        "source": "https://docs.vllm.ai/en/v0.28.0/models/hardware_supported_models/cpu/"
+      },
+      {
+        "model": "DeepSeek-V3 (FP8 native)",
+        "why": "Native FP8 training weights shipped; experiments comparing FP8 vs INT4 (AWQ) vs GGUF Q2/Q3; SGLang/LMDeploy/TensorRT-LLM/vLLM all support",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+      },
+      {
+        "model": "Mixtral 8x7B",
+        "why": "MoE quantization behavior differs from dense — sparse expert activation interacts with quantization error in interesting ways; 51 community quants",
+        "source": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1"
+      },
+      {
+        "model": "K-EXAONE 236B-A23B (NVFP4+GPTQ)",
+        "why": "FP8-native training + FuriosaAI NVFP4+GPTQ weights released May 2026 — frontier quantization research opportunity; llama.cpp/vLLM/SGLang all support",
+        "source": "https://github.com/LG-AI-EXAONE/K-EXAONE"
+      }
+    ],
+    "best_for_korean_tasks": [
+      {
+        "model": "K-EXAONE 236B-A23B",
+        "why": "Frontier-level Korean performance (KMMLU-Pro 67.3, Ko-LongBench 86.8); 256K context; 6 languages; FP8-native; full quant stack (GGUF/AWQ/GPTQ/NVFP4)",
+        "source": "https://github.com/LG-AI-EXAONE/K-EXAONE"
+      },
+      {
+        "model": "EXAONE-Deep 32B / 7.8B",
+        "why": "Strong Korean reasoning benchmarks; officially maintained GGUF/AWQ quants; ideal for self-hosted Korean quantization experiments on 24GB GPU",
+        "source": "https://github.com/LG-AI-EXAONE/EXAONE-Deep"
+      },
+      {
+        "model": "EXAONE 4.0 32B",
+        "why": "Hybrid reasoning model from LG; combines EXAONE 3.5 quality with chain-of-thought capability",
+        "source": "https://github.com/LG-AI-EXAONE/K-EXAONE"
+      },
+      {
+        "model": "Kanana 1.5 15.7B-A3B (MoE)",
+        "why": "First Kanana MoE; uses 37% FLOPS of dense 8B with comparable quality; 32K context native, 128K with YaRN; Kakao-licensed",
+        "source": "https://github.com/kakao/kanana"
+      },
+      {
+        "model": "Kanana-Flag-32.5B",
+        "why": "Top performer at 27B+ scale on Korean benchmarks (HAE-RAE 90.47); competitive with Qwen2.5-32B on English while leading on Korean",
+        "source": "https://github.com/kakao/kanana"
+      },
+      {
+        "model": "HyperCLOVA X (API only)",
+        "why": "Best Korean cultural/linguistic performance in 2024; not for local quantization — closed-source via NAVER Cloud",
+        "source": "https://arxiv.org/abs/2404.01954"
+      },
+      {
+        "model": "Qwen 2.5 7B-Instruct (baseline bilingual)",
+        "why": "Solid Korean support among non-specialized models; 29+ languages; largest quantization ecosystem",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+      }
+    ]
+  }
+}

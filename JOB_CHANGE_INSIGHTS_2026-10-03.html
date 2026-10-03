@@ -1,0 +1,1056 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="채용공고 66건과 기술 리서치 64개 파일을 전수 재검토한 이직 인사이트 보고서">
+<style>
+  /* standalone reset (아티팩트 호스트가 제공하던 최소 리셋 대체) */
+  html { -webkit-text-size-adjust: 100%; }
+  img, svg { max-width: 100%; height: auto; }
+  table { border-collapse: collapse; }
+</style><title>이직 리서치 정정 보고</title>
+<style>
+  :root {
+    --ground: #EDF0F3;
+    --surface: #FFFFFF;
+    --surface-2: #E4E9EE;
+    --ink: #141A21;
+    --ink-soft: #55606D;
+    --ink-faint: #8894A1;
+    --rule: #D2DAE2;
+    --rule-strong: #B4C0CB;
+    --accent: #16407E;
+    --accent-soft: #E3EAF5;
+    --strike: #A32B32;
+    --strike-soft: #FAE9E9;
+    --go: #116E4A;
+    --go-soft: #E3F1EA;
+    --warn: #8A5A00;
+    --warn-soft: #F8EEDB;
+
+    --font-display: 'Nanum Myeongjo', Batang, AppleMyungjo, 'Source Serif Pro', Georgia, serif;
+    --font-body: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'D2Coding', 'Cascadia Mono', Consolas, 'SF Mono', ui-monospace, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0F1317;
+      --surface: #171C22;
+      --surface-2: #1F262E;
+      --ink: #E6EAEF;
+      --ink-soft: #9AA5B1;
+      --ink-faint: #6B7784;
+      --rule: #2A323B;
+      --rule-strong: #3B4550;
+      --accent: #8AADE8;
+      --accent-soft: #1B2635;
+      --strike: #E2838A;
+      --strike-soft: #2E1C1E;
+      --go: #63C79D;
+      --go-soft: #16281F;
+      --warn: #D9A84E;
+      --warn-soft: #2A2113;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0F1317;
+    --surface: #171C22;
+    --surface-2: #1F262E;
+    --ink: #E6EAEF;
+    --ink-soft: #9AA5B1;
+    --ink-faint: #6B7784;
+    --rule: #2A323B;
+    --rule-strong: #3B4550;
+    --accent: #8AADE8;
+    --accent-soft: #1B2635;
+    --strike: #E2838A;
+    --strike-soft: #2E1C1E;
+    --go: #63C79D;
+    --go-soft: #16281F;
+    --warn: #D9A84E;
+    --warn-soft: #2A2113;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 56px 0 24px;
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 18px;
+  }
+  .masthead h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 5.5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-size: 18px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0;
+  }
+  .standfirst b { color: var(--ink); font-weight: 600; }
+
+  .scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 28px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .scope li { display: flex; gap: 8px; }
+  .scope b { color: var(--ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- layout ---------- */
+  .cols {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  nav.toc {
+    position: sticky;
+    top: 24px;
+    font-size: 13px;
+    border-left: 1px solid var(--rule);
+    padding-left: 16px;
+  }
+  nav.toc p {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+  }
+  nav.toc a {
+    display: block;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 5px 0;
+    line-height: 1.35;
+    border-bottom: 1px solid transparent;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible {
+    color: var(--accent);
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  main { min-width: 0; }
+
+  section { margin-bottom: 72px; scroll-margin-top: 24px; }
+
+  .sec-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(25px, 3.2vw, 33px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-strong);
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.005em;
+    margin: 40px 0 12px;
+    color: var(--ink);
+  }
+  h3:first-of-type { margin-top: 28px; }
+  h4 {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 28px 0 10px;
+  }
+
+  p { margin: 0 0 14px; max-width: 70ch; }
+  main > section > p { max-width: 70ch; }
+  strong { font-weight: 600; }
+  em { font-style: normal; background: var(--accent-soft); padding: 0 3px; border-radius: 2px; }
+
+  ul, ol { margin: 0 0 16px; padding-left: 22px; max-width: 70ch; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--ink-faint); }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- correction pairs (the core device) ---------- */
+  .revs { display: flex; flex-direction: column; gap: 0; margin: 28px 0 0; }
+  .rev {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+  }
+  .rev:last-child { border-bottom: 1px solid var(--rule); }
+  .rev-old, .rev-new { margin: 0; max-width: none; font-size: 15.5px; }
+  .rev-old {
+    color: var(--ink-faint);
+    text-decoration: line-through;
+    text-decoration-color: var(--strike);
+    text-decoration-thickness: 1.5px;
+  }
+  .rev-new { color: var(--ink); }
+  .rev-new b { color: var(--accent); font-weight: 700; }
+  .rev-tag {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 8px;
+  }
+
+  /* ---------- callout ---------- */
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px;
+    margin: 26px 0;
+  }
+  .callout.stop { border-left-color: var(--strike); }
+  .callout.go { border-left-color: var(--go); }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .k {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 7px;
+  }
+
+  /* ---------- tables ---------- */
+  .tscroll { overflow-x: auto; margin: 20px 0 24px; border: 1px solid var(--rule); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 0 0 8px;
+  }
+  th, td { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  thead th {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.co { font-weight: 600; white-space: nowrap; }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .pill.go { background: var(--go-soft); color: var(--go); }
+  .pill.stop { background: var(--strike-soft); color: var(--strike); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.flat { background: var(--surface-2); color: var(--ink-soft); }
+
+  /* ---------- bar chart ---------- */
+  .bars { margin: 20px 0 28px; display: flex; flex-direction: column; gap: 7px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 38px; gap: 12px; align-items: center; font-size: 13.5px; }
+  .bar .lab { text-align: right; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar.hl .lab { color: var(--ink); font-weight: 600; }
+  .bar .track { background: var(--surface-2); height: 15px; position: relative; }
+  .bar .fill { background: var(--rule-strong); height: 100%; }
+  .bar.hl .fill { background: var(--accent); }
+  .bar.rare .fill { background: var(--go); }
+  .bar .val { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .bar.hl .val { color: var(--ink); font-weight: 600; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 6px 20px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint);
+    margin: -14px 0 24px;
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 18px; height: 9px; display: block; }
+
+  /* ---------- quote ---------- */
+  blockquote {
+    margin: 18px 0;
+    padding: 0 0 0 18px;
+    border-left: 2px solid var(--rule-strong);
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    max-width: 68ch;
+  }
+  blockquote p { margin-bottom: 8px; }
+  blockquote cite {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- priority list ---------- */
+  .pri { list-style: none; padding: 0; margin: 24px 0; max-width: none; counter-reset: p; }
+  .pri > li {
+    counter-increment: p;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+  .pri > li:last-child { border-bottom: 1px solid var(--rule); }
+  .pri > li::before {
+    content: counter(p);
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .pri h5 { margin: 0 0 5px; font-size: 15.5px; font-weight: 700; font-family: var(--font-body); }
+  .pri p { margin: 0; font-size: 14px; color: var(--ink-soft); max-width: 66ch; }
+  .pri .meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); margin-top: 6px; display: block; }
+
+  /* ---------- two-up ---------- */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+  .card { background: var(--surface); border: 1px solid var(--rule); padding: 18px 20px; }
+  .card h4 { margin-top: 0; }
+  .card ul { margin-bottom: 0; padding-left: 18px; }
+  .card li { font-size: 14px; }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    line-height: 1.8;
+  }
+  footer b { color: var(--ink-soft); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; gap: 32px; }
+    nav.toc { position: static; border-left: none; border-top: 1px solid var(--rule); padding: 16px 0 0; columns: 2; column-gap: 24px; }
+    .rev { grid-template-columns: 1fr; gap: 6px; }
+    .rev-old { padding-bottom: 2px; }
+    .duo { grid-template-columns: 1fr; }
+    .bar { grid-template-columns: 110px 1fr 34px; gap: 8px; font-size: 12.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">이직 리서치 · 전수 재검토 · 2026-10-03</p>
+  <h1>검증이 틀렸고, 전제가 뒤집혔다</h1>
+  <p class="standfirst">
+    LLM 포트폴리오 기술 리서치 64개 파일과 채용공고 76개 파일을 전수로 다시 읽었다.
+    결론은 리서치 내용의 문제가 아니라 <b>리서치를 해석한 방식의 문제</b>였다.
+    가장 크게 믿어온 제약 네 개가 데이터상 성립하지 않고, 가장 공들여 설계한 포트폴리오 모듈 두 개는
+    시장이 직접 요구한 적이 없다. 반대로 희소 자산 세 개는 채용공고에 <b>단어 그대로</b> 적혀 있었다.
+  </p>
+  <ul class="scope">
+    <li>리서치 파일 <b>64</b></li>
+    <li>채용공고 파일 <b>76</b> → 유효 <b>59</b></li>
+    <li>출처 URL <b>782+</b></li>
+    <li>분석 축 <b>5</b></li>
+    <li>구현된 코드 <b>0</b></li>
+  </ul>
+</header>
+
+<div class="cols">
+
+<nav class="toc" aria-label="목차">
+  <p>목차</p>
+  <a href="#reversals">뒤집힌 전제</a>
+  <a href="#trust">데이터 신뢰도</a>
+  <a href="#demand">시장 수요 지형</a>
+  <a href="#constraints">제약 재평가</a>
+  <a href="#cross">역량 × 수요 교차</a>
+  <a href="#targets">기업 타깃 재랭킹</a>
+  <a href="#portfolio">포트폴리오 진단</a>
+  <a href="#action">실행 우선순위</a>
+</nav>
+
+<main>
+
+<!-- ============ 1 ============ -->
+<section id="reversals">
+  <p class="sec-label">핵심 결론</p>
+  <h2>뒤집힌 전제 다섯 개</h2>
+  <p>
+    왼쪽은 이 프로젝트가 지금까지 전제로 삼아온 것, 오른쪽은 공고 원문과 리서치 본문을 전수로 읽은 결과다.
+    다섯 개 모두 방향이 반대다.
+  </p>
+
+  <div class="revs">
+    <div class="rev">
+      <p class="rev-tag">제약 1 · 학력</p>
+      <p class="rev-old">학사(4년제)라서 지원 가능한 공고가 크게 줄어든다</p>
+      <p class="rev-new">66건 중 <b>4건(6%)</b>만 차단. 학력무관 명시가 <b>20건(30%)</b>. CVPR 입상 기업조차 “학부 4학년 이상”이고 석사는 경력 환산 요소일 뿐</p>
+    </div>
+    <div class="rev">
+      <p class="rev-tag">제약 2 · 코딩테스트</p>
+      <p class="rev-old">코딩테스트 회피가 지원 범위를 크게 좁힌다</p>
+      <p class="rev-new">코테 명시는 <b>3건</b>뿐이고 전부 한 회사(MLIR·CUDA 연구직). <b>애초에 역량 불일치</b>라 실질 손실 0</p>
+    </div>
+    <div class="rev">
+      <p class="rev-tag">자산 평가</p>
+      <p class="rev-old">LLaMA·Stable Diffusion 파인튜닝이 핵심 강점이다</p>
+      <p class="rev-new">자격요건에 직접 요구한 공고 <b>1건</b>(Anthropic), 전체 언급 <b>4건</b>. Agent는 30건 — <b>비율 7:1</b>. 이력서 헤드라인에서 내려야 함</p>
+    </div>
+    <div class="rev">
+      <p class="rev-tag">포트폴리오 설계</p>
+      <p class="rev-old">양자화(P1)와 GPU 저수준 최적화(P2)가 포트폴리오의 기초다</p>
+      <p class="rev-new">두 영역 모두 공고 <b>직접 요구 0건</b>. 전원 “우대”이고, 요구한 곳은 온디바이스·컴파일러 특화 기업뿐</p>
+    </div>
+    <div class="rev">
+      <p class="rev-tag">매칭 결과</p>
+      <p class="rev-old">매칭 96.5% 1순위 기업이 가장 적합한 회사다</p>
+      <p class="rev-new">매칭 점수의 <b>기술 가중치가 0%</b>이고 경력이 6년이 아닌 <b>2년으로 설정</b>돼 있다. 상위 11건 중 직무 적합은 4건</p>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="k">그러면 진짜 제약은 무엇인가</span>
+    <p>
+      <strong>① 영어</strong> — 연봉 최상단인 글로벌 5건(OpenAI·Anthropic·Mistral·BJAK)이 영어를 <em>필수</em>로 못 박았다.
+      Anthropic은 학사를 명시적으로 허용하고 경력 5년도 충족하므로, <strong>영어 하나만 걸린다.</strong><br>
+      <strong>② 한국 FDE의 8년 벽</strong> — 한국 측 FDE 공고 5건이 8~16년을 요구한다. 역설적으로 글로벌 FDE가 5년+로 더 낮다.<br>
+      <strong>③ 도메인 중립성</strong> — FDE 직군에서 “여러 고객사”는 감점이다. 금융·제조·공공 중 하나로 특정해야 한다.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="trust">
+  <p class="sec-label">1차 자료 감사</p>
+  <h2>무엇을 믿고 무엇을 버려야 하는가</h2>
+  <p>
+    이 프로젝트에는 서로 독립적인 두 묶음이 있다. 포트폴리오 기술 리서치(P1~P6)와 채용시장 분석이다.
+    둘 다 여러 차례 덮어써졌고, <strong>나중 버전이 앞 버전을 부정한 이력</strong>이 있다. 참조 순서를 틀리면 구버전으로 구현하게 된다.
+  </p>
+
+  <h3>검증이 과잉판정한 이력 — 25건이 모두 실재였다</h3>
+  <p>
+    기술 리서치는 v1 → v2 → v3 → v4 → v4.1로 다섯 번 손봤다. v2 단계에서 2026년 모델·버전명 다수를
+    “날조(fabricated)”로 판정해 삭제했는데, v3가 과잉 삭제를 발견하고 v4가 GitHub API·공식 문서로 직접 교차검증했다.
+    결과는 <strong>검증한 7건 전부 실재, 날조 0건</strong>. 최종 <code>ERRATA_V4_1.md</code>에서 <strong>25건(고유 14개 항목)이 전부 실재로 확인되어 복원</strong>됐다.
+  </p>
+  <p>
+    즉 <strong>원본 리서치 품질은 처음 생각보다 훨씬 높았고, 문제는 정리·검증 단계의 과잉 삭제였다.</strong>
+    그래서 ERRATA는 검증 리포트 자체를 공식적으로 폐기 선언한다.
+  </p>
+
+  <div class="tscroll">
+  <table>
+    <caption>참조 우선순위</caption>
+    <thead><tr><th>판정</th><th>파일</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill go">신뢰</span></td><td><code>research_v2_*</code> / <code>research_v3_*</code> (25개)</td><td>2026-09 기준 최신. 버전·모델명이 교차검증됨</td></tr>
+      <tr><td><span class="pill go">신뢰</span></td><td><code>P6_integration/INTEGRATION_MAP.md</code></td><td>유일한 실제 통합 아키텍처 문서 (단 결함 11건, 아래 참조)</td></tr>
+      <tr><td><span class="pill go">신뢰</span></td><td><code>ERRATA_V4_1.md</code></td><td>최종 교정 지침. 모든 판단의 기준</td></tr>
+      <tr><td><span class="pill go">신뢰</span></td><td><code>jd_backups/</code> 개별 JD 원문 + <code>master_index.json</code></td><td>유일한 1차 자료. 채용 판단은 전부 여기서</td></tr>
+      <tr><td><span class="pill stop">폐기</span></td><td><code>ADVERSARIAL_VERIFICATION*</code>, <code>RESEARCH_V2_REPORT.md</code>, <code>CLEANUP_V4_VERIFICATION.json</code></td><td>ERRATA가 “신뢰 금지” 명시. 날조 판정과 점수가 오판 근거</td></tr>
+      <tr><td><span class="pill stop">폐기</span></td><td><code>INTEGRATED_DESIGN.json</code> 기술스택</td><td>v1 시점. 스택 80% 이상 구버전 (아래 교체표)</td></tr>
+      <tr><td><span class="pill stop">폐기</span></td><td><code>user_match_detailed.json</code> 매칭 분포</td><td>기술 가중치 0%, 경력 2년 오설정, 하한 44.5%</td></tr>
+      <tr><td><span class="pill stop">폐기</span></td><td><code>tier_recommendations</code> / <code>company_recommendations</code></td><td>tier1 공란은 시장 사실이 아니라 파서 결함. <code>matched_skills</code> 전멸</td></tr>
+      <tr><td><span class="pill stop">폐기</span></td><td><code>company_size_insights</code> / <code>portfolio_gap_analysis</code> 12줄 / <code>qual_skills_top</code></td><td>68% 미상 · 동일 건수에 반대 라벨 · 불용어 토큰(“경험 69, 이상 32”)</td></tr>
+      <tr><td><span class="pill warn">참고</span></td><td><code>HANDOVER.md</code></td><td>설계 의도 파악용. 기술 결정에는 쓸 수 없음</td></tr>
+      <tr><td><span class="pill warn">참고</span></td><td><code>gap_analysis.json</code></td><td>direct/indirect 구분은 유용. 단 노이즈 공고가 근거로 섞임</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>표본 보정 — “76건 분석”은 실제로 59건이다</h3>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>제외 사유</th><th class="n">건수</th><th>내역</th></tr></thead>
+    <tbody>
+      <tr><td>동일 공고 중복</td><td class="n">11</td><td><code>_raw_</code> 중복 4, 사이트 간 중복 5, 동일 포지션 2중 게시 2</td></tr>
+      <tr><td>직무 완전 무관</td><td class="n">6</td><td>인테리어 디자인(인도), CAD 설계, 생산관리, 탈수기 제조, ERP Java, 식품영업</td></tr>
+      <tr><td><strong>유효 LLM/AI 공고</strong></td><td class="n"><strong>59</strong></td><td>모든 백분율은 이 보정을 전제로 읽어야 함</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout stop">
+    <span class="k">가장 심각한 결함</span>
+    <p>
+      원티드 13건이 모든 파일에서 <code>title="" company=""</code>, 매칭 52%, 점수 6/15로 최하위권에 버려져 있었다.
+      원인은 파서가 <code>value</code> 필드(JSON 문자열)를 역직렬화하지 않은 것뿐이다. 복구하니
+      <strong>11개 고유 공고 전원이 AI Agent/LLM Platform 직군이고, 전원 서울이며, 상당수가 “연봉상위 2~10%” 태그 보유</strong>였다.
+      <strong>이 데이터셋의 최적합 공고들이 바로 그 안에 있었다.</strong> 잡코리아 12건도 회사명이 전원 공백이었고
+      본문에서 전수 복구 가능하다(네오플·NHN클라우드·메타넷글로벌·리팟인터내셔널 등).
+    </p>
+  </div>
+  <p>
+    같은 종류의 누락이 데이터 인덱스에도 있다. <code>DATA_INDEX.json</code>은 v1 시점에 고정돼 있어
+    <strong>전체 자산의 36%만 커버</strong>한다 — 인덱스를 따라가면 구버전 데이터만 읽게 된다.
+  </p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="demand">
+  <p class="sec-label">공고 원문 전수</p>
+  <h2>2026년 한국 LLM 채용시장의 모양</h2>
+
+  <h4>기술 수요 빈도 (공고 등장 수)</h4>
+  <div class="bars">
+    <div class="bar hl"><span class="lab">LLM</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">40</span></div>
+    <div class="bar"><span class="lab">Python</span><span class="track"><span class="fill" style="width:87.5%"></span></span><span class="val">35</span></div>
+    <div class="bar hl"><span class="lab">Agent / Agentic</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="val">30</span></div>
+    <div class="bar hl"><span class="lab">RAG</span><span class="track"><span class="fill" style="width:47.5%"></span></span><span class="val">19</span></div>
+    <div class="bar hl"><span class="lab">평가 / Benchmark</span><span class="track"><span class="fill" style="width:45%"></span></span><span class="val">18</span></div>
+    <div class="bar"><span class="lab">클라우드</span><span class="track"><span class="fill" style="width:45%"></span></span><span class="val">18</span></div>
+    <div class="bar hl"><span class="lab">고객대면 / FDE</span><span class="track"><span class="fill" style="width:37.5%"></span></span><span class="val">15</span></div>
+    <div class="bar"><span class="lab">Guardrail / 거버넌스</span><span class="track"><span class="fill" style="width:35%"></span></span><span class="val">14</span></div>
+    <div class="bar hl"><span class="lab">AI 코딩도구</span><span class="track"><span class="fill" style="width:32.5%"></span></span><span class="val">13</span></div>
+    <div class="bar"><span class="lab">프롬프트 엔지니어링</span><span class="track"><span class="fill" style="width:32.5%"></span></span><span class="val">13</span></div>
+    <div class="bar"><span class="lab">Kubernetes</span><span class="track"><span class="fill" style="width:27.5%"></span></span><span class="val">11</span></div>
+    <div class="bar"><span class="lab">Tool use / Function calling</span><span class="track"><span class="fill" style="width:27.5%"></span></span><span class="val">11</span></div>
+    <div class="bar"><span class="lab">Observability</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">10</span></div>
+    <div class="bar rare"><span class="lab">온프레미스 / AIRGAP</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="val">8</span></div>
+    <div class="bar rare"><span class="lab">MCP</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="val">6</span></div>
+    <div class="bar rare"><span class="lab">Agent Harness</span><span class="track"><span class="fill" style="width:10%"></span></span><span class="val">4</span></div>
+    <div class="bar"><span class="lab">파인튜닝</span><span class="track"><span class="fill" style="width:10%"></span></span><span class="val">4</span></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i> 사용자 강점과 겹침</span>
+    <span><i style="background:var(--go)"></i> 희소 자산 — 사용자만 보유</span>
+    <span><i style="background:var(--rule-strong)"></i> 기타</span>
+  </div>
+
+  <h3>직무 유형 — 최대 직군은 “모델을 만드는 사람”이 아니다</h3>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>유형</th><th class="n">건수</th><th class="n">비중</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AI Product / Agent Engineer</strong></td><td class="n">14</td><td class="n">21%</td><td>최대 직군</td></tr>
+      <tr><td><strong>Applied AI / FDE / 프리세일즈</strong></td><td class="n">13</td><td class="n">20%</td><td>1년 만에 하나의 직군으로 정착</td></tr>
+      <tr><td>ML / LLM Engineer</td><td class="n">10</td><td class="n">15%</td><td></td></tr>
+      <tr><td>AI Infra / MLOps / 추론서빙</td><td class="n">6</td><td class="n">9%</td><td>Rust·Go·CUDA 영역</td></tr>
+      <tr><td>ML Researcher / 최적화·컴파일러</td><td class="n">5</td><td class="n">8%</td><td>3건이 단일 회사</td></tr>
+      <tr><td>AI 기획 / PO (비개발)</td><td class="n">5</td><td class="n">8%</td><td></td></tr>
+      <tr><td>일반 백엔드 / SI (AI는 우대 한 줄)</td><td class="n">5</td><td class="n">8%</td><td></td></tr>
+      <tr><td>일반 공채 — AI 트랙만 걸림</td><td class="n">3</td><td class="n">5%</td><td><span class="pill stop">노이즈</span></td></tr>
+      <tr><td>AI와 완전 무관</td><td class="n">5</td><td class="n">8%</td><td><span class="pill stop">노이즈</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    노이즈가 <strong>8건(12%)</strong>이고 일반 백엔드까지 합치면 <strong>13건(20%)이 LLM 직무가 아니다</strong>.
+    노이즈 8건 중 6건이 사람인·잡코리아에서 나왔다. <strong>발굴 채널을 로켓펀치·원티드·LinkedIn 3곳으로 재편</strong>하는 것이 맞다.
+    (잡코리아는 본문 추출이 12건 전멸이라 요건 판단 자체가 불가능하다.)
+  </p>
+
+  <h3>능력과 프레임워크 사이의 5.7배 간극</h3>
+  <p>
+    시장은 <strong>“Agent를 만들 수 있는가”(30건)</strong>를 묻고, <strong>특정 프레임워크 이름(LangChain 7·LangGraph 6·MCP 6)</strong>은 거의 묻지 않는다.
+    같은 역량에 어떤 라벨을 붙이느냐로 공략 시장이 다섯 배 넘게 달라진다. 이것이 이 데이터 전체에서 나오는 가장 실행 가능한 결론이다.
+  </p>
+
+  <h3>새 병목은 성능이 아니라 신뢰다</h3>
+  <p>평가 18건 + Guardrail·감사로그 14건. 공고가 직접 그렇게 말한다.</p>
+  <blockquote>
+    <p>“Agent의 성능과 한계를 체계적으로 측정하기 위한 Benchmark를 설계·구축하고, 이를 기반으로 Agent를 반복적으로 개선”</p>
+    <cite>KRAFTON · AI Agent Engineer</cite>
+  </blockquote>
+  <blockquote>
+    <p>“정답이 하나로 정해지지 않는 학술 작업에서 평가 체계를 세우는 일은 이 분야의 가장 어려운 문제 중 하나입니다. ‘에이전트가 이 작업을 잘 해냈는가’를 판정하는 기준 자체를 만들어야 합니다.”</p>
+    <cite>누리미디어(DBpia) · AI Agent 개발자</cite>
+  </blockquote>
+  <blockquote>
+    <p>“자동화에서 어려운 건 실행이 아니라 신뢰이며, AI가 잘못했을 때 되돌릴 수 있게 만드는 것이 본질”</p>
+    <cite>TVING · AI Ops Platform</cite>
+  </blockquote>
+
+  <h3>AI 코딩도구가 우대에서 자격요건으로 승격됐다 — 13건</h3>
+  <blockquote>
+    <p>“AI(Claude Code·Codex 등)가 만든 코드를 실서비스에 배포하고 운영해 본 경험 <strong>(결과물·PR 링크 제출)</strong>”</p>
+    <cite>더블유매치그룹 · 자격요건</cite>
+  </blockquote>
+  <blockquote>
+    <p>“<strong>AI를 도구가 아니라 인력처럼 쓰는 사람</strong>… 챗봇에게 질문해 본 수준이 아니라, 반복 업무를 관찰해서 정형화하고, 프롬프트와 스크립트로 사람 손을 걷어낸 경험”</p>
+    <cite>파인우드리빙</cite>
+  </blockquote>
+  <p>
+    사용자의 <strong>“반복 업무를 자체 스킬 개발로 반자동화”</strong>가 이 13건에 정면으로 꽂힌다.
+    그런데 현재 이력서 표현으로는 <strong>리더십 신호가 아니라 개인 생산성 도구로 읽힌다.</strong>
+    “스킬 몇 개, 어떤 업무, 몇 명이 썼고, 무슨 시간을 줄였나”가 들어가야 한다.
+  </p>
+
+  <h3>연봉 구조 — 숫자가 적힌 공고에는 협상 여지가 없다</h3>
+  <p>
+    연봉이 명시된 공고는 <strong>66건 중 6건(9%)</strong>뿐이고, <strong>그 상한은 9,000만원</strong>이다.
+    유일한 1억 초과 공고(1억2천)는 Tabular ML 예측 모델링으로 <strong>LLM이 아닌 다른 직무</strong>다.
+  </p>
+  <div class="callout">
+    <span class="k">핵심 규칙</span>
+    <p><strong>연봉을 공고에 쓰는 회사의 상한은 9,000만원이고, 1억을 넘기는 회사는 연봉을 공고에 쓰지 않는다.</strong>
+    연봉 중심 전략이면 “회사내규”라고 쓴 곳과 원티드의 “연봉상위 2~10%” 태그 보유군을 노려야 한다.
+    참고 평균연봉: NHN <span class="num">11,122</span>만 · 넥스트증권 <span class="num">9,983</span>만 · KRAFTON <span class="num">9,614</span>만.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="constraints">
+  <p class="sec-label">하드 제약 검증</p>
+  <h2>네 개의 제약을 하나씩 측정하면</h2>
+
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>제약</th><th class="n">차단</th><th>실제 내용</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="co">학사 4년제</td><td class="n">4 / 66</td>
+        <td>Mistral(PhD·석사), 딥파인(석사), 누리미디어(석사+전문연구요원), 다겸(석사)</td>
+        <td><span class="pill go">제약 아님</span></td>
+      </tr>
+      <tr>
+        <td class="co">코딩테스트 회피</td><td class="n">3 / 66</td>
+        <td>전부 한 회사(MLIR·CUDA 연구직) — 애초에 역량 불일치</td>
+        <td><span class="pill go">제약 아님</span></td>
+      </tr>
+      <tr>
+        <td class="co">경력 (AI 2년 / 전체 6년)</td><td class="n">—</td>
+        <td>이중 카드로 <strong>36/66건(55%)</strong> 커버. 8년+ 장벽에 5건 막힘</td>
+        <td><span class="pill warn">부분</span></td>
+      </tr>
+      <tr>
+        <td class="co">연봉 중심</td><td class="n">—</td>
+        <td>고득점 상위권에 신입·계약직·3,000만원 공고가 다수 포진</td>
+        <td><span class="pill warn">충돌</span></td>
+      </tr>
+      <tr>
+        <td class="co">영어 <span class="pill stop">신규</span></td><td class="n">5 / 66</td>
+        <td>글로벌 5건 필수 = <strong>연봉 최상단 전체</strong></td>
+        <td><span class="pill stop">실질 최대</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout stop">
+    <span class="k">제약 해석의 함정</span>
+    <p>
+      코테 회피를 “과제 회피”로 확장하면 <strong>본인에게 가장 유리한 전형을 스스로 버리게 된다.</strong>
+      과제형 6건 중 일부는 알고리즘 시험이 아니라 <strong>AI로 문제를 푸는 과제</strong>다.
+      더블유매치그룹은 이렇게 쓴다: “해결책 없이 문제 하나만 드립니다. 문제를 어떻게 쪼개고,
+      AI에게 어떻게 지시하고, 작동하는 화면을 몇 번 고쳐 완성하는지 함께 봅니다.”
+      <strong>이건 사용자가 가장 강한 영역의 시험이다.</strong>
+    </p>
+  </div>
+
+  <h3>제약 재평가가 남긴 두 가지 아쉬움</h3>
+  <ul>
+    <li><strong>석사로 막힌 4건 중 2건이 역량 최적합</strong>이었다 — 딥파인(멀티모달 Agent + 온디바이스), 누리미디어(agent harness 처음부터 설계). 이 둘만은 되돌릴 수 없다.</li>
+    <li><strong>한국 FDE는 8~16년, 글로벌 FDE는 5년+</strong>를 요구한다. 사용자에게는 글로벌 FDE가 한국 SI FDE보다 경력 요건이 낮다 — 영어만 해결되면.</li>
+  </ul>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="cross">
+  <p class="sec-label">교차 분석</p>
+  <h2>금광과 낭비는 둘 다 예상 밖에 있었다</h2>
+  <p>
+    사용자 보유 역량의 자기평가 등급과 공고의 실제 요구를 교차시키면 세 구역으로 갈린다.
+    주목할 점은 <strong>★★★ 자산 중 일부가 낭비 구역에 있고, 등급조차 매겨지지 않은 영역이 최우선 보강 대상</strong>이라는 것이다.
+  </p>
+
+  <div class="duo">
+    <div class="card">
+      <h4 style="color:var(--go)">금광 — 희소하고, 공고에 단어 그대로 있다</h4>
+      <ul>
+        <li><strong>MCP (6건)</strong> — 연합인포맥스 “자체 에이전트·MCP 서버 설계·운영 경험”, 케인앤클루 “MCP 서버 구축·운영”, 마드라스체크, TVING, 알프레드, Enhans</li>
+        <li><strong>AIRGAP·폐쇄망 (5건)</strong> — 애자일소다 AgentX “온프레미스·폐쇄망(air-gapped) 환경에서 AI Agent를 개발하고 안정적으로 운영”, 퀀텀에이아이(금융권 폐쇄망 아키텍처), 주요SI(팔란티어 Apollo), 핀커스, 다키클라우드</li>
+        <li><strong>Agent Harness (4건, 단어 그대로)</strong> — KRAFTON “Planning, Memory, Tool Use, Loop, Evaluation, Meta-Harness”, 케인앤클루 “프레임워크 도입 vs 자체 구축”, 넥스트증권 “AI Harness 설계·구성”, 누리미디어</li>
+        <li><strong>AI 코딩도구·반자동화 (13건)</strong> — 자격요건으로 승격. 이력서에서 가장 저평가된 항목</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--strike)">낭비 — ★★★인데 시장이 묻지 않는다</h4>
+      <ul>
+        <li><strong>LLaMA·SD 파인튜닝 ★★★</strong> → 직접 요구 <strong>1건</strong></li>
+        <li><strong>Hugging Face 생태계 ★★★</strong> → 명시 수요 <strong>0건</strong></li>
+        <li><strong>Quantization / GGUF</strong> → 직접 요구 <strong>0건</strong> (우대 2건, 온디바이스 기업)</li>
+        <li><strong>CUDA / Triton 저수준</strong> → 직접 요구 <strong>0건</strong> (우대 3건)</li>
+        <li><strong>Ray · Triton Server</strong> → 수요 <strong>0~1건</strong></li>
+      </ul>
+      <p style="font-size:13.5px;margin-top:12px;color:var(--ink-soft)">
+        단 <strong>AIRGAP과 MCP는 “낭비”가 아니다.</strong> 빈도는 낮지만 요구처가 전부 질 높은 고연봉 공고다 — 저빈도 고배당이다.
+      </p>
+    </div>
+  </div>
+
+  <h4>보강 — 수요는 큰데 사용자가 약하다</h4>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>영역</th><th class="n">수요</th><th>사용자</th><th>판단</th></tr></thead>
+    <tbody>
+      <tr><td class="co">Evaluation / Benchmark</td><td class="n">18 (실질 8+ 직접)</td><td>자기평가 등급 <strong>자체가 없음</strong></td><td><span class="pill go">최우선</span> 하드웨어 제약 0, 한국어 공개 데이터 전무</td></tr>
+      <tr><td class="co">Production Deploy·운영</td><td class="n">거의 전 공고</td><td>명시 등급 없음</td><td><span class="pill go">서술만으로 해결</span></td></tr>
+      <tr><td class="co">Observability (Langfuse)</td><td class="n">10</td><td>★</td><td><span class="pill go">저비용 고효과</span></td></tr>
+      <tr><td class="co">Go</td><td class="n">15</td><td>★</td><td><span class="pill warn">중기</span> 연봉상위 2~5% 기업의 유일한 진입 언어</td></tr>
+      <tr><td class="co">Java / Spring</td><td class="n">16 / 6</td><td>★</td><td><span class="pill stop">선택적 포기</span> 해당 기업군을 버리는 게 합리적</td></tr>
+      <tr><td class="co">리더십 · 멘토링</td><td class="n">7 (최다 갭)</td><td>없음</td><td><span class="pill go">최저비용</span> 코드리뷰·온보딩 문서 이력으로 서술 가능</td></tr>
+      <tr><td class="co">비즈니스 임팩트 정량화</td><td class="n">FDE 전체 암묵 요건</td><td>없음</td><td><span class="pill go">비용 0</span> 기존 프로젝트 재서술</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout go">
+    <span class="k">두 분석이 독립적으로 같은 결론에 도달했다</span>
+    <p>
+      채용공고 분석은 희소 자산 1·2위로 <strong>MCP와 AIRGAP</strong>을 꼽았다.
+      기술 리서치 분석은 투자효율 1·2위로 <strong>“MCP Streamable HTTP 게이트웨이”</strong>와
+      <strong>“AIRGAP 온프레미스 K8s 번들”</strong>을 꼽았다. 서로 다른 데이터, 서로 모르는 분석,
+      같은 답. 여기에 투자하는 것이 가장 안전하다.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="targets">
+  <p class="sec-label">재랭킹</p>
+  <h2>기업 타깃 — 매칭 점수를 버리고 다시 세운 순서</h2>
+  <p>
+    기존 매칭 점수는 형식 요건만 보고 기술을 전혀 보지 않았다. 연봉 시그널·직무 적합·연차·전형 네 축으로 다시 세웠다.
+    <strong>복구된 원티드 11건이 상위권을 대부분 차지한다.</strong>
+  </p>
+
+  <h4>A그룹 — 즉시 지원</h4>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>기업</th><th>포지션</th><th>연차</th><th>연봉 시그널</th><th>왜</th></tr></thead>
+    <tbody>
+      <tr><td class="co">애자일소다</td><td>AI Agent Platform Engineer</td><td class="n">3년+</td><td>상위 6~10%</td><td><strong>AgentX = 폐쇄망 팀 그 자체.</strong> Python/FastAPI+React+K8s+PostgreSQL이 사용자 스택과 거의 전부 일치. 공고 문장이 사용자 경력 설명과 동일</td></tr>
+      <tr><td class="co">마드라스체크(플로우)</td><td>AI Work Agent FDE</td><td class="n">4년+</td><td>상위 6~10%</td><td>FDE + MCP 도구서버 + <strong>LangChain/LangGraph를 필수 요건에 명시</strong> + TS 풀스택. 사용자 3개 자산의 유일한 교집합</td></tr>
+      <tr><td class="co">KRAFTON</td><td>AI Agent Engineer</td><td class="n">2년+</td><td>평균 9,614만</td><td><strong>Harness 6요소가 주업무.</strong> 학위·전공·알고리즘 요건 전무. Claude Code 활용 능력이 자격요건</td></tr>
+      <tr><td class="co">오토메타</td><td>AI Agent Engineer</td><td class="n">3~10년</td><td>상위 6~10%</td><td>tool-use·agent loop·structured output·SSE·golden trace 테스트. 재택</td></tr>
+      <tr><td class="co">어쎈드</td><td>AI Engineer (Research Agent Systems)</td><td class="n">2~7년</td><td>—</td><td>멀티에이전트 handoff·완료조건·실패/timeout 설계 = 하네스 설계 그 자체. <strong>연차 하한 2년</strong></td></tr>
+      <tr><td class="co">NHN</td><td>LLM 기술 개발 (LLM/Agent)</td><td class="n">2년+</td><td>평균 11,122만</td><td>연차·학력 완전 일치 × 최고 연봉. <span class="pill warn">공고가 이미지 1장</span> 요건 재확인 + 코테 유무 사전 확인 필요</td></tr>
+      <tr><td class="co">알프레드</td><td>AI Agent Engineer</td><td class="n">5~11년</td><td>스톡옵션</td><td><strong>MCP + A2A를 동시 명시한 유일한 공고.</strong> “실험적 AI 코드를 유지보수 가능한 구조로 정리”</td></tr>
+      <tr><td class="co">누아</td><td>AI Agent 엔지니어</td><td class="n">3~8년</td><td>—</td><td>요구가 2줄 — 진입 장벽 최저</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>B그룹 — 전략적 지원 (조건 격차가 있으나 가치가 큼)</h4>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>기업</th><th>포지션</th><th>격차</th><th>공략법</th></tr></thead>
+    <tbody>
+      <tr><td class="co">케인앤클루컨설팅</td><td>AI Research Engineer</td><td>경력 10년 요구 (6년)</td><td><strong>연봉 7,000~9,000만원 명시 — 데이터셋 유일한 고연봉 확정 공고.</strong> 우대 8·9·10번(MCP 서버 + 자체 하네스 + Langfuse)이 ★★★ 3연속 적중. 7)항 예외조항(“핵심 방향 경험이 깊으면 지원 가능”)을 커버레터에 명시 인용</td></tr>
+      <tr><td class="co">현대카드</td><td>AI Engineer</td><td>SQL·통계 약함</td><td><strong>필수 자격요건이 사용자 스택과 일치하는 유일한 대기업</strong>(Prompt Engineering + RAG 구축 + LangChain/LangGraph). 기존 분석에서 52%로 묻혀 있어 <strong>수동 복구 지원 필수</strong></td></tr>
+      <tr><td class="co">[주요SI업체]</td><td>FDE (팔란티어 Apollo)</td><td>팔란티어 생태계</td><td>“클라우드·온프레미스·<strong>폐쇄망</strong> 자동배포” = AIRGAP 자산의 최고 가격 실현 지점. 헤드헌팅 경유 + 희망연봉 기재 가능</td></tr>
+      <tr><td class="co">복스에이아이</td><td>Forward Deployed Engineer</td><td>고객대면 서술 부재</td><td>FDE 중 연차 하한 최저(3년), 학력무관, <strong>코테 없음</strong>, 스톡옵션. “LLM 출력 평가 노하우”를 문서 1건으로 공개하면 즉시 경쟁력</td></tr>
+      <tr><td class="co">모레 (Moreh)</td><td>LLM Platform Engineer</td><td><strong>Rust 또는 Go 필수</strong></td><td>연봉상위 2~5% + 경력 2~8년 완전 일치. AIRGAP 서빙 경험으로 “ML/LLM serving” 트랙 충족 주장, Go는 중기 과제</td></tr>
+      <tr><td class="co">메타넷글로벌</td><td>FDE</td><td>경력 8~15년</td><td>동종업계 연봉 10~100위</td></tr>
+      <tr><td class="co">리팟인터내셔널</td><td>Vision AI 엔지니어</td><td>컴퓨터비전 전공성</td><td>연봉 4,000~8,000만원 명시. SD 파인튜닝 자산을 유일하게 활용할 수 있는 공고</td></tr>
+      <tr><td class="co">TVING</td><td>Backend (AI Ops Platform)</td><td><strong>Kotlin/Java/Spring 필수</strong></td><td>“MCP 서버 구현”을 우대로 명시한 유일한 국내 중견. 지원 가치는 입사보다 <strong>MCP 역량의 시장가 검증</strong></td></tr>
+      <tr><td class="co">Anthropic</td><td>Applied AI Architect</td><td><strong>영어</strong></td><td>학사 명시 허용 + 5년+ 충족 + FDE/제안서/PT 경험 정확 일치. <strong>영어만 올리면 1순위</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>C그룹 — 회피</h4>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>회피 사유</th><th>대상</th></tr></thead>
+    <tbody>
+      <tr><td><strong>신입·수습·계약직</strong></td><td>연합인포맥스(신입·수습 6개월 — <em>스킬 적합도는 데이터셋 최고인데 신입</em>), 비아이매트릭스(신입), <strong>네오플/넥슨(계약직 12개월)</strong>, 누리미디어(병역특례+석사)</td></tr>
+      <tr><td><strong>저연봉</strong></td><td>케이앤에스엉클즈(3,000만원 이상) — <em>내부 점수 15/15 데이터셋 최고점 공고를 버려야 한다</em></td></tr>
+      <tr><td>코테·과제 전형</td><td>에너자이 3건(코테 명시), 더블유매치그룹 2건(3일 유료 과제+2시간 라이브), imweb(과제 테스트)</td></tr>
+      <tr><td>학력 하드 게이트</td><td>딥파인(석사), Mistral(PhD/석사), 다겸(석사), 누리미디어(석사)</td></tr>
+      <tr><td>경력 8년+ 벽</td><td>핀커스코리아(8년+), 베스핀글로벌(9~16년), 다키클라우드(7~14년), 메타넷글로벌(8~15년)</td></tr>
+      <tr><td>직무 무관 (노이즈)</td><td>팜스코, 한국쓰리엠, 동일캔바스엔지니어링, 유인시스, 그린테크, 뉴프린텍, WeWork India — <em>전원 85~87.5% 고득점 그룹이었다</em></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="portfolio">
+  <p class="sec-label">P1~P6 진단</p>
+  <h2>포트폴리오는 설계까지만 되어 있고, 설계가 시장과 엇나간다</h2>
+
+  <div class="callout stop">
+    <span class="k">현재 상태</span>
+    <p>
+      6개 모듈 폴더 전부에 <code>.py</code>·<code>.ipynb</code>·<code>Dockerfile</code>·<code>.yaml</code>이 <strong>하나도 없다. 코드 0%.</strong>
+      그리고 <code>INTEGRATED_DESIGN.json</code> 92KB 중 <strong>실제 설계는 7KB(6%)</strong>이고 나머지 90%는 URL 목록이다.
+      산출물 정의·레포 구성·기간·평가 데이터셋·베이스라인 측정 프로토콜·채용 연결이 <strong>전부 없다.</strong>
+    </p>
+  </div>
+
+  <h3>설계서를 그대로 구현하면 구버전을 만든다</h3>
+  <div class="tscroll">
+  <table>
+    <caption>치명적 교체 항목 (전체 스택의 80% 이상이 교체 대상)</caption>
+    <thead><tr><th>설계서 기재</th><th>2026-09 현행</th><th>심각도</th></tr></thead>
+    <tbody>
+      <tr><td><code>TensorRT-LLM 0.20+</code></td><td><code>1.3.0</code> — <strong>0.x→1.x 메이저 전환. “0.20+” 계열은 존재하지 않음</strong></td><td><span class="pill stop">치명</span></td></tr>
+      <tr><td><code>AutoAWQ</code> / <code>AutoGPTQ</code></td><td>둘 다 <strong>아카이브</strong>. <code>llm-compressor 0.14.0</code> + <code>GPTQModel 7.5.0</code></td><td><span class="pill stop">치명</span></td></tr>
+      <tr><td><code>RAGAS 0.2+</code>, <code>context_relevancy</code></td><td><code>v0.4.3</code>, 레거시 API는 <strong>v1.0에서 제거 예정</strong>, 레포도 이관됨</td><td><span class="pill stop">치명</span></td></tr>
+      <tr><td><code>CUDA 12.4~12.6</code></td><td><code>13.x</code>. vLLM v0.30 휠은 CUDA 13.0</td><td><span class="pill stop">치명</span></td></tr>
+      <tr><td><code>vLLM 0.10+</code> / <code>K8s 1.30+</code></td><td><code>v0.30.0</code> / <code>v1.37</code> (<strong>1.30~1.33은 EOL</strong>)</td><td><span class="pill warn">높음</span></td></tr>
+      <tr><td><code>Langfuse 3.x</code>, <code>PyTorch 2.5+</code></td><td><code>v4.47.0</code>(v2 SDK API deprecated), <code>2.14.0</code></td><td><span class="pill warn">높음</span></td></tr>
+      <tr><td>Qwen2.5-7B / EXAONE-3.5-7.8B</td><td>Qwen3.8-27B / <strong>EXAONE-4.5-33B</strong>(공식 FP8·AWQ·GGUF 전부 배포)</td><td><span class="pill warn">높음</span></td></tr>
+      <tr><td>(없음)</td><td><strong>KEDA v2.21.0 — CVE-2026-77524 보안 필수 업그레이드</strong></td><td><span class="pill stop">보안</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>통합 아키텍처 문서의 결함 11건</h3>
+  <p><code>INTEGRATION_MAP.md</code>는 설계 의도는 타당하지만 <strong>코드는 컴파일되지 않는 스캐폴드</strong>다. 면접에서 바로 찔릴 지점부터:</p>
+  <ul>
+    <li><strong>NVFP4 ↔ H100 자기모순</strong> — 성능 목표가 “H100×2 + NVFP4”인데 NVFP4는 <strong>Blackwell 네이티브 필수</strong>다. Hopper에서는 불가능하다. H100이면 FP8이어야 한다.</li>
+    <li><strong>API 세대 불일치</strong> — KServe v0.21을 선언하면서 <code>v1beta1 InferenceService</code>를 쓰고(v0.21은 <code>LLMInferenceService v1alpha2</code>), Karpenter는 <strong>pre-v1.0 API</strong>를 쓴다.</li>
+    <li><strong>WebSocket 세마포어 버그</strong> — <code>async with sem:</code>이 수신 루프 전체를 감싸서 <strong>연결 수명 동안 슬롯을 점유</strong>한다. 1024명이 접속만 해도 고갈된다.</li>
+    <li><strong>Langfuse deprecated API</strong> + 매 토큰마다 동일 span을 <code>end()</code>하는 버그.</li>
+    <li><strong>P2 통합 방식이 틀림</strong> — forward hook으로 rmsnorm/rotary를 주입하는데 vLLM은 이미 융합 커널로 처리한다(이중 적용).</li>
+    <li><strong>검증 방법 불일치</strong> — <code>wrk</code>로 SSE 동시 스트림을 검증한다는데 wrk는 토큰 레벨 메트릭을 못 낸다. 같은 폴더 리서치가 <code>vllm bench serve</code>·GuideLLM을 쓰라고 조사해 뒀다.</li>
+  </ul>
+
+  <h3>일정과 하드웨어가 전제와 충돌한다</h3>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>항목</th><th>설계서</th><th>실제</th></tr></thead>
+    <tbody>
+      <tr><td>기간</td><td>10~13주</td><td><strong>5인 팀 전제.</strong> 1인 직렬 16~24주 풀타임 / 재직 중 8~12개월</td></tr>
+      <tr><td>GPU</td><td>최소 RTX 4090 24GB</td><td>목표치는 <strong>H100 80GB × 2</strong> 기준. NVFP4는 Blackwell 필수라 4090으로 핵심 산출물 생성 불가</td></tr>
+      <tr><td>오토스케일</td><td>Karpenter NodePool</td><td><strong>AWS EC2 spot 전제</strong> → 사용자 원 요구인 “로컬 MLOps”와 정면 충돌</td></tr>
+      <tr><td>목표 수치</td><td>12,000 tok/s · N≤4096 · 99.5% uptime</td><td>1인이 증명 불가. 측정 방법에 답 못 하면 <strong>역풍</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>모듈별 실현 가능성 — 범위를 줄이면 성립한다</h3>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>모듈</th><th>단일 GPU 가능성</th><th>시장 직접 수요</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td class="co">P3 평가</td><td>제약 사실상 <strong>0</strong></td><td>18건 (실질 8+ 직접)</td><td><span class="pill go">1순위</span> 한국어 LLM-as-judge 공개 데이터 전무 = 공백 최대</td></tr>
+      <tr><td class="co">P5 스트리밍</td><td>전부 가능</td><td>7건 + MCP 6건</td><td><span class="pill go">2순위</span> 사용자 FastAPI·MCP 자산 직결</td></tr>
+      <tr><td class="co">P4 MLOps</td><td>kind/k3s로 대부분</td><td>10건</td><td><span class="pill go">3순위</span> AIRGAP 번들로 재구성하면 희소성 최상</td></tr>
+      <tr><td class="co">P1 양자화</td><td>4090 가능 (NVFP4만 5090)</td><td><strong>0건</strong></td><td><span class="pill warn">축소</span> 한국어 열화 곡선 측정으로만 가치</td></tr>
+      <tr><td class="co">P6 통합</td><td>목표 하향 필요</td><td>—</td><td><span class="pill warn">재정의</span> “1 GPU 256 스트림”으로 내릴 것</td></tr>
+      <tr><td class="co">P2 GPU 저수준</td><td><strong>FA3=Hopper 전용, TensorRT-LLM은 4090 공식 미지원</strong></td><td><strong>0건</strong></td><td><span class="pill stop">범위 축소 필수</span> 넓히면 장비 없이 거짓말이 됨</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>리서치 공백이 곧 기회다</h3>
+  <p>전수 조사 결과, <strong>공개 데이터가 아예 존재하지 않는 영역</strong>이 네 개 나왔다. 전부 한국 시장 직결이고 전부 단일 GPU로 가능하다.</p>
+  <ul>
+    <li><strong>한국어 모델의 bit-width별 열화 곡선</strong> — EXAONE-4.5의 공식 FP8/AWQ 수치 2점뿐. GGUF 전 래더 × KMMLU/KoBEST 교차 측정 <strong>0건</strong></li>
+    <li><strong>한국어 LLM-as-judge 정렬 데이터</strong> — KoBEST/KMMLU에 심판 정렬을 측정한 공개 데이터 <strong>0건</strong></li>
+    <li><strong>한국어 토크나이저가 SSE 청크 경계에서 깨지는 문제</strong> — 리서치 전체에 단 한 줄도 없음. 국내 면접에서 매우 실무적인 차별 포인트</li>
+    <li><strong>PII 마스킹이 스트리밍 청크 경계에 걸칠 때의 누출</strong> — 주민번호가 두 청크에 걸치면 새어 나간다. 슬라이딩 윈도우 + lookahead 지연이 필요하고, TTFT와 트레이드오프다</li>
+  </ul>
+
+  <div class="callout">
+    <span class="k">가장 큰 전략적 누락</span>
+    <p>
+      <strong>이 포트폴리오는 사용자의 최대 강점(Agent, 시장 수요 2위)을 전혀 사용하지 않는다.</strong>
+      P6를 “일반 chat completion 서빙”이 아니라 <strong>“멀티 에이전트 워크로드를 서빙하는 추론 인프라”</strong>
+      — 툴콜 라우팅, MCP 게이트웨이, 에이전트 트레이스 평가 — 로 프레이밍하면
+      <strong>기존 강점과 신규 갭을 한 서사에 담을 수 있다.</strong> 2년 AI 에이전트 경력과의 연속성도 살아난다.
+      또한 설계서에는 JD·채용·갭 관련 키가 <strong>하나도 없다</strong> — 설계서 단독으로는 “왜 이 6개 모듈인가”를 채용 근거로 설명할 수 없다.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="action">
+  <p class="sec-label">실행</p>
+  <h2>무엇을 먼저 할 것인가</h2>
+
+  <h3>0. 포지셔닝 한 줄 — 즉시, 무료, 최대 효과</h3>
+  <div class="revs">
+    <div class="rev">
+      <p class="rev-old">“LangChain / LangGraph / MCP 전문가” — 공략 수요 <span class="num">6~7</span>건</p>
+      <p class="rev-new"><b>“프로덕션 Agent 시스템을 설계·배포·평가·운영하는 엔지니어 (폐쇄망 포함)”</b> — 공략 수요 Agent 30 + RAG 19 + FDE 15</p>
+    </div>
+  </div>
+  <p>
+    같은 역량, 다른 라벨. ★★★ 자산(Multi-Agent·MCP·AIRGAP)은 그 자체로는 수요 4~8건이지만,
+    <strong>“Agent / FDE / 폐쇄망 배포”라는 시장 언어로 재라벨링하면 수요 40건+ 영역</strong>이 된다.
+  </p>
+
+  <h3>투자 우선순위</h3>
+  <ol class="pri">
+    <li>
+      <h5>Evaluation / Benchmark 하네스 1개 구축·공개</h5>
+      <p>KRAFTON·케인앤클루·스페이스에이아이·복스에이아이·어쎈드·딥파인·하이텔레서비스·OpenAI 등 <strong>8곳+를 동시에 커버하는 단일 최고 ROI.</strong> 사용자 자기평가에 등급조차 없는 유일한 최다 수요 영역이다. 한국어 벤치(KMMLU·KoBEST)를 lm-eval 커스텀 태스크로 통합하면 공개 레퍼런스가 없는 영역을 선점한다.</p>
+      <span class="meta">2~3주 · 비용 $0 · 하드웨어 제약 없음</span>
+    </li>
+    <li>
+      <h5>기존 프로젝트 전부를 비즈니스 임팩트 숫자로 재서술</h5>
+      <p>절감 시간 · 처리량 · 비용 · 채택 인원. 특히 “반복업무 스킬 개발 반자동화”를 <strong>“스킬 N개, 대상 업무, 사용 인원, 절감 시간”</strong>으로 바꾸면 AI 코딩도구 자격요건 13건 + 리더십 갭 7건을 동시에 충족한다.</p>
+      <span class="meta">수일 · 비용 0 · FDE 직군 전체의 암묵 요건</span>
+    </li>
+    <li>
+      <h5>MCP Streamable HTTP 게이트웨이</h5>
+      <p>기존 Figma MCP(stdio)에 세션 관리(<code>Mcp-Session-Id</code>) · Last-Event-ID 재개 · OAuth 2.1 · Origin 검증 · progress 스트리밍 · 관측을 추가. <strong>대부분 지원자는 stdio 토이 서버에서 멈추므로 희소성 최상.</strong> 한국어 토크나이저 청크 경계와 PII 슬라이딩 윈도우 마스킹을 함께 구현하면 리서치 공백 2개를 직접 메운다.</p>
+      <span class="meta">3~4주 · 비용 $0 · 수요처 6건이 전부 고연봉</span>
+    </li>
+    <li>
+      <h5>AIRGAP 온프레미스 번들 재구성</h5>
+      <p>기존 AIRGAP 호스팅을 k3s + GPU Operator + Cilium + MinIO + MLflow + Langfuse 셀프호스트 + Trivy 오프라인 + cosign 키 서명으로 재배포. <strong>MLOps · Observability · Production Deploy 세 갭을 한 번에 해소</strong>하고, FDE 제안서 경험과 결합하면 연봉 레버리지가 된다. 서버리스 GPU 업체들이 한국 리전·KRW 결제·한국어 문서가 없다는 사실이 그대로 시장 논거다.</p>
+      <span class="meta">2~3주 · 비용 $0 · 수요처 5건, 경쟁자 거의 없음</span>
+    </li>
+    <li>
+      <h5>FastAPI 네이티브 SSE + 백프레셔 실측</h5>
+      <p>FastAPI 0.135+는 SSE가 1급 기능이라 외부 라이브러리가 필요 없다. 취소 전파(<code>anyio.sleep(0)</code> 유무 대조)와 AbortController → GPU 슬롯 반환을 메트릭으로 증명.</p>
+      <span class="meta">1주 · 실시간 시스템 갭 해소</span>
+    </li>
+    <li>
+      <h5>코드리뷰 · 멘토링 이력 생성</h5>
+      <p>오픈소스 PR 리뷰 + 사내 기술 문서 + 온보딩 문서 세 개면 서술이 가능해진다. <strong>최다 갭(7건)을 최저 비용으로</strong>.</p>
+      <span class="meta">상시 · 비용 0</span>
+    </li>
+    <li>
+      <h5>Go 서비스 1개 — 중기</h5>
+      <p>연봉상위 2~5% 기업(모레·다키클라우드)의 유일한 진입 언어. 수요 15건.</p>
+      <span class="meta">중기 과제</span>
+    </li>
+    <li>
+      <h5>영어 — 먼저 결정할 것</h5>
+      <p>글로벌 티어(연봉 최상단 5건)를 포기할지 먼저 정해야 한다. 포기한다면 투자 불필요, 추구한다면 <strong>이것이 유일한 상한선</strong>이다.</p>
+      <span class="meta">의사결정 선행</span>
+    </li>
+  </ol>
+
+  <div class="callout stop">
+    <span class="k">중단할 것</span>
+    <p>
+      파인튜닝 심화 · Hugging Face 생태계 추가 학습 · Quantization/GGUF · CUDA·Triton 저수준 —
+      <strong>전부 공고 직접 요구 0~1건</strong>이다. 기존 자산은 폐기하지 말고
+      “PyTorch·모델 내부 이해의 증거”로 서브 불릿에 내려두면 된다.
+    </p>
+  </div>
+
+  <h3>부가: 데이터 교정 (반나절, 하지 않으면 다음 판단이 또 틀린다)</h3>
+  <ol>
+    <li><code>career_years</code>를 <strong>2 → 6</strong>으로 수정하고 재실행. 이것 하나로 3년+/5년+ 공고 16건 이상이 경력점수 0 → 100으로 이동하며 <strong>랭킹이 반전</strong>된다.</li>
+    <li><code>coding_test</code> 필드를 파서에 연결. 코테·과제 보유 공고가 현재 “코테 없음 90점”을 받고 상위권에 있다.</li>
+    <li>원티드 13건 <code>value</code> JSON 역직렬화 + 잡코리아 12건 본문에서 회사명 추출. <strong>최적합 공고 11개가 여기 있다.</strong></li>
+    <li>가중치 재설계 — <strong>기술·포트폴리오 스택 매칭 35~40%를 신설</strong>하고 로켓펀치·LinkedIn의 <code>tech_stack</code> 필드를 스킬 매처에 연결.</li>
+    <li>업종 기반 노이즈 필터 6건 하드 배제 (제조·건설·CAD·생산관리·식품영업·인테리어).</li>
+  </ol>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p>
+    <b>근거</b> · 채용공고 원문 72개 파일(고유 66건, 유효 59건) 전수 · P1~P6 기술 리서치 64개 파일 전수 ·
+    검증·감사 문서 10개 · 통합 설계서 <code>INTEGRATED_DESIGN.json</code> · <code>ERRATA_V4_1.md</code> ·
+    <code>INTEGRATION_MAP.md</code> · 채용시장 인사이트 8개 파일<br>
+    <b>기준 시점</b> · 리서치 수집 2026-09-29 · 재검토 2026-10-03<br>
+    <b>확인 불가</b> · <code>runs/claude-code/</code> 세션 로그는 전 내용이 SHA-256으로 리댁션되어 작업 과정 복원 불가 ·
+    NHN 공고는 본문이 이미지 1장이라 요건 원문 없음 · 잡코리아 12건은 본문 추출 실패(회사명만 복구)
+  </p>
+</footer>
+
+</div>
+
+</body>
+</html>

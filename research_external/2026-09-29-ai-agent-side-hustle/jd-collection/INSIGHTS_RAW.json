@@ -1,0 +1,1174 @@
+{
+  "site_stats": {
+    "kmong": {
+      "total": 1999,
+      "sideline": 82,
+      "inhouse": 63,
+      "user_5plus": 5,
+      "inactive": 0,
+      "both": 1
+    },
+    "inflearn": {
+      "total": 266,
+      "sideline": 164,
+      "inhouse": 75,
+      "user_5plus": 178,
+      "inactive": 0,
+      "both": 50
+    },
+    "wanted": {
+      "total": 30,
+      "sideline": 30,
+      "inhouse": 27,
+      "user_5plus": 11,
+      "inactive": 0,
+      "both": 27
+    },
+    "freemoa": {
+      "total": 30,
+      "sideline": 30,
+      "inhouse": 17,
+      "user_5plus": 10,
+      "inactive": 0,
+      "both": 17
+    }
+  },
+  "high_match_sideline": [
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14641-상주-기흥LLM-·-RAG-연동-엔지니어.md",
+      "title": "[상주] [기흥]LLM · RAG 연동 엔지니어 - Node.js, Python",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 99,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14623-상주-서초구-6개월-SM-인사시스템-유지-보수.md",
+      "title": "[상주] [서초구/6개월/SM] 인사시스템 유지 보수",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 96,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "FDE",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-134-336027.md",
+      "title": "대규모 언어 모형(LLM)의 기초 원리 이해",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 93,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "AutoGen",
+        "Fine-tuning",
+        "파인튜닝",
+        "온프레"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14618-원격-상주-온디바이스-AI-전문-강사-(프리랜서).md",
+      "title": "[원격/상주] 온디바이스 AI 전문 강사 (프리랜서)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 92,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-001-335334.md",
+      "title": "LangGraph를 활용한 AI Agent 개발 (feat. MCP)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 89,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-167-338868.md",
+      "title": "바로 쓰는 AI 에이전트 첫걸음 – 누구나 필요한 지금 당장 써먹는 핵심부터 실무 지식까지!",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 89,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "Fine-tuning",
+        "파인튜닝"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14622-상주-분당-대기업-디자인시스템-고도화-구축.md",
+      "title": "[상주] [분당] 대기업 디자인시스템 고도화 구축",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 84,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14640-상주-기흥-Agent-Orchestration.md",
+      "title": "[상주] [기흥] Agent Orchestration 엔지니어 - Java, Python",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 81,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14638-상주-중구-Kubernetes-기반-On-pre.md",
+      "title": "[상주] [중구] Kubernetes 기반 On-premise 인프라",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 81,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14637-상주-중구-프로젝트-운영-PM-(AI-솔루션-운.md",
+      "title": "[상주] [중구] 프로젝트 운영 PM (AI 솔루션 운영)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 81,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14616-상주-판교-DB(PostgreSQL-계열)-운영.md",
+      "title": "[상주] [판교] DB(PostgreSQL 계열) 운영 및 개선",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 81,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14626-원격-상주-마포-커머스-브랜드-AI-광고-자동화.md",
+      "title": "[원격/상주] [마포] 커머스 브랜드 AI 광고 자동화 서비스 상세 기획 PM",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 81,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "wanted",
+      "path": "/jd-collection/wanted/JD-14619-원격-상주-피지컬-AI-전문-강사-(프리랜서).md",
+      "title": "[원격/상주] 피지컬 AI 전문 강사 (프리랜서)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 81,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "Fine-tuning",
+        "AIRGAP",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-051-341086.md",
+      "title": "Spring AI Multi-LLM & Orchestrated Multi-Agent 시스템",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 80,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "온프레",
+        "LLM",
+        "Llama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-010-337435.md",
+      "title": "대세는 바이브 코딩과 MCP_Cursor AI로 시작하기",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 78,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "Claude",
+        "Next.js",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-114-334415.md",
+      "title": "로컬 LLM(Local LLM) 활용 가이드 Part 1 - small LLM(sLLM) 활용하기 & LLM의 성능 평가(Evaluation) ",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 72,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "온프레",
+        "LLM",
+        "Llama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-187-340722.md",
+      "title": "AI Agent 개발을 위한 모든 지식 [얼리버드]",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 69,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-045-339628.md",
+      "title": "딥러닝부터 AI Agent, MCP까지: 한번에 끝내는 생성형 AI 구현",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 67,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "Fine-tuning",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-046-339726.md",
+      "title": "AI Agent with LangGraph version 1 기초부터 고급까지",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 66,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "Llama",
+        "Ollama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-013-340097.md",
+      "title": "Agentic(Modular) RAG with LangGraph version 1 기초부터 고급까지",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 66,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "Llama",
+        "Ollama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-004-331820.md",
+      "title": "개발자의 미래! AI를 이용한 바이브 코딩 Part 1 - Cursor를 이용한 나만의 MCP 서버 만들기",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 66,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "에이전트",
+        "LLM",
+        "바이브코딩",
+        "Vibe Coding"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-205-343050.md",
+      "title": "Spring 개발자를 위한 실전 LLM 서비스 개발",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 65,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "LLM",
+        "Llama",
+        "Ollama",
+        "Vibe Coding"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-044-339421.md",
+      "title": "90분 완성: LLM Agent 입문부터 실전까지 – 실습으로 배우는 AI 에이전트",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 64,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "파인튜닝",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-028-334934.md",
+      "title": "RAG 마스터: 기초부터 고급기법까지 (feat. LangChain)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 62,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "Llama",
+        "Ollama",
+        "FAISS"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-006-335103.md",
+      "title": "AI 에이전트로 구현하는 RAG 시스템(w. LangGraph)",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 60,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "Llama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-218-344376.md",
+      "title": "LLM-OS & Compund AI Systems Engineering(LLM-OS & 복합 AI 시스템 엔지니어링:컨텍스트 오케스트레이션, 결",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 60,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-112-334275.md",
+      "title": "OpenAI API 실전 마스터: 중급자를 위한 고성능 AI 서비스 설계 및 배포",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 60,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-067-340819.md",
+      "title": "실리콘밸리 엔지니어와 함께하는 Claude Code(개발자용)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 59,
+      "matched_kw": [
+        "MCP",
+        "AI Agent",
+        "에이전트",
+        "LLM",
+        "Claude",
+        "Llama",
+        "Ollama",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-055-341707.md",
+      "title": "실전 LangChain Agent : 중급자를 위한 AI 에이전트 워크플로우와 서비스 구축",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 58,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-143-336686.md",
+      "title": "CrewAI와 LLM으로 인공지능 판사 만들기",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 55,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "AutoGen",
+        "LLM",
+        "FastAPI"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-047-340216.md",
+      "title": "카카오 PlayMCP와 Spring AI가 만나는 실전 에이전트 개발",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 55,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "AI Agent",
+        "에이전트",
+        "LLM",
+        "GPT-4"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-002-340024.md",
+      "title": "실전! LangChain과 LangGraph로 구축하는 중급 AI 에이전트 서비스: RAG부터 멀티 에이전트까지",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 54,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-087-343544.md",
+      "title": "클로드 코드 시작 그 이후, 아무도 제대로 알려주지 않았던 실전 방법론",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 54,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트",
+        "FDE",
+        "Forward Deployed",
+        "Claude",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-193-341160.md",
+      "title": "AI가 웹을 직접 조사합니다 — Antigravity Browser MCP 30분 완성",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 53,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "AI Agent",
+        "에이전트",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-024-332911.md",
+      "title": "모두를 위한 대규모 언어 모델 LLM Part 3 - 구글 제미나이(Google Gemini) API, OpenAI API와 젬마(Gemma)로",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 53,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "LangChain",
+        "Fine-tuning",
+        "LLM",
+        "GPT-4",
+        "Llama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-064-344419.md",
+      "title": "모두의 클로드 코드: 바이브코딩 바닥부터 프로 개발자처럼 서비스 운영하는 법과 수익화까지",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 53,
+      "matched_kw": [
+        "MCP",
+        "AI Agent",
+        "에이전트",
+        "Claude",
+        "Next.js",
+        "바이브코딩",
+        "Vibe Coding"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-014-342984.md",
+      "title": "진짜 바이브코딩 올인원 클래스: Claude Code 기초부터 런칭, 운영, 에이전트 자동화까지",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 53,
+      "matched_kw": [
+        "MCP",
+        "AI Agent",
+        "에이전트",
+        "Claude",
+        "Next.js",
+        "바이브코딩",
+        "Vibe Coding"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-041-338231.md",
+      "title": "처음 해보는 맞춤형 LLM 만들기 – LoRA & QLoRA 파인튜닝 입문",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 53,
+      "matched_kw": [
+        "RAG",
+        "LangChain",
+        "Fine-tuning",
+        "파인튜닝",
+        "LLM",
+        "Llama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-146-336772.md",
+      "title": "LLM의 역사와 발전",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 51,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "Fine-tuning",
+        "LLM",
+        "Claude",
+        "GPT-4",
+        "Llama",
+        "Mistral"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-022-331821.md",
+      "title": "모두를 위한 대규모 언어 모델 LLM(Large Language Model) Part 1 - Llama 2 Fine-Tuning 해보기",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 51,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "Fine-tuning",
+        "LLM",
+        "Claude",
+        "GPT-4",
+        "Llama",
+        "Ollama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-009-336799.md",
+      "title": "(2026 업데이트)Cursor와 ChatGPT로 시작하는 바이브코딩",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 50,
+      "matched_kw": [
+        "MCP",
+        "LLM",
+        "Claude",
+        "GPT-4",
+        "FastAPI",
+        "바이브코딩",
+        "Vibe Coding"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-015-335072.md",
+      "title": "기업을 위한 클로드 코드 및 바이브코딩으로 AX 전환하기",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 50,
+      "matched_kw": [
+        "MCP",
+        "AI Agent",
+        "에이전트",
+        "Claude",
+        "바이브코딩",
+        "Vibe Coding"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-137-336230.md",
+      "title": "(기획자를 위한) LLM의 기초와 LLM 기반 서비스 기획의 이해",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 49,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "에이전트",
+        "파인튜닝",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-145-336732.md",
+      "title": "[Sionic MCP 시리즈 1] Model Context Protocol 을 이용하여 IntelliJ 와 코딩해보자!",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 49,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-091-344337.md",
+      "title": "2026 최신 Claude Code 실전 마스터: 설계부터 구현·테스트·PR까지 AI 개발 자동화",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 47,
+      "matched_kw": [
+        "MCP",
+        "AI Agent",
+        "에이전트",
+        "LLM",
+        "Claude",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-080-342403.md",
+      "title": "Claude Code, 제대로 배우기",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 47,
+      "matched_kw": [
+        "MCP",
+        "AI Agent",
+        "에이전트",
+        "LLM",
+        "Claude",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-084-343415.md",
+      "title": "누구나 쉽게 배우는 Claude 코딩",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 47,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "에이전트",
+        "Claude",
+        "바이브코딩"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-190-341051.md",
+      "title": "풀스택 AI ChatBot 만들기(React 19, NestJS, LangChain.Graph v1.+)",
+      "is_sideline": true,
+      "is_inhouse": true,
+      "user_score": 47,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "TypeScript"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-108-333681.md",
+      "title": "LLM 데이터 분석 - 웹 크롤링부터 추천 시스템까지",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 44,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-032-336298.md",
+      "title": "LLM Finetuning : RunPod와 Multi-GPU 실습",
+      "is_sideline": true,
+      "is_inhouse": false,
+      "user_score": 42,
+      "matched_kw": [
+        "Fine-tuning",
+        "파인튜닝",
+        "LLM",
+        "GPT-4",
+        "Llama",
+        "Ollama"
+      ]
+    }
+  ],
+  "high_match_inhouse": [
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-012-338885.md",
+      "title": "OpenAI를 활용한 나만의 AI 에이전트 만들기 (Agent Builder, GPT-5, Chatkit, Cloudflare, MCP, Fin",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 75,
+      "matched_kw": [
+        "MCP",
+        "Model Context Protocol",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "Fine-tuning",
+        "LLM",
+        "GPT-4"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-140-336447.md",
+      "title": "LLM의 한계와 최신 기술 그리고 전망",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 73,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "LangChain",
+        "LangGraph",
+        "AutoGen",
+        "LLM",
+        "Claude",
+        "GPT-4"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-005-333796.md",
+      "title": "RAG를 활용한 LLM Application 개발 (feat. LangChain)",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 70,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangChain",
+        "Fine-tuning",
+        "LLM",
+        "Llama",
+        "Ollama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-003-340427.md",
+      "title": "LLM 핵심 이론, 구조로 이해하기 -ChatGPT·RAG·Agent의 작동 원리를 한 번에-",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 65,
+      "matched_kw": [
+        "MCP",
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "Fine-tuning",
+        "파인튜닝",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-232-341269.md",
+      "title": "(v501) The Heart of AI: AI Foundation Models and the Mechanics of Intelligence",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 40,
+      "matched_kw": [
+        "RAG",
+        "에이전트",
+        "Fine-tuning",
+        "파인튜닝",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-194-341314.md",
+      "title": "실리콘 밸리 엔지니어와 함께하는 Local LLM 완전 정복 (LM Studio & Ollama)",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 40,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트",
+        "LLM",
+        "Claude",
+        "Llama",
+        "Qwen",
+        "Ollama"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-153-337535.md",
+      "title": "생각보다 쉬운 AI Agent, Azure와 함께 개발하기",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 38,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "AutoGen",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-209-343574.md",
+      "title": "모두를 위한 AI 에이전트 엔지니어링",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 37,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LangGraph"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-062-343328.md",
+      "title": "AI 에이전트 보안 실무: 프롬프트 인젝션부터 권한 오남용까지",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 30,
+      "matched_kw": [
+        "RAG",
+        "AI Agent",
+        "에이전트",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-197-341618.md",
+      "title": "AI 마스터를 위한 LLM 아키텍처 이해와 GPU 활용전략",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 29,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트",
+        "LLM",
+        "Claude",
+        "FastAPI"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-121-334734.md",
+      "title": "Prompt Engineering: 완벽 가이드",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 26,
+      "matched_kw": [
+        "에이전트",
+        "LangGraph",
+        "LLM",
+        "Claude"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-160-338159.md",
+      "title": "수익형 AI Agent n8n 전문가 강의, 블로그·쇼츠 자동화",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 20,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트",
+        "FastAPI"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-039-337583.md",
+      "title": "통합된 툴로 더 효율적인 에이전트 빌드하기: Azure AI + Copilot Studio​",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 20,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-168-338961.md",
+      "title": "<밑바닥부터 만들면서 배우는 LLM> 해설 강의",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 15,
+      "matched_kw": [
+        "Fine-tuning",
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-111-334148.md",
+      "title": "Azure Native로 나만의 GPT 만들기",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 15,
+      "matched_kw": [
+        "RAG",
+        "FastAPI"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-174-339736.md",
+      "title": "회사에서 바로 쓰는 챗GPT 실전 가이드_2026",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 15,
+      "matched_kw": [
+        "AI Agent",
+        "에이전트"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-183-340357.md",
+      "title": "LLM을 활용한 OSINT 전문가 교육: 공개정보 수집과 분석",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 5,
+      "matched_kw": [
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-101-332686.md",
+      "title": "chatGPT와 함께 하는 실전 데이터 과학",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 5,
+      "matched_kw": [
+        "GPT-4"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-122-334833.md",
+      "title": "마이크로소프트 365 코파일럿 고급 활용법, 남들보다 100배 더 잘 쓰는 M365 Copilot 비법 클래스",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 5,
+      "matched_kw": [
+        "LLM"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "path": "/jd-collection/inflearn/raw-jds/JD-231-341206.md",
+      "title": "학습과학으로 AI 시대를 건너가기",
+      "is_sideline": false,
+      "is_inhouse": true,
+      "user_score": 5,
+      "matched_kw": [
+        "LLM"
+      ]
+    }
+  ],
+  "low_match_sideline_count": 11
+}

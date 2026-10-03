@@ -1,0 +1,303 @@
+{
+  "topic": "Kueue & Argo Workflows for LLM Orchestration 2026",
+  "research_date": "2026-09-29",
+  "version": "v3",
+  "sources": [
+    {
+      "title": "Releases · kubernetes-sigs/kueue",
+      "url": "https://github.com/kubernetes-sigs/kueue/releases",
+      "publisher": "Kubernetes SIG (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Release v0.20.0-rc.2",
+      "url": "https://github.com/kubernetes-sigs/kueue/releases/tag/v0.20.0-rc.2",
+      "publisher": "Kubernetes SIG (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Release v0.19.6",
+      "url": "https://github.com/kubernetes-sigs/kueue/releases/tag/v0.19.6",
+      "publisher": "Kubernetes SIG (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Releases · argoproj/argo-workflows",
+      "url": "https://github.com/argoproj/argo-workflows/releases",
+      "publisher": "Argoproj (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Release v4.1.4",
+      "url": "https://github.com/argoproj/argo-workflows/releases/tag/v4.1.4",
+      "publisher": "Argoproj (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Kueue repository (main)",
+      "url": "https://github.com/kubernetes-sigs/kueue",
+      "publisher": "Kubernetes SIG (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Argo Workflows repository (main)",
+      "url": "https://github.com/argoproj/argo-workflows",
+      "publisher": "Argoproj (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Argo Workflows CHANGELOG",
+      "url": "https://github.com/argoproj/argo-workflows/blob/main/CHANGELOG.md",
+      "publisher": "Argoproj (GitHub)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Kueue v1beta2 migration script",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/kueue/main/hack/migrate-to-v1beta2.sh",
+      "publisher": "Kubernetes SIG (GitHub)",
+      "access_date": "2026-09-29"
+    }
+  ],
+  "kueue": {
+    "github": "https://github.com/kubernetes-sigs/kueue",
+    "latest_stable": "v0.19.6",
+    "latest_pre_release": "v0.20.0-rc.2",
+    "release_date_v0_19_6": "2026-09 (stable line)",
+    "release_date_v0_20_0_rc_2": "2026-09-29",
+    "description": "Kubernetes-native job queue manager designed for batch, HPC, AI/ML, and LLM workloads. Provides fair scheduling, quota management, cohort ordering, and topology-aware placement across heterogeneous resources (CPU, GPU, DRA devices).",
+    "features": {
+      "core_concepts": [
+        "ClusterQueue: cluster-scoped quota bucket aggregating ResourceFlavors (CPU/GPU/memory/device classes)",
+        "LocalQueue: namespace-scoped view into a ClusterQueue; users submit Workloads to a LocalQueue",
+        "Cohort: set of ClusterQueues that share unused quota with borrowing/lending semantics for fair sharing",
+        "Workload: Kueue's internal unit of scheduling (one or more PodSets), decoupled from the user-facing Job/PyTorchJob/RayJob"
+      ],
+      "admission_and_fairness": [
+        "AdmissionFairSharing (Beta, on by default in v0.20) — UsageBasedAdmissionFairSharing anchors at quota reservation",
+        "Preemption v1alpha1 API (alpha CRD) for controlled preemption of lower-priority workloads",
+        "DynamicQuotaOrchestration API (v1beta2) with effectiveQuotas field on ClusterQueue/Cohort for dynamic re-allocation"
+      ],
+      "scheduling_capabilities": [
+        "TopologyAwareScheduling (TAS) with podSetSliceRequiredTopology / podSetSliceSize for GPU/NIC locality",
+        "TASRecomputeAssignmentWithinSchedulingCycle feature gate",
+        "WaitForPodsReady with unscheduledTimeout configuration",
+        "ResourceTransformations for mapping extended resources / DRA outputs to quota keys"
+      ],
+      "metrics_and_observability": [
+        "kueue_execution_time_seconds histogram (admission to completion)",
+        "kueue_local_queue_execution_time_seconds histogram",
+        "kueue_pending_scheduling_hashes gauge per ClusterQueue",
+        "kueuectl CLI with ACTIVE/REASON columns and --active flag"
+      ],
+      "api_evolution": [
+        "v1beta2 promoted; v1beta1 served=false in v0.20 — migration script: hack/migrate-to-v1beta2.sh",
+        "PreemptionConfig v1alpha1 introduced in v0.20"
+      ]
+    },
+    "ai_integration": {
+      "supported_job_frameworks": [
+        {
+          "name": "PyTorchJob (Kubeflow Training v2 / Trainer)",
+          "support": "TrainJob integration — Kueue v0.20 supports Trainer v2.3; v0.19 supports Trainer v2.2"
+        },
+        {
+          "name": "RayJob (KubeRay)",
+          "support": "First-class jobframework integration; RayCluster gated by ClusterQueue quota"
+        },
+        {
+          "name": "JobSet",
+          "support": "Native JobSet integration for multi-role training jobs (head + workers)"
+        },
+        {
+          "name": "SparkApplication",
+          "support": "v0.20 fix reserves correct CPU (cores) and memory (Java format: 512m/2g, not 512Mi) per driver/executor"
+        },
+        {
+          "name": "LeaderWorkerSet (LWS)",
+          "support": "v0.20 — LWSImmutableGroupSize feature gate (Beta, default on) prevents quota bypass via leaderWorkerTemplate.size mutation"
+        },
+        {
+          "name": "MPIJob, TFJob, XGBoostJob, PaddleJob",
+          "support": "Standard Kubeflow training operator integrations via ComposableJob interface"
+        }
+      ],
+      "dra_support": [
+        "Dynamic Resource Allocation (DRA) device-class mapping to quota keys",
+        "v0.20 fixes for deviceClassMappings silently dropping 'pods' resource",
+        "Chargeable Pod overhead now preserved alongside DRA device charges"
+      ],
+      "llm_use_cases": [
+        "Pretraining: schedule multi-node GPU jobs (e.g. 64×H100) with cohort borrowing across clusters",
+        "Fine-tuning: queue LoRA/full-finetune jobs with preemptable priority class",
+        "Reinforcement learning (RLHF/RLAIF): chain generator + trainer Workloads in a Cohort for gang scheduling",
+        "Batch inference: large offline LLM scoring runs as a single Workload with TAS for KV-cache locality",
+        "Multi-tenant GPU sharing: per-team LocalQueue + ClusterQueue with AdmissionFairSharing"
+      ]
+    }
+  },
+  "argo_workflows": {
+    "github": "https://github.com/argoproj/argo-workflows",
+    "latest_stable": "v4.1.4",
+    "release_date_v4_1_4": "2026-09-18",
+    "release_line": "v4.1.x (latest), v4.0.x LTS, v3.7.x legacy",
+    "description": "Kubernetes-native workflow engine for orchestrating parallel jobs as DAGs (Directed Acyclic Graphs). Used as ML pipeline orchestrator, CI/CD backbone, and HPC batch scheduler on K8s. CRD-based: Workflow, WorkflowTemplate, CronWorkflow, ClusterWorkflowTemplate.",
+    "features": {
+      "workflow_types": [
+        "DAG workflows with dependencies (depends, when, dag.task.result)",
+        "Step workflows (sequential within a step)",
+        "WorkflowTemplate / ClusterWorkflowTemplate for reusable parameterized pipelines",
+        "CronWorkflow for scheduled pipelines (data refresh, nightly evals)",
+        "WorkflowArchive (DB or S3/MinIO artifact store) for historical records"
+      ],
+      "execution_model": [
+        "Each step runs as a Kubernetes Pod (or PodSet via Plugin/SSS for sidecar/Init containers)",
+        "Resource templates: container, script, resource (CRD creation), suspend, plugin",
+        "Artifact passing between steps via S3/GCS/Artifactory/HTTP",
+        "Loops (withItems/withSequence/withParam), recursion, exit handlers",
+        "Retry strategy with backoff, node selectors, tolerations, affinity"
+      ],
+      "ui_and_observability": [
+        "Built-in Argo Server UI (workflow timeline, logs, artifacts)",
+        "OpenTelemetry / Prometheus metrics endpoints",
+        "SSO/OIDC integration; multi-tenancy via namespaces + RBAC",
+        "Workflow-level events and audit logging"
+      ],
+      "v4_1_highlights": [
+        "Improved WorkflowTemplate parameterization",
+        "Plugin system GA — extensible step types via gRPC plugins",
+        "HTTP/GRPC artifact driver support",
+        "Workflow retention policy refinements",
+        "Emissions tracking / pod GC improvements"
+      ]
+    },
+    "ml_pipelines": {
+      "core_patterns": [
+        "DAG per training run: data-validate → preprocess → train → eval → register",
+        "WorkflowTemplate parameterized by hyperparameters; submit via argo CLI / API / Kubernetes Events",
+        "Matrix fan-out (withItems) for hyperparameter sweeps across GPU pools",
+        "Recursion for iterative training (RL loops, active learning)",
+        "Exit handlers for Slack/email notifications + S3 artifact archival"
+      ],
+      "llm_use_cases": [
+        {
+          "stage": "Data preparation",
+          "pattern": "Step workflow: download → dedupe → tokenize → quality filter → push to S3. CronWorkflow for nightly refresh."
+        },
+        {
+          "stage": "Pretraining",
+          "pattern": "WorkflowTemplate submits a PyTorchJob / JobSet; Argo waits for completion via resource template; on success triggers eval DAG."
+        },
+        {
+          "stage": "Fine-tuning",
+          "pattern": "Parameter sweep: matrix over base_model × lora_r × dataset; outputs merged LoRA adapters to S3."
+        },
+        {
+          "stage": "Evaluation",
+          "pattern": "DAG of evals (lm-eval-harness, MT-Bench, custom harnesses) with aggregated reporting step."
+        },
+        {
+          "stage": "Batch inference",
+          "pattern": "withItems over prompts file; sharded RayJob or vLLM batched inference; results to BigQuery/S3."
+        },
+        {
+          "stage": "Continuous training",
+          "pattern": "Event-driven: K8s Event → Argo Sensor (via Argo Events) → workflow submission; CronWorkflow for drift detection + retrain."
+        }
+      ],
+      "ecosystem": [
+        "Argo Events: event-based workflow trigger (webhooks, SQS, Kafka, S3)",
+        "Argo CD: GitOps for WorkflowTemplates / cluster config",
+        "Couler: Python SDK to author Argo Workflows declaratively",
+        "Hera / Couler-Python: Pythonic Workflow construction (type-safe)",
+        "Argo Workflows Catalog: community-contributed WorkflowTemplates"
+      ]
+    }
+  },
+  "comparison": {
+    "kueue_vs_argo_workflows": {
+      "category": "Job scheduling vs workflow orchestration",
+      "kueue_role": "Resource scheduler / quota manager (when & where a job runs)",
+      "argo_role": "Workflow orchestrator (what runs, in what order, with what data flow)",
+      "complementarity": "Use BOTH: Argo defines the DAG of ML steps; each step (especially long-running GPU training) is gated by Kueue's ClusterQueue for fair-share scheduling."
+    },
+    "vs_airflow": {
+      "scheduler": "Airflow uses a centralized scheduler + DAG file parser; K8sExecutor delegates task pods to K8s but Airflow owns scheduling.",
+      "kueue_argo_advantage": [
+        "Native K8s CRDs (no external state DB for control plane)",
+        "Event-driven (Argo Events) vs polling",
+        "Pod-level granularity vs task-level",
+        "First-class GPU/DRA quota awareness (Kueue)"
+      ],
+      "airflow_advantage": [
+        "Mature Python ecosystem (Sensors, Hooks, Providers)",
+        "Easier for data engineers familiar with Python DAGs",
+        "Stronger SQL/data-warehouse integration",
+        "Astro/Astronomer enterprise support"
+      ],
+      "best_for": "Airflow for ELT/SQL pipelines and data-eng-heavy orgs; Argo+Kueue for ML/HPC on K8s."
+    },
+    "vs_kubeflow": {
+      "kubeflow_components": "Kubeflow Training (TFJob/PyTorchJob), Kubeflow Pipelines (KFP — Tekton-based), Kubeflow Katib (HPO)",
+      "overlap": "Kueue replaces/augments Kubeflow's PodDefaults + queue controller; Argo can replace KFP's Tekton backend.",
+      "kubeflow_advantage": [
+        "Integrated ML platform (Notebooks, Pipelines, Serving, Katib in one bundle)",
+        "KFP SDK (Pythonic) for pipeline authoring",
+        "Katib for hyperparameter tuning + NAS"
+      ],
+      "kueue_argo_advantage": [
+        "Lighter weight — adopt incrementally",
+        "Kueue is the K8s-native batch scheduler (Kubeflow uses Volcano or its own queue controller)",
+        "Argo Workflows simpler than Tekton for many ML teams",
+        "Better multi-tenant GPU sharing via Cohort/AdmissionFairSharing"
+      ],
+      "best_for": "Kubeflow for turnkey end-to-end ML platform; Argo+Kueue for production-grade K8s-native MLOps at scale."
+    },
+    "vs_flyte": {
+      "flyte_strengths": [
+        "Type-safe Python SDK (Flytekit) with strongly typed interfaces between tasks",
+        "First-class versioning + reproducibility (immutable task/container signatures)",
+        "Built-in caching, memoization, recoverability",
+        "Multi-cloud / multi-tenant native (FlytePropeller)"
+      ],
+      "kueue_argo_advantage": [
+        "Argo has a richer UI / visualization out of the box",
+        "Kueue handles GPU/DRA quota and topology-aware scheduling more deeply than Flyte's scheduler",
+        "Argo Workflows + Argo Events covers both batch and event-driven ML pipelines",
+        "Larger community (17k★ vs Flyte's ~5k★)"
+      ],
+      "flyte_advantage": [
+        "Stronger type safety and reproducibility guarantees",
+        "Native dataset/version abstractions (FlyteFile, FlyteDirectory, FlyteSchema)",
+        "Less YAML-heavy; more Pythonic"
+      ],
+      "best_for": "Flyte for Python-first ML teams wanting reproducibility; Argo+Kueue for K8s operators / heterogeneous compute / event-driven."
+    },
+    "summary_matrix": [
+      ["Capability", "Airflow", "Kubeflow Pipelines", "Flyte", "Argo Workflows"],
+      ["K8s-native", "Partial (Executor)", "Yes (Tekton)", "Yes", "Yes (CRD)"],
+      ["GPU quota/fair-share", "No", "Limited", "Partial", "Via Kueue"],
+      ["DAG model", "Python DAG", "Python (KFP SDK)", "Python (Flytekit)", "YAML/Python (Hera)"],
+      ["Event-driven", "Sensors", "Limited", "Limited", "Argo Events"],
+      ["UI", "Webserver", "KFP UI", "FlyteConsole", "Argo Server UI"],
+      ["Reproducibility/versioning", "Weak", "Medium", "Strong", "Medium"],
+      ["Multi-tenant GPU", "No", "Medium", "Medium", "Strong (with Kueue)"],
+      ["LLM workload fit (2026)", "ELT-focused", "Full platform", "Strong for ML teams", "Strong with Kueue"]
+    ]
+  },
+  "portfolio_relevance_p4_mlops": {
+    "p4_scope": "P4 = MLOps portfolio track covering GPU-aware scheduling, ML pipeline orchestration, and multi-tenant LLM serving/training platforms.",
+    "skills_demonstrated": [
+      "Kueue ClusterQueue/Cohort design for multi-tenant GPU clusters",
+      "Argo WorkflowTemplate authoring for LLM fine-tuning DAGs",
+      "Integration pattern: Argo → submits Kueue-managed PyTorchJob/RayJob",
+      "DRA / topology-aware scheduling for NVLink/NVSwitch locality",
+      "AdmissionFairSharing + Cohort lending for org-level fair scheduling"
+    ],
+    "demo_project_ideas": [
+      "Build an LLM fine-tuning WorkflowTemplate that submits a RayJob gated by a Kueue LocalQueue; demonstrate Cohort borrowing when one team is idle.",
+      "Implement a CronWorkflow nightly eval DAG: download eval dataset → run lm-eval-harness on vLLM batched inference → push results to Grafana.",
+      "Show Kueue v0.20 v1beta2 migration in a homelab cluster.",
+      "Compare Kueue+Argo vs Kubeflow for the same end-to-end fine-tune pipeline."
+    ]
+  }
+}

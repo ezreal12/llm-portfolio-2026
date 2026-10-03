@@ -1,0 +1,494 @@
+{
+  "topic": "vLLM & SGLang 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "vLLM Documentation - Latest",
+      "url": "https://docs.vllm.ai/en/latest/",
+      "publisher": "vLLM Project",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "vLLM v0.30.0 Release Notes",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+      "publisher": "GitHub / vllm-project",
+      "date": "2026-09-22",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+      "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "publisher": "vLLM Blog",
+      "date": "2023-06-20",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "vLLM Quantization Documentation",
+      "url": "https://docs.vllm.ai/en/latest/features/quantization/",
+      "publisher": "vLLM Project",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "SGLang v0.5.20 Release Notes",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
+      "publisher": "GitHub / sgl-project",
+      "date": "2026-09-18",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "SGLang v0.5.19 Release Notes",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.19",
+      "publisher": "GitHub / sgl-project",
+      "date": "2026-09-05",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "SGLang Documentation Home",
+      "url": "https://docs.sglang.io/",
+      "publisher": "SGLang / LMSYS",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "Fast and Expressive LLM Inference with RadixAttention and SGLang",
+      "url": "https://lmsys.org/blog/2024-01-17-sglang/",
+      "publisher": "LMSYS Blog",
+      "date": "2024-01-17",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "Accelerating Long-Context and Agentic Inference with NVFP4 KV Cache",
+      "url": "https://lmsys.org/blog/2026-09-16-nvfp4-kv-cache/",
+      "publisher": "LMSYS Blog",
+      "date": "2026-09-16",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "vLLM Paper (SOSP 2023) - PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "publisher": "arXiv",
+      "date": "2023-09-12",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "SGLang Paper (arXiv)",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "publisher": "arXiv",
+      "date": "2023-12-12",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "title": "How continuous batching enables 23x throughput in LLM inference",
+      "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+      "publisher": "Anyscale",
+      "author": "Cade Daniel et al.",
+      "date_accessed": "2026-09-29"
+    }
+  ],
+  "vllm": {
+    "version_info": {
+      "latest_stable_version": "v0.30.0",
+      "release_date": "2026-09-22",
+      "versioning_scheme": "v0.x (v1.0 long-promised but not yet released as of 2026-09)",
+      "commit_count_in_release": "762 commits",
+      "contributors_in_release": "315 (104 new)",
+      "github_stars": "92.9k",
+      "github_forks": "22.8k",
+      "primary_python_wheel": "pip install vllm (CUDA 13.0 default)",
+      "supported_backends": ["CUDA 13.0", "CUDA 12.9", "ROCm 7.0", "XPU", "CPU"],
+      "docker_image": "docker pull vllm/vllm-openai:v0.30.0",
+      "notable_in_release_v0_30": [
+        "Fast Start: persistent per-GPU weight-cache daemon with --load-format ipc_cache",
+        "HiSparse host-resident tier for sparse-MLA decode (pinned host memory + GPU hot buffer)",
+        "Model Runner V2: dual-batch overlap, FULL CUDA graphs for microbatched steps, adaptive speculative verification",
+        "Native support for DeepSeek-V4.1-Flash, GLM-5.3-Flash, K2-Horizon, Cohere Compass, Bailing V3 VL",
+        "Watermarking: Gumbel-max with keyed PRF + dual-key Gumbel-max compatible with speculative decoding",
+        "Targeted online quantization through quantization_config.targets",
+        "NVFP4 in torch linear backend, AutoRound 2/3/5/6/7-bit on CUDA",
+        "Breaking: GPTQ g_idx removed; scale-out endpoints opt-in via --enable-scale-out"
+      ],
+      "related_release": "vllm-metal announced 2026-09-22 brings PagedAttention + continuous batching to Apple Silicon"
+    },
+    "paged_attention": {
+      "description": "Block-paged KV cache memory manager inspired by OS virtual memory/paging; foundational algorithm of vLLM (introduced 2023, SOSP 2023 paper)",
+      "mechanism": "Each sequence's KV cache is partitioned into fixed-size blocks. Logical block IDs are mapped to non-contiguous physical blocks via a block table, allocated on demand as tokens are generated.",
+      "memory_efficiency": "Memory waste only occurs in the last block of a sequence (typically <4% waste), vs 60-80% fragmentation in older systems",
+      "memory_sharing": "Block-table indirection enables Copy-on-Write sharing across sequences (parallel sampling, beam search) - reduces memory of such algorithms by up to 55%, up to 2.2x throughput improvement",
+      "throughput_claims_original_2023": [
+        "Up to 24x higher throughput than HuggingFace Transformers",
+        "Up to 3.5x higher throughput than HuggingFace Text Generation Inference (TGI)",
+        "8.5x-15x higher than HF in n=3 parallel sampling setting; 3.3-3.5x higher than TGI",
+        "Enabled LMSYS Chatbot Arena to cut serving GPUs by 50%"
+      ],
+      "attention_kernel_backends_2026": [
+        "FlashAttention",
+        "FlashInfer",
+        "TRTLLM-GEN",
+        "FlashMLA",
+        "Triton attention",
+        "FlashAttention-3 (Blackwell)"
+      ],
+      "kv_cache_formats_supported_2026": [
+        "FP8",
+        "MXFP8 / MXFP4",
+        "NVFP4 (E2M1 + per-block FP8 scale + per-tensor FP32 scale)",
+        "INT8",
+        "INT4",
+        "Quantized KV cache dtype selectable per model"
+      ],
+      "alternative_cache_strategies_2026": [
+        "Prefix caching (automatic)",
+        "HiSparse (host-resident tier for sparse-MLA decode; KV pages spill to pinned host memory; Prometheus counters)",
+        "Disaggregated prefill/decode/encode",
+        "KVCR secondary-tier adapter",
+        "Mooncake Store heterogeneous TP sharing"
+      ]
+    },
+    "quantization": {
+      "weight_formats_supported": [
+        {"name": "FP8 (W8A8)", "backends": ["llm-compressor", "NVIDIA ModelOpt", "Torchao"]},
+        {"name": "MXFP8 / MXFP4", "backends": ["llm-compressor", "ModelOpt"]},
+        {"name": "NVFP4 (W4A16)", "backends": ["FlashInfer CuTeDSL (default on SM100/103)", "Marlin", "torch linear backend"]},
+        {"name": "INT8 (W8A8)", "backends": ["llm-compressor", "Torchao"]},
+        {"name": "INT4 (W4A16)", "backends": ["llm-compressor"]},
+        {"name": "INT8 (W4A8)", "backends": ["llm-compressor"]},
+        {"name": "AWQ", "backends": ["AutoAWQ"], "hardware": "Turing/Ampere/Ada/Hopper/Intel GPU/x86 CPU"},
+        {"name": "GPTQ (g_idx removed in 0.30)", "backends": ["GPTQModel"], "hardware": "Volta+"},
+        {"name": "Marlin (GPTQ/AWQ/FP8/FP4)", "backends": ["Marlin kernels"]},
+        {"name": "BitsAndBytes", "backends": ["bitsandbytes"], "hardware": "Volta through Hopper"},
+        {"name": "GGUF", "backends": ["llama.cpp port"], "hardware": "Volta through Hopper + AMD GPU"},
+        {"name": "DeepSpeedFP", "backends": ["DeepSpeed"], "hardware": "Volta through Hopper"},
+        {"name": "compressed-tensors", "backends": ["llm-compressor"]},
+        {"name": "TorchAO", "backends": ["torchao"]},
+        {"name": "Intel Neural Compressor", "backends": ["INC"]},
+        {"name": "AMD Quark", "backends": ["Quark"]},
+        {"name": "AutoRound", "backends": ["AutoRound 2/3/5/6/7-bit on CUDA"]}
+      ],
+      "online_quantization": "v0.30 added targeted online quantization via quantization_config.targets and supports partially pre-quantized checkpoints from any method",
+      "per_quant_backend_selection": "--linear-backend <backend> with linear_backend_per_quant override map (e.g. {'nvfp4_w4a16':'humming'}); per-quantization overrides take precedence",
+      "kv_cache_quantization_2026": "Quantized KV cache (FP8, NVFP4, INT8); DeepSeek V4 --kv-cache-dtype auto resolves to fp8_ds_mla with FlashMLA",
+      "hardware_compatibility_notes": "AWQ/GPTQ supported on Volta+. Marlin MXFP4 not on Turing. bitsandbytes not on AMD/Intel/CPU. All Intel Gaudi quantization moved to vLLM-Gaudi fork.",
+      "tpu_quantization": "See TPU-Inference recommended-models documentation for Google TPU"
+    },
+    "speculative_decoding": {
+      "description": "vLLM supports multiple speculative decoding strategies to accelerate autoregressive decoding by drafting tokens that are then verified by the target model in parallel",
+      "methods_supported_2026": [
+        {
+          "name": "n-gram",
+          "type": "prompt lookup; no draft model required",
+          "use_case": "Repetitive prompts, RAG, agent loops where n-grams from the prompt reappear in completions"
+        },
+        {
+          "name": "suffix",
+          "type": "Suffix-matching draft (related to n-gram)"
+        },
+        {
+          "name": "EAGLE / EAGLE3",
+          "type": "Feature-level draft model from EAGLE lab"
+        },
+        {
+          "name": "DFlash",
+          "type": "Diffusion-style draft model"
+        },
+        {
+          "name": "Medusa",
+          "type": "Multi-head draft heads"
+        },
+        {
+          "name": "MTP (Multi-Token Prediction)",
+          "type": "In-checkpoint MTP head (used for DeepSeek-V3/V4, Qwen3-MoE, GLM-5.3)"
+        },
+        {
+          "name": "DSpark (DeepSeek draft)",
+          "type": "Three-stage speculative draft (DeepSeek-V4)"
+        },
+        {
+          "name": "Inkling / Domino",
+          "type": "Optimized rollout variants"
+        }
+      ],
+      "v0_30_improvements": [
+        "Adaptive verification via online acceptance estimator for every draft-model speculator",
+        "MTP and EAGLE3/DFlash/DSpark under pipeline parallelism in Model Runner V2",
+        "Gumbel-max watermarking compatible with speculative decoding via dual-key variant",
+        "Adaptive speculative decoding startup crash fixed; CUDA graph memory usage reduced"
+      ],
+      "watermarking": "vLLM implements distribution-preserving Gumbel-max watermarking with GPU-efficient kernels and detection endpoint (Sept 2026 blog)"
+    },
+    "additional_capabilities": {
+      "decoding_algorithms": ["parallel sampling", "beam search"],
+      "structured_outputs": ["xgrammar", "guidance"],
+      "tool_calling_and_reasoning": "Tool calling and reasoning parsers supported",
+      "model_architecture_count": "200+ HuggingFace model architectures supported",
+      "model_families_supported": ["Llama", "Qwen", "Gemma", "Mixtral", "DeepSeek-V3/V4", "Qwen-MoE", "GPT-OSS", "Mamba", "Qwen3.5", "LLaVA", "Qwen-VL", "Pixtral", "E5-Mistral", "GTE", "ColBERT", "Qwen-Math"],
+      "hardware_backends_2026": [
+        "NVIDIA GPUs (Volta->Blackwell, B200/B300/GB300)",
+        "AMD GPUs (ROCm 7.0+)",
+        "Intel Gaudi (vLLM-Gaudi fork)",
+        "IBM Spyre",
+        "Huawei Ascend",
+        "Rebellions NPU",
+        "Apple Silicon (vllm-metal)",
+        "MetaX GPU",
+        "Google TPU",
+        "x86 / ARM / PowerPC CPUs"
+      ],
+      "parallelism_modes": ["Tensor Parallelism", "Pipeline Parallelism", "Data Parallelism", "Expert Parallelism (EPLB, Elastic EP)", "Context Parallelism (PCP/DCP)", "Disaggregated prefill/decode/encode"],
+      "openai_compatible_api": true,
+      "additional_apis": ["Anthropic Messages API", "gRPC server (vllm serve --grpc)"]
+    }
+  },
+  "sglang": {
+    "version_info": {
+      "latest_stable_version": "v0.5.20",
+      "release_date": "2026-09-18",
+      "previous_release": "v0.5.19 (2026-09-05)",
+      "versioning_scheme": "v0.5.x (5-week release cadence; CUDA 12 lane retired after v0.5.19)",
+      "pr_count_in_release": "713 PRs",
+      "contributors_in_release": "237",
+      "github_stars": "36.6k",
+      "github_forks": "9.2k",
+      "deployment_scale": "Powers large-scale production deployments generating trillions of tokens per day across more than 400,000 GPUs worldwide (per SGLang docs)",
+      "governance": "Hosted under non-profit LMSYS Org",
+      "new_models_v0_5_20": [
+        "GLM-5.3-Flash (autoregressive)",
+        "Hy4-Preview",
+        "Qwen3.8-Flash-Next",
+        "K2 Horizon",
+        "Nanbeige4.2",
+        "SenseNova-U1.5-8B-MoT (diffusion)",
+        "FastH3 (4-step MiniMax-H3 distill, diffusion)",
+        "VDN-H3 (hybrid-attention MiniMax-H3 distill, diffusion)"
+      ],
+      "new_models_v0_5_19": [
+        "Qwen3.8 (2.4T-A95B)",
+        "Qwen3.8-27B",
+        "dots3.note",
+        "Ling-3.0-flash / Ling-3.0-tiny",
+        "Spark2.5",
+        "MiniCPM-SALA",
+        "Granite 4.2",
+        "LongCat-Image-Edit & Edit-Turbo (diffusion)"
+      ]
+    },
+    "radix_attention": {
+      "description": "RadixAttention is the original SGLang backend innovation (paper Jan 2024). It uses a radix tree (a space-efficient trie variant where edges are labeled with sequences of varying length) to automatically manage KV cache reuse across multiple LLM generation calls.",
+      "key_innovations": [
+        "Retains KV cache for both prompts AND generation results after each request, instead of discarding",
+        "Radix tree stored on CPU for low maintenance overhead",
+        "LRU eviction policy that recursively evicts leaf nodes",
+        "Cache-aware scheduling to enhance cache hit rate",
+        "Compatible with continuous batching and paged attention",
+        "Extensible to multi-modal models via image token handling"
+      ],
+      "reuse_patterns_covered": [
+        "Few-shot learning examples (shared prefix across many queries)",
+        "Self-consistency sampling (multiple samples per question)",
+        "Multi-turn chat history (shared prefix across turns)",
+        "Tree-of-Thought search history",
+        "Agent tool-call histories"
+      ],
+      "performance_claim_original_2024": "Up to 5x higher throughput than Guidance and vLLM (Llama-7B on A10G, Mixtral-8x7B on 8x A10G), measured on MMLU, HellaSwag, ReAct Agent, Tree-of-Thought, JSON Decode, Chat (short/long), DSPy RAG, LLaVA Bench workloads",
+      "no_overhead_when_no_hits": "Ablation showed no noticeable overhead even with zero cache hits, so RadixAttention is always enabled"
+    },
+    "prefix_caching": {
+      "description": "Prefix caching in SGLang is implemented by RadixAttention and is automatic (no manual configuration required). It is the unified cache for every model as of v0.5.19.",
+      "v0_5_20_unified_radix_tree_enhancements": [
+        "Branching-point caching for SWA component: sliding-window state kept at the point requests fork from a shared prefix",
+        "On DeepSeek-V4-Flash with a shared system prompt: token hit rate rises from 43.8% to 60.8%, mean TTFT falls from 1.57s to 1.07s",
+        "External linker lets tree address shared global memory pool via Mooncake or UMBP",
+        "HiCache L3 storage attachable/detachable on a running server"
+      ],
+      "v0_5_19_features": [
+        "Unified radix tree default cache for every model (was previously only hybrid)",
+        "PD decode workers can reuse cached prefixes for SWA hybrid models like gpt-oss",
+        "Pipeline parallelism with HiCache L3 stays consistent across ranks"
+      ],
+      "hierarchical_cache": {
+        "l1": "GPU paged KV cache (managed by RadixAttention)",
+        "l2": "Host memory tier (via HiCache)",
+        "l3": "Distributed storage (Mooncake, NIXL, SSD Expert Pack)"
+      }
+    },
+    "speculative_decoding": {
+      "methods_supported": [
+        "EAGLE / EAGLE3",
+        "DFlash / DFlash2 (V2 features local convolution + candidate selector; 3.43x over no-spec at batch 1, ~24% over DFlash at concurrency 64)",
+        "DSpark (DeepSeek draft; supports custom draft worker classes; KV state tracking across TP rank)",
+        "MTP (multi-token prediction, e.g., DeepSeek-V3/V4, Qwen3-MoE, GLM-5.3)",
+        "Domino (TP>1 rollout support for DFlash V2)",
+        "Inkling MTP",
+        "LFM2 and LFM2-MoE DSpark (1.05-2.42x faster decoding on LFM2.5 targets, 1xH100)",
+        "UNO (native serving support added v0.5.20)",
+        "LoRA with EAGLE/NEXTN/DFLASH/DSPARK speculative decoding"
+      ],
+      "v0_5_20_advances": [
+        "Adaptive speculative decoding supports custom policy (v0.5.20)",
+        "Speculative workers can stage prefill shared reads (v0.5.20)",
+        "Large MTP batches supported in short-convolution metadata (v0.5.20)",
+        "EAGLE draft-extend logits pruned to selected rows (+2.5% output tokens/s/GPU at 102K context per rank) (v0.5.20)",
+        "KDA fused accept path cuts MTP verify-and-commit time by 45-63% on Kimi-Linear shapes with bit-identical output (v0.5.19)"
+      ]
+    },
+    "additional_capabilities": {
+      "beam_search": "Added v0.5.19: pass beam_width in request to get n-best sequences (does not yet mix with speculative decoding, disaggregation, DP attention, or HiCache)",
+      "deepep_v2": "DeepEP ElasticBuffer engine available as --moe-a2a-backend deepep_v2 for DeepSeek-V3/V4 and Qwen3-MoE in FP8; buffers have fixed size so decode runs under CUDA graphs even across nodes",
+      "context_parallelism": [
+        "Prefill context parallelism v2 (strategy-based) is now only prefill CP path; v1 runtime removed (v0.5.20)",
+        "Decode context parallelism (DCP) on default Blackwell MLA backend (v0.5.19)",
+        "DCP on trtllm_mla for DeepSeek-V4/V4.1 (v0.5.20)"
+      ],
+      "disaggregation": "Prefill-Decode (PD) disaggregation with NIXL and Mooncake transfer up to 256K context",
+      "dsv4_serving_perf": "TRT-LLM kernels for DeepSeek-V4 CSA and HCA layers on SM100/SM103: ~1.2x faster prefill, 1.45x faster decode than FlashMLA at kernel level on B200 (v0.5.20)",
+      "models_cookbook": "Cookbook at docs.sglang.io/cookbook with per-model deployment recipes (DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen3.8-Flash-Next, Kimi-K3, MiniMax-H3, etc.)",
+      "hardware_backends_2026": [
+        "NVIDIA GPUs (Hopper/Blackwell/GB200/GB300/Rubin via CUDA 13.4 preview)",
+        "AMD GPUs (MI300X/MI325X/MI350X/MI355X; ROCm 10 for MI30x and MI35x; gfx1151 Strix Halo)",
+        "Intel Xeon CPU / Intel XPU (v0.5.20 adds lmsysorg/sglang:vX.Y.Z-xpu image)",
+        "Google TPU",
+        "Ascend NPU (Kimi-K3 on A3 cookbook)",
+        "Moore Threads MUSA"
+      ],
+      "simulator": "SGLang Simulator (CPU-only) runs the real scheduler, radix cache, hierarchical cache with a latency predictor in place of model forward; predicts TTFT within ~6% on most traces (v0.5.20)"
+    }
+  },
+  "comparison": {
+    "summary": "vLLM and SGLang are the two dominant open-source LLM serving engines in 2026. Both implement PagedAttention-style KV cache management and continuous batching, but they evolved along different optimization axes.",
+    "kv_cache_strategy": {
+      "vllm": "PagedAttention block table (fixed block size, OS-style virtual memory). Efficient for general workloads; HiSparse added in v0.30 for sparse-MLA decode host offload.",
+      "sglang": "RadixAttention radix tree (variable-length edges, token-grained) with automatic prefix reuse; unified radix tree now default for all models."
+    },
+    "throughput_claims": {
+      "vllm_2023": "Up to 24x HF, 3.5x TGI on LLaMA-7B/13B (n=1); 8.5-15x HF, 3.3-3.5x TGI on n=3 parallel sampling",
+      "sglang_2024": "Up to 5x vLLM/Guidance on Llama-7B/Mixtral-8x7B for complex LLM programs (few-shot, agent, ToT, RAG, chat)",
+      "note": "These comparisons are from different years/hardware; not directly comparable in 2026. By 2026 both engines have co-evolved and performance depends heavily on model architecture (MoE/hybrid), hardware, and workload pattern."
+    },
+    "quantization_coverage_2026": {
+      "vllm": "FP8, MXFP8/MXFP4, NVFP4 (incl. KV cache), INT8, INT4, AWQ, GPTQ (g_idx removed 0.30), Marlin, GGUF, BitsAndBytes, compressed-tensors, ModelOpt, TorchAO, AutoRound, DeepSpeedFP, llm-compressor recipes",
+      "sglang": "FP8, MXFP4, NVFP4 (incl. NVFP4 KV cache via --kv-cache-dtype nvfp4), W4A8 MoE on Hopper, GPTQ/AWQ, BitsAndBytes, AutoRound. KV cache quantization is a major 2026 focus."
+    },
+    "speculative_decoding": {
+      "vllm": "n-gram, suffix, EAGLE/EAGLE3, DFlash, Medusa, MTP, DSpark, Domino, Inkling; watermarking integrated",
+      "sglang": "EAGLE/EAGLE3, DFlash/DFlash2, DSpark, MTP, Domino, Inkling, UNO, LFM2 DSpark, LoRA-aware; KDA fused accept; adaptive policy"
+    },
+    "api_servers": {
+      "vllm": "OpenAI-compatible + Anthropic Messages API + gRPC server (`vllm serve --grpc`)",
+      "sglang": "OpenAI-compatible + native SGLang frontend DSL (interpreter/compiler modes); Rust server rewrite in progress"
+    },
+    "ecosystem_maturity": {
+      "vllm": "92.9k stars, 22.8k forks, 200+ HuggingFace model architectures, broader hardware support, more deployments in mainstream enterprise",
+      "sglang": "36.6k stars, 9.2k forks, powers 400k+ GPUs in production (per SGLang docs), stronger showings on MoE/hybrid-attention models (DeepSeek-V4, GLM-5.3, Kimi-K3, Qwen3.8-Flash-Next), faster kernel co-design with model authors"
+    },
+    "ecosystem_integrations": {
+      "vllm": "Used by HuggingFace TGI alternatives, Anyscale, Modal, BentoML, AWS Bedrock custom models, RunPod, etc.",
+      "sglang": "Integrated as backend in DSPy (since 2024); powers LMSYS Chatbot Arena's serving; day-0 support for new model releases"
+    },
+    "performance_examples_2026": {
+      "sglang_glm5_2_rocm": "GLM-5.2 at TP4 on 4x MI355X loads in 40.4s instead of 505.7s with new pageable host-to-device copy handling",
+      "vllm_engine_init_h200": "GC frozen during graph capture cuts capture from 12s to 2s and engine init from 28.9s to 8.2s on H200",
+      "sglang_dsa_models_rocm": "Disaggregated GLM-5.2 serving uses fused top-k seed remap, decoding TPOT from 23ms to 8ms on 8x MI355X; DeepSeek-V4 v2 top-k kernel up to 3x faster",
+      "vllm_paged_vs_hf_2023": "Original 24x / 3.5x advantage over HF and TGI (block size efficiency; on A10G and A100)"
+    },
+    "when_to_choose": {
+      "vllm": "Mature production deployments; broad HF model coverage; gRPC/Anthropic API needs; HuggingFace model zoo integration; standard dense/MoE transformer workloads",
+      "sglang": "MoE-heavy or hybrid-attention workloads (DeepSeek V4, GLM, Kimi, Qwen3.8-Flash-Next); workloads with heavy prompt prefix sharing (chat, agent, RAG); day-0 support for cutting-edge architectures; consumer-GPU and AMD ROCm tuning"
+    }
+  },
+  "production_deployment": {
+    "containerization": {
+      "vllm": "docker pull vllm/vllm-openai:v0.30.0 (CUDA 13.0 default, CUDA 12.9, ROCm, CPU, XPU variants); pip install vllm",
+      "sglang": "lmsysorg/sglang:v0.5.20 (CUDA 13 default after v0.5.19 retired cu12x); Intel XPU image, ROCm 10 images (gfx942/gfx950/gfx1250), gfx1151 Strix Halo, Moore Threads MUSA"
+    },
+    "deployment_patterns_2026": [
+      "Single-node GPU serving (1-8 GPUs) with TP/PP/DP",
+      "Multi-node distributed serving with Tensor Parallelism + Pipeline Parallelism",
+      "Disaggregated prefill/decode (PD) with KV transfer over NIXL or Mooncake",
+      "Disaggregated prefill/decode/encode for multi-modal",
+      "Hierarchical caching: L1 GPU RadixAttention/PagedAttention -> L2 Host memory (HiCache) -> L3 Distributed (Mooncake/NIXL/SSD Expert Pack)",
+      "Context Parallelism (PCP/DCP) for long context",
+      "Elastic Expert Parallelism for MoE reconfiguration"
+    ],
+    "model_runner_v2_vllm": "Dual-batch overlap in eager mode and FULL CUDA graphs for microbatched steps; gc frozen during graph capture (v0.30)",
+    "fast_start_vllm": "Persistent per-GPU weight-cache daemon holds post-quantized, TP-sharded weights in GPU memory; restarting engines map them over CUDA IPC with --load-format ipc_cache (v0.30); covers FP4 checkpoints and multi-node TP",
+    "scalability_features": [
+      "vLLM: PCP+DCP on sparse-MLA models; Elastic EP with CUDA graph reuse across reconfiguration; FlashInfer PCIe IPC all-reduce for NVLink-less boxes",
+      "SGLang: DeepEP v2 (ElasticBuffer engine) for cross-node decode under CUDA graphs; LayerNorm sequence parallelism (3.5% H100 prefill, 5.6% B200); DCP on trtllm_mla for DeepSeek-V4"
+    ],
+    "serving_best_practices": [
+      "Always enable prefix caching / RadixAttention (no overhead even with zero hits)",
+      "Use OpenAI-compatible API for drop-in replacement of OpenAI clients",
+      "For MoE models: enable Expert Parallelism + EPLB for load balancing",
+      "For long context: use NVFP4 KV cache (--kv-cache-dtype nvfp4 in SGLang) for ~26-78% decode throughput gains on RTX PRO 6000",
+      "For agentic workloads: combine RadixAttention/Prefix Caching with HiCache host tier + L3 (Mooncake) for multi-turn reuse",
+      "For multi-modal: disaggregated encode prefill/decode + encoder-cache sharing over NIXL/Mooncake (vLLM v0.30)",
+      "For Apple Silicon: use vllm-metal (announced 2026-09-22) for paged + continuously batched serving with MTP and M5 prefill acceleration",
+      "Use beam search (SGLang) or parallel sampling / beam search (vLLM) for batch-of-N best-sequence generation",
+      "Pin specific quantization format per architecture: NVFP4 W4A16 default over Marlin on SM100/SM103 (vLLM v0.30)"
+    ],
+    "observability": [
+      "Prometheus metrics (vLLM HiSparse counters, SGLang /metrics endpoint)",
+      "Structured outputs via xgrammar/guidance (vLLM) and tool/reasoning parsers",
+      "SGLang: --enable-metrics, --enable-cache-report for cache hit rate visibility"
+    ],
+    "rlhf_rl_integration": [
+      "vLLM: --return-sampling-mask compacted on GPU to fix RL step-time regression; watermarking with speculative-decoding compatibility",
+      "SGLang: return_sampling_mask returns exact token support and log-prob; +17% decode throughput at batch 1, +52% at batch 64 over previous implementation; --sampling-mask-max-tokens controls capacity (default 4096)"
+    ],
+    "model_loading_fast_paths": {
+      "vllm": "--load-format ipc_cache (CUDA IPC, post-quantized cached weights); Fast Start daemon for restart-time weight mapping",
+      "sglang": "Faster model loading on ROCm via staged pageable host-to-device copies (GLM-5.2 TP4 MI355X 505.7s -> 40.4s)"
+    }
+  },
+  "api_servers": {
+    "openai_compatibility": {
+      "scope": "Both vLLM and SGLang expose OpenAI-compatible HTTP API endpoints (/v1/chat/completions, /v1/completions, /v1/models, /v1/embeddings), enabling drop-in replacement of OpenAI clients with self-hosted open-weight models.",
+      "vllm_command": "vllm serve <model> --host 0.0.0.0 --port 8000  (or via Python: python -m vllm.entrypoints.openai.api_server --model <model>)",
+      "sglang_command": "python -m sglang.launch_server --model-path <model> --host 0.0.0.0 --port 8000"
+    },
+    "additional_apis": {
+      "vllm": [
+        "Anthropic Messages API (/v1/messages)",
+        "gRPC server (vllm serve --grpc; python -m vllm.entrypoints.grpc_server deprecated in 0.30)",
+        "Tool calling and reasoning parsers",
+        "Structured outputs via xgrammar and guidance",
+        "/v1/responses (text parts) for DeepSeek-V4.1-Flash in v0.30"
+      ],
+      "sglang": [
+        "Native SGLang DSL frontend (interpreter and compiler modes)",
+        "Beam search endpoint (beam_width parameter)",
+        "/v1/responses storage opt-in via --enable-response-store (v0.5.20)",
+        "Sampling-mask return for RL rollouts",
+        "Beam search does NOT yet mix with speculative decoding, disaggregation, DP attention, or HiCache"
+      ]
+    },
+    "rust_servers_2026": {
+      "vllm": "Rust frontend in progress (forwards per-request controls for watermarking per v0.30)",
+      "sglang": "Rust server rewrite in progress (v0.5.19): process-local in-memory KV indexer + Router integration; e2e latency metadata; configurable HTTP/2 connection window; signed env values"
+    },
+    "huggingface_integration": {
+      "vllm": "Seamless integration with 200+ HuggingFace model architectures; pass --model <hf_repo_id> or local path; HF transformers backend for models not in vLLM core",
+      "sglang": "Compatible with HuggingFace model formats; --model-path accepts HF repo or local path; transformers backend for new architectures; full model cookbook at docs.sglang.io/cookbook"
+    },
+    "client_examples": {
+      "vllm": [
+        "Offline: from vllm import LLM; llm = LLM(model='lmsys/vicuna-7b-v1.3'); outputs = llm.generate(prompts)",
+        "Online: curl http://localhost:8000/v1/completions -d '{\"prompt\":\"San Francisco is a\",\"max_tokens\":7}'",
+        "OpenAI Python SDK: openai.api_base='http://localhost:8000/v1'; openai.ChatCompletion.create(...)"
+      ],
+      "sglang": [
+        "Launch: python -m sglang.launch_server --model-path <model>",
+        "Client: OpenAI-compatible curl or openai Python SDK",
+        "Native DSL: import sglang as sgl; use @sgl.function decorator; call sgl.run(frontier, ...)"
+      ]
+    }
+  },
+  "key_takeaways_2026": [
+    "vLLM remains at v0.x (v0.30.0 on 2026-09-22); v1.0 has been long-promised but not yet shipped. Versioning cadence is roughly bi-monthly with ~300+ contributors per release.",
+    "SGLang is at v0.5.20 (2026-09-18); CUDA 12 lane retired after v0.5.19; CUDA 13 is the only supported wheel.",
+    "PagedAttention (vLLM) and RadixAttention (SGLang) remain the foundational KV cache algorithms. SGLang's automatic prefix sharing via radix tree is a stronger differentiator for workloads with heavy shared prefixes (chat, agents, RAG).",
+    "KV cache quantization (FP8 -> NVFP4) is the major 2026 efficiency frontier, with both engines adding NVFP4 KV cache support and demonstrating 26-78% decode throughput gains on long-context benchmarks.",
+    "Speculative decoding ecosystem is mature in both engines with overlapping draft methods (EAGLE3, DFlash, MTP, DSpark) plus unique choices (n-gram/suffix in vLLM, LFM2 DSpark/UNO/LoRA-aware in SGLang).",
+    "OpenAI-compatible API is the universal deployment interface in both engines; Anthropic Messages and gRPC are vLLM-specific; native SGLang DSL is SGLang-specific.",
+    "For MoE/hybrid-attention workloads (DeepSeek-V4, GLM-5.3, Kimi-K3, Qwen3.8-Flash-Next) SGLang has stronger day-0 support and kernel co-design. For standard HF model zoo + broadest hardware coverage, vLLM remains the default choice.",
+    "Production-grade optimizations in 2026: Fast Start weight-cache daemon (vLLM), Mooncake/NIXL L3 distributed KV cache, hierarchical caching (SGLang HiCache), Elastic EP with CUDA graph reuse (vLLM), Beam Search (SGLang v0.5.19)."
+  ]
+}

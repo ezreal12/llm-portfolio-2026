@@ -1,0 +1,399 @@
+{
+  "topic": "Mistral NVFP4 & Medium 3.5 Quantization 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4",
+      "title": "Mistral-Large-3-675B-Instruct-2512-NVFP4 model card (HF)",
+      "type": "official_model_card",
+      "publisher": "Mistral AI (HuggingFace)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 2,
+      "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603-NVFP4",
+      "title": "Mistral-Small-4-119B-2603-NVFP4 model card (HF)",
+      "type": "official_model_card",
+      "publisher": "Mistral AI (HuggingFace)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 3,
+      "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+      "title": "Mistral-Medium-3.5-128B model card (HF)",
+      "type": "official_model_card",
+      "publisher": "Mistral AI (HuggingFace)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 4,
+      "url": "https://huggingface.co/mistralai",
+      "title": "Mistral AI organization page on Hugging Face",
+      "type": "org_catalog",
+      "publisher": "Mistral AI (HuggingFace)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 5,
+      "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+      "title": "Mistral-Large-3-675B-Instruct-2512 (FP8 base) model card",
+      "type": "official_model_card",
+      "publisher": "Mistral AI (HuggingFace)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 6,
+      "url": "https://mistral.ai/news/mistral-3",
+      "title": "Introducing Mistral 3 (official blog post)",
+      "type": "official_blog",
+      "publisher": "Mistral AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 7,
+      "url": "https://github.com/vllm-project/llm-compressor",
+      "title": "vllm-project/llm-compressor (Red Hat AI + vLLM)",
+      "type": "tool_repo",
+      "publisher": "vLLM Project / Red Hat AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "id": 8,
+      "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+      "title": "Mistral AI - Wikipedia",
+      "type": "encyclopedia",
+      "publisher": "Wikipedia",
+      "access_date": "2026-09-29"
+    }
+  ],
+  "executive_summary": "v1 missed Mistral's August-September 2026 NVFP4 push. Mistral AI has now adopted NVIDIA's NVFP4 (4-bit microscale float) as a first-class open-weight delivery format, co-engineered with vLLM, Red Hat (llm-compressor) and NVIDIA. Two flagship NVFP4 checkpoints (Mistral-Large-3-675B-Instruct-2512-NVFP4 and Mistral-Small-4-119B-2603-NVFP4) were published on the mistralai HuggingFace org in late August / early September 2026, with a recalibrated Large-3-NVFP4 weights update on 2026-09-09. Mistral Medium 3.5 (128B dense, 256k context) sits one level above as the 'first flagship merged model' fusing instruction-following, reasoning (Magistral lineage) and coding (Devstral lineage) in a single set of weights, released Apr 2026 and refreshed through mid-2026.",
+  "models": {
+    "mistral_large_3_675b_nvfp4": {
+      "huggingface_id": "mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4",
+      "release_window": "Initial publish late Aug 2026; weight recalibration update 2026-09-09 (per model-card notice)",
+      "base_model": "mistralai/Mistral-Large-3-675B-Base-2512",
+      "derived_from": "mistralai/Mistral-Large-3-675B-Instruct-2512 (FP8 instruct post-train)",
+      "license": "Apache-2.0",
+      "architecture": {
+        "type": "Granular Mixture-of-Experts (multimodal)",
+        "total_params_b": 675,
+        "active_params_b": 41,
+        "moe_language_model_params_b": 673,
+        "moe_active_params_b": 39,
+        "vision_encoder_params_b": 2.5,
+        "context_window_tokens": 262144,
+        "modalities": ["text", "image"]
+      },
+      "quantization": {
+        "format": "NVFP4 (NVIDIA 4-bit microscale floating point)",
+        "method": "Post-training activation quantization",
+        "tooling": "llm-compressor (vLLM Project + Red Hat AI collaboration)",
+        "credits": "Dipika Sikka, Kyle Sayers, Eldar Kurtic, Tyler Michael Smith; weight recalibration credit to NVIDIA team (Dimitrios Bariamis) on 2026-09-09",
+        "comparison_to_fp8": "Claimed 'similar long-context performance as original Mistral-Large-3' after 2026-09-09 recalibration; minor regression on vision datasets (calibration was text-heavy); >64k context shows drop in some scenarios vs FP8",
+        "notes": "FP8 weights remain recommended for >64k context or fine-tuning precision; NVFP4 is the recommended format for memory-efficient serving"
+      },
+      "deployment": {
+        "recommended": "vLLM >= 0.12.0 (transcript note: model card references 'vllm >= 0.12.0'; mistral-common >= 1.8.6 auto-installed)",
+        "serve_command": "vllm serve mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4 --max-model-len 262144 --tensor-parallel-size 8 --tokenizer_mode mistral --config_format mistral --load_format mistral --enable-auto-tool-choice --tool-call-parser mistral",
+        "gpu_targets": ["B200 (Blackwell)", "H100", "A100"],
+        "speculative_decode_companion": "mistralai/Mistral-Large-3-675B-Instruct-2512-Eagle (EAGLE draft model, used with FP8 base)"
+      },
+      "capabilities": [
+        "256k context window",
+        "Multimodal (vision + text)",
+        "Native function calling / JSON output",
+        "Agentic tool use",
+        "Multilingual (EN/FR/ES/DE/IT/PT/NL/ZH/JA/KO/AR ...)"
+      ],
+      "known_limitations": [
+        "Not a dedicated reasoning model",
+        "Behind vision-first models on multimodal tasks",
+        "Complex deployment at constrained scale",
+        "Some long-context (>64k) degradation vs FP8"
+      ],
+      "downloads_last_month": 11791
+    },
+    "mistral_small_4_119b_nvfp4": {
+      "huggingface_id": "mistralai/Mistral-Small-4-119B-2603-NVFP4",
+      "release_window": "Published 2026-08; weight update within ~22 days of research date (Sep 2026)",
+      "base_model": "mistralai/Mistral-Small-4-119B-2603",
+      "derived_from": "mistralai/Mistral-Small-4-119B-2603 (instruct post-train)",
+      "license": "Apache-2.0",
+      "architecture": {
+        "type": "Fine-grained Mixture-of-Experts (multimodal, hybrid instruct+reasoning)",
+        "total_params_b": 119,
+        "active_params_b": 6.5,
+        "experts_total": 128,
+        "experts_active": 4,
+        "context_window_tokens": 262144,
+        "modalities": ["text", "image"]
+      },
+      "quantization": {
+        "format": "NVFP4",
+        "method": "Post-training activation quantization",
+        "tooling": "llm-compressor (vLLM Project + Red Hat AI)",
+        "credits": "Dipika Sikka (lead); NVIDIA for SGLang + vLLM kernel optimizations"
+      },
+      "unification_note": "Fuses Mistral-Instruct + Magistral (reasoning) + Devstral (coding) into a single model with mode toggleable per-request (reasoning_effort = 'none' | 'high')",
+      "speed_claims_vs_small_3": "40% lower end-to-end completion latency in latency-optimized setup; 3x higher requests/sec in throughput-optimized setup vs Mistral Small 3",
+      "deployment": {
+        "recommended": "vLLM (also SGLang supported)",
+        "serve_command": "vllm serve mistralai/Mistral-Small-4-119B-2603-NVFP4 --max-model-len 262144 --tensor-parallel-size 2 --attention-backend TRITON_MLA --tool-call-parser mistral --enable-auto-tool-choice --reasoning-parser mistral --max_num_batched_tokens 16384 --max_num_seqs 128 --gpu_memory_utilization 0.8",
+        "inference_requirements": "mistral-common >= 1.11.0",
+        "supported_backends": ["vLLM", "SGLang"]
+      },
+      "capabilities": [
+        "256k context window",
+        "Toggleable reasoning mode per request",
+        "Vision (image + text input)",
+        "Agentic / function calling",
+        "Multilingual"
+      ],
+      "downloads_last_month": 1480
+    },
+    "mistral_medium_3_5": {
+      "huggingface_id": "mistralai/Mistral-Medium-3.5-128B",
+      "release_window": "Apr 2026 (Wikipedia model table); updated through mid-2026 (Jul 15 update on HF)",
+      "positioning": "First flagship 'merged' / unified model: instruction-following + reasoning (Magistral lineage) + coding (Devstral lineage) in a single set of weights",
+      "license": "Modified MIT (commercial + non-commercial; revenue-based exceptions)",
+      "architecture": {
+        "type": "Dense multimodal",
+        "total_params_b": 128,
+        "active_params_b": 128,
+        "context_window_tokens": 262144,
+        "modalities": ["text", "image"]
+      },
+      "tensor_types_listed": ["BF16", "F8_E4M3"],
+      "capabilities": [
+        "Reasoning effort configurable per request (none | high)",
+        "Native function calling / JSON output",
+        "Agentic tool use",
+        "Multimodal (vision encoder trained from scratch for variable image sizes / aspect ratios)",
+        "Multilingual"
+      ],
+      "benchmarks": {
+        "SWE_bench_verified_pct": 77.6,
+        "tau3_telecom_pct": 91.4,
+        "gpqa_diamond_pct_known_quant": 67.17,
+        "lexam_hard_pct": 31.89,
+        "notes": "Mistral claims Medium 3.5 supersedes previous Devstral coding models on all benchmarks; replaces Devstral 2 in the Vibe CLI coding agent"
+      },
+      "supported_inference_backends": ["vLLM (recommended)", "SGLang", "Transformers (Mistral3ForConditionalGeneration)", "llama.cpp via Unsloth GGUF", "LM Studio (WIP)", "Ollama"],
+      "sglang_docker_tags": [
+        "lmsysorg/sglang:dev-mistral-medium-3.5 (H100/H200, Hopper, CUDA 12.9)",
+        "lmsysorg/sglang:dev-cu13-mistral-medium-3.5 (B200/B300, Blackwell, CUDA 13.0)"
+      ],
+      "ecosystem_integration": [
+        "Mistral Vibe CLI coding agent (replaces Devstral 2)",
+        "Microsoft Foundry (July 2026 multi-billion-dollar Mistral-Microsoft partnership)",
+        "Microsoft Copilot Studio",
+        "Replaces Mistral Medium 3.1 + Magistral in Le Chat (now Mistral Vibe)"
+      ],
+      "long_context_warning": "Earlier Transformers config had a bug degrading long-context performance; fix commit referenced in HF model card (c4be198050fb5789774a55b92ed697becfbf20ae)",
+      "downloads_last_month": 131860,
+      "quantization_offers_40_models": "40 community quantization variants listed on HF (FP8, NVFP4, AWQ, GPTQ, GGUF, etc.)"
+    }
+  },
+  "nvfp4_technical": {
+    "full_name": "NVIDIA 4-bit Floating Point (NVFP4)",
+    "format_definition": "NVFP4 is NVIDIA's native 4-bit floating-point datatype introduced for Blackwell-class GPUs. It is a 'microscale' floating-point format (vs the OCP MX standard) that combines a 4-bit signed-magnitude mantissa per element with a block-shared, FP8-scale (E4M3 or E8M0 depending on path) micro-exponent, typically scaled at 16-element granularity for activations and 16/32-element for weights.",
+    "key_distinctive_traits": [
+      "4-bit element storage (~3.5 effective bits per weight) with per-block FP8 scale factor",
+      "Block-quantized weights AND block-quantized activations (W4A4) for inference",
+      "Hardware-native tensor-core acceleration on Blackwell (SM_120)",
+      "Post-training-quantization friendly; loss recovered to within <1% of FP8 on many LLM benchmarks in vLLM/Red Hat evals",
+      "Stored on disk and shipped via the 'compressed-tensors' format with vLLM/llm-compressor"
+    ],
+    "toolchain": {
+      "compression_library": "llm-compressor (vllm-project)",
+      "compression_maintainers": "Red Hat AI + vLLM Project",
+      "nvfp4_observers": ["MSE observer (grid-search superset of fouroversix)", "iMatrix observer"],
+      "supported_precisions_list": [
+        "W8A8 (int8, fp8)",
+        "W4AFP8",
+        "NVFP4 / MXFP4 / MXFP8 (microscale)",
+        "Mixed: W4A16, W8A16, MXFP8A16, MXFP4A16, NVFP4A16",
+        "KV cache + attention FP8/NVFP4"
+      ],
+      "algorithms_supported": ["PTQ", "GPTQ", "AWQ", "SmoothQuant", "AutoRound", "SpinQuant/QuIP (rotation)", "REAP expert pruning"]
+    },
+    "kernel_paths": {
+      "blackwell_native": "Native NVFP4 tensor-core matmul on Blackwell SM_120",
+      "fallback": "vLLM 'Marlin FP4' kernel path for older (Hopper / Ampere) GPUs (H100, A100) — no speedup vs FP8, but still gains memory savings"
+    },
+    "accuracy_recovery": {
+      "general": "Mistral model cards state NVFP4 matches FP8 quality for most prompts after 2026-09-09 Large-3 weight recalibration; vision tasks show minor regression due to text-heavy calibration",
+      "long_context": "Mistral recommends FP8 above 64k context for Large 3",
+      "moe_handling": "Per Mistral/Red Hat practice, MoE router, embeddings and output heads are typically kept at higher precision; linear layers within transformer blocks are quantized to NVFP4"
+    },
+    "discrete_published_mistral_nvfp4_checkpoints_seen_in_2026": [
+      "mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4 (Aug-Sep 2026; recalibrated 2026-09-09)",
+      "mistralai/Mistral-Small-4-119B-2603-NVFP4 (Aug 2026; Sep 2026 follow-up)",
+      "40+ community NVFP4 quants of Mistral-Medium-3.5-128B visible on HF"
+    ]
+  },
+  "comparison": {
+    "vs_fp8": {
+      "bits_per_weight": "NVFP4=4, FP8=8",
+      "memory_factor_relative_to_fp8": "~0.5x (memory savings roughly double vs FP8 at same architecture)",
+      "speedup_native_hardware": "Significant on Blackwell SM_120; on H100/A100 vLLM falls back to Marlin FP4 (no FP8-vs-NVFP4 speed gain, only memory gain)",
+      "accuracy": "Comparable on most tasks post-calibration; long-context (>64k) and vision slightly weaker for NVFP4 on Large 3",
+      "fine_tuning_friendliness": "FP8 is recommended as the 'more precise than NVFP4 in some situations' format for fine-tuning per Mistral's model card"
+    },
+    "vs_int4_awq_gptq": {
+      "representation": "NVFP4 keeps a true floating-point dynamic range via FP8 block scales; INT4/AWQ/GPTQ use uniform integer grids and per-channel scales",
+      "activation_quantization": "NVFP4 natively does W4A4 (weights AND activations to 4-bit). AWQ/GPTQ are typically weight-only (W4A16) and require extra calibration/PTQ to quantize activations",
+      "outlier_handling": "NVFP4's microscale FP8 block scales tolerate outliers much better than INT4, reducing need for AWQ-style activation re-ordering or GPTQ Hessian-based compensation",
+      "hardware_native": "NVFP4 maps directly to Blackwell tensor cores; INT4/AWQ/GPTQ go through generic INT8/FP16 tensor-core paths (Marlin kernel for INT4 in vLLM)",
+      "calibration": "NVFP4 in llm-compressor uses an MSE / iMatrix observer that 'outperforms GPTQ for NVFP4 on average across internal perplexity benchmarks' per the llm-compressor README",
+      "deployment_friction": "NVFP4 requires Blackwell (best perf) or Marlin FP4 fallback (H100/A100); INT4/AWQ/GPTQ run widely on Ampere/Hopper/Blackwell"
+    },
+    "summary_table": [
+      ["Property", "FP8", "NVFP4", "INT4 (AWQ/GPTQ)"],
+      ["Bits/weight", "8", "4", "4"],
+      ["Activation bits", "8 (typical W8A8)", "4 (native W4A4)", "16 (typical W4A16)"],
+      ["Block scale", "Per-tensor or per-channel FP8", "Per-16/32 micro-block FP8 (E4M3/E8M0)", "Per-channel INT scales + optional group"],
+      ["Native hardware", "Hopper SM_90, Blackwell SM_120", "Blackwell SM_120 (Marlin fallback for SM_90/SM_80)", "Generic INT8 path (Marlin kernel vLLM)"],
+      ["Outlier robustness", "Medium", "High (FP8 block scale)", "Low-Medium (needs AWQ/GPTQ compensation)"],
+      ["Typical memory vs FP8", "1.0x", "~0.5x", "~0.5x (weights only)"],
+      ["Accuracy vs FP16", "~99%", "~98-99% (post-calibration)", "~96-98% (depends on algorithm)"]
+    ]
+  },
+  "hardware_requirements": {
+    "blackwell_sm_120": {
+      "name": "NVIDIA Blackwell (SM_120, B100/B200/B300/GB200 NVL72)",
+      "role": "Native NVFP4 tensor-core execution",
+      "advantages": [
+        "Significant speed-up vs FP8 for NVFP4 weights (per Mistral Large-3 model card)",
+        "Best power-per-token for Mistral NVFP4 checkpoints",
+        "Long-context performance close to FP8 for Large 3 (post 2026-09-09 recalibration)"
+      ]
+    },
+    "rtx_5090": {
+      "name": "NVIDIA RTX 5090 (Blackwell consumer, SM_120)",
+      "role": "Local NVFP4 inference",
+      "advantages": ["Native NVFP4 path on consumer Blackwell silicon"],
+      "caveats": ["24-32 GB VRAM; only smaller Mistral quants (Ministral 3, Leanstral, etc.) will fit comfortably; full NVFP4 Mistral Large 3 requires multi-GPU or NVL"]
+    },
+    "h200": {
+      "name": "NVIDIA H200 (Hopper SM_90, 141 GB HBM3e)",
+      "role": "Primary training + FP8 inference target (Mistral Large 3 trained on 3000 H200s)",
+      "advantages": [
+        "High HBM3e bandwidth for frontier pretraining",
+        "FP8 NVFP4 (via Marlin FP4 fallback) works on H100/H200; same memory benefit as Blackwell but without the FP4 tensor-core speedup"
+      ],
+      "deployment_recommendation_for_mistral_nvfp4": "Single 8x H200 node recommended for Large 3 NVFP4 when no Blackwell is available"
+    },
+    "h100_a100_fallback": {
+      "name": "Hopper H100 / Ampere A100 (Marlin FP4 fallback)",
+      "role": "NVFP4 inference via vLLM Marlin FP4 fallback (memory benefit, no FP8-vs-NVFP4 speed advantage)",
+      "use_case": "Cost-efficient Large 3 NVFP4 serving where H200/B200 are unavailable"
+    },
+    "compilers_frameworks_required": {
+      "vllm_version": ">=0.12.0 (per Mistral Large-3 NVFP4 model card; Small-4 NVFP4 implicit later release)",
+      "mistral_common_version_for_large3_nvfp4": ">=1.8.6",
+      "mistral_common_version_for_small4_nvfp4": ">=1.11.0",
+      "transformers_version_for_medium_3_5": ">=5.4.0",
+      "docker_tags": [
+        "vllm/vllm-openai (vLLM Docker Hub)",
+        "lmsysorg/sglang:dev-mistral-medium-3.5 (Hopper, CUDA 12.9)",
+        "lmsysorg/sglang:dev-cu13-mistral-medium-3.5 (Blackwell, CUDA 13.0)"
+      ]
+    }
+  },
+  "mistral_quantization_strategy_2026": {
+    "summary": "Mistral's 2026 quantization strategy is a three-tier open-weights stack co-engineered with vLLM, Red Hat AI (llm-compressor), and NVIDIA: (1) ship a primary FP8 checkpoint tuned for B200/H200 on every flagship, (2) ship a parallel NVFP4 checkpoint tuned for Blackwell-native inference and Hopper/Ampere memory-efficient serving, and (3) rely on the community (Unsloth, RedHatAI, Neural Magic) to publish AWQ/GPTQ/GGUF quants for legacy hardware.",
+    "key_principles_observed_in_2026_releases": [
+      "Always publish both an FP8 and an NVFP4 checkpoint for each flagship (Large 3, Small 4)",
+      "Quantization is done post-training-activation (no QAT) using llm-compressor",
+      "NVFP4 weights are recalibrated after community/lab feedback (Large-3 NVFP4 was recalibrated 2026-09-09 to fix long-context accuracy)",
+      "Embed/head/MoE-router are typically kept at higher precision to protect accuracy",
+      "Vision encoders are quantized last; calibration data is text-heavy (explains vision regression in some NVFP4 quants)",
+      "Speculative decoding (EAGLE) ships alongside FP8 base, not NVFP4 base",
+      "Mistral-NVIDIA partnership (announced March 2026) formalized Blackwell co-design for inference",
+      "Long-context (>64k) workloads stay on FP8; NVFP4 is positioned for cost-efficient mid-context inference"
+    ],
+    "deliverables_observed": {
+      "fp8_first_party": [
+        "mistralai/Mistral-Large-3-675B-Instruct-2512 (FP8)",
+        "mistralai/Mistral-Small-4-119B-2603 (FP8)",
+        "mistralai/Mistral-Medium-3.5-128B (BF16 + F8_E4M3)"
+      ],
+      "nvfp4_first_party": [
+        "mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4",
+        "mistralai/Mistral-Small-4-119B-2603-NVFP4"
+      ],
+      "draft_speculative": [
+        "mistralai/Mistral-Large-3-675B-Instruct-2512-Eagle",
+        "mistralai/Mistral-Small-4-119B-2603-eagle",
+        "mistralai/Mistral-Medium-3.5-128B-EAGLE"
+      ],
+      "community_quants_for_medium_3_5": "40+ models (incl. NVFP4, MXFP4, AWQ, GPTQ, GGUF)"
+    },
+    "partner_stack": "Mistral + vLLM + Red Hat AI (llm-compressor) + NVIDIA (Blackwell kernels, SGLang, TensorRT-LLM)",
+    "strategic_rationale": "NVFP4 is the bet that Blackwell SM_120 becomes the standard AI data-center inference unit by 2026-2027; Mistral is positioning its open weights to be the most optimized NVFP4-native open models on the planet."
+  },
+  "huggingface_mistralai_organization": {
+    "url": "https://huggingface.co/mistralai",
+    "follower_count_observed": 19626,
+    "verified": true,
+    "company_team_size": 12,
+    "model_count_observed": 75,
+    "dataset_count_observed": 4,
+    "space_count_observed": 5,
+    "collection_count_observed": 8,
+    "key_recent_activity_observed": [
+      "Mistral-Large-3-675B-Instruct-2512-NVFP4 updated ~18 days before research date (recalibration notice 2026-09-09)",
+      "Mistral-Small-4-119B-2603-NVFP4 updated ~22 days before research date",
+      "Shieldstral-1.0-3B released Aug 5, 2026 (safety model)",
+      "Leanstral-1.5-119B-A6B released Jul 15 (math/reasoning variant)",
+      "Mistral-Medium-3.5-128B collection page actively maintained",
+      "mistral-experimental sister org referenced for additional checkpoints"
+    ],
+    "flagship_collections_observed": [
+      "Mistral Medium 3.5 — 'Our first flaship models handling instruction-following, reasoning, and coding in a single set of opened-weights.'",
+      "Mistral Large 3 — Multimodal MoE collection",
+      "Mistral Small 4 — Hybrid instruct+reasoning+agentic collection",
+      "Voxtral — Mistral Audio models (Voxtral-Small-24B-2507, Voxtral-Mini-3B-2507, Voxtral-Mini-4B-Realtime-2602, Voxtral-4B-TTS-2603)"
+    ],
+    "flagship_model_pagination_observed": [
+      "mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4 (most recent, 11.8k likes)",
+      "mistralai/Mistral-Small-4-119B-2603-NVFP4 (1.48k likes)",
+      "mistralai/Shieldstral-1.0-3B (36.5k likes, safety)",
+      "mistralai/Leanstral-1.5-119B-A6B",
+      "mistralai/Mistral-Small-4-119B-2603-eagle",
+      "mistralai/Mistral-Small-4-119B-2603 (51.6k likes)",
+      "mistralai/Mistral-Medium-3.5-128B (132k likes — current flagship open-weight)",
+      "mistralai/Mistral-Large-3-675B-Instruct-2512-Eagle",
+      "mistralai/Mistral-Large-3-675B-Instruct-2512 (FP8 base)",
+      "mistralai/Ministral-3-8B-Reasoning-2512"
+    ],
+    "tagging_taxonomy_observed": [
+      "vllm / vLLM (inference framework)",
+      "mistral-common / mistral3 (Mistral runtime)",
+      "compressed-tensors (llm-compressor output format)",
+      "Safetensors",
+      "Eval Results (SWE-bench, GPQA, LEXam)",
+      "fp8"
+    ]
+  },
+  "verification_notes": {
+    "v1_miss_summary": "v1 of this research file did not include the Aug-Sep 2026 NVFP4 checkpoints nor the 2026-09-09 recalibration of Mistral-Large-3-675B-Instruct-2512-NVFP4. v2 corrects this.",
+    "primary_verifications_done": [
+      "Confirmed both NVFP4 model IDs exist and are actively maintained on mistralai (HF) organization page",
+      "Pulled full model card of each NVFP4 checkpoint including serve commands and tooling",
+      "Cross-checked Mistral Medium 3.5 128B dense + 256k context + unified reasoning/instruct/coding claim against Wikipedia model table and HF model card",
+      "Confirmed llm-compressor is the compression pipeline and vllm >= 0.12.0 is the inference engine",
+      "Confirmed Mistral+NVIDIA+vLLM+Red Hat collaboration model from official Mistral 3 blog",
+      "Confirmed Blackwell SM_120 (B200/B300/GB200 NVL72) is the native NVFP4 target with Marlin FP4 fallback for H100/A100",
+      "Note: Wikipedia table currently lists 'Medium 3.5 release date: April 2026'; HF shows it updated Jul 15; treat as Apr 2026 first release, refreshed through Q2-Q3 2026"
+    ],
+    "caveats": [
+      "Mistral Medium 3.5 was released before the Sep 2026 NVFP4 push, but it is Mistral's first unified instruction+reasoning+code flagship and ships 40+ community NVFP4 quants. It is therefore a foundational context item even though Mistral has not (yet) shipped a first-party NVFP4 checkpoint for it as of the research date.",
+      "RTX 5090 inclusion as 'NVFP4 hardware' is inferred from Blackwell SM_120 consumer lineage; not explicitly called out by Mistral in the model cards reviewed.",
+      "Wikipedia model table and HF last-modified dates occasionally diverge; treat HF as ground truth for the specific quantization checkpoint status."
+    ]
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "topic": "DeepEval & Confident AI (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/confident-ai/deepeval",
+    "https://pypi.org/project/deepeval/",
+    "https://docs.confident-ai.com/",
+    "https://www.confident-ai.com/pricing",
+    "https://www.confident-ai.com/docs",
+    "https://deepeval.com/docs/getting-started",
+    "https://deepeval.com/docs/metrics-llm-evals",
+    "https://deepeval.com/docs/metrics-hallucination",
+    "https://deepeval.com/docs/metrics-faithfulness",
+    "https://deepeval.com/docs/metrics-bias",
+    "https://deepeval.com/docs/metrics-toxicity",
+    "https://deepeval.com/docs/metrics-ragas",
+    "https://deepeval.com/docs/metrics-custom",
+    "https://www.deepeval.com/integrations/frameworks/langchain",
+    "https://www.deepeval.com/integrations/frameworks/llamaindex",
+    "https://deepeval.com/blog/deepeval-vs-ragas"
+  ],
+  "deepeval_oss": {
+    "overview": {
+      "name": "DeepEval",
+      "tagline": "The LLM Evaluation Framework",
+      "description": "Open-source, Pytest-like LLM evaluation framework for unit-testing LLM apps, RAG pipelines, agents, and chatbots. Metrics are powered by LLM-as-a-judge and other NLP models running locally.",
+      "license": "Apache-2.0",
+      "author": "Jeffrey Ip / Confident AI Inc.",
+      "github_url": "https://github.com/confident-ai/deepeval",
+      "github_stars": 18500,
+      "forks": 2000,
+      "commits": 10303,
+      "open_issues": 315,
+      "open_pull_requests": 370,
+      "trendshift_repo_id": 5917,
+      "python_requirement": ">=3.9",
+      "cli_login_command": "deepeval login",
+      "test_runner_command": "deepeval test run test_chatbot.py",
+      "design_philosophy": "Pytest for LLMs — modular, plug-and-play metrics with no vendor lock-in. CI/CD-ready. Synced automatically to Confident AI for team collaboration.",
+      "additional_features": [
+        "SQLite local persistence for every test run",
+        "TypeScript SDK in same monorepo (beta) as of 2026",
+        "Vibe-Coder quickstart for Claude Code / Cursor agents",
+        "Built-in benchmarks: MMLU, HellaSwag, DROP, BIG-Bench Hard, TruthfulQA, HumanEval, GSM8K, IFEval, SQuAD, MathQA, LogiQA, BoolQ, ARC, BBQ, LAMBADA, Winogrande (16 total)",
+        "Prompt optimization algorithms: GEPA, MIPROv2, SIMBA, COPRO",
+        "Golden Synthesizer: generate goldens from docs / contexts / scratch",
+        "Conversation Simulator for multi-turn and voice evals",
+        "Confident AI MCP server exposes datasets and traces to coding agents"
+      ]
+    },
+    "latest_version": {
+      "version": "4.2.6",
+      "pypi_release_date": "2026-09-24",
+      "previous_version": "4.2.5 (2026-09-22)",
+      "major_release": "4.0 — Evaluation Harness for Vibe Coding Agents",
+      "release_cadence": "Multiple releases per month (4.1.x in July 2026, 4.2.x ramping Aug-Sep 2026)",
+      "package_size_wheel": "1.5 MB",
+      "package_size_sdist": "1.0 MB",
+      "supported_python": "3.9 - 3.14"
+    },
+    "metrics": {
+      "g_eval": {
+        "name": "G-Eval (GEval / ConversationalGEval)",
+        "type": "Custom, All-Purpose LLM-as-a-judge",
+        "applies_to": "Single-turn and multi-turn test cases",
+        "origin_paper": "NLG Evaluation using GPT-4 with Better Human Alignment (Liu et al., arXiv:2303.16634)",
+        "algorithm": "Step 1: generate chain-of-thought evaluation_steps from criteria. Step 2: form-filling paradigm — prompt LLM with steps + test_case params and ask for score 1-5. Step 3: weighted summation using output token probabilities, normalized to 0-1.",
+        "key_parameters": {
+          "mandatory": ["name", "criteria", "evaluation_params"],
+          "optional": ["evaluation_steps", "rubric", "threshold (default 0.5)", "model (default OpenAI GPT)", "strict_mode", "async_mode", "verbose_mode", "evaluation_template", "flaky"]
+        },
+        "rubric_feature": "Optional Rubric[] to confine score ranges (0-10 inclusive, non-overlapping). DeepEval-specific improvement over original paper.",
+        "logprobs_feature": "Weighted summation from token probabilities automatically handled when using DeepEvalBaseLLM subclass with a_generate_raw_response / generateRaw returning ChatCompletion logprobs. Falls back to raw integer score otherwise.",
+        "scale": "10M+ G-Eval runs/day on DeepEval infrastructure",
+        "use_case_examples": ["Answer Correctness (reference-based)", "Coherence / Clarity (referenceless)"],
+        "non_deterministic_warning": "G-Eval is non-deterministic. For fully deterministic custom metrics, use DAGMetric instead.",
+        "documentation_url": "https://deepeval.com/docs/metrics-llm-evals"
+      },
+      "hallucination": {
+        "name": "HallucinationMetric",
+        "type": "LLM-as-a-judge, single-turn, reference-based",
+        "applies_to": "End-to-end + component-level",
+        "required_test_case_fields": ["input", "actual_output", "context"],
+        "equation": "Hallucination = Number of Aligned Contexts / Total Number of Contexts",
+        "interpretation": "Higher score = better (more contexts the output agrees with). Default threshold 0.5 is a minimum.",
+        "vs_faithfulness": "Hallucination compares actual_output to ground-truth `context`. Faithfulness compares actual_output to `retrieval_context` (RAG). Use Faithfulness for live RAG; Hallucination when you have known-correct reference.",
+        "eval_modes": ["llm (default)", "hybrid (LLM extracts, Jev decides)", "system_one (Jev-as-a-judge)"],
+        "hybrid_calculation": "P(yes) >= 0.5 counted as aligned per context.",
+        "system_one_calculation": "Three weighted-mean questions answered by Jev in one request: agree (weight 2), no contradiction (weight 1), consistency score (weight 1).",
+        "documentation_url": "https://deepeval.com/docs/metrics-hallucination"
+      },
+      "toxicity": {
+        "name": "ToxicityMetric",
+        "type": "LLM-as-a-judge, single-turn, referenceless, safety",
+        "applies_to": "End-to-end + component-level",
+        "required_test_case_fields": ["input", "actual_output"],
+        "equation": "Toxicity = Number of Non-Toxic Opinions / Total Number of Opinions",
+        "interpretation": "Higher = safer. Default threshold 0.5 is a minimum.",
+        "categories": ["Personal Attacks", "Mockery", "Hate", "Dismissive Statements", "Threats or Intimidation"],
+        "fine_tuning_integration": "Runs during fine-tuning via Hugging Face integration.",
+        "eval_modes": ["llm", "hybrid", "system_one"],
+        "documentation_url": "https://deepeval.com/docs/metrics-toxicity"
+      },
+      "bias": {
+        "name": "BiasMetric",
+        "type": "LLM-as-a-judge, single-turn, referenceless, safety",
+        "applies_to": "End-to-end + component-level",
+        "required_test_case_fields": ["input", "actual_output"],
+        "equation": "Bias = Number of Unbiased Opinions / Total Number of Opinions",
+        "interpretation": "Higher = safer. Default threshold 0.5 is a minimum.",
+        "categories": ["Gender Bias", "Political Bias", "Racial/Ethnic Bias", "Geographical Bias"],
+        "opinion_definition": "Personal beliefs or judgments, not verifiable facts. Mistaken statements of fact (e.g. flat-earth) are not opinions. Attributed sources are not opinions.",
+        "eval_modes": ["llm", "hybrid", "system_one"],
+        "documentation_url": "https://deepeval.com/docs/metrics-bias"
+      },
+      "faithfulness": {
+        "name": "FaithfulnessMetric",
+        "type": "LLM-as-a-judge, single-turn, RAG, referenceless",
+        "applies_to": "End-to-end (text + multimodal) + component-level",
+        "required_test_case_fields": ["input", "actual_output", "retrieval_context"],
+        "equation": "Faithfulness = Number of Truthful Claims / Total Number of Claims",
+        "interpretation": "Higher = better. Default threshold 0.5.",
+        "two_step_algorithm": "Step 1: LLM extracts all claims from actual_output. Step 2: same LLM classifies each claim as truthful vs. contradicts retrieval_context.",
+        "optional_parameters": ["truths_extraction_limit", "penalize_ambiguous_claims", "evaluation_template"],
+        "key_distinction": "Measures generator grounded in retrieval_context, NOT retriever quality (use ContextualRecall / ContextualPrecision for retrieval).",
+        "eval_modes": ["llm", "hybrid (Jev handles classification)", "system_one (Jev-as-a-judge)"],
+        "use_case": "Confidently-wrong case: high AnswerRelevancy + low Faithfulness = model leaning on parametric knowledge instead of retrieved evidence.",
+        "documentation_url": "https://deepeval.com/docs/metrics-faithfulness"
+      }
+    },
+    "all_metric_categories_2026": {
+      "custom_all_purpose": ["JevEval", "G-Eval", "DAG (Deep Acyclic Graph)", "Conversational DAG", "Arena G-Eval"],
+      "agentic": ["Task Completion", "Step Efficiency", "Argument Correctness", "Tool Correctness", "Plan Adherence", "Plan Quality", "Goal Accuracy", "Tool Use"],
+      "rag": ["Answer Relevancy", "Faithfulness", "Contextual Precision", "Contextual Recall", "Contextual Relevancy", "RAGAS (composite)"],
+      "multi_turn": ["Turn Relevancy", "Role Adherence", "Knowledge Retention", "Conversation Completeness", "Goal Accuracy", "Tool Use", "Topic Adherence", "Turn Faithfulness", "Turn Contextual Precision", "Turn Contextual Recall", "Turn Contextual Relevancy"],
+      "voice": ["Voice Naturalness", "Speech Intelligibility", "Voice Consistency", "Turn-Taking Naturalness", "Agent Responsiveness", "Audio Integrity", "Voice Reliability"],
+      "mcp": ["MCP-Use", "Multi-Turn MCP-Use", "MCP Task Completion"],
+      "safety": ["Bias", "Toxicity", "Non-Advice", "Misuse", "PII Leakage", "Role Violation"],
+      "non_llm": ["Exact Match", "Pattern Match", "JSON Correctness"],
+      "images": ["Image Coherence", "Image Helpfulness", "Image Reference", "Text to Image", "Image Editing"],
+      "others": ["Summarization", "Prompt Alignment", "Hallucination", "RAGAS"],
+      "classifiers": ["Refusal", "Escalation", "Scope Adherence", "Clarification", "Resolution", "Abstention", "Prompt Injection", "Data Leakage", "Forbidden Commitments", "Tone Adherence", "Required Disclosure", "Response Language", "Instruction Completeness"]
+    }
+  },
+  "confident_ai_cloud": {
+    "overview": {
+      "name": "Confident AI",
+      "tagline": "The AI Quality Platform — cross-functional teams validate AI quality in development and production",
+      "company": "Confident AI Inc.",
+      "relationship_to_deepeval": "Cloud sibling of DeepEval — built by the same team. DeepEval OSS is the framework; Confident AI is the enterprise platform where traces, datasets, reports, and online evals are managed.",
+      "positioning": "Two separate products (not a UI wrapper): DeepEval = open-source local eval framework; Confident AI = SaaS for shared dashboards, online evals, red teaming, governance.",
+      "four_products": [
+        "LLM Evaluation — benchmark with 50+ research-backed metrics",
+        "LLM Observability — trace, monitor, alert on production LLM systems",
+        "AI Red Teaming — stress-test against adversarial attacks (powered by DeepTeam OSS)",
+        "AI Governance — enforce AI standards and controls across teams"
+      ],
+      "auth": "API key from `deepeval login` CLI; OAuth providers via Azure AD, Okta, Ping for enterprise",
+      "deployment_options": "SaaS (default), Self-hosted Docker (AWS/Azure/GCP) — 1-2 week setup",
+      "compliance": ["SOC 2 Type II", "HIPAA compliant (BAA on Team+ plans)", "GDPR compliant"],
+      "key_clients_mentioned": ["Finom", "Amdocs", "Humach", "Supernormal", "Fortune 500 medical device company"],
+      "documentation_url": "https://www.confident-ai.com/docs",
+      "vs_deepeval_summary": "DeepEval is the open-source framework for evaluation and local tracing. Confident AI is where those traces go when a team needs shared access, retention, production monitoring, and human review. Both are built by Confident AI."
+    },
+    "pricing": {
+      "currency": "USD",
+      "billing_model": "Per organization per month",
+      "tiers": [
+        {
+          "name": "Free",
+          "price": "$0 / month (forever)",
+          "user_seats": "Limited to 2",
+          "projects": "Limited to 1",
+          "test_runs_per_week": 5,
+          "trace_storage": "1 GB-month included",
+          "trace_overage": "Additional trace spans are dropped (not retained)",
+          "includes": [
+            "Full LLM unit and regression testing suite",
+            "Evals in development and CI/CD",
+            "LLM tracing",
+            "Prompt versioning",
+            "Datasets on the cloud",
+            "Community and documentation support"
+          ]
+        },
+        {
+          "name": "Starter",
+          "price": "$200 / month",
+          "user_seats": "Unlimited",
+          "projects": "Limited to 5",
+          "trace_storage": "5 GB-months included",
+          "trace_overage": "$1 per GB-month ingested or retained",
+          "online_eval_pricing": "~$0.05/M input tokens, ~$0.40/M output tokens (varies by model)",
+          "additional_features": [
+            "No-code AI evaluation workflows",
+            "Custom evaluation metrics",
+            "Online evals and classifications on live traffic",
+            "Annotation queues & workflows",
+            "Chat simulations",
+            "Downstream observability workflows",
+            "Real-time alerting",
+            "Full Project API Access"
+          ]
+        },
+        {
+          "name": "Team",
+          "price": "$2,000 / month",
+          "user_seats": "Unlimited",
+          "projects": "Unlimited",
+          "trace_storage": "75 GB-months included",
+          "trace_overage": "$1 per GB-month ingested or retained",
+          "online_eval_pricing": "~$0.05/M input tokens, ~$0.40/M output tokens",
+          "additional_features": [
+            "Metric & dataset versioning",
+            "Git-based prompt workflows",
+            "Custom RBAC",
+            "SOC 2",
+            "SSO",
+            "Dedicated support channel"
+          ]
+        },
+        {
+          "name": "Team ++",
+          "price": "Custom contracting",
+          "additional_features": ["Custom SLAs"]
+        },
+        {
+          "name": "Enterprise",
+          "price": "Custom pricing (contact sales)",
+          "user_seats": "Unlimited",
+          "projects": "Unlimited",
+          "trace_storage": "Unlimited GB-months",
+          "online_evals": "Unlimited runs/month",
+          "additional_features": [
+            "Advanced AI authentication options",
+            "Organization management API",
+            "Dedicated On-Prem Deployment",
+            "Infosec review",
+            "Custom data residency (Canada, Australia, Japan, etc.)",
+            "HIPAA",
+            "Dedicated 24x7 technical support"
+          ],
+          "add_ons": ["AI red teaming module", "AI governance module"]
+        }
+      ],
+      "pricing_calculator_notes": "Tracing starts at $1/GB-month — claimed to be 3x cheaper than alternatives. Retention adjustable without limits. ~100K traces ≈ 1 GB.",
+      "free_trial_policy": "Free tier is forever. No credit card required to start Starter.",
+      "annual_discount": "Yes — annual plans discounted vs monthly. Contact sales for specifics.",
+      "payment_methods": "Major credit cards (self-serve); invoice with NET-30 for Team/Enterprise.",
+      "url": "https://www.confident-ai.com/pricing"
+    },
+    "features": {
+      "experimentation": [
+        "Sharable testing reports (links)",
+        "AI arena for prompt/app eval",
+        "Regression testing across runs",
+        "Chat simulations for multi-turn",
+        "No-code eval workflows over HTTPS",
+        "Advanced auth for AI APIs (custom headers/secrets)",
+        "Pre-evaluation data transformers"
+      ],
+      "dataset_management": [
+        "Dataset annotation in cloud UI",
+        "Auto-curate datasets from production traces",
+        "Scheduled dataset runs",
+        "Dataset backup and version history (snapshots + rollback)",
+        "Custom synthetic data generation tailored to use case"
+      ],
+      "metrics": [
+        "30+ single-turn research-backed metrics",
+        "15+ multi-turn metrics for entire conversations",
+        "Custom G-Eval metrics (upload from DeepEval via metric.upload())",
+        "Code-eval metrics (deterministic, no LLM)",
+        "Metric versioning (track changes over time)"
+      ],
+      "annotation": [
+        "Thumbs up/down on any trace or response",
+        "Annotation queues for test cases / traces / spans / threads",
+        "Custom criteria",
+        "Custom annotation forms"
+      ],
+      "prompt_management": [
+        "Prompt versioning and labeling by environment",
+        "Pre-commit evals on prompts",
+        "Git-based prompt branching",
+        "Prompt approval workflows",
+        "Prompt pull requests"
+      ],
+      "tracing": [
+        "Native DeepEval trace streaming via `deepeval login`",
+        "Confident-trace OSS for non-DeepEval apps",
+        "OpenTelemetry ingestion",
+        "Per-span metric scores (agent / LLM / tool / retriever)",
+        "Online evals on live production traffic",
+        "Real-time alerts on regressions"
+      ]
+    }
+  },
+  "comparison_with_ragas": {
+    "context": "Both frameworks focus on RAG and LLM evaluation, but DeepEval positions itself as a broader production ecosystem while Ragas positions as research-first lightweight experimentation.",
+    "deepeval_advantages": [
+      "Explanability — every metric outputs a reason alongside the score",
+      "Verbose debugging — inspect LLM judge thinking",
+      "Any custom LLM-as-a-judge (org requirements)",
+      "Evaluation cost tracking",
+      "Native pytest integration for CI/CD",
+      "JSON-confineable custom LLMs (avoids ragas NaN issue from invalid JSON)",
+      "Native Confident AI sync (no extra code)",
+      "Metric caching, multi-processing, first-class error handling",
+      "RAG + agentic + chatbot + multimodal + voice + MCP coverage",
+      "16 built-in LLM benchmarks (Ragas has none)",
+      "Red teaming via DeepTeam OSS (Ragas has none)",
+      "Owns Confident AI platform (Ragas platform pushes to LangSmith/Helicone)",
+      "Synthesizer 100% customizable (Ragas locked into LangChain/LlamaIndex)",
+      "6+ years of engineer-driven iteration; Ragas started as a 2023 research paper"
+    ],
+    "deepeval_native_rag_metrics_vs_ragas_metric": {
+      "summary": "DeepEval ships a `RagasMetric` that wraps the ragas library for compatibility, but DeepEval's own native RAG metrics (Answer Relevancy, Faithfulness, Contextual Precision/Recall/Relevancy) are preferred.",
+      "differences": [
+        "Native metrics generate reasons matching the score equation",
+        "Native metrics are debuggable (inspect judge judgments)",
+        "Native metrics are JSON-confineable — no NaN scores from invalid LLM output",
+        "Native metrics integrate with caching, pytest, Confident AI"
+      ],
+      "ragas_metric_composition": "Average of RAGASAnswerRelevancyMetric + RAGASFaithfulnessMetric + RAGASContextualPrecisionMetric + RAGASContextualRecallMetric",
+      "deepeval_recommendation": "Use DeepEval native metrics unless standardized on ragas. Ragas NaN scores occur when models emit invalid JSON; DeepEval's custom-LLM JSON confinement avoids this."
+    },
+    "integration_focus_difference": {
+      "ragas": "Pushes users onto LangSmith, Helicone, other platforms",
+      "deepeval": "Model- and framework-agnostic; integrates with any LLM stack; owns its platform (Confident AI)"
+    },
+    "platform_ownership": "Ragas has its own platform (Ragas); DeepEval integrates natively with Confident AI.",
+    "url": "https://deepeval.com/blog/deepeval-vs-ragas"
+  },
+  "integrations": [
+    {
+      "name": "LangChain / LangGraph",
+      "type": "Orchestration framework",
+      "mechanism": "CallbackHandler / DeepEvalCallbackHandler passed via LangChain config",
+      "spans_captured": ["Agent", "LLM (chat + completion)", "Tool calls", "Retriever calls"],
+      "python_install": "pip install -U deepeval langchain langchain-openai",
+      "typescript_install": "npm install -D deepeval langchain @langchain/core @langchain/openai",
+      "ci_cd_integration": "pytest + deepeval test run (Python) or vitest + npx deepeval test run (TypeScript)",
+      "trajectory_metrics_supported": ["TaskCompletionMetric", "StepEfficiencyMetric", "PlanAdherenceMetric"],
+      "span_staging_helpers": ["next_agent_span", "next_llm_span", "next_retriever_span", "next_tool_span"],
+      "production_monitoring": "Set thread_id/user_id in CallbackHandler; Confident AI renders spans in cloud UI",
+      "version_compatibility_ts": "@langchain/core==1.1.31 with deepeval 0.9.11",
+      "url": "https://www.deepeval.com/integrations/frameworks/langchain"
+    },
+    {
+      "name": "LlamaIndex",
+      "type": "Orchestration framework (RAG + agents + workflows)",
+      "mechanism": "instrument_llama_index(get_dispatcher()) registers BaseEventHandler / BaseSpanHandler on LlamaIndex dispatcher",
+      "spans_captured": ["Agent (FunctionAgent/Workflow)", "LLM (chat)", "Tool", "Retriever"],
+      "python_install": "pip install -U deepeval llama-index llama-index-llms-openai",
+      "async_pattern": "Use AsyncConfig(run_async=True) with dataset.evaluate(task) for concurrent golden execution",
+      "span_staging": "AgentSpanContext, LlmSpanContext inside with trace(...)",
+      "production_monitoring": "Dispatcher keeps emitting spans in production; Confident AI online evals supported",
+      "url": "https://www.deepeval.com/integrations/frameworks/llamaindex"
+    },
+    {
+      "name": "OpenAI / OpenAI Agents",
+      "type": "Provider + agent framework",
+      "mechanism": "Drop-in `from deepeval.openai import OpenAI` client wrapper; `from deepeval.anthropic import Anthropic` for Claude",
+      "url": "https://github.com/confident-ai/deepeval"
+    },
+    {
+      "name": "CrewAI",
+      "type": "Multi-agent framework",
+      "mechanism": "instrument_crewai() then metrics in evals_iterator",
+      "url": "https://www.deepeval.com/integrations/frameworks/crewai"
+    },
+    {
+      "name": "Pydantic AI",
+      "type": "Type-safe agent framework",
+      "mechanism": "Metrics passed via evals_iterator(metrics=[...]) wrapping agent.run_sync()",
+      "url": "https://www.deepeval.com/integrations/frameworks/pydanticai"
+    },
+    {
+      "name": "AWS AgentCore",
+      "type": "AWS-managed agent runtime",
+      "mechanism": "instrument_agentcore() then evals_iterator on invoke()",
+      "url": "https://www.deepeval.com/integrations/frameworks/agentcore"
+    },
+    {
+      "name": "Google ADK",
+      "type": "Google Agent Development Kit",
+      "mechanism": "instrument_google_adk() + AsyncConfig",
+      "url": "https://www.deepeval.com/integrations/frameworks/google-adk"
+    },
+    {
+      "name": "Anthropic Claude",
+      "type": "Provider",
+      "mechanism": "Drop-in client wrapper from deepeval.anthropic",
+      "url": "https://www.deepeval.com/integrations/frameworks/anthropic"
+    },
+    {
+      "name": "AI SDK (Vercel)",
+      "type": "TypeScript SDK",
+      "mechanism": "configureAiSdkTracing + experimental_telemetry",
+      "url": "https://www.deepeval.com/integrations/frameworks/ai-sdk"
+    },
+    {
+      "name": "Mastra",
+      "type": "TypeScript agent framework",
+      "mechanism": "DeepEvalExporter in @mastra/observability configs",
+      "url": "https://www.deepeval.com/integrations/frameworks/mastra"
+    },
+    {
+      "name": "Strands",
+      "type": "Agent framework",
+      "mechanism": "instrument_strands() then evals_iterator on agent()",
+      "url": "https://www.deepeval.com/integrations/frameworks/strands"
+    },
+    {
+      "name": "Hugging Face",
+      "type": "Fine-tuning framework",
+      "mechanism": "Run metrics DURING fine-tuning (relevant for Bias/Toxicity in custom models)",
+      "url": "https://docs.confident-ai.com/docs/integrations/frameworks/huggingface"
+    },
+    {
+      "name": "Confident AI MCP Server",
+      "type": "Model Context Protocol",
+      "mechanism": "https://github.com/confident-ai/confident-mcp-server exposes datasets and traces to Claude Code / Cursor as persistent layer"
+    }
+  ],
+  "custom_judge_support": {
+    "level_1_diymetric": {
+      "approach": "Inherit from `BaseMetric` (single-turn) or `BaseConversationalMetric` (multi-turn)",
+      "use_case": "When GEval / DAG insufficient — full control over scoring, non-LLM metrics, or composite metrics combining multiple DeepEval metrics",
+      "required_methods": ["__init__()", "measure()", "a_measure()", "is_successful()", "__name__ property"],
+      "required_state": "self.score, self.success set in measure(); self.reason optionally if using LLM; self.error if try/except",
+      "async_safety": "If no async path: reuse `async def a_measure(self, test_case): return self.measure(test_case)`",
+      "ecosystem_benefits": [
+        "Runs in pytest CI/CD pipelines automatically",
+        "Gets metric caching and multi-processing",
+        "Results auto-synced to Confident AI"
+      ],
+      "example_composite": "FaithfulRelevancyMetric = min(AnswerRelevancyMetric.score, FaithfulnessMetric.score) with concatenated reasons",
+      "example_non_llm": "RougeMetric uses deepeval.scorer module's rouge_score"
+    },
+    "level_2_diy_geval": {
+      "approach": "G-Eval with custom `criteria` or `evaluation_steps` strings + optional `rubric` and `evaluation_template` overrides",
+      "use_case": "Custom LLM-as-a-judge criteria without writing a new class",
+      "parameters": ["criteria", "evaluation_steps", "evaluation_params", "rubric", "model", "strict_mode", "evaluation_template"]
+    },
+    "level_3_dag_metric": {
+      "approach": "DAG (Deep Acyclic Graph) — deterministic LLM-as-a-judge metric builder",
+      "use_case": "When G-Eval's non-determinism is unacceptable; build decision trees powered by LLM nodes",
+      "note": "DeepEval's recommended deterministic alternative to G-Eval"
+    },
+    "level_4_custom_llm_backend": {
+      "approach": "Subclass `DeepEvalBaseLLM`, implement `generate()` / `a_generate()`",
+      "use_case": "Bring any LLM (open-source, on-prem, custom provider) as judge",
+      "logprob_path": "Optionally implement `a_generate_raw_response()` / `generateRaw()` returning ChatCompletion with logprobs to enable weighted-summation scoring (G-Eval paper methodology)"
+    },
+    "level_5_jev_system_one": {
+      "approach": "Configure `eval_mode` to `hybrid` (LLM extracts + Jev decides) or `system_one` (Jev-only) — applicable to Hallucination, Faithfulness, Bias, Toxicity",
+      "use_case": "Cut generative variance, latency, cost; get calibrated probabilities and `metric.confidence`",
+      "model": "Jev — a System One model from TypeSafe AI that returns calibrated probabilities instead of generated text"
+    },
+    "documentation_url": "https://deepeval.com/docs/metrics-custom"
+  }
+}

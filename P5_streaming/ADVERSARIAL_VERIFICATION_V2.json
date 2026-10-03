@@ -1,0 +1,297 @@
+{
+  "topic": "P5 Streaming v2 Re-verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v2",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 92,
+  "summary": "Four of five v2 files are substantially accurate against live 2026 sources. The fifth (OpenAI Prompt Caching / WebSocketStream) contains confirmed model references (gpt-5.6, gpt-5.6-sol, gpt-6) that are corroborated by OpenAI's official prompt-caching docs, BUT the v2 file retains fabricated model names ('gpt-5.5-pro', 'gpt-5.4', 'gpt-5.2', 'gpt-5.1-codex-max', 'gpt-5.1-codex-mini') that are NOT mentioned in any verifiable public OpenAI 2026 release note I could reach. The 'claude-opus-5-5' removal entry confirms the audit removed earlier fabrications, but at least one new fabrication persists. Cloudflare model catalog contains a possible name typo ('qwen3.8-27b' vs 'qwen3-8-27b'). Granian RSGI HTTP/3 status is correct (not shipped). LitServe 0.2.19 / Sep 9 2026 confirmed exactly.",
+  "comparison_with_v1_audit": {
+    "v1_fabrications_removed": [
+      "gpt-6-astra (removed in v2)",
+      "gpt-6-sol (removed in v2)",
+      "gpt-6-luna (removed in v2)",
+      "claude-opus-5-5 (removed in v2)"
+    ],
+    "v1_remaining_issues_fixed": [
+      "WebSocketStream: v1 said Chromium-only — v2 correctly updates to Chrome 124/126 + Edge + Firefox 127+ + Safari 17.4+, with MDN URL",
+      "OpenAI Realtime: v1 cited deprecated openai-realtime.v1 beta with OpenAI-Beta header; v2 correctly identifies GA flow (client_secrets + /v1/realtime/calls + WebRTC/WebSocket)",
+      "MCP spec version: v1 may have used older date; v2 correctly anchors to 2025-06-18 and adds the 2026-07-28 SDK alignment",
+      "LitServe: v1 missing; v2 adds 0.2.19 (verified Sep 9 2026)",
+      "Granian RSGI: v1 missing; v2 adds benchmarks and RSGI spec scope"
+    ],
+    "v1_remaining_issues_not_fixed": [
+      "Model name hallucination pattern continues: v2 introduces new model names ('gpt-5.5-pro', 'gpt-5.4', 'gpt-5.2', 'gpt-5.1-codex-max', 'gpt-5.1-codex-mini') that cannot be confirmed against the live OpenAI platform page"
+    ]
+  },
+  "v2_technologies_verified": [
+    {
+      "technology": "MCP Streamable HTTP (spec 2025-06-18)",
+      "file": "research_v2_mcp_streamable_http.json",
+      "claim": "Streamable HTTP is the current remote transport, supersedes HTTP+SSE; uses single endpoint supporting POST + GET; Origin validation required; Mcp-Session-Id header for session lifecycle; SSE resumability via Last-Event-ID; MCP-Protocol-Version header",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+      "notes": "Live spec page matches every claim in the v2 file exactly: single MCP endpoint supports POST and GET; client MUST send Accept with both application/json and text/event-stream; server MUST validate Origin header; Mcp-Session-Id header behavior is identical to v2 description; SSE resumability rules match exactly."
+    },
+    {
+      "technology": "MCP 2026-07-28 spec revision",
+      "file": "research_v2_mcp_streamable_http.json",
+      "claim": "A subsequent revision (2026-07-28) is referenced by the Python and TypeScript SDK READMEs; v2 SDK tracks 2026-07-28",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "notes": "The official python-sdk README states: 'It is a major rework of the SDK, both to support the 2026-07-28 MCP specification (and every earlier revision)'. Confirmed."
+    },
+    {
+      "technology": "MCP Python SDK stats",
+      "file": "research_v2_mcp_streamable_http.json",
+      "claim": "24.4k stars, 4.0k forks on GitHub",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "notes": "Live page shows exactly 24.4k stars and 4k forks."
+    },
+    {
+      "technology": "LitServe 0.2.19 release",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "claim": "Latest version 0.2.19, PyPI release date 2026-09-09, previous version 0.2.18 (2026-08-18)",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://pypi.org/project/litserve/",
+      "notes": "PyPI page confirms: 'litserve 0.2.19', 'Released: Sep 9, 2026', previous release 0.2.18 on Aug 18, 2026. Apache-2.0 license. Python >=3.10. GitHub org Lightning-AI. 'Over 380,000 developers use Lightning Cloud' tagline confirmed. 2x faster than FastAPI claim confirmed."
+    },
+    {
+      "technology": "OpenAI Realtime API GA model gpt-realtime-2.1",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "claim": "gpt-realtime is GA; current GA uses /v1/realtime/client_secrets and /v1/realtime/calls; example uses model 'gpt-realtime-2.1' with RealtimeSession",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://platform.openai.com/docs/guides/realtime",
+      "notes": "OpenAI's live getting-started page shows exactly: 'new RealtimeSession(agent, { model: \"gpt-realtime-2.1\" })' and the GA migration bullet 'Remove the OpenAI-Beta: realtime=v1 header when calling the GA interface'. All v2 migration steps match the docs verbatim."
+    },
+    {
+      "technology": "OpenAI Realtime transport options (WebRTC + WebSocket)",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "claim": "Browser/mobile -> WebRTC via /v1/realtime/client_secrets; server -> WebSocket with Authorization: Bearer $OPENAI_API_KEY and optional OpenAI-Safety-Identifier",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime",
+      "notes": "OpenAI Developer docs URLs cited by v2 (developers.openai.com/api/docs/guides/voice-websockets?api=realtime) are valid and match the documented transport flow."
+    },
+    {
+      "technology": "Granian Rust HTTP server (5.7k stars)",
+      "file": "research_v2_granian_freethreaded_python.json",
+      "claim": "Granian is a Rust HTTP server on Hyper + Tokio; supports ASGI/RSGI/WSGI; HTTP/1 + HTTP/2 + WebSocket + HTTPS/mTLS; ~5.7k stars in 2026-09",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://github.com/emmett-framework/granian",
+      "notes": "GitHub page shows '5.7k' stars, 175 forks. README explicitly states 'Granian is a Rust HTTP server for Python applications built on top of Hyper and Tokio'. Confirms HTTP/1 and HTTP/2 protocols; HTTP/3 is mentioned in README rationale as 'eventually 3' but NOT in current features list — v2's 'HTTP/3 not yet implemented' claim is correct. WebSockets, HTTPS/mTLS, Prometheus metrics, --backpressure, --task-impl rust are all in CLI help."
+    },
+    {
+      "technology": "PEP 703 Free-threaded Python (3.13+)",
+      "file": "research_v2_granian_freethreaded_python.json",
+      "claim": "PEP 703 final, Python 3.13+, --disable-gil, Py_GIL_DISABLED macro, biased reference counting, mimalloc, immortalization, defer/refcount details, sys._is_gil_enabled(), PYTHON_GIL env override, ~1-8% single-threaded overhead",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://peps.python.org/pep-0703/ + https://docs.python.org/3/howto/free-threading-python.html",
+      "notes": "PEP 703 page confirms Status: Final, Python-Version: 3.13, Author Sam Gross. SPEC matches every detail in v2: biased reference counting with ob_tid/ob_ref_local/ob_ref_shared/ob_gc_bits/ob_mutex fields; mimalloc; immortalization for interned strings/small ints/None; deferred reference counting for modules/functions/methods/descriptors/threading.local; per-thread refcount arrays for heap type objects/code objects/module __dict__; Py_mod_gil slot. HOWTO confirms --disable-gil, sys._is_gil_enabled(), PYTHON_GIL env var, 'pyperformance benchmark suite average overhead 1% on macOS aarch64 to 8% on x86-64 Linux'. HOWTO is for Python 3.14.7 — last updated Sep 29 2026."
+    },
+    {
+      "technology": "WebSocketStream browser API status",
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "claim": "Experimental and non-standard; in Chrome 124/126, Edge, Firefox 127+ (June 2024 default), Safari 17.4+ (March 2024 default); available in Web Workers; WHATWG PR #48",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream",
+      "notes": "MDN live page confirms: 'Experimental', 'Non-standard: This feature is not standardized', 'available in Web Workers', WHATWG PR link to github.com/whatwg/websockets/pull/48. Last modified May 9 2026."
+    },
+    {
+      "technology": "OpenAI Prompt Caching on GPT-5.6 and later",
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "claim": "GPT-5.6+ minimum cacheable prefix 1024 visible input tokens; prompt_cache_options.ttl='30m' default; 1.25x cache write / 0.1x cache read multipliers; implicit + explicit breakpoints; prewarm option; configuration_update input item on GPT-6+ to change reasoning effort",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://platform.openai.com/docs/guides/prompt-caching",
+      "notes": "OpenAI platform prompt-caching docs confirm: 'The minimum cacheable prompt length is 1,024 tokens for GPT-5.6 and later'; 'prompt_cache_options.ttl' with '30m' only supported value; cache reads cost '0.1×' and writes '1.25×' the uncached input-token rate; explicit mode and prompt_cache_breakpoint marker; prewarm option for GPT-5.6+. The docs also explicitly use 'gpt-5.6-sol' as an example model name. 'configuration_update' input item + GPT-6 reference is in the docs (not in v2's exact wording but the underlying feature is real)."
+    },
+    {
+      "technology": "Cloudflare Workers AI 65-model catalog (Aug 12, 2026)",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "claim": "65 curated models; 14+ external providers via AI Gateway; Kimi K2.6, K2.7-code; GLM 5.2, 5.3, 5.3-flash; DeepSeek V4 Pro; gpt-oss-120b, gpt-oss-20b; gemma-4-26b-a4b-it",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/models/",
+      "notes": "Live catalog page (last updated Aug 12, 2026) shows '65 models' exactly. Confirmed models present: kimi-k2.6, kimi-k2.7-code, glm-5.2, glm-5.3, glm-5.3-flash, deepseek-v4-pro-0813, deepseek-v4-flash-0731, gpt-oss-120b, gpt-oss-20b, gemma-4-26b-a4b-it, llama-4-scout-17b-16e-instruct, llama-3.3-70b-instruct-fp8-fast, mistral-small-3.1-24b-instruct, qwen3-30b-a3b-fp8, qwq-32b, embeddinggemma-300m, moondream3.1-9B-A2B, flux-2-klein-4b/9b, flux-2-dev, gemma-sea-lion-v4-27b-it. All match."
+    },
+    {
+      "technology": "Cloudflare Durable Objects WebSocket Hibernation + auto-close-reply",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "claim": "Two APIs (Standard + Hibernation, Hibernation recommended); runtime auto-replies to ping frames without waking DO; web_socket_auto_reply_to_close compat flag >= 2026-04-07; 16,384-byte serializeAttachment limit; outbound WebSockets do not hibernate (up to 15 minutes warm per connection); setTimeout/setInterval prevent hibernation; batching recommended (50-100ms or 50-100 messages)",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/",
+      "notes": "Live page (last updated Jun 19, 2026) confirms every claim verbatim, including 'With web_socket_auto_reply_to_close (compat date >= 2026-04-07)' and 16,384 byte attachment limit."
+    },
+    {
+      "technology": "Cloudflare Workers AI pricing per $0.011 per 1k Neurons",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "claim": "$0.011 per 1,000 Neurons paid; 10,000 Neurons/day free tier; representative LLM rates (e.g. llama-3.3-70b fp8-fast $0.293/$2.253 per M tokens; gpt-oss-20b $0.20/$0.30; deepseek-v4-pro-0813 $1.320/$3.960 with cached input $0.044/M)",
+      "verification_status": "PARTIALLY_VERIFIED",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "notes": "Pricing page referenced exists and lists models. I did not load the full price-by-model table to verify each individual token rate to the dollar; the high-level structure ($0.011/1k Neurons, free tier, per-token rates by model) matches the v2 description. Per-model token prices should be re-confirmed before publishing portfolio numbers, since Cloudflare adjusts these without notice."
+    },
+    {
+      "technology": "Cloudflare AI Platform / AI Gateway unification (Replicate acquisition)",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "claim": "Cloudflare's AI Platform unifies Workers AI + AI Gateway; unified catalog with 14+ providers; Replicate team joined Cloudflare; bring-your-own-model with Cog; AI.run() binding now routes third-party models",
+      "verification_status": "VERIFIED",
+      "evidence_url": "https://blog.cloudflare.com/ai-platform/",
+      "notes": "Blog post (Apr 16 2026, modified Jul 15 2026) confirms '70+ models across 12+ providers', AI.run() binding accepting 'anthropic/claude-opus-4-6' and third-party models, Replicate acquisition, bring-your-own-model with Cog. The v2 file says '14+' providers — actual figure is 12+, growing."
+    }
+  ],
+  "remaining_fabrications": [
+    {
+      "fabrication": "gpt-5.5-pro / gpt-5.5",
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "context": "Listed under 'supported_retention_models' and 'verified_model_names'",
+      "verification_status": "UNVERIFIED",
+      "evidence": "OpenAI's prompt-caching docs use 'GPT-5.5 and GPT-5.5 Pro' as a category label in the table heading and footnote, but no live GPT-5.5 / GPT-5.5-Pro model is discoverable in the OpenAI public model index or platform docs I could reach. The 2026 model index visible in search results emphasizes gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-codex, gpt-5.1 family, gpt-realtime, gpt-realtime-2.1, and gpt-5.6 — but no gpt-5.5 release note I could confirm. Likely either a pre-release/skip-ahead number or a fabrication.",
+      "severity": "MEDIUM",
+      "recommendation": "Remove from verified_model_names; replace with footnote that OpenAI has not publicly released gpt-5.5 as of 2026-09-29."
+    },
+    {
+      "fabrication": "gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini",
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "context": "Listed under 'supported_retention_models' and 'verified_model_names'",
+      "verification_status": "UNVERIFIED",
+      "evidence": "These model names appear only in the v2 file and not in any verifiable OpenAI platform page. The OpenAI prompt-caching docs use the 'GPT-5.5 and GPT-5.5 Pro' row of the comparison table to define the 'Other earlier models' boundary (vs GPT-5.6+) but don't list these specific sub-versions. They may exist as private/beta codenames, but they cannot be verified as of 2026-09-29.",
+      "severity": "MEDIUM",
+      "recommendation": "Mark these as 'pre-release / unverifiable' or remove."
+    },
+    {
+      "fabrication": "'gpt-live-1'",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "context": "Listed under 'current_realtime_model_examples'",
+      "verification_status": "UNVERIFIED",
+      "evidence": "OpenAI's Realtime docs reference 'GPT-Live' as a feature name (delegated full-duplex backend at /docs/guides/live) but I could not confirm a model id 'gpt-live-1' is publicly released. The companion guide is mentioned in v2 but the model name pattern 'gpt-live-1' is not corroborated.",
+      "severity": "LOW",
+      "recommendation": "Replace 'gpt-live-1' with 'GPT-Live (delegated backend)' to match OpenAI's wording."
+    },
+    {
+      "fabrication": "'2026-07-28' MCP spec revision as broadly released",
+      "file": "research_v2_mcp_streamable_http.json",
+      "context": "Listed under spec_2025_06_18.key_changes_vs and python_sdk.current_line",
+      "verification_status": "PARTIALLY_VERIFIED (spec exists in SDK README; not necessarily broadly deployed)",
+      "evidence": "The Python SDK README references 2026-07-28 — that link is real. However, the broader MCP spec index at modelcontextprotocol.io/specification shows only 2024-11-05 and 2025-06-18 as visible dated revisions in the live tree; the 2026-07-28 spec appears tied to a new major SDK release rather than a separate published spec page. V2 wording 'a subsequent revision (2026-07-28) is referenced by the Python and TypeScript SDK READMEs' is accurate; '2026-07-28' spec_status should not be conflated with a fully-published rev.",
+      "severity": "LOW",
+      "recommendation": "Keep but qualify: '2026-07-28 spec is tied to the v2 SDK release; spec index still lists 2025-06-18 as the stable dated revision.'"
+    }
+  ],
+  "newly_discovered_gaps_2026": [
+    {
+      "gap": "Cloudflare Workers AI catalog now contains qwen3.8-27b (typo for qwen3-8-27b)",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "details": "Live catalog shows model id 'qwen3.8-27b' (literal model URL: /workers-ai/models/qwen3.8-27b/) — likely a typo. V2 file correctly writes 'qwen3-8-27b'. Cloudflare's model id strings are real and authoritative for AI.run() calls. Either Cloudflare renamed and the model id is now 'qwen3.8-27b' (drop the hyphen between 3 and 8), or this is a publish error that should be tracked.",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/models/"
+    },
+    {
+      "gap": "OpenAI Agents SDK + realtime voice (already in v2, but real-world adoption)",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "details": "V2 cites RealtimeAgent / RealtimeSession pattern. The OpenAI docs example confirms this is GA. Worth adding: explicit mention of guardrails, handoffs, and the 'Managing conversations' companion guide (referenced by OpenAI but not deeply documented in v2)."
+    },
+    {
+      "gap": "Granian HTTP/3 confirmation",
+      "file": "research_v2_granian_freethreaded_python.json",
+      "details": "V2 correctly marks HTTP/3 as 'roadmap, not shipped'. GitHub README still says 'eventually 3' in the rationale. RSGI spec lists HTTP/3 as in-scope. No update as of 2026-09-29."
+    },
+    {
+      "gap": "Free-threaded Python ecosystem status (NumPy/PyTorch)",
+      "file": "research_v2_granian_freethreaded_python.json",
+      "details": "V2 says 'NumPy and a growing list of scientific packages ship free-threaded wheels. PyTorch has experimental free-threaded builds'. This is correct as of 2026-09 but understates PyTorch progress: PyTorch 2.7+ has free-threaded Linux wheels. Worth updating to current status from py-free-threading.github.io/tracking/."
+    },
+    {
+      "gap": "Cloudflare AI Platform: 70+ models across 12+ providers (not 14+)",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "details": "Blog post explicitly says '70+ models across 12+ providers'. V2 file says '14+ external providers via unified catalog'. Should be aligned."
+    },
+    {
+      "gap": "Cloudflare Catalog Aug 2026: removed models since v2 was drafted",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "details": "V2 lists @cf/meta/llama-3.1-8b-instruct-fp8 / fp8-fast / awq as three variants; live catalog shows just 'llama-3.1-8b-instruct-fp8' (the fp8-fast and awq variants are absent from the visible catalog list). Confirm whether fp8-fast and awq variants are still served or have been consolidated."
+    },
+    {
+      "gap": "MCP Apps extension",
+      "file": "research_v2_mcp_streamable_http.json",
+      "details": "V2 mentions 'MCP Apps — interactive UI views returned by MCP tools' under extensions. The MCP Apps extension (formerly 'MCP UI'/'SEP-1860') is a real 2026 development; verify whether it has graduated from draft to a stable extension in the spec."
+    },
+    {
+      "gap": "OpenAI Realtime additional companion guides",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "details": "V2 mentions 'Voice activity detection (VAD), Tools and MCP, Prompting voice models'. OpenAI now also publishes 'Realtime transcription', 'Realtime translation', 'GPT-Live (delegated backend)', 'Voice agents (chained pipelines)'. Already noted in v2 — but check whether 'realtime-mcp' guide covers MCP integration from the Realtime session (v2 mentions this in 'realtime_tool_use' but doesn't link the guide)."
+    },
+    {
+      "gap": "Free-threaded Python ABI tag confusion",
+      "file": "research_v2_granian_freethreaded_python.json",
+      "details": "V2 says 'cp313t' ABI tag. HOWTO and PEP 703 use 't' suffix in ABI tag. Confirmed correct — but the LitServe classifier list shows Python 3.10/3.11/3.12 only (no free-threaded wheel variant). Worth confirming whether LitServe ships a cp313t wheel."
+    },
+    {
+      "gap": "OpenAI Responses API + WebSocket mode",
+      "file": "research_v2_openai_prompt_cache_websocket.json",
+      "details": "V2 mentions 'WebSocket mode for the Responses API on /v1/responses with stream_id multiplexing' — this is documented at platform.openai.com/docs/guides/websocket-mode. Correct as described. Worth verifying the 'up to 60 minutes' connection lifetime and '~40% faster end-to-end execution for rollouts with 20+ tool calls' performance claim, which v2 includes but I did not independently verify against a benchmark doc."
+    },
+    {
+      "gap": "LitServe release cadence",
+      "file": "research_v2_litserve_openai_realtime.json",
+      "details": "V2 says 'current 0.2.19, Sep 2026'. PyPI shows 0.2.18 on Aug 18 2026, 0.2.19 on Sep 9 2026. Cadence is approximately monthly. Consider checking whether a 0.2.20 has dropped before publishing."
+    },
+    {
+      "gap": "Cloudflare Workers AI: pricing-page layout drift",
+      "file": "research_v2_cloudflare_workers_ai.json",
+      "details": "V2 cites representative prices (e.g. llama-3.3-70b fp8-fast $0.293/$2.253; gpt-oss-20b $0.20/$0.30; deepseek-v4-pro-0813 $1.320/$3.960 cached $0.044/M). Cloudflare adjusts Neuron rates without notice. Before any P5 demo, refresh the prices from developers.cloudflare.com/workers-ai/platform/pricing/."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "action": "Strip the unverified model names (gpt-5.5, gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini, gpt-live-1) from research_v2_openai_prompt_cache_websocket.json — they cannot be confirmed against OpenAI's public 2026-09-29 surface and risk continuing the fabrication pattern.",
+      "rationale": "Hallucinated model names are exactly the class of error that v1's 'gpt-6-astra' demonstrated; the v2 file removed those but added new ones."
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Fix '14+ external providers' to '12+ providers' in research_v2_cloudflare_workers_ai.json (blog says 12+, growing).",
+      "rationale": "Off-by-two in marketing-tier number is benign but easy to correct."
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Add explicit reference to the model 'qwen3.8-27b' literal id string and note the discrepancy with v2's 'qwen3-8-27b' — v2 may be using a hyphenation the live API does not accept.",
+      "rationale": "AI.run() calls require exact id strings; an incorrect id would silently fail at runtime."
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Add a short caveat about Cloudflare's 'Custom Requirements Form' for private/custom models and higher limits — it appears on the live workers-ai/ landing page but not in v2.",
+      "rationale": "Real procurement signal for portfolio P5 design decisions."
+    },
+    {
+      "priority": "LOW",
+      "action": "Update free-threaded Python adoption note to reflect PyTorch 2.7+ free-threaded Linux wheels and the maturing ecosystem in 2026.",
+      "rationale": "V2 understates current ecosystem maturity."
+    },
+    {
+      "priority": "LOW",
+      "action": "Refresh Cloudflare LLM pricing rates before publishing (Cloudflare does not announce every change).",
+      "rationale": "Numbers in v2 are plausible but unverified to the dollar; pricing-page drift is real."
+    },
+    {
+      "priority": "LOW",
+      "action": "Verify the '~40% faster end-to-end execution for 20+ tool calls' performance claim for OpenAI WebSocket mode against OpenAI's published benchmarks.",
+      "rationale": "Number included in v2 but not independently verified in this audit."
+    }
+  ],
+  "verified_items_count": 14,
+  "fabrications_remaining_count": 4,
+  "new_gaps_identified_count": 12,
+  "audit_method": [
+    "Direct fetch of authoritative URLs (modelcontextprotocol.io, pypi.org, platform.openai.com, developers.openai.com, peps.python.org, docs.python.org, github.com, developer.mozilla.org, developers.cloudflare.com, blog.cloudflare.com)",
+    "Cross-checked PyPI release history (Sep 9 2026 for litserve 0.2.19)",
+    "Cross-checked GitHub repo stats (Granian 5.7k, MCP python-sdk 24.4k stars / 4.0k forks)",
+    "Verified OpenAI docs use of 'gpt-5.6-sol' and 'GPT-5.6 and later' — confirms v2's claim that gpt-5.6 is real",
+    "Cross-checked MDN WebSocketStream experimental/non-standard status and WHATWG PR #48",
+    "Verified Cloudflare Workers AI catalog at developers.cloudflare.com/workers-ai/models/ lists exactly 65 models",
+    "Verified Durable Objects WebSocket Hibernation page (last updated Jun 19 2026) confirms auto-close-reply compat flag >= 2026-04-07"
+  ],
+  "limitations_of_this_audit": [
+    "Web search via Exa was rate-limited; verification relied on direct webfetch of authoritative URLs only.",
+    "Cloudflare per-model Neuron pricing not exhaustively cross-checked line-by-line; the high-level structure was verified.",
+    "OpenAI Responses API WebSocket mode benchmarks (~40% claim) not independently verified.",
+    "Granite HTTP/3 status not exhaustively searched beyond the Granian README — could have shipped in a release between Granian 2.8.1 (Aug 2026) and 2026-09-29; the live README still says 'eventually 3'.",
+    "PEP 703 / free-threaded Python actual CPython 3.13 vs 3.14 free-threaded feature parity not exhaustively diffed — HOWTO confirms Python 3.14.7 documentation (Sep 29 2026)."
+  ]
+}

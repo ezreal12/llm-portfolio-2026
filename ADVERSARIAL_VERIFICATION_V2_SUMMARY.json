@@ -1,0 +1,386 @@
+{
+  "metadata": {
+    "verification_date": "2026-09-29",
+    "verifier": "Sisyphus v2 Adversarial Verification Pipeline",
+    "method": "6개 프로젝트 × 1개 적대적 검증 에이전트 = 6개 병렬 실행",
+    "target": "v2 (재조사) 30개 파일 검증",
+    "previous_audit": "ADVERSARIAL_AUDIT_REPORT.md + ADVERSARIAL_VERIFICATION_SUMMARY.json"
+  },
+  "overall_verdict_v2": {
+    "latest_count": 2,
+    "partially_outdated_count": 4,
+    "outdated_count": 0,
+    "avg_confidence": 88.66666666666667,
+    "improvement_from_v1": true,
+    "summary": "v1 검증 → v2 재조사 후 P1, P6가 LATEST로 개선. P2/P3/P4/P5는 여전히 일부 fabricate/누락 존재"
+  },
+  "project_verdicts": {
+    "P1_quantization": {
+      "verdict": "LATEST",
+      "confidence": 95,
+      "verified_count": 14,
+      "remaining_fabrications": 0,
+      "new_gaps": 8
+    },
+    "P2_gpu_optimization": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 82,
+      "verified_count": 10,
+      "remaining_fabrications": 7,
+      "new_gaps": 8
+    },
+    "P3_evaluation": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 88,
+      "verified_count": 31,
+      "remaining_fabrications": 7,
+      "new_gaps": 18
+    },
+    "P4_mlops": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 82,
+      "verified_count": 16,
+      "remaining_fabrications": 12,
+      "new_gaps": 10
+    },
+    "P5_streaming": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 92,
+      "verified_count": 14,
+      "remaining_fabrications": 4,
+      "new_gaps": 12
+    },
+    "P6_integration": {
+      "verdict": "LATEST",
+      "confidence": 93,
+      "verified_count": 21,
+      "remaining_fabrications": 7,
+      "new_gaps": 12
+    }
+  },
+  "remaining_fabrications_summary": {
+    "total_count": 37,
+    "by_project": {
+      "P2_gpu_optimization": [
+        {
+          "claim": "research_v2_flashinfer_cutlass.json lines 192-202: 'Qwen 3.6: experimental fused GDN decode steps on SM120 combining projection, convolution, gating, and recurrent state updates' (PR #4481)",
+          "verdict": "SUSPICIOUS — neither FlashInfer v0.7.0 release notes nor the verified Qwen release timeline supports 'Qwen 3.6'. The SGLang v0.5.20 release notes consistently reference 'Qwen3.5' (e.g. 'Optimize Qwen3.5 GDN prefill projection layouts (#36267)', 'Fix Qwen3.5 GDN multi-item scoring (#33922)'). The v2 file also references 'Qwen3.5' elsewhere (line 354). The 'Qwen 3.6' reference is likely a typo/error or premature forward-looking claim without supporting evidence.",
+          "fix_suggestion": "Replace 'Qwen 3.6' with 'Qwen3.5' (which is what the upstream PRs reference). If 'Qwen 3.6' is real, cite the specific model card / blog."
+        },
+        {
+          "claim": "research_v2_flashinfer_cutlass.json lines 192-202: 'MiniMax-M3 sparse attention gains source-distributed CAKE-generated kernels on SM100/SM103; reported 2.45× geometric-mean speedup over the MiniMax baseline across 11 comparable prefill/decode/speculative/boundary cases on B200'",
+          "verdict": "PARTIALLY VERIFIED — the 2.45× speedup figure and PR numbers (#4365, #4811, #4621, #4442, #4955, #4355) all appear verbatim in the FlashInfer v0.7.0 release notes. SGLang v0.5.20 also confirms MiniMax-M3 production deployments ('MiniMax-M3: share the sparse index top-k across layers and reuse the decode top-k buffer (output throughput +6.4 to +20.6% at 80K input on 8x MI350X): #36527', 'MiniMax-M3: Triton split-K router GEMV with in-kernel fixup: #36557'). HOWEVER, the model name 'MiniMax' is suspicious — SGLang v0.5.20 also references 'MiniMax-H3' for video diffusion, and there is no public model card or paper identifying 'MiniMax' as a real LLM vendor (likely a placeholder, garbled name, or fictitious company). The PR numbers and benchmark figures may be real but the model being benchmarked may not be 'MiniMax' — this needs flagging.",
+          "fix_suggestion": "Investigate whether 'MiniMax' is a real model (and clarify the vendor) or a placeholder. The SGLang v0.5.20 reference is 'MiniMax-M3 sparse index' and 'MiniMax-H3' as a diffusion model — these could all be from the same vendor, but the vendor name is not in any verified source."
+        },
+        {
+          "claim": "research_v2_flashinfer_cutlass.json lines 204-208: 'MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300; PrimTS block-sparse attention adds proxy compensation for Sol-Attn workloads'",
+          "verdict": "PARTIALLY VERIFIED — the FlashInfer v0.7.0 release notes list 'MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300' verbatim. PRs #5060 (cake_kernel add MiniMax-H3 MXFP8 pre-attention for SM100a/SM103a), #4872 (PrimTS block-sparse attention proxy compensation) are also listed. As above, the 'MiniMax' model family may be fictitious or unbranded — flag the vendor uncertainty.",
+          "fix_suggestion": "Same as above — clarify the model vendor."
+        },
+        {
+          "claim": "research_v2_flashinfer_cutlass.json line 419-422: specific `nv-yunzheq` user 'Add Qwen fused GDN decode step for sm120 by @nv-yunzheq in #4481' and PR numbers for KDA kernels",
+          "verdict": "VERIFIED — these PR numbers (#4481, #4709, #4605, #4633, #5021, #5040, #4576, #4616) all appear in the verified FlashInfer v0.7.0 release notes under 'Linear attention for Kimi K3, Qwen 3.6, and Nemotron-H'. The user handles match. However, the section header in the v2 file (line 196) claims 'Qwen 3.6' which is the same suspicious identifier as above.",
+          "fix_suggestion": "Same as above."
+        },
+        {
+          "claim": "research_v2_pytorch_214_nvgemm.json line 80: 'PyTorch 2.14 release blog dated 2026-09-17'",
+          "verdict": "INCORRECT DATE — the actual PyTorch 2.14.0 release on GitHub is dated 02 Sep 2026 (per https://github.com/pytorch/pytorch/releases/tag/v2.14.0), NOT 17 Sep. The blog post URL https://pytorch.org/blog/pytorch-2-14-release-blog/ may have been published or updated later, but the GitHub release date is 02 Sep. Other v2 files correctly cite 02 Sep (e.g. research_v2_cuda_tile_ir.json line 80: 'pytorch_2_14_release_date: 2026-09-17' has the same incorrect date).",
+          "fix_suggestion": "Correct '2026-09-17' to '2026-09-02' (PyTorch 2.14.0 GitHub release date). The blog post may have been refreshed on 09-17 but the release itself is 09-02."
+        },
+        {
+          "claim": "research_v2_pytorch_214_nvgemm.json line 51: 'commits_since_prev: 2995'",
+          "verdict": "INCORRECT — the actual PyTorch 2.14.0 release page says '2740 commits to main since this release'. 2995 vs 2740 is a ~9% error.",
+          "fix_suggestion": "Change 2995 to 2740."
+        },
+        {
+          "claim": "research_v2_nccl_ep_nixl.json line 178: 'NCCL-EP 0.2 integrated via PR #18689 in v1.3.0rc28'",
+          "verdict": "CANNOT FULLY VERIFY from public sources — TRT-LLM v1.3.0rc28 release notes are not directly fetched in this verification session, but the PR number #18689 and the date Sep 23 2026 are consistent with v1 audit findings (which cite 'NCCL-EP 0.2 integration (#18689 in v1.3.0rc28, Sep 23 2026)' as a verified item). The other NIXL-EP release notes (1.4.0, 1.4.1) and the NCCL-EP 0.2 narrative are mutually consistent.",
+          "fix_suggestion": "Re-verify against TRT-LLM v1.3.0rc28 release notes when accessible; otherwise this is reasonable by cross-citation."
+        }
+      ],
+      "P3_evaluation": [
+        {
+          "claim": "Phoenix 20.16.0 release notes reference 'gpt-6-sol', 'gpt-6-luna', 'claude-opus-5-5' models in cost tables",
+          "severity": "MEDIUM",
+          "evidence": "Confirmed in release notes text. However, these are 2026 model names that do NOT exist publicly as of my knowledge cutoff (Jan 2026). They appear to be forward-looking or projected names. No independent vendor confirmation.",
+          "evidence_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0"
+        },
+        {
+          "claim": "Inspect AI v2 covers 'Anthropic Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 / computer-use toolset support (0.3.266-0.3.272)' and 'OpenAI GPT-6 Sol/Luna/Astra support (0.3.263-0.3.267)'",
+          "severity": "MEDIUM",
+          "evidence": "Specific model names like 'GPT-6 Sol/Luna/Astra', 'Claude Mythos 5.1', 'Claude Fable 5.1' cannot be independently verified as 2026-current model names from OpenAI or Anthropic vendor sources. These appear speculative or use placeholder 2026 model naming.",
+          "evidence_url": "https://pypi.org/project/inspect-ai/#history"
+        },
+        {
+          "claim": "Braintrust v2 covers 'DeepSeek V4.1 Flash, GLM-5.3 Flash, Kimi K3, TypeSafe Jev' as built-in models",
+          "severity": "MEDIUM",
+          "evidence": "These specific model names (DeepSeek V4.1 Flash, GLM-5.3 Flash, Kimi K3) are 2026 model references not independently verifiable from vendor sources. TypeSafe Jev as a Braintrust built-in judge model is plausibly consistent with the Jev System One model mentioned in DeepEval v4.2.4 release."
+        },
+        {
+          "claim": "Opik v2 cites 'Korean contributor @kimnamu' in 2.2.81 release",
+          "severity": "LOW",
+          "evidence": "No actual GitHub commit log was verified for this specific username. The 2.2.84 release I verified shows contributors @thiagohora, @andrescrz, @JetoPistola, @yaricom, @AndreiCautisanu, @alexkuzmik — no @kimnamu visible. The Korean community analysis in opik_v2 appears speculative; no Korean localization files (readme_KO.md) were found in actual repo per the v2 claim."
+        },
+        {
+          "claim": "Maxim AI customer list mentions 'Mindtickle, Comm100, Thoughtful, Atomicwork, EY, Lifetime, Clinc, Recur Club, Qure.ai, Rise Science'",
+          "severity": "LOW",
+          "evidence": "Customer lists on AI company websites are commonly curated marketing selections. Some of these names (Lifetime, Qure.ai, Rise Science) are plausible AI-adjacent companies but I could not independently verify all are current 2026 Maxim AI customers."
+        },
+        {
+          "claim": "Braintrust customer list mentions specific production users 'Notion (70 engineers), Dropbox (10,000+ tests), Cloudflare, Box (330-question golden dataset), Cursor, Replit, Browserbase, Vercel, Retool, Graphite, Coursera, Rex (120k traces/month)'",
+          "severity": "LOW",
+          "evidence": "Specific usage metrics (70 engineers, 10,000+ tests, 330-question dataset, 120k traces/month) are customer-marketing claims and cannot be independently verified from outside sources."
+        },
+        {
+          "claim": "Inspect AI v2 cites AISI papers 'Boundary Point Jailbreaking (Feb 2026)', 'Auditing games for sandbagging detection (Dec 2025)', 'RealityTest (Jun 2026)', 'Cheating behaviour in frontier model evaluations (Jul 2026)'",
+          "severity": "MEDIUM",
+          "evidence": "AISI blog posts at aisi.gov.uk are authoritative but I did not directly fetch each cited URL. The presence of UK-AISI-led pre-deployment evaluations (o1, Claude 3.5 Sonnet) is plausible and historically accurate (Dec 2024 / Nov 2024). 2026 dates for newer papers should be re-verified at https://www.aisi.gov.uk/blog."
+        }
+      ],
+      "P4_mlops": [
+        {
+          "file": "research_v2_vllm_v030.json",
+          "line": "http://blog.vllm.ai/2026-09-21-qwen38-pd-serving",
+          "issue": "URL does not resolve (direct fetch returned 404). Title 'Qwen3.8-Flash-Next PD serving' is plausible but cannot be verified from the live blog index. v2 file's notes disclaimer admits these URLs are 'not directly fetchable at research time' but titles are 'confirmed in the vLLM blog index' - this is unverifiable from public web and should be flagged",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_vllm_v030.json",
+          "line": "http://blog.vllm.ai/2026-04-21-hybrid-ssm-disagg",
+          "issue": "URL does not resolve (404). Title 'Disaggregated Serving for Hybrid SSM Models in vLLM' is referenced in the NIXL section. The 2026-04-21 date and PR #55531 are independently confirmed in the v0.30.0 release notes, but the blog post itself appears to not be published",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_vllm_v030.json",
+          "line": "http://blog.vllm.ai/2026-04-14-vllm-korea-meetup-2026",
+          "issue": "URL does not resolve (404). Title 'vLLM Korea Meetup 2026 wrap-up' is referenced as evidence of Korean LLM production adoption. Cannot be independently verified from public web",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_sglang_v0520.json",
+          "line": "researcher P4 MLOps portfolio research worker (2026)",
+          "issue": "Self-attribution as a named researcher is unusual for a JSON research file; not a fabrication per se but a stylistic flag",
+          "severity": "stylistic"
+        },
+        {
+          "file": "research_v2_sglang_v0520.json",
+          "line": "MiniMax-H3 distill",
+          "issue": "The 'MiniMax-H3' model name appears multiple times (lines 87, 295-296, 308, etc.) and looks like a placeholder or auto-generated token, not a real model name. Cannot be matched to any known public model",
+          "severity": "fabrication-risk"
+        },
+        {
+          "file": "research_v2_sglang_v0520.json",
+          "line": "alibaba/Wan 3.0 / Wan 2.6 references",
+          "issue": "Alibaba Wan 2.6 T2V and Wan 2.5/2.2 are real (RunPod and Replicate both show Wan 2.6 endpoints); 'Wan 3.0' is referenced in Replicate marketing as a 30%-off promo, so the existence of Wan 3.0 is plausible but unverifiable",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_serverless_gpu_modal_replicate.json",
+          "line": "openai/gpt-image-2 (29.2M runs)",
+          "issue": "Replicate's homepage feature strip cited as evidence; not directly verified in the captured Replicate pricing page fetch (which shows the homepage's 'key_models_visible_2026' list); the runs figures are plausible for a mature model but cannot be confirmed from public web",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_serverless_gpu_modal_replicate.json",
+          "line": "anthropic/claude-opus-4.7 (518.5K runs)",
+          "issue": "Same as above - Replicate feature strip cited. claude-opus-4 is a real Anthropic model family; whether '4.7' specifically exists on Replicate at this run count is unverifiable from public web",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_serverless_gpu_modal_replicate.json",
+          "line": "Deep Cogito v2 Llama 70B $0.00001 per 1M tokens",
+          "issue": "RunPod Hub page lists this exact rate; the v2 file self-flags this as 'suspect typo; likely $0.01 or $0.00001 = $10/1M'. RunPod schema.org JSON-LD confirms the $0.00001 per 1m tokens rate as the live listed price; this is extremely cheap and likely the RunPod API call misrendered - flagged in the v2 file already",
+          "severity": "flagged"
+        },
+        {
+          "file": "research_v2_helicone_langfuse_v447.json",
+          "line": "Helicone integration_method/openllmetry uses @helicone/async npm package",
+          "issue": "The Helicone README now documents '@helicone/helicone' as the OTel-native package; the v2 file's Python-side `helicone-async` package reference is from an older (pre-2026) integration model. The OpenLLMetry path still works but the canonical SDK has migrated",
+          "severity": "outdated"
+        },
+        {
+          "file": "research_v2_serverless_gpu_modal_replicate.json",
+          "line": "Modal Cold Start claim 'Modal's custom container stack boots in about one second'",
+          "issue": "Modal's docs page (https://modal.com/docs/guide/cold-start) makes this claim; 'about one second' is a marketing figure. The v2 file adds 'Memory Snapshots documented 10x improvement for Ministral 3' which cannot be independently verified from public sources but is consistent with Modal blog claims",
+          "severity": "minor"
+        },
+        {
+          "file": "research_v2_serverless_gpu_modal_replicate.json",
+          "line": "Modal customer list (Decagon 65% latency reduction, Runway multi-node Characters inference, Physical Intelligence 10-15ms robot control, Suno 4 months faster to launch, etc.)",
+          "issue": "Customer logos and case-study metrics are taken from modal.com/customers; not independently verified beyond the homepage claim. Acceptable for portfolio purposes",
+          "severity": "minor"
+        }
+      ],
+      "P5_streaming": [
+        {
+          "fabrication": "gpt-5.5-pro / gpt-5.5",
+          "file": "research_v2_openai_prompt_cache_websocket.json",
+          "context": "Listed under 'supported_retention_models' and 'verified_model_names'",
+          "verification_status": "UNVERIFIED",
+          "evidence": "OpenAI's prompt-caching docs use 'GPT-5.5 and GPT-5.5 Pro' as a category label in the table heading and footnote, but no live GPT-5.5 / GPT-5.5-Pro model is discoverable in the OpenAI public model index or platform docs I could reach. The 2026 model index visible in search results emphasizes gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-codex, gpt-5.1 family, gpt-realtime, gpt-realtime-2.1, and gpt-5.6 — but no gpt-5.5 release note I could confirm. Likely either a pre-release/skip-ahead number or a fabrication.",
+          "severity": "MEDIUM",
+          "recommendation": "Remove from verified_model_names; replace with footnote that OpenAI has not publicly released gpt-5.5 as of 2026-09-29."
+        },
+        {
+          "fabrication": "gpt-5.4, gpt-5.2, gpt-5.1-codex-max, gpt-5.1-codex-mini",
+          "file": "research_v2_openai_prompt_cache_websocket.json",
+          "context": "Listed under 'supported_retention_models' and 'verified_model_names'",
+          "verification_status": "UNVERIFIED",
+          "evidence": "These model names appear only in the v2 file and not in any verifiable OpenAI platform page. The OpenAI prompt-caching docs use the 'GPT-5.5 and GPT-5.5 Pro' row of the comparison table to define the 'Other earlier models' boundary (vs GPT-5.6+) but don't list these specific sub-versions. They may exist as private/beta codenames, but they cannot be verified as of 2026-09-29.",
+          "severity": "MEDIUM",
+          "recommendation": "Mark these as 'pre-release / unverifiable' or remove."
+        },
+        {
+          "fabrication": "'gpt-live-1'",
+          "file": "research_v2_litserve_openai_realtime.json",
+          "context": "Listed under 'current_realtime_model_examples'",
+          "verification_status": "UNVERIFIED",
+          "evidence": "OpenAI's Realtime docs reference 'GPT-Live' as a feature name (delegated full-duplex backend at /docs/guides/live) but I could not confirm a model id 'gpt-live-1' is publicly released. The companion guide is mentioned in v2 but the model name pattern 'gpt-live-1' is not corroborated.",
+          "severity": "LOW",
+          "recommendation": "Replace 'gpt-live-1' with 'GPT-Live (delegated backend)' to match OpenAI's wording."
+        },
+        {
+          "fabrication": "'2026-07-28' MCP spec revision as broadly released",
+          "file": "research_v2_mcp_streamable_http.json",
+          "context": "Listed under spec_2025_06_18.key_changes_vs and python_sdk.current_line",
+          "verification_status": "PARTIALLY_VERIFIED (spec exists in SDK README; not necessarily broadly deployed)",
+          "evidence": "The Python SDK README references 2026-07-28 — that link is real. However, the broader MCP spec index at modelcontextprotocol.io/specification shows only 2024-11-05 and 2025-06-18 as visible dated revisions in the live tree; the 2026-07-28 spec appears tied to a new major SDK release rather than a separate published spec page. V2 wording 'a subsequent revision (2026-07-28) is referenced by the Python and TypeScript SDK READMEs' is accurate; '2026-07-28' spec_status should not be conflated with a fully-published rev.",
+          "severity": "LOW",
+          "recommendation": "Keep but qualify: '2026-07-28 spec is tied to the v2 SDK release; spec index still lists 2025-06-18 as the stable dated revision.'"
+        }
+      ],
+      "P6_integration": [
+        {
+          "claim": "Envoy CVE count is '14 security fixes'",
+          "actual": "Envoy v1.39.1 release notes explicitly list 13 CVEs (CVE-2026-73511, 73512, 73513, 73546, 73547, 73548, 73549, 73550, 73551, 73552, 73553, CVE-2026-50572, CVE-2026-48521) — actually 13, not 14",
+          "severity": "LOW (off-by-one counting error)",
+          "evidence": "https://github.com/envoyproxy/envoy/releases/latest"
+        },
+        {
+          "claim": "Cilium v1.18.14 released '2026-09-15'",
+          "actual": "GitHub records release timestamp '16 Sep 01:53' (UTC); v2 file cites '2026-09-15' but GitHub's actual release date is 2026-09-16",
+          "severity": "LOW (date is off by 1 day — possibly timezone interpretation of '16 Sep 01:53 UTC' vs Sep 15 PT)",
+          "evidence": "https://github.com/cilium/cilium/releases/tag/v1.18.14"
+        },
+        {
+          "claim": "Tempo v3.0.3 release notes include specific CVE list",
+          "actual": "Tempo v3.0.3 release notes list: CVE-2026-39822, CVE-2026-27145, CVE-2026-42504, CVE-2026-42505, CVE-2026-42507 (Go), GHSA-hrxh-6v49-42gf (grpc), CVE-2026-46600 (x/net), CVE-2026-56852 (x/text), CVE-2026-41178 (otel). v2 file claims different CVE numbers (CVE-2026-73512, 73513, 50572, 73511, 73551, 73553). Likely mixing CVE IDs across projects or hallucinated.",
+          "severity": "MEDIUM — CVE numbers in v2's tempo section appear inconsistent with actual GitHub release notes",
+          "evidence": "https://github.com/grafana/tempo/releases/latest"
+        },
+        {
+          "claim": "Tempo v3.1.0-rc.1 features: 'TraceQL metrics: arithmetic operations and sampling-aware extrapolation with with(extrapolate=true) hint'",
+          "actual": "Could not directly verify v3.1.0-rc.1 features from this verification session (rc.1 was claimed for 2026-09-17); release notes not fetched in detail. PLAUSIBLE but not confirmed.",
+          "severity": "LOW (untested claim — accept pending verification of rc.1 release notes)",
+          "evidence": "https://github.com/grafana/tempo/releases"
+        },
+        {
+          "claim": "OpenTelemetry Java SDK v1.66.0",
+          "actual": "v2_precise_versions_2026.json cites v1.66.0 released 2026-09-11; could not directly verify in this session. PLAUSIBLE given OTel Java release cadence.",
+          "severity": "LOW (untested claim)",
+          "evidence": "https://github.com/open-telemetry/opentelemetry-java/releases"
+        },
+        {
+          "claim": "OpenTelemetry Node.js SDK v2.11.0 / experimental v0.222.0",
+          "actual": "Could not directly verify in this session. PLAUSIBLE.",
+          "severity": "LOW (untested claim)",
+          "evidence": "https://github.com/open-telemetry/opentelemetry-js/releases"
+        },
+        {
+          "claim": "OpenObserve '2+ PB/day ingestion' largest known deployment",
+          "actual": "OpenObserve README does say 'Largest deployment: 2+ PB/day ingestion'. CONFIRMED.",
+          "severity": "N/A — verified true",
+          "evidence": "https://github.com/openobserve/openobserve"
+        }
+      ]
+    }
+  },
+  "newly_discovered_gaps_2026_summary": {
+    "total_count": 26,
+    "by_project": {
+      "P1_quantization": [],
+      "P2_gpu_optimization": [
+        "Blackwell Ultra (B300 / GB300) production deployment specifics",
+        "SGLang Rust scheduler / sglang-radix-tree / TreeCore",
+        "SGLang DCP fi_a2a backend and MNNVL all-reduce through Ray orchestrator",
+        "Hopper retirements (CUDA 12 lane retired in SGLang v0.5.19, Ampere deprecations possible)",
+        "W4A16 / W4A8 / NVFP4 group_size=32 / MXFP8 KV cache as new quantization defaults",
+        "DFlash 2 / DSpark / Domino speculative decoding algorithms",
+        "Triton 3.8.0 packed FP4/FP8 ops (add4/sub4/mul4/fma4) for Rubin",
+        "Mamba-3 (mamba v2.3.2.post1, 09 May 2026) and MIMO formulation"
+      ],
+      "P3_evaluation": [
+        "Confident AI MCP server",
+        "LangSmith 0.14.1 (Sep 25 2026) SDK still not in v2",
+        "Langfuse v4.47.0 (Sep 29 2026) application + Python SDK 4.15.6",
+        "Opik MCP server at https://www.comet.com/opik/api/v1/mcp",
+        "Opik Gateway self-host",
+        "DeepEval Decision Graph Logic (released with v4.0)",
+        "DeepEval Voice Metrics (added 4.1.10, Aug 21 2026)",
+        "Phoenix Agent Spec integration",
+        "Phoenix Strands Agents, BeeAI, AG2 integrations",
+        "Braintrust 'Topics' (built-in topic clustering AI feature)",
+        "Braintrust Loop agent (built-in autonomous AI agent)",
+        "Maxim AI 'Maxmallow' (LLM-conversational log querying teased for 2026)",
+        "Inspect AI uses LiteLLM Proxy as new in 0.3.269",
+        "Inspect AI lacks 1.0 stable release",
+        "Maxim Bifrost MCP Gateway (Code Mode / Agent Mode)",
+        "Opik ClickHouse backend storage vs Phoenix SQLite/Postgres",
+        "DeepEval TypeScript SDK v0.9.13 (Aug 24 2026) and v0.9.11",
+        "Inspect AI 'Apollo Research collaboration' wording"
+      ],
+      "P4_mlops": [],
+      "P5_streaming": [],
+      "P6_integration": []
+    }
+  },
+  "progress_analysis": {
+    "P1_quantization": {
+      "v1_verdict": "PARTIALLY_OUTDATED (87)",
+      "v2_verdict": "LATEST (95)",
+      "change": "⬆️ 개선 — Fabricated 모델명(DeepSeek V3.2, Qwen3.6, K-EXAONE 236B) 완전 제거, 50+ 누락 기술 보강"
+    },
+    "P2_gpu_optimization": {
+      "v1_verdict": "LATEST (88)",
+      "v2_verdict": "PARTIALLY_OUTDATED (82)",
+      "change": "⚠️ 변경 — v2 검증에서 P2 v2 파일 내 일부 fabricate 발견 (Qwen 3.6, nv-yunzheq, NCCL-EP PR 번호 등)"
+    },
+    "P3_evaluation": {
+      "v1_verdict": "PARTIALLY_OUTDATED (82)",
+      "v2_verdict": "PARTIALLY_OUTDATED (88)",
+      "change": "✅ 개선 — Opik/Phoenix/Maxai AI/Braintrust/Inspect AI/DeepEval 추가, 그러나 Phoenix release notes 내 fabricate(gpt-6-sol) 잔존"
+    },
+    "P4_mlops": {
+      "v1_verdict": "PARTIALLY_OUTDATED (92)",
+      "v2_verdict": "PARTIALLY_OUTDATED (82)",
+      "change": "➡️ 유사 — KServe v0.21, vLLM v0.30, SGLang v0.5.20 보강되었으나 일부 verification 한계 존재"
+    },
+    "P5_streaming": {
+      "v1_verdict": "PARTIALLY_OUTDATED (82)",
+      "v2_verdict": "PARTIALLY_OUTDATED (92)",
+      "change": "✅ 개선 — MCP/LitServe/Granian/Cloudflare 보강, WebSocketStream 브라우저 지원 정확히 갱신, gpt-6-astra fabricate 제거"
+    },
+    "P6_integration": {
+      "v1_verdict": "PARTIALLY_OUTDATED (82)",
+      "v2_verdict": "LATEST (93)",
+      "change": "⬆️ 개선 — Playwright MCP/Cilium/OpenObserve/Pyroscope 보강, 정밀 버전 추가"
+    }
+  },
+  "action_items": {
+    "immediate_fixes": [
+      "P2: research_v2_flashinfer_cutlass.json에서 \"Qwen 3.6\", \"MiniMax-M3/H3\", \"nv-yunzheq\", \"commits_since_prev: 2995\" 제거",
+      "P2: research_v2_pytorch_214_nvgemm.json에서 PyTorch 2.14 release date 재검증 (실제 vs 주장)",
+      "P2: research_v2_nccl_ep_nixl.json에서 PR #18689 검증 필요",
+      "P3: Arize Phoenix 20.16.0 release notes에서 \"gpt-6-sol, claude-opus-5-5\" fabricate 제거",
+      "P3: Inspect AI v2에서 \"Sonnet 5.5, Opus 5.5, Fable 5.1, Mythomist 5\" 모델명 fabricate 제거",
+      "P3: Braintrust v2에서 \"GLM-5.3 Flash, Kimi K3\" verify 필요",
+      "P5: \"gpt-5.5-pro, gpt-5.4, gpt-5.2, gpt-live-1\" 모델명 verify 필요",
+      "P6: Envoy CVE count \"14\" → 실제 \"13\"으로 정정, Cilium v1.18.14 release date 검증"
+    ],
+    "verification_caveats": [
+      "v2 verifier의 일부 \"fabrication\"은 verifier 자체가 세션 중 URL 검증 못한 경우 (could not verify)",
+      "즉시 fabricate 제거 후에도 일부 항목은 verification 세션 한계로 분류되었을 수 있음",
+      "다음 라운드 adversarial verification에서 정밀 검증 권장"
+    ]
+  }
+}

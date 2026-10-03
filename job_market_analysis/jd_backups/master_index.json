@@ -1,0 +1,1563 @@
+{
+  "generated_at": "2026-09-29",
+  "total_files": 76,
+  "sites": {
+    "wanted": {
+      "file_count": 13,
+      "jobs": [
+        {
+          "site": "wanted",
+          "file": "376924.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "376924"
+        },
+        {
+          "site": "wanted",
+          "file": "376493.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "376493"
+        },
+        {
+          "site": "wanted",
+          "file": "374789.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "374789"
+        },
+        {
+          "site": "wanted",
+          "file": "372675.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "372675"
+        },
+        {
+          "site": "wanted",
+          "file": "382243.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "382243"
+        },
+        {
+          "site": "wanted",
+          "file": "385904.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "385904"
+        },
+        {
+          "site": "wanted",
+          "file": "375108.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "375108"
+        },
+        {
+          "site": "wanted",
+          "file": "379774.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "379774"
+        },
+        {
+          "site": "wanted",
+          "file": "371314.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "371314"
+        },
+        {
+          "site": "wanted",
+          "file": "363748.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "363748"
+        },
+        {
+          "site": "wanted",
+          "file": "372407.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "372407"
+        },
+        {
+          "site": "wanted",
+          "file": "384653.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "384653"
+        },
+        {
+          "site": "wanted",
+          "file": "384691.json",
+          "title": "",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "384691"
+        }
+      ]
+    },
+    "jumpit": {
+      "file_count": 8,
+      "jobs": [
+        {
+          "site": "jumpit",
+          "file": "54917021.json",
+          "title": "IT/AI부문(전문연구요원 포함)신입",
+          "company": "연합인포맥스",
+          "career": "신입",
+          "education": "대학교졸업(4년) 이상",
+          "location": "서울 종로구 율곡로2길25, 10층",
+          "job_id": "54917021"
+        },
+        {
+          "site": "jumpit",
+          "file": "_raw_54917021.json",
+          "title": "IT/AI부문(전문연구요원 포함)신입",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "54917021"
+        },
+        {
+          "site": "jumpit",
+          "file": "_raw_54973704.json",
+          "title": "Backend Engineer (Python)",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "54973704"
+        },
+        {
+          "site": "jumpit",
+          "file": "54973704.json",
+          "title": "Backend Engineer (Python)",
+          "company": "지엔에이컴퍼니",
+          "career": "경력 2~5년",
+          "education": "무관",
+          "location": "서울 서초구 방배로27길8 지엔에이",
+          "job_id": "54973704"
+        },
+        {
+          "site": "jumpit",
+          "file": "_raw_54941667.json",
+          "title": "Web 개발자 채용",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "54941667"
+        },
+        {
+          "site": "jumpit",
+          "file": "55010143.json",
+          "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+          "company": "파인우드리빙",
+          "career": "경력 1~10년",
+          "education": "무관",
+          "location": "서울 동작구 장승배기로18길3, 2층",
+          "job_id": "55010143"
+        },
+        {
+          "site": "jumpit",
+          "file": "54941667.json",
+          "title": "Web 개발자 채용",
+          "company": "넥서스커뮤니티",
+          "career": "경력 8~15년",
+          "education": "대학졸업(2,3년) 이상",
+          "location": "서울 중구 수표로34, 10층",
+          "job_id": "54941667"
+        },
+        {
+          "site": "jumpit",
+          "file": "_raw_55010143.json",
+          "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+          "company": "",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "55010143"
+        }
+      ]
+    },
+    "linkedin": {
+      "file_count": 17,
+      "jobs": [
+        {
+          "site": "linkedin",
+          "file": "4469938832.json",
+          "title": "Backend C#/.NET Developer",
+          "company": "micro1",
+          "career": "",
+          "education": "",
+          "location": "APJ (재택근무 / Remote)",
+          "job_id": "4469938832"
+        },
+        {
+          "site": "linkedin",
+          "file": "4440938650.json",
+          "title": "Applied AI Engineer - AI Finance Agent",
+          "company": "BJAK",
+          "career": "",
+          "education": "",
+          "location": "대한민국 서울 서울 · 2개월 전  · 지원을 클릭한 사람 9",
+          "job_id": "4440938650"
+        },
+        {
+          "site": "linkedin",
+          "file": "4439084546.json",
+          "title": "Applied AI, Machine Learning Engineer, South Korea",
+          "company": "Mistral",
+          "career": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
+          "education": "",
+          "location": "대한민국 서울 서울 · 2개월 전  · 100명 이상이 지원 클릭",
+          "job_id": "4439084546"
+        },
+        {
+          "site": "linkedin",
+          "file": "4469947626.json",
+          "title": "Forward Deployed Engineer - Seoul",
+          "company": "OpenAI",
+          "career": "5+ years of engineering or technical deployment experience",
+          "education": "",
+          "location": "대한민국 서울 (대면근무, 주 3일 재택대면혼합근무)",
+          "job_id": "4469947626"
+        },
+        {
+          "site": "linkedin",
+          "file": "4470278525.json",
+          "title": "Senior Lead, Interior Design",
+          "company": "WeWork India",
+          "career": "",
+          "education": "",
+          "location": "",
+          "job_id": "4470278525"
+        },
+        {
+          "site": "linkedin",
+          "file": "4429651249.json",
+          "title": "Applied AI Architect",
+          "company": "OpenAI",
+          "career": "",
+          "education": "",
+          "location": "대한민국 서울 서울 · 2주 전 퍼감 · 100명 이상이 지원 클릭",
+          "job_id": "4429651249"
+        },
+        {
+          "site": "linkedin",
+          "file": "4464447291.json",
+          "title": "Product Engineer (AgentOS)",
+          "company": "Enhans",
+          "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+          "education": "",
+          "location": "대한민국 서울 · 1주 전 퍼감 · 지원을 클릭한 사람 8",
+          "job_id": "4464447291"
+        },
+        {
+          "site": "linkedin",
+          "file": "4455600944.json",
+          "title": "Applied AI Architect",
+          "company": "Anthropic",
+          "career": "5+ years of relevant experience",
+          "education": "",
+          "location": "대한민국 서울 서울 · 2주 전 퍼감 · 100명 이상이 지원 클릭",
+          "job_id": "4455600944"
+        },
+        {
+          "site": "linkedin",
+          "file": "4418857631.json",
+          "title": "Applied AI Engineer",
+          "company": "OpenAI",
+          "career": "",
+          "education": "",
+          "location": "대한민국 서울 서울 · 2주 전 퍼감 · 100명 이상이 지원 클릭",
+          "job_id": "4418857631"
+        },
+        {
+          "site": "linkedin",
+          "file": "4416503482.json",
+          "title": "LLM Platform Engineer",
+          "company": "모레 (Moreh)",
+          "career": "경력 2-8년",
+          "education": "",
+          "location": "서울 서초구",
+          "job_id": "4416503482"
+        },
+        {
+          "site": "linkedin",
+          "file": "4468708238.json",
+          "title": "[현대카드] AI Engineer",
+          "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+          "career": "데이터 기반 비즈니스 문제 해결 실무 경험 3년 이상",
+          "education": "학사 이상, AI 및 데이터 분석 관련 전공 (컴퓨터공학, 산업공학, 통계학, 수학 등) / 석박사 우대",
+          "location": "대한민국 서울 (현대카드 본사, 국회의사당역 현대카드 빌딩)",
+          "job_id": "4468708238"
+        },
+        {
+          "site": "linkedin",
+          "file": "4468714389.json",
+          "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
+          "company": "TVING 티빙",
+          "career": "서버 개발 및 운영 경력 3년 이상",
+          "education": "",
+          "location": "대한민국 서울 (서울 강남구 선릉로 428, 재택대면혼합근무)",
+          "job_id": "4468714389"
+        },
+        {
+          "site": "linkedin",
+          "file": "4431428608.json",
+          "title": "Forward Deployed Engineer - Seoul",
+          "company": "OpenAI",
+          "career": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+          "education": "",
+          "location": "Forward Deployed Engineer - Seoul",
+          "job_id": "4431428608"
+        },
+        {
+          "site": "linkedin",
+          "file": "4462795110.json",
+          "title": "Back-end Engineer (Core)",
+          "company": "imweb (아임웹)",
+          "career": "5년 이상의 백엔드 개발 경력",
+          "education": "",
+          "location": "대한민국 서울 (대면근무)",
+          "job_id": "4462795110"
+        },
+        {
+          "site": "linkedin",
+          "file": "4429347091.json",
+          "title": "Applied AI Engineer - AI Finance Agent",
+          "company": "BJAK",
+          "career": "",
+          "education": "",
+          "location": "대한민국 서울 (재택근무, 한국 기반 지원자 필수)",
+          "job_id": "4429347091"
+        },
+        {
+          "site": "linkedin",
+          "file": "4469930853.json",
+          "title": "AI Engineer",
+          "company": "micro1",
+          "career": "",
+          "education": "",
+          "location": "재택근무",
+          "job_id": "4469930853"
+        },
+        {
+          "site": "linkedin",
+          "file": "4440954072.json",
+          "title": "Applied AI Engineer",
+          "company": "BJAK",
+          "career": "",
+          "education": "",
+          "location": "대한민국 서울 서울 · 2개월 전  · 지원을 클릭한 사람 11",
+          "job_id": "4440954072"
+        }
+      ]
+    },
+    "saramin": {
+      "file_count": 10,
+      "jobs": [
+        {
+          "site": "saramin",
+          "file": "55077446.json",
+          "title": "AI 최적화 Researcher",
+          "company": "(주)에너자이",
+          "career": "경력 1~15년",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 강남구, 서초구, 송파구",
+          "job_id": "55077446"
+        },
+        {
+          "site": "saramin",
+          "file": "55055044.json",
+          "title": "2026년 팜스코 신입/경력 공개채용",
+          "company": "(주)팜스코",
+          "career": "신입·경력",
+          "education": "대졸(4년제) 이상",
+          "location": "경기 성남시, 경기전체, 안성시, 강원 강릉시, 경북전체, 경북 칠곡군, 충북 음성군, 충남전체, 제주전체, 전국",
+          "job_id": "55055044"
+        },
+        {
+          "site": "saramin",
+          "file": "55110284.json",
+          "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+          "company": "(주)하이텔레서비스",
+          "career": "경력 5년 ↑",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 강서구 지도보기",
+          "job_id": "55110284"
+        },
+        {
+          "site": "saramin",
+          "file": "55077421.json",
+          "title": "AI 컴파일러 엔지니어 (경력)",
+          "company": "(주)에너자이",
+          "career": "경력 1~15년",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 강남구, 서초구, 송파구",
+          "job_id": "55077421"
+        },
+        {
+          "site": "saramin",
+          "file": "55077460.json",
+          "title": "ML Engineer/Researcher",
+          "company": "(주)에너자이",
+          "career": "경력 1~15년",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 강남구, 서초구, 송파구",
+          "job_id": "55077460"
+        },
+        {
+          "site": "saramin",
+          "file": "54573076.json",
+          "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+          "company": "한국쓰리엠(주)",
+          "career": "신입·경력",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 영등포구, 경기 화성시, 부산전체, 경남전체, 경북전체, 전남광주 나주시 지도보기",
+          "job_id": "54573076"
+        },
+        {
+          "site": "saramin",
+          "file": "54588288.json",
+          "title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+          "company": "(주)세종분석연구원",
+          "career": "경력",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 마포구, 서울전체 지도보기",
+          "job_id": "54588288"
+        },
+        {
+          "site": "saramin",
+          "file": "55037890.json",
+          "title": "쌍용건설 ERP 운영 및 Java 웹개발",
+          "company": "(주)유인시스",
+          "career": "경력(년수무관)",
+          "education": "대졸(4년제) 이상",
+          "location": "서울 송파구 지도보기",
+          "job_id": "55037890"
+        },
+        {
+          "site": "saramin",
+          "file": "54983982.json",
+          "title": "[병역특례]비전 AI 개발자 전문연구요원",
+          "company": "다겸(주)",
+          "career": "경력무관(신입포함)",
+          "education": "대졸(4년제) 이상 석사 이상",
+          "location": "서울 금천구, 강서구, 구로구, 양천구, 영등포구, 경기 광명시, 부천시, 시흥시, 안양시 만안구, 의왕시 (재택근무 가능) 지도보기",
+          "job_id": "54983982"
+        },
+        {
+          "site": "saramin",
+          "file": "55051610.json",
+          "title": "하반기 신입/경력 수시채용",
+          "company": "(주)동일캔바스엔지니어링",
+          "career": "신입·경력",
+          "education": "대졸(2,3년제) 이상",
+          "location": "경기 평택시, 이천시 지도보기",
+          "job_id": "55051610"
+        }
+      ]
+    },
+    "jobkorea": {
+      "file_count": 12,
+      "jobs": [
+        {
+          "site": "jobkorea",
+          "file": "49997142.json",
+          "title": "",
+          "company": "",
+          "career": "경력직(동종업계 최고 대우 보장)",
+          "education": "학력\n고졸이상",
+          "location": "근무지역\n충북 청주시 청원구",
+          "job_id": "49997142"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49891292.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n경력무관",
+          "education": "학력\n학력무관",
+          "location": "근무지역\n서울 강남구",
+          "job_id": "49891292"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49978514.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n경력무관",
+          "education": "학력\n대졸이상",
+          "location": "근무지역\n서울 금천구",
+          "job_id": "49978514"
+        },
+        {
+          "site": "jobkorea",
+          "file": "50027373.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n경력무관",
+          "education": "학력\n고졸이상",
+          "location": "근무지역\n경기 안산시 단원구",
+          "job_id": "50027373"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49843194.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n신입",
+          "education": "학력\n대졸이상",
+          "location": "근무지역\n서울 강남구",
+          "job_id": "49843194"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49972963.json",
+          "title": "",
+          "company": "",
+          "career": "경력 3년 이상)",
+          "education": "학력\n학력무관",
+          "location": "근무지역\n서울 강남구",
+          "job_id": "49972963"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49941022.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n경력",
+          "education": "학력\n학력무관",
+          "location": "근무지역\n경기 성남시 분당구",
+          "job_id": "49941022"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49919535.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n경력무관",
+          "education": "학력\n학력무관",
+          "location": "근무지역\n서울 중구",
+          "job_id": "49919535"
+        },
+        {
+          "site": "jobkorea",
+          "file": "50033675.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n희망연봉",
+          "education": "학력무관",
+          "location": "근무지역\n경기 용인시 기흥구, 화성시 동탄구, 화성시 만세구, 화성시 병점구, 화성시 효행구",
+          "job_id": "50033675"
+        },
+        {
+          "site": "jobkorea",
+          "file": "50029861.json",
+          "title": "",
+          "company": "",
+          "career": "경력 공개채용 - (공통) AI엔지니어",
+          "education": "학력\n대졸이상",
+          "location": "근무지역\n경기 안성시",
+          "job_id": "50029861"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49951775.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n경력",
+          "education": "학력\n학력무관",
+          "location": "근무지역\n경기 성남시 분당구",
+          "job_id": "49951775"
+        },
+        {
+          "site": "jobkorea",
+          "file": "49834664.json",
+          "title": "",
+          "company": "",
+          "career": "경력\n희망연봉",
+          "education": "학력무관",
+          "location": "근무지역\n경기 성남시 수정구",
+          "job_id": "49834664"
+        }
+      ]
+    },
+    "rocketpunch": {
+      "file_count": 8,
+      "jobs": [
+        {
+          "site": "rocketpunch",
+          "file": "spaceai-data-multimodal-gpu-infra-engineer.json",
+          "title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+          "company": "주식회사 스페이스에이아이",
+          "career": "신입, 주니어, 미들, 시니어",
+          "education": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+          "location": "서울 금천구 디지털로10길 9, KICKUP 5F 5호 (주 5일 서울 가산 오피스 근무)",
+          "job_id": "spaceai-data-multimodal-gpu-infra-engineer"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "dayonecompany-industrial-manufacturing-ax-principal.json",
+          "title": "Industrial & Manufacturing AX Principal",
+          "company": "데이원컴퍼니",
+          "career": "시니어, 미들 (제조 AX/DX 실무 경력 약 5~10년)",
+          "education": "학력무관",
+          "location": "회사 내규에 따름 (내부 명시 없음, AX 현장 Deployment)",
+          "job_id": "dayonecompany-industrial-manufacturing-ax-principal"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "wmatchgroup-ai-product-engineer-backend.json",
+          "title": "AI 프로덕트 엔지니어 (백엔드 포함)",
+          "company": "더블유매치그룹",
+          "career": "미들, 시니어",
+          "education": "학력무관",
+          "location": "서울 강남구 선릉로 428, 9층 (위워크 선릉 3호점, 2호선 선릉역 도보 1분)",
+          "job_id": "wmatchgroup-ai-product-engineer-backend"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "wmatchgroup-ai-native-po.json",
+          "title": "AI 네이티브 PO (대표 직속)",
+          "company": "더블유매치그룹",
+          "career": "주니어, 미들",
+          "education": "학력무관 (직군 무관)",
+          "location": "서울 강남구 선릉로 428, 9층 (위워크 선릉 3호점, 2호선 선릉역 도보 1분)",
+          "job_id": "wmatchgroup-ai-native-po"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "quantumai-technical-presales-engineer.json",
+          "title": "테크니컬 프리세일즈 엔지니어",
+          "company": "퀀텀에이아이",
+          "career": "주니어, 미들, 시니어 (경력 5년 이상)",
+          "education": "학력무관",
+          "location": "서울시 중구 퇴계로 286",
+          "job_id": "quantumai-technical-presales-engineer"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "voxai-agent-infrastructure-engineer.json",
+          "title": "Agent Infrastructure Engineer",
+          "company": "복스에이아이",
+          "career": "주니어, 미들, 시니어",
+          "education": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
+          "location": "상시 출근",
+          "job_id": "voxai-agent-infrastructure-engineer"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "voxai-forward-deployed-engineer.json",
+          "title": "Forward Deployed Engineer",
+          "company": "복스에이아이",
+          "career": "주니어, 미들, 시니어",
+          "education": "학력무관",
+          "location": "상시 출근",
+          "job_id": "voxai-forward-deployed-engineer"
+        },
+        {
+          "site": "rocketpunch",
+          "file": "spaceai-opensource-benchmark-platform-engineer.json",
+          "title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
+          "company": "주식회사 스페이스에이아이",
+          "career": "신입, 미들, 시니어, 주니어",
+          "education": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+          "location": "서울 금천구 디지털로10길 9, KICKUP 5F 5호 (주 5일 서울 가산 오피스 근무)",
+          "job_id": "spaceai-opensource-benchmark-platform-engineer"
+        }
+      ]
+    },
+    "incruit": {
+      "file_count": 8,
+      "jobs": [
+        {
+          "site": "incruit",
+          "file": "2609170001053.json",
+          "title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+          "company": "케인앤클루컨설팅",
+          "career": "사원 모집",
+          "education": "대졸↑",
+          "location": "경기 > 용인시 처인구",
+          "job_id": "2609170001053"
+        },
+        {
+          "site": "incruit",
+          "file": "2608080000050.json",
+          "title": "ML엔지니어(NLP·LLM)",
+          "company": "넥스트증권",
+          "career": "별로 얼마나 받을까?",
+          "education": "무관 정규직",
+          "location": "",
+          "job_id": "2608080000050"
+        },
+        {
+          "site": "incruit",
+          "file": "2609240000368.json",
+          "title": "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용",
+          "company": "신약개발",
+          "career": "경력 8~15년",
+          "education": "대졸↑",
+          "location": "경기 > 성남시 분당구",
+          "job_id": "2609240000368"
+        },
+        {
+          "site": "incruit",
+          "file": "2609140000544.json",
+          "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+          "company": "NHN",
+          "career": "경력 2년↑",
+          "education": "학력무관",
+          "location": "경기 > 성남시 분당구",
+          "job_id": "2609140000544"
+        },
+        {
+          "site": "incruit",
+          "file": "2608080000053.json",
+          "title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+          "company": "KRAFTON",
+          "career": "별로 얼마나 받을까?",
+          "education": "무관 정규직",
+          "location": "",
+          "job_id": "2608080000053"
+        },
+        {
+          "site": "incruit",
+          "file": "2609220003255.json",
+          "title": "Forward Deployed Engineer(AI Engineer)",
+          "company": "핀커스코리아",
+          "career": "경력 8년↑",
+          "education": "대졸↑",
+          "location": "경기 > 전지역",
+          "job_id": "2609220003255"
+        },
+        {
+          "site": "incruit",
+          "file": "2609180003857.json",
+          "title": "[주요SI업체] Forward Deployed Engineer",
+          "company": "[주요SI업체]",
+          "career": "경력 3~16년",
+          "education": "대졸↑",
+          "location": "서울 > 전지역",
+          "job_id": "2609180003857"
+        },
+        {
+          "site": "incruit",
+          "file": "2609230003041.json",
+          "title": "[Blue Garage] AI Artist / AI Content Creator",
+          "company": "JYP/블루개러지",
+          "career": "별로 얼마나 받을까?",
+          "education": "무관 인턴",
+          "location": "",
+          "job_id": "2609230003041"
+        }
+      ]
+    }
+  },
+  "all_jobs": [
+    {
+      "site": "incruit",
+      "file": "2608080000050.json",
+      "title": "ML엔지니어(NLP·LLM)",
+      "company": "넥스트증권",
+      "career": "별로 얼마나 받을까?",
+      "education": "무관 정규직",
+      "location": "",
+      "job_id": "2608080000050"
+    },
+    {
+      "site": "incruit",
+      "file": "2608080000053.json",
+      "title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+      "company": "KRAFTON",
+      "career": "별로 얼마나 받을까?",
+      "education": "무관 정규직",
+      "location": "",
+      "job_id": "2608080000053"
+    },
+    {
+      "site": "incruit",
+      "file": "2609140000544.json",
+      "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+      "company": "NHN",
+      "career": "경력 2년↑",
+      "education": "학력무관",
+      "location": "경기 > 성남시 분당구",
+      "job_id": "2609140000544"
+    },
+    {
+      "site": "incruit",
+      "file": "2609170001053.json",
+      "title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+      "company": "케인앤클루컨설팅",
+      "career": "사원 모집",
+      "education": "대졸↑",
+      "location": "경기 > 용인시 처인구",
+      "job_id": "2609170001053"
+    },
+    {
+      "site": "incruit",
+      "file": "2609180003857.json",
+      "title": "[주요SI업체] Forward Deployed Engineer",
+      "company": "[주요SI업체]",
+      "career": "경력 3~16년",
+      "education": "대졸↑",
+      "location": "서울 > 전지역",
+      "job_id": "2609180003857"
+    },
+    {
+      "site": "incruit",
+      "file": "2609220003255.json",
+      "title": "Forward Deployed Engineer(AI Engineer)",
+      "company": "핀커스코리아",
+      "career": "경력 8년↑",
+      "education": "대졸↑",
+      "location": "경기 > 전지역",
+      "job_id": "2609220003255"
+    },
+    {
+      "site": "incruit",
+      "file": "2609230003041.json",
+      "title": "[Blue Garage] AI Artist / AI Content Creator",
+      "company": "JYP/블루개러지",
+      "career": "별로 얼마나 받을까?",
+      "education": "무관 인턴",
+      "location": "",
+      "job_id": "2609230003041"
+    },
+    {
+      "site": "incruit",
+      "file": "2609240000368.json",
+      "title": "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용",
+      "company": "신약개발",
+      "career": "경력 8~15년",
+      "education": "대졸↑",
+      "location": "경기 > 성남시 분당구",
+      "job_id": "2609240000368"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49834664.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n희망연봉",
+      "education": "학력무관",
+      "location": "근무지역\n경기 성남시 수정구",
+      "job_id": "49834664"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49843194.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n신입",
+      "education": "학력\n대졸이상",
+      "location": "근무지역\n서울 강남구",
+      "job_id": "49843194"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49891292.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n서울 강남구",
+      "job_id": "49891292"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49919535.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n서울 중구",
+      "job_id": "49919535"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49941022.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n경기 성남시 분당구",
+      "job_id": "49941022"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49951775.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n경기 성남시 분당구",
+      "job_id": "49951775"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49972963.json",
+      "title": "",
+      "company": "",
+      "career": "경력 3년 이상)",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n서울 강남구",
+      "job_id": "49972963"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49978514.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n대졸이상",
+      "location": "근무지역\n서울 금천구",
+      "job_id": "49978514"
+    },
+    {
+      "site": "jobkorea",
+      "file": "49997142.json",
+      "title": "",
+      "company": "",
+      "career": "경력직(동종업계 최고 대우 보장)",
+      "education": "학력\n고졸이상",
+      "location": "근무지역\n충북 청주시 청원구",
+      "job_id": "49997142"
+    },
+    {
+      "site": "jobkorea",
+      "file": "50027373.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n고졸이상",
+      "location": "근무지역\n경기 안산시 단원구",
+      "job_id": "50027373"
+    },
+    {
+      "site": "jobkorea",
+      "file": "50029861.json",
+      "title": "",
+      "company": "",
+      "career": "경력 공개채용 - (공통) AI엔지니어",
+      "education": "학력\n대졸이상",
+      "location": "근무지역\n경기 안성시",
+      "job_id": "50029861"
+    },
+    {
+      "site": "jobkorea",
+      "file": "50033675.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n희망연봉",
+      "education": "학력무관",
+      "location": "근무지역\n경기 용인시 기흥구, 화성시 동탄구, 화성시 만세구, 화성시 병점구, 화성시 효행구",
+      "job_id": "50033675"
+    },
+    {
+      "site": "jumpit",
+      "file": "54917021.json",
+      "title": "IT/AI부문(전문연구요원 포함)신입",
+      "company": "연합인포맥스",
+      "career": "신입",
+      "education": "대학교졸업(4년) 이상",
+      "location": "서울 종로구 율곡로2길25, 10층",
+      "job_id": "54917021"
+    },
+    {
+      "site": "jumpit",
+      "file": "_raw_54917021.json",
+      "title": "IT/AI부문(전문연구요원 포함)신입",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "54917021"
+    },
+    {
+      "site": "jumpit",
+      "file": "_raw_54941667.json",
+      "title": "Web 개발자 채용",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "54941667"
+    },
+    {
+      "site": "jumpit",
+      "file": "54941667.json",
+      "title": "Web 개발자 채용",
+      "company": "넥서스커뮤니티",
+      "career": "경력 8~15년",
+      "education": "대학졸업(2,3년) 이상",
+      "location": "서울 중구 수표로34, 10층",
+      "job_id": "54941667"
+    },
+    {
+      "site": "jumpit",
+      "file": "_raw_54973704.json",
+      "title": "Backend Engineer (Python)",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "54973704"
+    },
+    {
+      "site": "jumpit",
+      "file": "54973704.json",
+      "title": "Backend Engineer (Python)",
+      "company": "지엔에이컴퍼니",
+      "career": "경력 2~5년",
+      "education": "무관",
+      "location": "서울 서초구 방배로27길8 지엔에이",
+      "job_id": "54973704"
+    },
+    {
+      "site": "jumpit",
+      "file": "55010143.json",
+      "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+      "company": "파인우드리빙",
+      "career": "경력 1~10년",
+      "education": "무관",
+      "location": "서울 동작구 장승배기로18길3, 2층",
+      "job_id": "55010143"
+    },
+    {
+      "site": "jumpit",
+      "file": "_raw_55010143.json",
+      "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "55010143"
+    },
+    {
+      "site": "linkedin",
+      "file": "4416503482.json",
+      "title": "LLM Platform Engineer",
+      "company": "모레 (Moreh)",
+      "career": "경력 2-8년",
+      "education": "",
+      "location": "서울 서초구",
+      "job_id": "4416503482"
+    },
+    {
+      "site": "linkedin",
+      "file": "4418857631.json",
+      "title": "Applied AI Engineer",
+      "company": "OpenAI",
+      "career": "",
+      "education": "",
+      "location": "대한민국 서울 서울 · 2주 전 퍼감 · 100명 이상이 지원 클릭",
+      "job_id": "4418857631"
+    },
+    {
+      "site": "linkedin",
+      "file": "4429347091.json",
+      "title": "Applied AI Engineer - AI Finance Agent",
+      "company": "BJAK",
+      "career": "",
+      "education": "",
+      "location": "대한민국 서울 (재택근무, 한국 기반 지원자 필수)",
+      "job_id": "4429347091"
+    },
+    {
+      "site": "linkedin",
+      "file": "4429651249.json",
+      "title": "Applied AI Architect",
+      "company": "OpenAI",
+      "career": "",
+      "education": "",
+      "location": "대한민국 서울 서울 · 2주 전 퍼감 · 100명 이상이 지원 클릭",
+      "job_id": "4429651249"
+    },
+    {
+      "site": "linkedin",
+      "file": "4431428608.json",
+      "title": "Forward Deployed Engineer - Seoul",
+      "company": "OpenAI",
+      "career": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+      "education": "",
+      "location": "Forward Deployed Engineer - Seoul",
+      "job_id": "4431428608"
+    },
+    {
+      "site": "linkedin",
+      "file": "4439084546.json",
+      "title": "Applied AI, Machine Learning Engineer, South Korea",
+      "company": "Mistral",
+      "career": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
+      "education": "",
+      "location": "대한민국 서울 서울 · 2개월 전  · 100명 이상이 지원 클릭",
+      "job_id": "4439084546"
+    },
+    {
+      "site": "linkedin",
+      "file": "4440938650.json",
+      "title": "Applied AI Engineer - AI Finance Agent",
+      "company": "BJAK",
+      "career": "",
+      "education": "",
+      "location": "대한민국 서울 서울 · 2개월 전  · 지원을 클릭한 사람 9",
+      "job_id": "4440938650"
+    },
+    {
+      "site": "linkedin",
+      "file": "4440954072.json",
+      "title": "Applied AI Engineer",
+      "company": "BJAK",
+      "career": "",
+      "education": "",
+      "location": "대한민국 서울 서울 · 2개월 전  · 지원을 클릭한 사람 11",
+      "job_id": "4440954072"
+    },
+    {
+      "site": "linkedin",
+      "file": "4455600944.json",
+      "title": "Applied AI Architect",
+      "company": "Anthropic",
+      "career": "5+ years of relevant experience",
+      "education": "",
+      "location": "대한민국 서울 서울 · 2주 전 퍼감 · 100명 이상이 지원 클릭",
+      "job_id": "4455600944"
+    },
+    {
+      "site": "linkedin",
+      "file": "4462795110.json",
+      "title": "Back-end Engineer (Core)",
+      "company": "imweb (아임웹)",
+      "career": "5년 이상의 백엔드 개발 경력",
+      "education": "",
+      "location": "대한민국 서울 (대면근무)",
+      "job_id": "4462795110"
+    },
+    {
+      "site": "linkedin",
+      "file": "4464447291.json",
+      "title": "Product Engineer (AgentOS)",
+      "company": "Enhans",
+      "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+      "education": "",
+      "location": "대한민국 서울 · 1주 전 퍼감 · 지원을 클릭한 사람 8",
+      "job_id": "4464447291"
+    },
+    {
+      "site": "linkedin",
+      "file": "4468708238.json",
+      "title": "[현대카드] AI Engineer",
+      "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+      "career": "데이터 기반 비즈니스 문제 해결 실무 경험 3년 이상",
+      "education": "학사 이상, AI 및 데이터 분석 관련 전공 (컴퓨터공학, 산업공학, 통계학, 수학 등) / 석박사 우대",
+      "location": "대한민국 서울 (현대카드 본사, 국회의사당역 현대카드 빌딩)",
+      "job_id": "4468708238"
+    },
+    {
+      "site": "linkedin",
+      "file": "4468714389.json",
+      "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
+      "company": "TVING 티빙",
+      "career": "서버 개발 및 운영 경력 3년 이상",
+      "education": "",
+      "location": "대한민국 서울 (서울 강남구 선릉로 428, 재택대면혼합근무)",
+      "job_id": "4468714389"
+    },
+    {
+      "site": "linkedin",
+      "file": "4469930853.json",
+      "title": "AI Engineer",
+      "company": "micro1",
+      "career": "",
+      "education": "",
+      "location": "재택근무",
+      "job_id": "4469930853"
+    },
+    {
+      "site": "linkedin",
+      "file": "4469938832.json",
+      "title": "Backend C#/.NET Developer",
+      "company": "micro1",
+      "career": "",
+      "education": "",
+      "location": "APJ (재택근무 / Remote)",
+      "job_id": "4469938832"
+    },
+    {
+      "site": "linkedin",
+      "file": "4469947626.json",
+      "title": "Forward Deployed Engineer - Seoul",
+      "company": "OpenAI",
+      "career": "5+ years of engineering or technical deployment experience",
+      "education": "",
+      "location": "대한민국 서울 (대면근무, 주 3일 재택대면혼합근무)",
+      "job_id": "4469947626"
+    },
+    {
+      "site": "linkedin",
+      "file": "4470278525.json",
+      "title": "Senior Lead, Interior Design",
+      "company": "WeWork India",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "4470278525"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "dayonecompany-industrial-manufacturing-ax-principal.json",
+      "title": "Industrial & Manufacturing AX Principal",
+      "company": "데이원컴퍼니",
+      "career": "시니어, 미들 (제조 AX/DX 실무 경력 약 5~10년)",
+      "education": "학력무관",
+      "location": "회사 내규에 따름 (내부 명시 없음, AX 현장 Deployment)",
+      "job_id": "dayonecompany-industrial-manufacturing-ax-principal"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "quantumai-technical-presales-engineer.json",
+      "title": "테크니컬 프리세일즈 엔지니어",
+      "company": "퀀텀에이아이",
+      "career": "주니어, 미들, 시니어 (경력 5년 이상)",
+      "education": "학력무관",
+      "location": "서울시 중구 퇴계로 286",
+      "job_id": "quantumai-technical-presales-engineer"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "spaceai-data-multimodal-gpu-infra-engineer.json",
+      "title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+      "company": "주식회사 스페이스에이아이",
+      "career": "신입, 주니어, 미들, 시니어",
+      "education": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+      "location": "서울 금천구 디지털로10길 9, KICKUP 5F 5호 (주 5일 서울 가산 오피스 근무)",
+      "job_id": "spaceai-data-multimodal-gpu-infra-engineer"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "spaceai-opensource-benchmark-platform-engineer.json",
+      "title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
+      "company": "주식회사 스페이스에이아이",
+      "career": "신입, 미들, 시니어, 주니어",
+      "education": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+      "location": "서울 금천구 디지털로10길 9, KICKUP 5F 5호 (주 5일 서울 가산 오피스 근무)",
+      "job_id": "spaceai-opensource-benchmark-platform-engineer"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "voxai-agent-infrastructure-engineer.json",
+      "title": "Agent Infrastructure Engineer",
+      "company": "복스에이아이",
+      "career": "주니어, 미들, 시니어",
+      "education": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
+      "location": "상시 출근",
+      "job_id": "voxai-agent-infrastructure-engineer"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "voxai-forward-deployed-engineer.json",
+      "title": "Forward Deployed Engineer",
+      "company": "복스에이아이",
+      "career": "주니어, 미들, 시니어",
+      "education": "학력무관",
+      "location": "상시 출근",
+      "job_id": "voxai-forward-deployed-engineer"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "wmatchgroup-ai-native-po.json",
+      "title": "AI 네이티브 PO (대표 직속)",
+      "company": "더블유매치그룹",
+      "career": "주니어, 미들",
+      "education": "학력무관 (직군 무관)",
+      "location": "서울 강남구 선릉로 428, 9층 (위워크 선릉 3호점, 2호선 선릉역 도보 1분)",
+      "job_id": "wmatchgroup-ai-native-po"
+    },
+    {
+      "site": "rocketpunch",
+      "file": "wmatchgroup-ai-product-engineer-backend.json",
+      "title": "AI 프로덕트 엔지니어 (백엔드 포함)",
+      "company": "더블유매치그룹",
+      "career": "미들, 시니어",
+      "education": "학력무관",
+      "location": "서울 강남구 선릉로 428, 9층 (위워크 선릉 3호점, 2호선 선릉역 도보 1분)",
+      "job_id": "wmatchgroup-ai-product-engineer-backend"
+    },
+    {
+      "site": "saramin",
+      "file": "54573076.json",
+      "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+      "company": "한국쓰리엠(주)",
+      "career": "신입·경력",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 영등포구, 경기 화성시, 부산전체, 경남전체, 경북전체, 전남광주 나주시 지도보기",
+      "job_id": "54573076"
+    },
+    {
+      "site": "saramin",
+      "file": "54588288.json",
+      "title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+      "company": "(주)세종분석연구원",
+      "career": "경력",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 마포구, 서울전체 지도보기",
+      "job_id": "54588288"
+    },
+    {
+      "site": "saramin",
+      "file": "54983982.json",
+      "title": "[병역특례]비전 AI 개발자 전문연구요원",
+      "company": "다겸(주)",
+      "career": "경력무관(신입포함)",
+      "education": "대졸(4년제) 이상 석사 이상",
+      "location": "서울 금천구, 강서구, 구로구, 양천구, 영등포구, 경기 광명시, 부천시, 시흥시, 안양시 만안구, 의왕시 (재택근무 가능) 지도보기",
+      "job_id": "54983982"
+    },
+    {
+      "site": "saramin",
+      "file": "55037890.json",
+      "title": "쌍용건설 ERP 운영 및 Java 웹개발",
+      "company": "(주)유인시스",
+      "career": "경력(년수무관)",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 송파구 지도보기",
+      "job_id": "55037890"
+    },
+    {
+      "site": "saramin",
+      "file": "55051610.json",
+      "title": "하반기 신입/경력 수시채용",
+      "company": "(주)동일캔바스엔지니어링",
+      "career": "신입·경력",
+      "education": "대졸(2,3년제) 이상",
+      "location": "경기 평택시, 이천시 지도보기",
+      "job_id": "55051610"
+    },
+    {
+      "site": "saramin",
+      "file": "55055044.json",
+      "title": "2026년 팜스코 신입/경력 공개채용",
+      "company": "(주)팜스코",
+      "career": "신입·경력",
+      "education": "대졸(4년제) 이상",
+      "location": "경기 성남시, 경기전체, 안성시, 강원 강릉시, 경북전체, 경북 칠곡군, 충북 음성군, 충남전체, 제주전체, 전국",
+      "job_id": "55055044"
+    },
+    {
+      "site": "saramin",
+      "file": "55077421.json",
+      "title": "AI 컴파일러 엔지니어 (경력)",
+      "company": "(주)에너자이",
+      "career": "경력 1~15년",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 강남구, 서초구, 송파구",
+      "job_id": "55077421"
+    },
+    {
+      "site": "saramin",
+      "file": "55077446.json",
+      "title": "AI 최적화 Researcher",
+      "company": "(주)에너자이",
+      "career": "경력 1~15년",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 강남구, 서초구, 송파구",
+      "job_id": "55077446"
+    },
+    {
+      "site": "saramin",
+      "file": "55077460.json",
+      "title": "ML Engineer/Researcher",
+      "company": "(주)에너자이",
+      "career": "경력 1~15년",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 강남구, 서초구, 송파구",
+      "job_id": "55077460"
+    },
+    {
+      "site": "saramin",
+      "file": "55110284.json",
+      "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+      "company": "(주)하이텔레서비스",
+      "career": "경력 5년 ↑",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 강서구 지도보기",
+      "job_id": "55110284"
+    },
+    {
+      "site": "wanted",
+      "file": "363748.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "363748"
+    },
+    {
+      "site": "wanted",
+      "file": "371314.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "371314"
+    },
+    {
+      "site": "wanted",
+      "file": "372407.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "372407"
+    },
+    {
+      "site": "wanted",
+      "file": "372675.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "372675"
+    },
+    {
+      "site": "wanted",
+      "file": "374789.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "374789"
+    },
+    {
+      "site": "wanted",
+      "file": "375108.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "375108"
+    },
+    {
+      "site": "wanted",
+      "file": "376493.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "376493"
+    },
+    {
+      "site": "wanted",
+      "file": "376924.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "376924"
+    },
+    {
+      "site": "wanted",
+      "file": "379774.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "379774"
+    },
+    {
+      "site": "wanted",
+      "file": "382243.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "382243"
+    },
+    {
+      "site": "wanted",
+      "file": "384653.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "384653"
+    },
+    {
+      "site": "wanted",
+      "file": "384691.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "384691"
+    },
+    {
+      "site": "wanted",
+      "file": "385904.json",
+      "title": "",
+      "company": "",
+      "career": "",
+      "education": "",
+      "location": "",
+      "job_id": "385904"
+    }
+  ]
+}

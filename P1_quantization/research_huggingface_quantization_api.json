@@ -1,0 +1,561 @@
+{
+  "topic": "HuggingFace Quantization API 2026",
+  "research_date": "2026-09-29",
+  "model_version": "MiniMax/MiniMax-M3",
+  "sources": [
+    {
+      "title": "Bitsandbytes - Hugging Face Transformers Documentation",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/bitsandbytes",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "Quantization Main Classes - transformers.BitsAndBytesConfig / GPTQConfig",
+      "url": "https://huggingface.co/docs/transformers/main/en/main_classes/quantization",
+      "publisher": "Hugging Face",
+      "type": "official_api_reference"
+    },
+    {
+      "title": "GPTQ - Hugging Face Transformers Documentation",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/gptq",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "AWQ - Hugging Face Transformers Documentation",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/awq",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "Optimum Quanto - Hugging Face Transformers Documentation",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/quanto",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "huggingface/optimum-quanto GitHub",
+      "url": "https://github.com/huggingface/optimum-quanto",
+      "publisher": "Hugging Face",
+      "type": "github_repo"
+    },
+    {
+      "title": "Quanto: a PyTorch quantization backend for Optimum (Blog)",
+      "url": "https://huggingface.co/blog/quanto-introduction",
+      "publisher": "Hugging Face",
+      "type": "official_blog"
+    },
+    {
+      "title": "Selecting a quantization method - Hugging Face",
+      "url": "https://huggingface.co/docs/transformers/en/quantization/selecting",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "PEFT Quantization Developer Guide",
+      "url": "https://huggingface.co/docs/peft/en/developer_guides/quantization",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "bitsandbytes integrations - HF docs",
+      "url": "https://huggingface.co/docs/bitsandbytes/main/en/integrations",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "Accelerate Model Quantization",
+      "url": "https://huggingface.co/docs/accelerate/main/usage_guides/quantization",
+      "publisher": "Hugging Face",
+      "type": "official_docs"
+    },
+    {
+      "title": "AutoAWQ GitHub Repository",
+      "url": "https://github.com/casper-hansen/AutoAWQ",
+      "publisher": "casper-hansen",
+      "type": "github_repo"
+    },
+    {
+      "title": "GPTQModel (gptqmodel) - Active GPTQ backend",
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "publisher": "ModelCloud",
+      "type": "github_repo"
+    },
+    {
+      "title": "Overview of natively supported quantization schemes in transformers (blog)",
+      "url": "https://huggingface.co/blog/overview-quantization-transformers",
+      "publisher": "Hugging Face",
+      "type": "official_blog"
+    },
+    {
+      "title": "The Complete Guide to LLM Quantization with vLLM (benchmarks)",
+      "url": "https://jarvislabs.ai/blog/vllm-quantization-complete-guide-benchmarks",
+      "publisher": "Jarvislabs",
+      "type": "third_party_benchmarks"
+    },
+    {
+      "title": "A Comparison of 5 Quantization Methods for LLMs: GPTQ, AWQ, bitsandbytes, HQQ, and AutoRound",
+      "url": "https://kaitchup.substack.com/p/a-comparison-of-5-quantization-methods",
+      "publisher": "Kaitchup (Benjamin Marie)",
+      "type": "third_party_analysis"
+    },
+    {
+      "title": "optimum GPTQ quantizer source",
+      "url": "https://github.com/huggingface/optimum/blob/main/optimum/gptq/quantizer.py",
+      "publisher": "Hugging Face",
+      "type": "github_source"
+    }
+  ],
+  "api_details": {
+    "overview": "In transformers >=4.40, all quantization methods follow a unified API: pass a config object (BitsAndBytesConfig, GPTQConfig, AwqConfig, QuantoConfig, HqqConfig, TorchAoConfig, etc.) to AutoModel.from_pretrained via the `quantization_config` argument. The model is quantized either on-the-fly (bitsandbytes, HQQ, quanto) or via a separate calibration step (GPTQ, AWQ). In 2026, GPTQ uses GPT-QModel (formerly AutoGPTQ) and AWQ is loaded via the legacy AutoAWQ library (now deprecated upstream but still the canonical path) with transformers >= 4.47.1.",
+    "bitsandbytes": {
+      "package": "bitsandbytes (0.43+ in 2026)",
+      "config_class": "transformers.BitsAndBytesConfig",
+      "constructor_signature": "BitsAndBytesConfig(load_in_8bit=False, load_in_4bit=False, llm_int8_threshold=6.0, llm_int8_skip_modules=None, llm_int8_enable_fp32_cpu_offload=False, llm_int8_has_fp16_weight=False, bnb_4bit_compute_dtype=None, bnb_4bit_quant_type='fp4', bnb_4bit_use_double_quant=False, bnb_4bit_quant_storage=None, **kwargs)",
+      "parameters": {
+        "load_in_8bit": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Enable 8-bit quantization with LLM.int8() algorithm."
+        },
+        "load_in_4bit": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Enable 4-bit quantization by replacing Linear layers with FP4/NF4 Linear4Bit layers."
+        },
+        "llm_int8_threshold": {
+          "type": "float",
+          "default": 6.0,
+          "purpose": "Outlier threshold for LLM.int8() mixed-precision decomposition (8-bit only)."
+        },
+        "llm_int8_skip_modules": {
+          "type": "list[str] | None",
+          "default": null,
+          "purpose": "Module names that should NOT be quantized (e.g. ['lm_head'])."
+        },
+        "llm_int8_enable_fp32_cpu_offload": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Allow fp32 CPU offload of offloaded modules in 8-bit mode."
+        },
+        "llm_int8_has_fp16_weight": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Indicates the 8-bit weights were already upcast to fp16 (used when loading from Hub)."
+        },
+        "bnb_4bit_compute_dtype": {
+          "type": "torch.dtype | str",
+          "default": "torch.float32",
+          "purpose": "Compute dtype for 4-bit matmuls. Recommended `torch.bfloat16` on Ampere+ for speed."
+        },
+        "bnb_4bit_quant_type": {
+          "type": "str",
+          "default": "fp4",
+          "options": [
+            "fp4",
+            "nf4"
+          ],
+          "purpose": "nf4 (NormalFloat 4-bit, from QLoRA) is generally better for normally-distributed LLM weights; fp4 is uniform 4-bit."
+        },
+        "bnb_4bit_use_double_quant": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Nested quantization: re-quantize the quantization constants. Saves ~0.4 bits/param, no perf cost."
+        },
+        "bnb_4bit_quant_storage": {
+          "type": "torch.dtype | str",
+          "default": "torch.uint8",
+          "purpose": "Storage dtype used to pack the quantized 4-bit params (e.g. `torch.bfloat16` for fp8 GEMM kernels)."
+        }
+      },
+      "code_example": "from transformers import AutoModelForCausalLM, BitsAndBytesConfig\nimport torch\n\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",            # QLoRA-recommended\n    bnb_4bit_use_double_quant=True,\n    bnb_4bit_compute_dtype=torch.bfloat16\n)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-3.1-8B\",\n    quantization_config=bnb_config,\n    device_map=\"auto\",\n)\n\n# Save & push\nmodel.save_pretrained(\"./llama-3.1-8b-4bit\")\nmodel.push_to_hub(\"username/llama-3.1-8b-4bit\")  # requires bitsandbytes>=0.43",
+      "notes": [
+        "Zero-shot: no calibration dataset required.",
+        "8-bit and 4-bit weights are now serializable and can be pushed to the Hub (as of bitsandbytes >=0.41 / transformers >=4.30).",
+        "Best for QLoRA fine-tuning because activations stay in fp32/bf16 and only weights are 4-bit.",
+        "Inference throughput is slower than GPTQ/AWQ for generation (dequant-on-the-fly to fp16)."
+      ]
+    },
+    "gptq": {
+      "package": "gptqmodel (formerly auto-gptq, now superseded by GPT-QModel)",
+      "config_class": "transformers.GPTQConfig",
+      "constructor_signature": "GPTQConfig(bits=4, tokenizer=None, dataset=None, group_size=128, damp_percent=0.1, desc_act=False, act_group_aware=True, sym=True, true_sequential=True, format='gptq', meta=None, backend=None, model_seqlen=None, block_name_to_quantize=None, module_name_preceding_first_block=None, batch_size=1, pad_token_id=None, max_input_length=None, cache_block_outputs=True, modules_in_block_to_quantize=None, **kwargs)",
+      "parameters": {
+        "bits": {
+          "type": "int",
+          "default": 4,
+          "options": [
+            2,
+            3,
+            4,
+            8
+          ],
+          "purpose": "Number of bits per weight."
+        },
+        "tokenizer": {
+          "type": "str | PreTrainedTokenizerBase",
+          "default": null,
+          "purpose": "Tokenizer (or HF model id with tokenizer files) used to prepare the calibration dataset."
+        },
+        "dataset": {
+          "type": "list[str] | str",
+          "default": null,
+          "purpose": "Calibration dataset. Pass 'wikitext2', 'c4', 'c4-new', or a custom list of strings."
+        },
+        "group_size": {
+          "type": "int",
+          "default": 128,
+          "purpose": "Group size for quantization; -1 means per-column."
+        },
+        "damp_percent": {
+          "type": "float",
+          "default": 0.1,
+          "purpose": "Hessian diagonal dampening factor."
+        },
+        "desc_act": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Activation-order / act-order. True improves quality at the cost of speed."
+        },
+        "act_group_aware": {
+          "type": "bool",
+          "default": true,
+          "purpose": "Group-Aware activation order (GAR) when desc_act=False. Improves quality."
+        },
+        "sym": {
+          "type": "bool",
+          "default": true,
+          "purpose": "Symmetric vs asymmetric quantization."
+        },
+        "true_sequential": {
+          "type": "bool",
+          "default": true,
+          "purpose": "Sequentially quantize layers within a transformer block."
+        },
+        "format": {
+          "type": "str",
+          "default": "gptq",
+          "options": [
+            "gptq",
+            "gptq_v2"
+          ],
+          "purpose": "GPTQ weight format. gptq_v2 is GPT-QModel only."
+        },
+        "backend": {
+          "type": "str | None",
+          "default": null,
+          "options": [
+            "auto",
+            "marlin",
+            "exllama",
+            "exllamav2",
+            "auto_trainable",
+            "triton"
+          ],
+          "purpose": "Inference kernel. 'marlin' gives the fastest 4-bit inference on A100."
+        }
+      },
+      "code_example_quantize": "from transformers import AutoModelForCausalLM, AutoTokenizer, GPTQConfig\n\ntokenizer = AutoTokenizer.from_pretrained(\"facebook/opt-125m\")\ngptq_config = GPTQConfig(\n    bits=4,\n    dataset=\"c4\",\n    tokenizer=tokenizer,\n    group_size=128,\n    desc_act=True,           # act-order for best accuracy\n    sym=True,\n)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"facebook/opt-125m\",\n    device_map=\"auto\",\n    quantization_config=gptq_config,\n)\nmodel.push_to_hub(\"username/opt-125m-gptq\")",
+      "code_example_load": "from transformers import AutoModelForCausalLM, GPTQConfig\n\n# Loading a pre-quantized model with the Marlin kernel for fast A100 inference\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"TheBloke/Llama-2-7B-GPTQ\",\n    device_map=\"auto\",\n    quantization_config=GPTQConfig(bits=4, backend=\"marlin\"),\n)",
+      "library": "optimum (HF Optimum provides GPTQQuantizer + serialization); backend is the actively-maintained gptqmodel (ModelCloud/GPTQModel).",
+      "notes": [
+        "AutoGPTQ is no longer supported in transformers; install `gptqmodel` instead.",
+        "Calibration step is required (~20 minutes for an 8B model on a single A100).",
+        "GPTQ weights are dequantized to fp16 on-the-fly during inference (or fused via Marlin / ExLlamaV2 kernels)."
+      ]
+    },
+    "awq": {
+      "package": "autoawq (officially deprecated upstream as of 2025; casper-hansen/AutoAWQ still the canonical path with last tested torch 2.6 / transformers 4.51.3).",
+      "config_class": "transformers.AwqConfig",
+      "constructor_signature": "AwqConfig(bits=4, group_size=128, sym=True, version='gemm', backend=None, zero_point=True, **kwargs)",
+      "parameters": {
+        "bits": {
+          "type": "int",
+          "default": 4,
+          "purpose": "Quantization bit-width (typically 4)."
+        },
+        "group_size": {
+          "type": "int",
+          "default": 128,
+          "purpose": "Group size for quantization."
+        },
+        "sym": {
+          "type": "bool",
+          "default": true,
+          "purpose": "Symmetric quantization."
+        },
+        "version": {
+          "type": "str",
+          "default": "gemm",
+          "options": [
+            "gemm",
+            "exllama",
+            "exllamav2",
+            "gemv",
+            "gemmv"
+          ],
+          "purpose": "Kernel. exllama/exllamav2 for fast inference; gemm/gemv for training/flexibility."
+        },
+        "backend": {
+          "type": "str | None",
+          "default": null,
+          "purpose": "Selects kernel backend (autoawq)."
+        },
+        "zero_point": {
+          "type": "bool",
+          "default": true,
+          "purpose": "Whether to apply zero-point quantization."
+        }
+      },
+      "code_example_quantize": "from awq import AutoAWQForCausalLM\nfrom transformers import AutoTokenizer\n\nmodel_path = \"Qwen/Qwen2-7B-Instruct\"\nquant_path = \"qwen2-7b-awq\"\nquant_config = {\"zero_point\": True, \"q_group_size\": 128, \"w_bit\": 4, \"version\": \"GEMM\"}\n\nmodel = AutoAWQForCausalLM.from_pretrained(model_path)\ntokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)\nmodel.quantize(tokenizer, quant_config=quant_config)\nmodel.save_quantized(quant_path)\ntokenizer.save_pretrained(quant_path)",
+      "code_example_load_transformers": "import torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, AwqConfig\n\nquantization_config = AwqConfig(version=\"exllama\")\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"TheBloke/Mistral-7B-Instruct-v0.1-AWQ\",\n    quantization_config=quantization_config,\n    device_map=\"auto\",\n    attn_implementation=\"flash_attention_2\",\n)",
+      "code_example_inference_autoawq": "from awq import AutoAWQForCausalLM\nfrom transformers import AutoTokenizer, TextStreamer\n\nmodel = AutoAWQForCausalLM.from_quantized(\"TheBloke/zephyr-7B-beta-AWQ\", fuse_layers=True)\ntokenizer = AutoTokenizer.from_pretrained(\"TheBloke/zephyr-7B-beta-AWQ\", trust_remote_code=True)\nstreamer = TextStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)\n",
+      "notes": [
+        "AutoAWQ downgrades Transformers to 4.47.1 — reinstall transformers afterwards if needed.",
+        "Install with `pip install autoawq` (Triton fallback) or `pip install autoawq[kernels]` (CUDA fused kernels).",
+        "Quantization config in saved model looks like: {\"quant_method\": \"awq\", \"zero_point\": true, \"group_size\": 128, \"bits\": 4, \"version\": \"gemm\"}.",
+        "3x memory reduction and 3x inference speedup vs FP16 are typical claims."
+      ]
+    },
+    "quanto": {
+      "package": "optimum-quanto (huggingface/optimum-quanto)",
+      "config_class": "transformers.QuantoConfig",
+      "constructor_signature": "QuantoConfig(weights=None, activations=None, quantize_embedding=False, **kwargs)",
+      "parameters": {
+        "weights": {
+          "type": "str | None",
+          "default": null,
+          "options": [
+            "float8",
+            "int8",
+            "int4",
+            "int2"
+          ],
+          "purpose": "Weight dtype to quantize to."
+        },
+        "activations": {
+          "type": "str | None",
+          "default": null,
+          "options": [
+            "float8",
+            "int8"
+          ],
+          "purpose": "Activation quantization dtype. Set to None when used with torch.compile."
+        },
+        "quantize_embedding": {
+          "type": "bool",
+          "default": false,
+          "purpose": "Whether to also quantize embedding layers (often skipped to preserve quality)."
+        }
+      },
+      "supported_dtypes": {
+        "weights": [
+          "float8 (e5m2/e4m3)",
+          "int8",
+          "int4",
+          "int2"
+        ],
+        "activations": [
+          "float8",
+          "int8"
+        ]
+      },
+      "code_example_transformers": "from transformers import AutoModelForCausalLM, QuantoConfig\n\nquant_config = QuantoConfig(weights=\"int8\")\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-3.1-8B\",\n    quantization_config=quant_config,\n    dtype=\"auto\",\n    device_map=\"auto\",\n)\n\n# Compatible with torch.compile\nimport torch\nmodel = torch.compile(model)",
+      "code_example_low_level": "from optimum.quanto import quantize, qint8, freeze\nfrom transformers import AutoModelForCausalLM\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Meta-Llama-3-8B\")\nquantize(model, weights=qint8, activations=qint8)\nfreeze(model)   # required to stop dynamic quantization\nmodel.save_pretrained(\"./llama3-8b-int8\")",
+      "code_example_hf_helper": "from optimum.quanto import QuantizedModelForCausalLM, qint4\nqmodel = QuantizedModelForCausalLM.quantize(model, weights=qint4, exclude='lm_head')\nqmodel.save_pretrained('./llama3-8b-int4')",
+      "notes": [
+        "Pure PyTorch backend; works on CUDA, CPU, and Apple MPS — hardware agnostic.",
+        "Seamless integration with torch.compile for faster generation (activations must be None).",
+        "Transformers integration only supports weight quantization; for activation/calibration/QAT use the quanto library directly.",
+        "All features work in eager mode (handles non-traceable models)."
+      ]
+    },
+    "qlora": {
+      "library": "peft (huggingface/peft)",
+      "purpose": "Quantize a base model to 4-bit with bitsandbytes (NF4 + double-quant + bf16 compute) and add trainable LoRA adapters on top. Enables fine-tuning a 65B model on a single 48GB GPU.",
+      "code_example": "import torch\nfrom transformers import AutoModelForCausalLM, BitsAndBytesConfig, AutoTokenizer\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\nfrom datasets import load_dataset\nfrom transformers import Trainer, TrainingArguments\n\n# 1) Load base in 4-bit\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_use_double_quant=True,\n    bnb_4bit_compute_dtype=torch.bfloat16,\n)\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-3.1-8B\",\n    quantization_config=bnb_config,\n    device_map=\"auto\",\n)\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-3.1-8B\")\n\n# 2) Cast LayerNorms/embeddings to fp32 + enable gradient checkpointing\nmodel = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)\n\n# 3) Attach LoRA adapters\nlora_config = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    target_modules=\"all-linear\",          # QLoRA-style: cover all linear layers\n    lora_dropout=0.05,\n    bias=\"none\",\n    task_type=\"CAUSAL_LM\",\n)\nmodel = get_peft_model(model, lora_config)\nmodel.print_trainable_parameters()\n\n# 4) Train (use bnb.optim.AdamW8bit or paged AdamW for further memory savings)\ntraining_args = TrainingArguments(\n    output_dir=\"./llama3-8b-qlora\",\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=16,\n    learning_rate=2e-4,\n    num_train_epochs=3,\n    optim=\"paged_adamw_8bit\",\n    fp16=True,\n    logging_steps=10,\n    save_strategy=\"epoch\",\n)\n# trainer = Trainer(model=model, args=training_args, train_dataset=ds, tokenizer=tokenizer)\n# trainer.train()",
+      "supported_peft_methods": [
+        "LoRA",
+        "QLoRA",
+        "LoftQ",
+        "AdaLoRA",
+        "VeRA",
+        "(IA)^3",
+        "OFT"
+      ],
+      "best_practices": [
+        "Always use nf4 + double_quant + bnb_4bit_compute_dtype=bf16.",
+        "Use target_modules='all-linear' for QLoRA-style coverage.",
+        "Call prepare_model_for_kbit_training BEFORE get_peft_model (casts LN/embeddings to fp32, enables gradient checkpointing).",
+        "Use 8-bit / paged optimizers (paged_adamw_8bit, adamw_8bit) for additional VRAM savings.",
+        "LoftQ initialization (init_lora_weights='loftq') can recover some QLoRA accuracy loss for aggressive quantization."
+      ]
+    }
+  },
+  "comparison_table": {
+    "criteria": [
+      "Method",
+      "Backend package",
+      "Quant bits supported",
+      "Calibration required?",
+      "On-the-fly quantization?",
+      "Kernel for inference",
+      "Speed vs FP16 (text gen)",
+      "Quality (perplexity gap)",
+      "Training support (PEFT)",
+      "Hardware",
+      "Serialization / Hub",
+      "Best use case"
+    ],
+    "entries": [
+      {
+        "method": "bitsandbytes (NF4 / LLM.int8)",
+        "package": "bitsandbytes >=0.43",
+        "bits_supported": "4 (NF4/FP4), 8",
+        "calibration_required": false,
+        "on_the_fly": true,
+        "kernel": "CUDA dequant-to-fp16 GEMM",
+        "speed_vs_fp16": "0.4–0.5x generation (slower), faster training than GPTQ",
+        "quality": "~0.1–0.5 perplexity gap; small accuracy drop after QLoRA fine-tune",
+        "peft_support": "Excellent (LoRA, QLoRA, AdaLoRA, VeRA, (IA)^3)",
+        "hardware": "NVIDIA CUDA, Intel Gaudi/HPU",
+        "serialization": "Yes (4-bit & 8-bit since bitsandbytes 0.41+, push_to_hub supported)",
+        "best_for": "QLoRA fine-tuning, zero-shot on-the-fly quantization for inference"
+      },
+      {
+        "method": "GPTQ (gptqmodel)",
+        "package": "gptqmodel (ModelCloud) + optimum",
+        "bits_supported": "2, 3, 4, 8",
+        "calibration_required": true,
+        "on_the_fly": "false (separate quantize step)",
+        "kernel": "Marlin (A100), ExLlamaV2, Triton, auto",
+        "speed_vs_fp16": "~1.7x generation with Marlin vs FP16, ~2x faster than bitsandbytes",
+        "quality": "Higher than bnb-NF4; close to AWQ",
+        "peft_support": "AdaLoRA (limited); training requires disabling ExLlamaV2/Marlin kernels",
+        "hardware": "NVIDIA CUDA (Marlin=Ampere+), AMD ROCm (experimental)",
+        "serialization": "Yes (push_to_hub / save_pretrained)",
+        "best_for": "Fast inference of pre-quantized 4-bit models, deployment"
+      },
+      {
+        "method": "AWQ (autoawq)",
+        "package": "autoawq (deprecated upstream but still maintained)",
+        "bits_supported": "4 (3/8 with caveats)",
+        "calibration_required": true,
+        "on_the_fly": "false (separate quantize step)",
+        "kernel": "GEMM, ExLlamaV2, fused CUDA kernels (autoawq[kernels])",
+        "speed_vs_fp16": "~2.5–3x with fused kernels; up to 10.9x with Marlin-AWQ in vLLM",
+        "quality": "Often best 4-bit accuracy, slightly above GPTQ",
+        "peft_support": "Limited (training generally not supported with fused kernels)",
+        "hardware": "NVIDIA CUDA (kernels), AMD ROCm, Intel CPU/XPU (autoawq[cpu])",
+        "serialization": "Yes (autoawq save_quantized)",
+        "best_for": "Highest-accuracy 4-bit inference at speed; production deployment"
+      },
+      {
+        "method": "Quanto (optimum-quanto)",
+        "package": "optimum-quanto",
+        "bits_supported": "Weights: int2/int4/int8/float8; Activations: int8/float8",
+        "calibration_required": false,
+        "on_the_fly": true,
+        "kernel": "Pure PyTorch (CUDA, CPU, MPS); torch.compile compatible",
+        "speed_vs_fp16": "Comparable to FP16 with torch.compile; fp8/int8 fastest via fused matmul",
+        "quality": "Very close to full precision (designed for accuracy preservation)",
+        "peft_support": "Limited (no first-class QLoRA-style; PEFT can be applied after low-level quantize)",
+        "hardware": "Device-agnostic (CUDA, CPU, MPS)",
+        "serialization": "Yes (safetensors-compatible; via QuantizedModelForCausalLM)",
+        "best_for": "Heterogeneous hardware (incl. Apple Silicon, CPUs), torch.compile pipelines, fp8/int8 diffusion models"
+      },
+      {
+        "method": "GPTQ + Marlin (transformers GPTQConfig backend='marlin')",
+        "package": "gptqmodel + marlin kernel",
+        "bits_supported": "4 only",
+        "calibration_required": "true (during GPTQ step)",
+        "on_the_fly": false,
+        "kernel": "Marlin (IST-DASLab)",
+        "speed_vs_fp16": "Often faster than FP16 at batch>=1 (e.g., 712 tok/s vs 461 tok/s FP16 on Qwen2.5-32B)",
+        "quality": "≈ GPTQ quality",
+        "peft_support": "Inference only",
+        "hardware": "NVIDIA Ampere (A100, A10, RTX 3090/4090)",
+        "serialization": "Yes",
+        "best_for": "Maximum-throughput 4-bit inference on Ampere/Hopper GPUs"
+      }
+    ]
+  },
+  "quantization_aware_training_vs_post_training": {
+    "definitions": {
+      "ptq": "Post-Training Quantization (PTQ): quantize a pre-trained model with or without a small calibration dataset. No retraining. Fastest path. Methods: bitsandbytes, GPTQ, AWQ, HQQ, AutoRound, torchao, quanto.",
+      "qat": "Quantization-Aware Training (QAT): insert fake-quant modules during fine-tuning so the model learns to be robust to quantization noise. Slower but recovers accuracy at low bits (e.g., 2–3-bit)."
+    },
+    "supported_methods": {
+      "bitsandbytes": "PTQ only (with LoRA/QLoRA for adapter training; LoRA adapters learn around quantized weights).",
+      "GPTQ": "PTQ only. Inference-friendly; adapters can be trained on top with ExLlama kernels disabled.",
+      "AWQ": "PTQ only.",
+      "Quanto": "PTQ by default. QAT is supported via the low-level quanto.quantize + training loop API (not exposed via transformers.QuantoConfig).",
+      "torchao": "Both PTQ and QAT (quantize_ and quantize_ + training loop with FakeQuantize modules).",
+      "AQLM": "PTQ only (Additive Quantization of Language Models).",
+      "HQQ": "PTQ only (fast on-the-fly).",
+      "AutoRound": "PTQ with calibration data; effectively a QAT-flavored PTQ optimized for low bits."
+    },
+    "best_practices": {
+      "ptq": [
+        "Pick the highest bit-width your VRAM allows (8-bit > 4-bit). 8-bit with bitsandbytes or quanto has near-zero accuracy loss.",
+        "Use AWQ/GPTQ with a calibration dataset (c4, wikitext2) when quality matters and you have GPU time.",
+        "For zero-shot / on-the-fly quantization: bitsandbytes (NF4), HQQ, or Quanto.",
+        "Match compute_dtype to the hardware: bfloat16 on Ampere/Hopper, float16 otherwise.",
+        "Use Marlin / ExLlamaV2 / Fused kernels for inference speed once quantized.",
+        "For production serving, prefer PTQ with calibration (AWQ/GPTQ) over QLoRA-trained models."
+      ],
+      "qat": [
+        "Useful when you need sub-4-bit precision (2-bit, 3-bit) or recover accuracy after very aggressive PTQ.",
+        "torchao is the most production-ready QAT path on PyTorch 2.4+.",
+        "Always start from a quantized (or partially-quantized) checkpoint and fine-tune for a small number of steps with low LR (1e-5 to 5e-5).",
+        "Use LoftQ (init_lora_weights='loftq' in PEFT) as a lighter alternative to QAT — it initializes LoRA weights to compensate quantization error in a single offline pass."
+      ],
+      "qlora_specific": [
+        "QLoRA = PTQ (4-bit NF4) + LoRA. It's effectively the 2023+ standard for fine-tuning quantized LLMs.",
+        "Use nf4 + double_quant + bnb_4bit_compute_dtype=bf16.",
+        "Cover all linear layers with target_modules='all-linear'.",
+        "Use paged_adamw_8bit or bnb.optim.PagedAdamW to save optimizer state VRAM.",
+        "After QLoRA training, merge adapters and (optionally) re-quantize with GPTQ/AWQ for deployment."
+      ]
+    },
+    "decision_tree": "If VRAM is the only constraint → bitsandbytes 4-bit (QLoRA). If you need fast inference at the lowest quality loss → AWQ/GPTQ with Marlin kernel. If you need to run on non-NVIDIA hardware (CPU, Apple Silicon) → quanto. If you need 2-bit / 3-bit accuracy and can afford fine-tuning → torchao QAT or AutoRound."
+  },
+  "recommendations": {
+    "for_fine_tuning": {
+      "primary": "bitsandbytes 4-bit NF4 + QLoRA (PEFT)",
+      "config": "BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16)",
+      "rationale": "Lowest memory, fastest training, no calibration needed, well-supported in PEFT (LoRA, AdaLoRA, VeRA, (IA)^3)."
+    },
+    "for_inference_quality": {
+      "primary": "AWQ (autoawq) 4-bit with ExLlamaV2 / GEMM kernel, or GPTQ with Marlin kernel on A100",
+      "rationale": "Best quality/speed tradeoff at 4-bit. Choose AWQ when you want the absolute best accuracy; GPTQ+Marlin when you want the fastest A100 inference."
+    },
+    "for_zero_shot_quickstart": {
+      "primary": "bitsandbytes 4-bit NF4",
+      "rationale": "No calibration data, single line of code, works on any supported model with `torch.nn.Linear` modules."
+    },
+    "for_heterogeneous_hardware": {
+      "primary": "optimum-quanto",
+      "rationale": "Pure PyTorch backend, runs on CUDA/CPU/Apple MPS; torch.compile friendly."
+    },
+    "for_fp8_production": {
+      "primary": "compressed-tensors or torchao with QuantoConfig(weights='float8', activations='float8') on H100/H200",
+      "rationale": "2x throughput vs BF16 on Hopper-class hardware with negligible accuracy loss."
+    },
+    "anti_patterns": [
+      "Do not quantize the LM head or output layer (use llm_int8_skip_modules=['lm_head']).",
+      "Do not use AWQ for training — use bitsandbytes for any fine-tuning workflow.",
+      "Do not use float32 compute_dtype with 4-bit weights (huge slowdown); always use bfloat16 or float16.",
+      "Do not mix AWQ with PEFT while ExLlamaV2 is active — disable the kernel first.",
+      "Do not use AutoGPTQ — it is superseded by GPT-QModel (`pip install gptqmodel`)."
+    ]
+  },
+  "key_changelog_2026": [
+    "AutoGPTQ removed from transformers in favor of GPT-QModel (gptqmodel package, ModelCloud/GPTQModel).",
+    "AutoAWQ officially deprecated upstream but remains the canonical AWQ path (last tested torch 2.6 / transformers 4.51.3).",
+    "bitsandbytes 4-bit and 8-bit models are fully serializable and push_to_hub-compatible.",
+    "Quanto is device-agnostic and torch.compile-native (use activations=None with torch.compile).",
+    "PEFT supports LoftQ initialization (init_lora_weights='loftq') for compensating quantization error at adapter init.",
+    "Marlin kernels (GPTQ + AWQ) now integrated in vLLM and give 2–10x speedups vs naive kernels on A100/H100."
+  ]
+}

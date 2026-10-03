@@ -1,0 +1,439 @@
+{
+  "topic": "Ray Serve & BentoML for LLM Deployment (2026)",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.ray.io/en/latest/serve/llm/index.html",
+      "title": "Ray Serve LLM — official documentation",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/architecture.html",
+      "title": "Ray Serve Architecture — controller, proxies, replicas",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/llm/architecture/overview.html",
+      "title": "Ray Serve LLM Architecture Overview",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/llm/user-guides/index.html",
+      "title": "Ray Serve LLM User Guides",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/autoscaling-guide.html",
+      "title": "Ray Serve Autoscaling Guide",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/advanced-guides/dyn-req-batch.html",
+      "title": "Ray Serve Dynamic Request Batching",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/production-guide/index.html",
+      "title": "Ray Serve Production Guide (Kubernetes / KubeRay)",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://github.com/ray-project/ray/releases/tag/ray-2.58.0",
+      "title": "Ray 2.58.0 release notes (Aug 23, 2026)",
+      "type": "github_release"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/",
+      "title": "BentoML — Unified Inference Platform documentation",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/services.html",
+      "title": "BentoML Service Definitions (@bentoml.service, @bentoml.api)",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/examples/vllm.html",
+      "title": "BentoML + vLLM LLM inference example (Llama 3.1)",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/build-with-bentoml/distributed-services.html",
+      "title": "BentoML Distributed Services & bentoml.depends()",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/scale-with-bentocloud/scaling/autoscaling.html",
+      "title": "BentoML Concurrency and Autoscaling on BentoCloud",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/get-started/adaptive-batching.html",
+      "title": "BentoML Adaptive Batching",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.bentoml.com/en/latest/get-started/model-composition.html",
+      "title": "BentoML Model Composition (sequential, concurrent, inference graph)",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://pypi.org/project/bentoml/",
+      "title": "BentoML on PyPI — version 1.4.39 released May 7, 2026",
+      "type": "pypi"
+    },
+    {
+      "url": "https://github.com/kserve/kserve",
+      "title": "KServe — CNCF incubating project for standardized GenAI/Predictive AI inference on Kubernetes",
+      "type": "github_readme"
+    },
+    {
+      "url": "https://github.com/SeldonIO/seldon-core",
+      "title": "Seldon Core 2 — MLOps/LLMOps framework for Kubernetes",
+      "type": "github_readme"
+    }
+  ],
+  "ray_serve": {
+    "current_version": "Ray 2.58.0 (released Aug 23, 2026). Active Ray 2.x series; 1.4.x family of older Serve API is deprecated.",
+    "core_idea": "Ray Serve is a scalable model-serving library built on the Ray actor runtime. It exposes a Python decorator API (@serve.deployment) to turn any Python class or function into an HTTP/gRPC microservice, with built-in autoscaling, request batching, model composition, and (since Ray 2.x) first-class LLM primitives under ray.serve.llm.",
+    "architecture": {
+      "actors": [
+        "Controller — single global Ray actor managing the control plane (creates/updates/destroys deployments, runs the autoscaler).",
+        "HTTP Proxy — Uvicorn-backed actor(s) that route incoming requests to replicas. With proxy_location=EveryNode, one proxy is spawned per node.",
+        "gRPC Proxy — optional actor running grpcio alongside the HTTP proxy.",
+        "Replicas — Ray actors (one per replica) that actually run the deployment code. May be CPU- or GPU-pinned via placement groups."
+      ],
+      "request_lifecycle": "Client → Proxy (parse + queue per deployment) → power-of-two-choices replica selection → replica handler (sync blocks, async returns to event loop). Up to max_ongoing_requests queued per replica.",
+      "fault_tolerance": "Failed replicas are restarted by the Controller; controller state is checkpointed to the Ray GCS. With KubeRay RayService, crashed nodes/clusters are recovered. Without KubeRay, a lost Ray cluster is unrecoverable."
+    },
+    "serve_llm_module": {
+      "purpose": "Specialized Ray Serve primitives for distributed LLM serving — exposes an OpenAI-compatible HTTP API and wires vLLM (or SGLang) into Ray's placement groups.",
+      "components": {
+        "LLMConfig": "Declarative config object specifying model_id, model_source, accelerator_type, engine_kwargs (e.g. tensor_parallel_size), placement, and autoscaling.",
+        "LLMServer": "A serve.Deployment wrapping a single inference engine instance. Replicas may be isolated (horizontal scale), coordinated within (data-parallel attention), or coordinated across deployments (prefill-decode disaggregation). Uses {CPU:1} for the actor and {GPU:1} × world_size bundles for workers.",
+        "OpenAiIngress": "FastAPI ingress exposing /v1/chat/completions, /v1/completions, /v1/embeddings, etc., with custom routing policies (prefix-aware, session-aware, KV-aware).",
+        "build_openai_app": "Helper builder that wires LLMConfig → LLMServer → OpenAiIngress into a single serve application. Endpoints exposed at http://host:8000/v1."
+      },
+      "openai_compatibility": "Compatible with the official openai Python client; supports chat.completions (with streaming), completions, embeddings, and OpenAI-style response formats. Tools/function-calling depends on the underlying engine (vLLM)."
+    },
+    "serving_patterns": {
+      "tensor_pipeline_parallelism": "Multi-GPU / multi-node parallelism for models that don't fit on one device. world_size = tensor_parallel_size × pipeline_parallel_size.",
+      "data_parallel_attention": "Replicate the model into coordinated groups to raise throughput for sparse MoE architectures (DeepSeek-v3, GPT-OSS, Mixtral).",
+      "prefill_decode_disaggregation": "Run prefill and decode on separate replica groups to optimize cost / latency independently.",
+      "multi_lora": "Serve many LoRA adapters on a shared base model with runtime hot-loading and an LRU cache.",
+      "prefix_aware_routing": "Route requests with matching prefixes to replicas already holding those KV blocks for higher cache hit rates.",
+      "kv_cache_offloading": "Extend KV cache to CPU/disk via LMCache and tiered backends (added in 2.58.0 with KV+token aware routing).",
+      "fractional_gpu": "Pack multiple small-model replicas onto one GPU via MIG/time-slicing.",
+      "direct_streaming": "Stream tokens straight from the engine to the client to bypass ingress overhead."
+    },
+    "engines_supported": [
+      "vLLM (default; Ray 2.58.0 ships vLLM 0.26.0)",
+      "SGLang (first-class alternative backend)"
+    ],
+    "production_deployment": "Primary path is Kubernetes via KubeRay RayService (handles health checks, zero-downtime upgrades, status reporting). On bare Ray clusters use the Serve config file (YAML) and `serve deploy`. RayService + GCS Fault Tolerance recovers crashed clusters; without KubeRay a lost cluster is unrecoverable.",
+    "observability": "Built-in Prometheus/Grafana dashboards, KV cache offload/reload dashboard (2.58.0), Ray Serve LLM SGLang metrics dashboard (2.58.0). Engine metrics (TTFT, tokens/sec, KV utilization) plus replica/queue metrics."
+  },
+  "bentoml": {
+    "current_version": "BentoML 1.4.39 (released May 7, 2026 on PyPI). 1.4.x line is the current stable major; 1.2 introduced the modern class-based Service API replacing the legacy Service+Runner split.",
+    "core_idea": "BentoML is a 'Unified Inference Platform' that turns any Python model/script into a production REST API. Developers define a class with @bentoml.service, mark methods with @bentoml.api, package the whole thing as a Bento (OCI image), and deploy to BentoCloud or any Kubernetes cluster.",
+    "service_definition": {
+      "decorator": "@bentoml.service(resources=..., traffic=..., workers=..., image=..., envs=...) — class-based Service.",
+      "api_decorator": "@bentoml.api (with batchable=True for adaptive batching, route='/custom', custom IO types).",
+      "config_keys": [
+        "resources={'cpu','memory','gpu','gpu_type'} (K8s-style)",
+        "traffic={'timeout','concurrency','max_concurrency','external_queue'}",
+        "workers=N (processes)",
+        "image=bentoml.images.Image(python_version=...).python_packages(...).requirements_file(...)",
+        "envs=[{'name','value'}]",
+        "cmd=[...] or __command__(self) for custom start command (e.g. `vllm serve ...`)",
+        "path_prefix='/v1' to namespace all routes"
+      ],
+      "lifecycle_hooks": "@bentoml.on_deployment (one-time setup) and @bentoml.on_shutdown (cleanup).",
+      "interservice_dependency": "bentoml.depends(ServiceClass) — injects a typed client; chain with .to_async for non-blocking calls inside async APIs; supports diamond dependencies and external deployments by name/URL.",
+      "inference_context": "Add bentoml.Context param to an @bentoml.api to read request headers, set response headers/cookies/status, and read/write per-worker state."
+    },
+    "llm_vllm_integration": {
+      "pattern": "Most common pattern uses __command__ to shell out to `vllm serve <hf_model_path> --served-model-name ...` so vLLM's built-in HTTP server runs under BentoML's proxy. This yields OpenAI-compatible /v1 endpoints for free.",
+      "example_stack": "Llama-3.1-8B-Instruct served on BentoCloud via bentoml.deploy --secret huggingface --scaling-min 0 --scaling-max 3, called via the openai Python SDK against https://<id>.bentoml.ai/v1.",
+      "bento_vllm_repo": "github.com/bentoml/BentoVLLM — reference templates for Llama 3.1/3.2, Mistral, DeepSeek-R1, ministral, etc.",
+      "custom_inference": "For non-vLLM engines, define an async @bentoml.api that drives a model directly (e.g. AsyncLLMEngine.generate streaming via async generator)."
+    },
+    "framework_integrations": {
+      "supported": [
+        "PyTorch",
+        "TensorFlow / Keras",
+        "Transformers (Hugging Face)",
+        "Diffusers (Stable Diffusion)",
+        "ONNX",
+        "Scikit-Learn",
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "fast.ai",
+        "MLflow",
+        "Detectron",
+        "EasyOCR",
+        "TorchScript",
+        "Ray (BentoML can wrap a Ray model)",
+        "Picklable Model (generic)"
+      ],
+      "hugging_face": "bentoml.models.HuggingFaceModel(hf_id, exclude=...) — downloads model weights at build time and exposes self.model_path for transformers.pipeline / AutoModel.from_pretrained. Optimizes cold-start by streaming from HF cache."
+    },
+    "bento_artifact": {
+      "what_is_a_bento": "A standardized deployable artifact (Python source, model refs, requirements.txt, image spec). Built via `bentoml build`; containerized via `bentoml containerize` (OCI image); deployable to BentoCloud, Docker, Kubernetes, or any container runtime.",
+      "image_spec": "bentoml.images.Image(python_version='3.12').system_packages(...).requirements_file('requirements.txt') — no Dockerfile required."
+    },
+    "adaptive_batching": {
+      "decorator": "@bentoml.api(batchable=True, max_batch_size=N, max_latency_ms=M, batch_dim=...)",
+      "behavior": "Server-side dispatcher collects requests until max_batch_size or max_latency_ms is reached. Algorithm continuously tunes both parameters based on recent traffic — bigger batches under load, smaller batches under light load to keep latency low.",
+      "constraints": "Batchable endpoint must take one parameter (after Context) that aggregates multiple requests (list, np.ndarray). For multi-param endpoints, wrap inputs in a Pydantic model and use a wrapper Service that calls the batchable one via .to_async.",
+      "error": "Returns HTTP 503 when the dispatcher can't form a batch within max_latency_ms."
+    },
+    "autoscaling": {
+      "metric": "Concurrency-driven (traffic.concurrency). Service scales up when concurrent requests per replica > concurrency; scales down when below. CPU-only fallback if concurrency is unset.",
+      "scale_to_zero": "min_replicas=0 enables scale-to-zero; a request triggers a cold start (queued in external queue until the first replica is ready).",
+      "stabilization_window": "YAML config field sets scale_up_stabilization_window and scale_down_stabilization_window (0–3600s) to avoid flapping.",
+      "external_queue": "traffic.external_queue=True (BentoCloud-only) buffers excess requests; guarantees the replica never sees more than `concurrency` simultaneous requests.",
+      "deployment_topology": "Each Service in a multi-Service project can have independent scaling, instance_type, and config_overrides — declared via a YAML/JSON config file passed to `bentoml deploy -f`."
+    },
+    "deployment_targets": [
+      "BentoCloud (managed, scales-to-zero, GPUs, regions, Gateways)",
+      "Kubernetes (via generated OCI image)",
+      "Docker (bentoml containerize)",
+      "Codespaces / Bring-Your-Own-Cloud"
+    ],
+    "observability": "Prometheus metrics endpoint, OpenTelemetry export, structured logs, distributed tracing. HTTP endpoints /livez and /readyz for k8s probes. Grafana dashboards on BentoCloud."
+  },
+  "comparison_with_others": {
+    "ray_serve": {
+      "positioning": "Python-first, distributed runtime. Best when you need fine-grained multi-node/model parallelism (TP/PP/EP), low-latency inter-replica RPC for pipelines, and large-scale actor-based coordination. Native LLM serving (ray.serve.llm) is the most feature-rich open-source LLM serving framework in 2026.",
+      "strengths": [
+        "Engine-agnostic LLM stack (vLLM + SGLang) with KV-cache-aware routing (2.58.0)",
+        "Multi-node tensor/pipeline parallelism and prefill-decode disaggregation",
+        "Multi-LoRA, prefix-aware routing, fractional GPU, KV cache offloading",
+        "Model composition via DeploymentHandle",
+        "Bring-your-own cluster (Anyscale, KubeRay, plain Ray)",
+        "Massive scale — Ray core powers some of the largest ML serving fleets"
+      ],
+      "weaknesses": [
+        "Operates at actor/Ray-actor level — steeper learning curve than framework-style tools",
+        "Production story leans on KubeRay; on VMs you manage autoscaling of nodes yourself",
+        "No built-in model registry or artifact format (you wire that yourself or use MLflow alongside)"
+      ]
+    },
+    "bentoml": {
+      "positioning": "Application/framework layer. Best when you want a clean Python decorator API, fast path from notebook to OCI image, multi-model composition, and a managed control plane (BentoCloud) for autoscaling/scale-to-zero.",
+      "strengths": [
+        "Trivial @bentoml.service + @bentoml.api developer experience",
+        "Native OpenAI-compatible vLLM integration via __command__",
+        "Adaptive batching with automatic batch-size/latency tuning",
+        "Multi-model composition (sequential, concurrent, inference graph)",
+        "Multi-Service projects scale independently (CPU preprocessing + GPU inference)",
+        "Bento = self-contained OCI artifact (image + code + model refs)",
+        "BentoCloud offers scale-to-zero, multi-region Gateways, canary Deployments, sandboxes"
+      ],
+      "weaknesses": [
+        "First-class GPU engine is essentially vLLM; multi-node parallelism less feature-rich than Ray Serve LLM (no native prefill-decode disagg or data-parallel attention in OSS)",
+        "Autoscaling concurrency model is simple (CPU-only fallback, no engine-aware signals like KV cache pressure)",
+        "Ray Serve LLM-specific features (prefix-aware routing, KV+token aware routing) need custom code"
+      ]
+    },
+    "seldon_core": {
+      "current_version": "Seldon Core 2 (v2 branch).",
+      "positioning": "Kubernetes-native MLOps/LLMOps framework. Best for enterprises already invested in K8s who want pre-built inference servers, drift/outlier detection, Kafka-based pipelines, and A/B/experiment routing. Uses its own scheduler, model servers, and operator (not built on Ray).",
+      "strengths": [
+        "Kafka-based streaming pipelines between components",
+        "Multi-model serving: many models share a single inference server to save infra cost",
+        "Overcommit (deploy more models than available memory; load on demand)",
+        "Built-in A/B testing, shadow deployments, experiments",
+        "Custom logic + drift/outlier detection components as plug-ins"
+      ],
+      "weaknesses": [
+        "No native LLM-specific engine integration (relies on MLServer + custom images)",
+        "No multi-node LLM parallelism (TP/PP/EP) comparable to Ray Serve LLM",
+        "Tied to Kubernetes — heavier operational footprint than BentoML or Ray Serve on VMs"
+      ]
+    },
+    "kserve": {
+      "current_version": "Latest stable KServe (CNCF Incubating, 6.0k stars, 1.7k forks on GitHub).",
+      "positioning": "Standardized inference platform on Kubernetes. Unifies predictive and generative AI serving under one InferenceService CRD. Knative serverless mode gives scale-to-zero; ModelMesh mode gives high-density multi-model serving.",
+      "strengths": [
+        "CNCF-incubating, broad adoption (Kubeflow, OpenShift, AWS)",
+        "Optimized LLM backends: vLLM and llm-d",
+        "OpenAI-compatible inference protocol out of the box",
+        "KV cache offloading, model caching for low latency",
+        "InferenceGraph for canary rollouts, pipelines, ensembles",
+        "Built-in explainability, payload logging, outlier/adversarial/drift detection",
+        "Knative-backed autoscaling with scale-to-zero; ModelMesh for dense multi-model"
+      ],
+      "weaknesses": [
+        "Kubernetes-only — no first-class VM/local story",
+        "Adding custom engines/parallelism strategies requires writing controllers",
+        "Multi-node LLM parallelism still developing (llm-d integration ongoing)"
+      ]
+    },
+    "head_to_head_table": {
+      "openai_compatible_api": {
+        "ray_serve": "Yes (build_openai_app / OpenAiIngress)",
+        "bentoml": "Yes (vLLM serve as __command__, or any HTTP server)",
+        "seldon_core": "No native OpenAI protocol (custom payload format)",
+        "kserve": "Yes (standard OpenAI-compatible inference protocol)"
+      },
+      "multi_node_llm_parallelism": {
+        "ray_serve": "First-class (TP/PP/EP, data-parallel attention)",
+        "bentoml": "Limited (relies on engine; no Ray Serve LLM-style disagg)",
+        "seldon_core": "No",
+        "kserve": "Emerging (llm-d integration)"
+      },
+      "scale_to_zero": {
+        "ray_serve": "Yes (min_replicas=0; needs KubeRay)",
+        "bentoml": "Yes on BentoCloud (min_replicas=0 + external queue)",
+        "seldon_core": "Possible via Knative",
+        "kserve": "Yes (Knative serverless mode)"
+      },
+      "multi_model_serving": {
+        "ray_serve": "Yes (one Serve app, many LLMConfigs / deployments; multi-LoRA)",
+        "bentoml": "Yes (multi-Service or multi-model within one Service; model composition)",
+        "seldon_core": "Yes — explicit 'Multi-Model Serving' feature with overcommit",
+        "kserve": "Yes (ModelMesh installation for high-density; or per-InferenceService)"
+      },
+      "framework_agnostic": {
+        "ray_serve": "Yes (any Python)",
+        "bentoml": "Yes (17+ framework adapters)",
+        "seldon_core": "Yes (custom images, MLServer runtimes)",
+        "kserve": "Yes (PyTorch, TF, ONNX, sklearn, XGBoost, vLLM)"
+      },
+      "artifact_format": {
+        "ray_serve": "YAML config + Python code (no packaged artifact)",
+        "bentoml": "Bento (OCI image + code + model refs)",
+        "seldon_core": "K8s CRs + custom Docker images",
+        "kserve": "InferenceService YAML + model URI"
+      },
+      "managed_control_plane": {
+        "ray_serve": "Anyscale (commercial), or self-managed",
+        "bentoml": "BentoCloud (commercial) — built-in",
+        "seldon_core": "Self-managed on K8s",
+        "kserve": "Self-managed on K8s"
+      },
+      "best_for": {
+        "ray_serve": "Large-scale multi-node LLM serving, advanced parallelism, custom inference graphs",
+        "bentoml": "Fastest dev-to-deploy for single/multi-model APIs, multi-model composition, OpenAI-compatible vLLM",
+        "seldon_core": "Enterprise K8s shops wanting pipelines, A/B, drift, multi-model with overcommit",
+        "kserve": "Standardized K8s-native serving (predictive + generative) with CNCF backing"
+      }
+    }
+  },
+  "production_patterns": {
+    "ray_serve": [
+      "Use KubeRay RayService for production — handles health checks, status reporting, zero-downtime upgrades, and node/cluster recovery",
+      "Enable GCS Fault Tolerance so the head can recover from a single-node crash",
+      "Set proxy_location=EveryNode so any node can accept traffic; place a cloud LB in front",
+      "Use YAML-based Serve config as single source of truth (`serve build` then `serve deploy`); reconfigure replicas via `serve config`",
+      "For multi-node models: choose world_size = TP × PP; let Ray's PACK placement group strategy colocate on a node when possible",
+      "Set ingress:LLMServer ratio ≥ 2:1 and tune target_ongoing_requests proportionally so the ingress event loop doesn't bottleneck",
+      "For MoE / high-throughput: enable data-parallel attention with multiple coordinated LLMServer replicas",
+      "For prefill-heavy traffic: enable prefill-decode disaggregation so each phase scales independently",
+      "Use prefix-aware or KV+token aware routing (2.58.0) for chat workloads with shared system prompts",
+      "Export metrics to Prometheus/Grafana; wire alerts on TTFT, queue depth, GPU utilization, KV-cache hit rate",
+      "Combine with MLflow or Weights & Biases for model registry / experiment tracking"
+    ],
+    "bentoml": [
+      "Build a Bento (`bentoml build`), containerize (`bentoml containerize`), push to registry, deploy via Kubernetes manifest or BentoCloud",
+      "Multi-Service projects: declare per-Service config_overrides (resources, scaling, envs) in a YAML file and `bentoml deploy -f config-file.yaml`",
+      "Use async APIs + `bentoml.depends(OtherService).to_async` for concurrent multi-model inference (e.g. RAG: embedder + LLM in parallel via asyncio.gather)",
+      "Enable adaptive batching (`@bentoml.api(batchable=True, max_batch_size, max_latency_ms)`) for transformer/embedding endpoints",
+      "Set traffic.concurrency to match your stress-tested max concurrent requests per replica; otherwise scale on CPU only",
+      "Enable scale-to-zero (min_replicas=0 + external_queue) for spiky or dev workloads",
+      "Use `bentoml secret create` to inject HF_TOKEN, OpenAI keys etc. into deployments",
+      "Use `bentoml models.HuggingFaceModel` for fast model loading and smaller images (excludes unused files via `exclude=`)",
+      "Use `__command__` to delegate to vLLM/SGLang/Triton when you want engine-native serving; use a custom async API for full control",
+      "Wire /livez + /readyz probes (auto-exposed) into k8s liveness/readiness; expose Prometheus metrics endpoint",
+      "Multi-region: BentoCloud Gateways route clients to the closest region"
+    ],
+    "kserve": [
+      "Pick installation mode: Knative (serverless, scale-to-zero) for spiky traffic; ModelMesh for high-density multi-model; raw k8s for raw control (no scale-to-zero, no canary)",
+      "Define an InferenceService YAML referencing a vLLM/llm-d runtime and an HF/OSS model URI",
+      "Use InferenceGraph for canary rollouts and ensembles",
+      "Wire payload logging, outlier/drift detectors as sidecars",
+      "Use the built-in OpenAI-compatible endpoint for direct integration with OpenAI clients"
+    ],
+    "seldon_core": [
+      "Install the Seldon Core 2 operator on K8s",
+      "Define Servers (inference runtimes), then Models on those servers — many models can share one server for cost savings",
+      "Build Pipelines using Kafka for streaming between components (e.g. preprocess → model → postprocess)",
+      "Use Experiments for A/B and shadow deployments",
+      "Enable Overcommit to deploy more models than memory allows (loaded on demand)"
+    ]
+  },
+  "autoscaling": {
+    "ray_serve": {
+      "api": "num_replicas='auto' or autoscaling_config in deployment options.",
+      "key_params": {
+        "target_ongoing_requests": "Average in-flight requests per replica the autoscaler targets. Set lower for long requests or strict latency SLOs.",
+        "max_ongoing_requests": "Per-replica hard cap (queue cap is autoscaling_config.max_replicas × max_ongoing_requests).",
+        "min_replicas": "Floor; 0 enables scale-to-zero.",
+        "max_replicas": "Ceiling; recommend ~20% above expected peak."
+      },
+      "loop": "Serve Autoscaler (in Controller) polls DeploymentHandle queues + replica in-flight counts every tick, decides to add/remove replicas using power-of-two-choices scheduling.",
+      "two_layer": "Ray Serve Autoscaler (replica count) sits on top of the Ray Autoscaler (node count) — when replicas can't be placed, the Ray Autoscaler requests new nodes; when replicas drop, the Ray Autoscaler idles and can remove nodes.",
+      "llm_specific": "KV+token aware routing (2.58.0) means requests route to replicas with matching KV blocks; autoscaler can scale based on KV cache utilization rather than just request count.",
+      "ingress_to_server_ratio": "Recommended ≥2:1 ingress replicas : LLMServer replicas to avoid CPU bottleneck in the FastAPI event loop."
+    },
+    "bentoml": {
+      "model": "Concurrency-driven HPA on BentoCloud.",
+      "key_params": {
+        "traffic.concurrency": "Per-replica concurrent request budget — set via stress test (Locust recommended).",
+        "scaling.min_replicas": "0 enables scale-to-zero; requests queue in external queue until warm.",
+        "scaling.max_replicas": "Ceiling.",
+        "scale_up_stabilization_window / scale_down_stabilization_window": "0–3600s hysteresis to prevent flapping."
+      },
+      "formula": "desired_replicas ≈ ceil(requests_in_flight / concurrency), clipped by min/max_replicas.",
+      "external_queue": "traffic.external_queue=True (BentoCloud) — buffers overshoot; guarantees the replica never sees >concurrency requests simultaneously.",
+      "fallback": "If concurrency is unset, autoscaling falls back to CPU utilization — generally suboptimal for LLM serving."
+    },
+    "kserve": {
+      "knative_mode": "Knative HPA scales on concurrent requests, CPU, or custom metrics; supports scale-to-zero and scale-from-zero.",
+      "modelmesh_mode": "ModelMesh scheduler loads/unloads models dynamically based on traffic — many models share one server."
+    },
+    "seldon_core": {
+      "model": "Per-server load-based autoscaling with custom scaling logic supported; pipeline components can scale independently."
+    }
+  },
+  "multi_model": {
+    "ray_serve": {
+      "single_app_many_models": "One Serve app can carry multiple LLMConfigs in `build_openai_app({'llm_configs': [c1, c2, c3]})`. OpenAiIngress routes by `model` field to the correct LLMServer.",
+      "multi_app": "Run multiple separate Serve apps on one Ray cluster; route externally with a gateway (e.g. Envoy, Anyscale Endpoints).",
+      "multi_lora_on_one_base": "LLMServer exposes LoRA adapter management and routes per request — many adapters share one GPU.",
+      "model_composition": "DeploymentHandle lets one replica call another's methods (typed RPC) — useful for RAG (embedder → retriever → LLM), ensembles, multi-stage pipelines.",
+      "placement": "Use heterogeneous placement strategies: PACK tries to colocate TP ranks; SPREAD for one-replica-per-GPU isolation."
+    },
+    "bentoml": {
+      "patterns": [
+        "Multi-model in one Service — load N models in __init__, expose N @bentoml.api endpoints (best when models share hardware and must be served together)",
+        "Multi-Service with bentoml.depends — independent scaling/hardware per model; auto service discovery and serialization",
+        "Sequential composition — output of Service A is input to Service B (e.g. preprocess → classify)",
+        "Concurrent composition — fan out via asyncio.gather over multiple Service.to_async calls (e.g. ensemble of classifiers, RAG embedder+LLM in parallel)",
+        "Inference graph — mix sequential and concurrent patterns (e.g. parallel generators → scorer)",
+        "External dependency — bentoml.depends(deployment='name') or bentoml.depends(url='...') for cross-project/cross-cluster composition"
+      ],
+      "caveats": "Compound LLM-to-LLM streaming (stream output of one LLM as input to another) is on BentoML's roadmap but not yet supported."
+    },
+    "kserve": {
+      "modelmesh": "Single Server hosts many models; scheduler loads/unloads based on traffic — best for hundreds of small models.",
+      "inference_graph": "InferenceService YAMLs wired into InferenceGraph for canary, ensembles, and pipelines."
+    },
+    "seldon_core": {
+      "explicit_feature": "First-class Multi-Model Serving — many models share one inference server.",
+      "overcommit": "Declare more models than memory allows; server loads on demand and evicts cold models.",
+      "experiments": "Route traffic between candidate models/pipelines (A/B, shadow) at the platform level."
+    }
+  },
+  "summary_recommendation": {
+    "for_2026_llm_deployment": [
+      "Need maximum throughput + multi-node parallelism + KV-aware routing → Ray Serve LLM (ray.serve.llm) on KubeRay or Anyscale. The most feature-rich OSS LLM serving framework as of mid-2026.",
+      "Want the fastest path from notebook to production OpenAI-compatible API → BentoML on BentoCloud (with vLLM as __command__). Best DX; scales to zero; multi-model composition.",
+      "Already standardized on Kubernetes + need predictive + generative on one CRD → KServe (CNCF incubating, vLLM + llm-d backends).",
+      "Enterprise K8s shop needing pipelines, Kafka streaming, A/B/shadow, multi-model overcommit → Seldon Core 2."
+    ]
+  }
+}

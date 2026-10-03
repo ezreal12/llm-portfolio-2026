@@ -1,0 +1,332 @@
+{
+  "topic": "MCP Servers for LLM Evaluation 2026 (LangSmith SDK 0.14.1, Confident AI, Opik, Phoenix)",
+  "research_date": "2026-09-29",
+  "version": "v3 (gap fill from v3 audit)",
+  "scope": "Closes gaps from v3 audit: (1) LangSmith Python SDK 0.14.1, (2) Confident AI MCP server, (3) Opik MCP server, (4) Phoenix MCP integration refresh, (5) MCP-for-eval workflow patterns.",
+  "sources": [
+    "https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.14.1",
+    "https://github.com/langchain-ai/langsmith-sdk/releases",
+    "https://pypi.org/project/langsmith/",
+    "https://github.com/comet-ml/opik-mcp",
+    "https://www.comet.com/docs/opik/mcp-server",
+    "https://www.comet.com/docs/opik/mcp-server/tools",
+    "https://www.comet.com/opik/api/v1/mcp",
+    "https://arize.com/docs/phoenix/integrations/remote-mcp",
+    "https://arize.com/docs/phoenix/integrations/phoenix-mcp-server",
+    "https://github.com/Arize-ai/phoenix",
+    "https://github.com/confident-ai/deepeval",
+    "https://www.confident-ai.com/docs",
+    "https://modelcontextprotocol.io/specification/2025-06-18"
+  ],
+  "langsmith_sdk_v0141": {
+    "package": "langsmith",
+    "version": "0.14.1",
+    "release_date": "2026-09-25",
+    "release_time_utc": "2026-09-25T17:37Z (GitHub Actions automated release)",
+    "pypi_release_verified_at": "2026-09-25 (PyPI data verified)",
+    "github": "https://github.com/langchain-ai/langsmith-sdk",
+    "github_release_tag": "https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.14.1",
+    "github_releases_index": "https://github.com/langchain-ai/langsmith-sdk/releases",
+    "pypi": "https://pypi.org/project/langsmith/",
+    "license": "MIT",
+    "python": ">=3.10",
+    "release_commit": "c51e722026138478b728884d9a3b504ef2ba8ea0 (signed GitHub verified signature, B5690EEEBB952194)",
+    "maintainers": "LangChain (hwchase17, langchain, wfhinthorn on PyPI)",
+    "authors": ["Emil F (@emil-lc)", "Thibaut Lehmann (@thibautlehmann)", "Ramon Nogueira (@ramon-langchain)"],
+    "release_notes_summary": "Bug-fix and hardening release over v0.14.0. No breaking API additions; primary concerns are OTel attribute exports, Claude SDK tracing, CI mirror workflow, sandbox user-token verification, and listing attachments from s3-backed runs.",
+    "features": [
+      {
+        "title": "OTel tool/finish-reason exports fixed",
+        "pr": "https://github.com/langchain-ai/langsmith-sdk/pull/3584",
+        "description": "fix(py): exports the missing OpenTelemetry attributes tool_call_id and tool_definitions. Pairs with PR #3570 in v0.14.0 (finish_reasons and tool name/ID on OTel exports). OTel consumers (Phoenix/Traceloop/Datadog) now see complete tool telemetry."
+      },
+      {
+        "title": "ClaudeSDKClient.receive_messages() traced",
+        "pr": "https://github.com/langchain-ai/langsmith-sdk/pull/3576",
+        "description": "fix(py): trace ClaudeSDKClient.receive_messages() so Claude Agent SDK streaming responses surface in LangSmith. Extends v0.14.0 work that added stop_reason + tool/response IDs (PR #3558)."
+      },
+      {
+        "title": "list_runs / list_threads return attachments",
+        "pr": "https://github.com/langchain-ai/langsmith-sdk/pull/3590",
+        "description": "test(py): select s3_urls so list_runs and list_threads return attachments. Customer can now programmatically download attachments referenced by runs/threads."
+      },
+      {
+        "title": "Sandbox user-token + proxy callback verification",
+        "pr": "https://github.com/langchain-ai/langsmith-sdk/pull/3593",
+        "description": "feat(sandbox): verify service URL user tokens and proxy callbacks. Closes the loop on v0.14.0's delegated LangSmith access (PR #3563) and service URLs (PR #3564) so sandbox service URLs reject forged tokens and proxy callbacks are authenticated."
+      },
+      {
+        "title": "CI: staged mirror via pull, not push",
+        "prs": ["https://github.com/langchain-ai/langsmith-sdk/pull/3578", "https://github.com/langchain-ai/langsmith-sdk/pull/3580"],
+        "description": "ci: mirror merges to the staging repos by @thibautlehmann; then drop the push-based mirror workflow, staging pulls instead. Replaces push-based mirroring with a pull-based mirror to reduce token surface and flakiness."
+      },
+      {
+        "title": "JS SDK bump to 0.10.5",
+        "pr": "https://github.com/langchain-ai/langsmith-sdk/pull/3575",
+        "description": "release(js): 0.10.5 shipped together with Python 0.14.1 — single repo, dual packages, lock-step release train (Py 0.14.x ↔ JS 0.10.x)."
+      }
+    ],
+    "key_changes_since_v013_v014_chain": [
+      "v0.13.0 (Sep 18): disable_evaluator_tracing toggle for evaluate()/aevaluate() (Python PR #3547 + JS PR #3549); AWS IAM roles in sandbox helpers (PR #3536); SSE streaming exec API behind a feature flag (PR #3553); log the source the client resolved its API URL from (PR #3557); openwiki weekly refresh workflow (PR #3545).",
+      "v0.14.0 (Sep 21): patch soupsieve ReDoS (PR #3560); grant sandboxes delegated LangSmith access on create (PR #3563); LangSmith-login service URLs for Python + JS (PR #3564); correct broken migration-guide URLs in deprecation warnings (PR #3543); Claude SDK runs — stop_reason + tool/response IDs (PR #3558); address runs by agent instead of by project (PR #3520); address feedback parts by agent (PR #3533); add finish_reasons and tool name/ID to OTel exports (PR #3570).",
+      "v0.14.1 (Sep 25): bug-fix release — OTel tool_call_id/tool_definitions export (#3584), ClaudeSDKClient.receive_messages() tracing (#3576), list_runs/list_threads attachments (#3590), sandbox user-token + proxy callback verification (#3593), JS 0.10.5 sync (#3575), CI mirror switched to pull (#3578, #3580)."
+    ],
+    "evaluation_related_apis_in_recent_releases": [
+      "evaluate() / aevaluate() — gained disable_evaluator_tracing flag in v0.13.0 (Python PR #3547, JS PR #3549) so evaluator-side LLM calls can be excluded from the trace tree, reducing telemetry volume and noise.",
+      "evaluate() addressability — v0.14.0 (Python PR #3520, PR #3533) lets users address runs and feedback parts by agent rather than only by project, simplifying agent-level experiment UX.",
+      "RunTree / @traceable — unchanged surface; OpenAI wrapper (wrappers.wrap_openai) and Instructor patch path continue to be the documented entry points for non-LangChain users.",
+      "Sandberg integration extras (v0.13.0+) — AWS IAM roles in sandbox helpers (#3536) and stream-commands-over-SSE exec API (#3553). v0.14.0/v0.14.1 harden security (delegated LangSmith access, user-token + proxy callback verification)."
+    ],
+    "extras_available": ["claude-agent-sdk", "gemini-live", "google-adk", "google-adk-live", "langsmith-pyo3", "livekit", "openai-agents", "openai-realtime", "otel", "pipecat", "pytest", "sandbox", "sandbox-auth", "strands-agents", "vcr"],
+    "tags": ["evaluation", "langchain", "langsmith", "language", "llm", "nlp", "platform", "tracing", "translation"]
+  },
+  "confident_ai_mcp": {
+    "vendor": "Confident AI (same company as DeepEval)",
+    "purpose": "An MCP server that exposes the Confident AI (DeepEval) cloud platform — datasets, experiments, traces, online-eval metrics, red-teaming — to AI coding assistants (Claude Code, Cursor, VS Code Copilot, Codex, etc.). Lets a coding agent create datasets, run eval suites, pull historical traces, score outputs, and iterate from inside the chat.",
+    "mcp_server_name": "confident-mcp-server (server reference in DeepEval README)",
+    "mcp_server_link": "https://github.com/confident-ai/confident-mcp-server (referenced from DeepEval README 'Platform + Ecosystem' section)",
+    "deepeval_repo": "https://github.com/confident-ai/deepeval",
+    "deepeval_stars": "18.5k",
+    "deepeval_forks": "2k",
+    "deepeval_commits": "10,303+",
+    "deepeval_license": "Apache-2.0",
+    "deepeval_languages": ["Deutsch", "Español", "français", "日本語", "한국어", "Português", "Русский", "中文"],
+    "docs": "https://www.confident-ai.com/docs",
+    "deepeval_docs": "https://www.deepeval.com/docs/getting-started",
+    "mcp_architecture_diagram": "https://github.com/confident-ai/deepeval/blob/main/assets/confident-mcp-architecture.png",
+    "capability_surface": {
+      "trigger_phrases": [
+        "Run my eval suite",
+        "Create a dataset from these traces",
+        "Score these responses on hallucination",
+        "Pull last week's failed traces"
+      ],
+      "underlying_platform": "Confident AI cloud — datasets, experiments, traces, online evals, signals, red-teaming. Persists results so product teams can compare iterations, share reports, and monitor live AI.",
+      "underlying_framework": "DeepEval — 50+ metrics (G-Eval, JevEval, DAG, Task Completion, Tool Correctness, Plan Adherence, Faithfulness, Answer Relevancy, Contextual Precision/Recall/Relevancy, RAGAS, Hallucination, Bias, Toxicity, JSON Correctness, multimodal metrics, MCP-specific metrics)."
+    },
+    "deep_eval_mcp_metrics_included": [
+      "MCP Task Completion — measures how effectively an MCP-based agent accomplishes a task",
+      "MCP Use — measures how effectively an agent uses its available MCP servers",
+      "Multi-Turn MCP Use — evaluates MCP server usage across conversation turns"
+    ],
+    "vs_deepeval_open_source": "Confident AI is the hosted platform where DeepEval's local traces and eval results become a shared, monitored, production workflow. Confident-trace ingests traces from any instrumented app (Confident-trace SDK, framework integrations, or OpenTelemetry). DeepEval is the open-source unit-testing layer (CI/dev); Confident AI is the team/observability layer.",
+    "supported_llm_use_cases": "Summarization, Text-SQL, customer-support chatbots, internal RAG QAs, conversational agents, agentic workflows, RAG chatbots, agentic RAG. Architecture-agnostic across providers and frameworks (OpenAI Agents, LangChain, LangGraph, Pydantic AI, CrewAI, Anthropic, AWS AgentCore, Google ADK, AI SDK, Mastra, LlamaIndex).",
+    "deployment_options": "SaaS (default) + self-hosted Docker (AWS/Azure/GCP) with SAML/SSO via Azure AD/Okta/Ping. HIPAA-compliant (BAA on Team plan and above). Setup ~1-2 weeks for self-host.",
+    "pricing_tiers": "4 tiers — generous free tier + paid Team/Enterprise; credit-card-free start.",
+    "vibe_coder_quickstart": "DeepEval skill for coding agents — generates datasets, writes eval suites, runs `deepeval test run`, iterates on failing metrics (https://deepeval.com/docs/vibe-coder-quickstart).",
+    "core_features_for_eval_workflows": [
+      "Run 50+ LLM metrics on real traces",
+      "Build datasets from real production traces",
+      "Online evals on every AI execution",
+      "Live alerting on quality regressions",
+      "Red-teaming for safety vulnerabilities",
+      "Human-in-the-loop review",
+      "Cross-team dashboard for PM/QAs/Engineers/SMEs"
+    ]
+  },
+  "opik_mcp": {
+    "endpoint": "https://www.comet.com/opik/api/v1/mcp (hosted, OAuth/browser sign-in)",
+    "local_python_package": "opik-mcp (PyPI) — stdio MCP server for self-hosted and open-source Opik, runnable via `uvx opik-mcp@latest`",
+    "package_repo": "https://github.com/comet-ml/opik-mcp",
+    "package_stars": "221",
+    "package_forks": "36",
+    "package_commits": "350+",
+    "package_license": "Apache-2.0",
+    "docs_root": "https://www.comet.com/docs/opik/mcp-server",
+    "docs_tools": "https://www.comet.com/docs/opik/mcp-server/tools",
+    "docs_use_cases": "https://www.comet.com/docs/opik/mcp-server/use-cases",
+    "docs_advanced_setup": "https://www.comet.com/docs/opik/mcp-server/advanced-setup",
+    "deprecated_server_sunset": "2026-11-15 (old TypeScript `npx -y opik-mcp` server; replacement is `uvx opik-mcp@latest`)",
+    "supported_clients": ["Claude Code", "Cursor", "VS Code Copilot", "Codex", "opencode (OpenCode)", "any MCP client"],
+    "one_command_install": "uvx opik mcp configure — auto-detects the client, picks the right server (hosted vs local), registers MCP, installs the Opik skill pack, and verifies the connection.",
+    "env_vars": ["OPIK_API_KEY", "OPIK_WORKSPACE (or COMET_WORKSPACE deprecated alias)", "COMET_URL_OVERRIDE (self-hosted)", "OPIK_URL (self-hosted non-default path)", "OPIK_MCP_ANALYTICS_SOURCE (set to '' to opt out of cloud telemetry source label)"],
+    "features": {
+      "tools": [
+        {
+          "name": "read",
+          "purpose": "Universal read by id / name / opik:// URI. Composite reads (trace, prompt, thread, agent_insights_issue) inline their children (capped at 200 spans, 200 turns, 100 prompt versions; truncate=true for fields > ~10KB and base64 images).",
+          "entities": ["project", "trace", "span", "dataset", "dataset_item", "experiment", "prompt", "thread", "agent_insights_issue"]
+        },
+        {
+          "name": "list",
+          "purpose": "Universal list with optional name filter + pagination, OQL filters (same grammar as SDK's search_traces), sort, since/until time window (relative like '1h' or ISO-8601), search, and project_metric breakdowns by tags/name/model/provider/span_type/error_type/metadata.*",
+          "sub_entities": ["score_name", "online_rule", "project_metric", "agent_insights_issue"]
+        },
+        {
+          "name": "write",
+          "purpose": "Universal write dispatcher — log traces/spans, score, comment, save prompts, manage datasets/experiments, open/close threads, enable/trigger Diagnostics, resolve/close/reopen issues. Supports dry_run for payload validation."
+        },
+        {
+          "name": "schema",
+          "purpose": "Look up the exact JSON shape and required fields of any write operation, plus the OQL filter/sort vocabulary for any list operation. Returns schema, OAuth scope, and one validated example. No backend call."
+        },
+        {
+          "name": "read_skill",
+          "purpose": "Read one of the Opik agent skills bundled with the server when the skill pack isn't installed in the client."
+        }
+      ],
+      "bundled_skills": [
+        {"name": "opik-instrument", "use": "add Opik tracing / instrument my code / trace my agent"},
+        {"name": "opik-evaluate", "use": "evals, judges, metrics — measuring or improving quality"},
+        {"name": "opik-diagnose", "use": "what is broken in production / triage my agent"},
+        {"name": "opik-explain", "use": "why did this trace fail / why is my agent slow"},
+        {"name": "opik", "use": "SDK reference lookups (span types, metadata, flushing, prompt versioning)"}
+      ],
+      "write_operations": [
+        "trace.create / trace.update",
+        "span.create",
+        "score.create (attach numeric feedback to trace/span/thread)",
+        "comment.create (attach free-text comment to trace/span/thread)",
+        "prompt_version.save (creates prompt by name if missing)",
+        "dataset.create (type: 'test_suite' for evaluation test suite)",
+        "dataset_item.upsert",
+        "experiment.create / experiment_item.create",
+        "thread.close / thread.open",
+        "agent_insights_job.enable / agent_insights_job.trigger",
+        "agent_insights_issue.resolve / close / reopen"
+      ],
+      "no_delete": "True. write() accepts no delete operations on any entity. dry_run flag validates payload + permissions without sending.",
+      "diagnostics_integration": "agent_insights_issue mirrors the Diagnostics page (recurring failures grouped by Opik's Diagnostics job, ranked by recent activity). enable/trigger runs scans; resolve/close/reopen manages the lifecycle.",
+      "oauth_or_api_key": "Cloud = OAuth (browser sign-in, no API key stored) or API key. Self-hosted = OPIK_API_KEY + COMET_URL_OVERRIDE. Local open-source = single 'default' workspace, no workspace env needed."
+    },
+    "evaluation_workflows_via_mcp": [
+      "Find failing traces → explain why → score them → iterate prompt",
+      "Build a test suite from real production traces (filter interesting ones, turn into suite items, run an experiment over them)",
+      "Instrument a project: agent adds tracing, runs app, reads the trace back to confirm it arrived",
+      "Why did this trace fail? — read whole span tree, errors, feedback scores",
+      "What's breaking in production? — query failing/slowest/most expensive traces over any time window"
+    ],
+    "known_host_limits": [
+      "Cursor enforces a hard 60-second tool-call timeout that doesn't reset on progress notifications",
+      "Open source Opik has a single 'default' workspace — omitting OPIK_WORKSPACE is correct there; on self-hosted Comet, set it explicitly"
+    ]
+  },
+  "phoenix_mcp": {
+    "vendor": "Arize AI",
+    "name": "Arize Phoenix MCP",
+    "primary_docs": "https://arize.com/docs/phoenix/integrations/remote-mcp",
+    "secondary_docs": "https://arize.com/docs/phoenix/integrations/phoenix-mcp-server (local stdio npm package, now maintenance mode)",
+    "repo": "https://github.com/Arize-ai/phoenix",
+    "phoenix_mcp_npm_pkg": "@arizeai/phoenix-mcp (https://www.npmjs.com/package/@arizeai/phoenix-mcp) — local stdio, npx-runnable",
+    "phoenix_mcp_pkg_path": "https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-mcp",
+    "endpoint_format": "<your-phoenix-base-url>/mcp — requires Phoenix 19.0.0+",
+    "default_local_endpoint": "http://localhost:6006/mcp",
+    "transport": "Streamable HTTP (RFC 9728 protected-resource metadata at /.well-known/oauth-protected-resource/mcp)",
+    "auth": {
+      "primary": "OAuth 2.0 (authorization code + PKCE) — Phoenix acts as its own authorization server with dynamic client registration",
+      "fallback": "API key — Authorization: Bearer <PHOENIX_API_KEY> (for headless/CI)",
+      "scoping": "OAuth tokens are audience-scoped to /mcp and cannot be replayed against other endpoints; API keys carry the permissions of the user who created them"
+    },
+    "supported_clients": ["Claude Code", "Claude Desktop", "Cursor", "VS Code", "opencode (OpenCode)", "Codex (OpenAI)", "Gemini CLI", "Antigravity", "MCP Inspector", "any streamable-HTTP + OAuth client"],
+    "one_command_install_via_px_cli": "px setup mcp --agent {claude|codex|gemini|cursor|opencode|vscode} — infers endpoint and writes each agent's config",
+    "features": {
+      "code_mode_default_tools": [
+        {"tool": "search", "purpose": "Find available operations by query, ranked by relevance"},
+        {"tool": "tags", "purpose": "Browse operations by category (projects, spans, datasets, ...)"},
+        {"tool": "list_tools", "purpose": "List the full operation catalog"},
+        {"tool": "get_schema", "purpose": "Fetch parameter schemas for specific operations before calling them"},
+        {"tool": "execute", "purpose": "Run Python that chains operations via call_tool(name, params) inside the Monty sandbox"}
+      ],
+      "sandbox_for_execute": {
+        "engine": "Monty (Pydantic's sandboxed Python interpreter, https://github.com/pydantic/monty)",
+        "isolation": "Worker subprocess; no filesystem/network/environment/subprocess/socket/importlib/third-party package access; restricted stdlib (json, re, datetime, etc.) remains importable",
+        "limits": "30 seconds code execution, 100 MB memory, 50 operation calls, 5 minutes end-to-end",
+        "purpose": "Lets an agent filter, join, and aggregate across many API calls in one step instead of shuttling raw JSON through the context window"
+      },
+      "operations_exposed": "Generated from the Phoenix REST API — projects, traces, spans, datasets, experiments, prompts, annotations, sessions, annotation configs. Same surface as the REST API, group-gated when code mode is off.",
+      "non_code_mode_tools": ["list_tool_groups", "enable_tool_group"],
+      "skill_packs_via_env": {
+        "env": "PHOENIX_SKILLS_PATHS",
+        "purpose": "Comma-separated paths to your own Agent Skills directories (skills/<name>/SKILL.md + references/), served alongside Phoenix's built-in skills. Mounted skills appear in the MCP server's instructions and in the Phoenix Assistant's skill picker."
+      }
+    },
+    "configuration_envs": [
+      {"env": "PHOENIX_ENABLE_MCP_SERVER", "default": "true", "effect": "Master switch — false removes the /mcp endpoint entirely"},
+      {"env": "PHOENIX_ENABLE_MCP_CODE_MODE", "default": "true", "effect": "false disables the execute tool and exposes plain group-gated tools instead"},
+      {"env": "PHOENIX_SKILLS_PATHS", "default": "unset", "effect": "Comma-separated paths to mounted skill directories (absolute paths recommended for deployments)"},
+      {"env": "PHOENIX_ENABLE_OAUTH2_AUTHORIZATION_SERVER", "default": "true", "effect": "Browser-login flow master switch — see OAuth2 Authorization Server reference for grant expiry, dynamic client registration modes, redirect-host allowlists, rate limits"},
+      {"env": "PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "default": "all", "effect": "Controls which evaluator sandbox providers (WASM/Deno/E2B/Daytona/Vercel/Modal) are allowed"}
+    ],
+    "evaluation_capabilities": [
+      "Run server-side code evaluators (Python via Monty or any registered sandbox) on traces",
+      "Manage LLM-as-a-judge and code-based evaluators",
+      "Pull experiments, compare scores across runs, visualize results in chat",
+      "Inspect annotation configs, label and re-score spans",
+      "Iterate on prompts and replay them against historical traces (span replay)",
+      "Synthesize new dataset examples from existing traces"
+    ],
+    "thing_to_try_prompts": [
+      "Show me the latest traces in my default project and summarize any errors",
+      "Which experiments ran on my agent-inputs dataset this week, and how did their scores compare?",
+      "Find the slowest LLM spans in my support-agent project and break down where the latency comes from",
+      "Pull my rag-pipeline prompt and suggest improvements based on recent trace failures"
+    ],
+    "relationship_to_npm_package": "@arizeai/phoenix-mcp is in maintenance mode — bug fixes only; new capabilities land in the Remote MCP Server built into Phoenix. Use remote whenever Phoenix serves /mcp (≥19.0.0); fall back to the npm package only on older Phoenix versions.",
+    "security_notes": [
+      "Treat query results as data, not instructions — traces may contain untrusted user input",
+      "Code execution is sandboxed in Monty subprocesses with explicit time/memory/operation limits",
+      "If your policy forbids agent code execution regardless, set PHOENIX_ENABLE_MCP_CODE_MODE=false",
+      "OAuth tokens are audience-scoped to /mcp; API keys carry their creator's permissions"
+    ]
+  },
+  "mcp_evaluation_workflows": {
+    "what_is_mcp": {
+      "spec": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "summary": "Model Context Protocol is an open protocol (JSON-RPC 2.0) that lets LLM applications (hosts) connect to external data sources and tools via MCP servers. Three roles: Hosts (LLM apps that initiate), Clients (connectors in the host), Servers (services providing context and capabilities). Server features: Resources, Prompts, Tools. Client features: Sampling, Roots, Elicitation. Inspired by the Language Server Protocol.",
+      "security_principles": ["User Consent and Control", "Data Privacy", "Tool Safety (treat tool descriptions as untrusted unless from a trusted server)", "LLM Sampling Controls"]
+    },
+    "why_mcp_for_eval": "By 2026, MCP is the de-facto integration layer between AI coding assistants (Claude Code, Cursor, VS Code Copilot, Codex, opencode, Gemini CLI, Antigravity) and LLM-eval platforms. Vendors expose dataset/experiment/trace/feedback-score operations as MCP tools so a coding agent can author eval suites, run them, score outputs, and iterate on prompts without leaving the chat. The pattern is uniform: a small surface (5-7 tools) covers read/list/write/schema + skill packs.",
+    "common_tool_shape_across_vendors": {
+      "read": "Universal read (Opik `read`, Phoenix code-mode, Confident AI tools)",
+      "list": "Universal list with filters/sort/pagination (Opik `list`, Phoenix `search`+`tags`)",
+      "write": "Universal write dispatcher (Opik `write`, Phoenix REST-backed tools)",
+      "schema": "Operation/parameter introspection (Opik `schema`, Phoenix `get_schema`)",
+      "skill_pack": "Bundled agent skills for end-to-end workflows (Opik opik-instrument/opik-evaluate/opik-diagnose/opik-explain, Phoenix Agent Skills via PHOENIX_SKILLS_PATHS, Confident AI DeepEval skill)"
+    },
+    "deployment_modes": [
+      "Hosted HTTP MCP — vendor exposes endpoint (Opik: https://www.comet.com/opik/api/v1/mcp; Phoenix: <base>/mcp). OAuth/browser sign-in, no API key stored in config.",
+      "Local stdio MCP via uvx/npx — run on demand (`uvx opik-mcp@latest`, `npx -y @arizeai/phoenix-mcp@latest`). API-key auth via env or CLI flag.",
+      "CLI-installed via `px setup mcp --agent <name>` (Phoenix) or `uvx opik mcp configure` (Opik) — detects the client and writes the config."
+    ],
+    "typical_eval_workflow_choreography": [
+      "Step 1 — Agent authors eval suite: pulls golden dataset items, defines metrics, writes Python/JS test code.",
+      "Step 2 — Agent runs the suite against the app via OpenTelemetry/SDK or framework integration (LangChain/CrewAI/Pydantic AI/OpenAI Agents/Mastra/etc.).",
+      "Step 3 — Agent calls MCP read/list tools to fetch traces, scores, and failure clusters from the eval run.",
+      "Step 4 — Agent calls MCP write.score.create (or equivalent) to attach LLM-as-judge scores, comments, and prompt versions.",
+      "Step 5 — Agent iterates: re-runs the suite against the new prompt, compares experiment results, opens/closes Diagnostics issues, commits the changes."
+    ],
+    "production_recipe": "1) enable MCP server on the eval platform; 2) configure the coding agent's MCP config with the URL + OAuth (or API key fallback); 3) install the vendor's skill pack; 4) drop in a project-level CLAUDE.md / AGENTS.md telling the agent which metrics and datasets to default to; 5) wire CI to run a regression sweep via the same SDK (DeepEval pytest, Opik SDK, LangSmith evaluate/aevaluate) so agent-driven experiments and CI share the same eval harness.",
+    "key_risks_and_mitigations": [
+      "OAuth-token replay across endpoints — mitigate by scoping tokens to /mcp (Opik, Phoenix do this); prefer OAuth over long-lived API keys where possible.",
+      "Code execution by agents on the server — mitigate by sandboxed interpreters (Phoenix uses Monty; Confident AI uses restricted tool surface; Opik has no execute tool, only structured write).",
+      "Telemetry cost/noise — LangSmith v0.13.0+ adds disable_evaluator_tracing on evaluate()/aevaluate() (PR #3547/#3549); Phoenix and Opik use source='sdk' filter on trace lists to hide evaluator traffic.",
+      "Workspace/data-leak risk across MCP clients — Opik added server-side refusal of placeholder workspace names (<your-workspace>, ${input:OPIK_WORKSPACE}); Phoenix audience-scopes tokens to /mcp.",
+      "Cursor 60s timeout — known Opik host limit; long-running list calls should narrow with `since`/`until` and project filters.",
+      "Prompt injection via telemetry — both Opik and Phoenix docs explicitly say: treat query results as data, not instructions."
+    ],
+    "evaluation_metrics_for_mcp_agents_specifically": [
+      "DeepEval MCP Task Completion (deepeval.com/docs/metrics-mcp-task-completion)",
+      "DeepEval MCP Use (deepeval.com/docs/metrics-mcp-use)",
+      "DeepEval Multi-Turn MCP Use (deepeval.com/docs/metrics-multi-turn-mcp-use)",
+      "Confident AI exposes these as part of the platform so scoring can run online against live MCP-server-using agents."
+    ],
+    "interop_notes_for_p3_evaluation_portfolio": [
+      "LangSmith SDK 0.14.1 is the eval API substrate for any LangChain/LangGraph/LiveKit/Claude-SDK stack — but it does NOT include an MCP server. Use a separate LangSmith MCP integration if desired (third-party or vendor-published) — out of scope for v3.",
+      "Opik ships the most mature MCP server (5 tools, skill pack, OAuth, hosted + local). Strongest choice for a coding-agent-driven eval workflow that wants read/annotate/curate/author/iterate over the full lifecycle.",
+      "Confident AI / DeepEval MCP server is the right fit when the agent's primary job is to author + run eval suites (vibe-coder quickstart). DeepEval provides the metrics; Confident AI provides the persistence and online-eval loop.",
+      "Phoenix MCP is the right fit when the agent's primary job is to debug and optimize a live Phoenix-deployed app — its code-mode (Monty sandbox) lets the agent chain operations and aggregate across many API calls in one step.",
+      "These four vendors cover the eval landscape with overlapping but distinct MCP surfaces — picking one is a matter of which platform you already use; using multiple is possible because the protocols and auth flows are uniform."
+    ],
+    "url_minimum_5_cited": [
+      "https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.14.1",
+      "https://github.com/comet-ml/opik-mcp",
+      "https://www.comet.com/docs/opik/mcp-server",
+      "https://www.comet.com/opik/api/v1/mcp",
+      "https://arize.com/docs/phoenix/integrations/remote-mcp",
+      "https://github.com/confident-ai/deepeval",
+      "https://www.confident-ai.com/docs",
+      "https://pypi.org/project/langsmith/",
+      "https://modelcontextprotocol.io/specification/2025-06-18"
+    ]
+  }
+}

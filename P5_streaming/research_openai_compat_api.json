@@ -1,0 +1,387 @@
+{
+  "topic": "OpenAI-Compatible API Servers 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    "https://platform.openai.com/docs/api-reference/chat",
+    "https://platform.openai.com/docs/api-reference/embeddings",
+    "https://platform.openai.com/docs/guides/structured-outputs",
+    "https://platform.openai.com/docs/guides/function-calling",
+    "https://docs.vllm.ai/en/latest/serving/online_serving/",
+    "https://docs.sglang.ai/basic_usage/openai_api_completions.html",
+    "https://docs.sglang.ai/advanced_features/structured_outputs.html",
+    "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+    "https://github.com/ollama/ollama/blob/main/docs/api.md",
+    "https://docs.litellm.ai/docs/providers/openai_compatible",
+    "https://docs.litellm.ai/docs/simple_proxy"
+  ],
+  "openai_spec": {
+    "current_api_version": "OpenAI API 2026 (latest docs snapshot as of 2026-09-29)",
+    "primary_endpoints": {
+      "chat_completions": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "description": "Create a model response for a chat conversation. Returns either a ChatCompletion object or a streamed sequence of chat-completion chunk objects.",
+        "key_request_params": [
+          "model", "messages", "stream", "temperature", "top_p",
+          "frequency_penalty", "presence_penalty",
+          "max_tokens (deprecated)", "max_completion_tokens",
+          "n", "stop", "seed", "user/prompt_cache_key",
+          "response_format", "tools", "tool_choice", "parallel_tool_calls",
+          "logit_bias", "logprobs", "modalities", "audio",
+          "prediction", "metadata", "store",
+          "service_tier", "stream_options", "safety_identifier",
+          "prompt_cache_options (mode, ttl)",
+          "reasoning_effort (none|minimal|low|medium|high|xhigh|max)"
+        ]
+      },
+      "responses": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "description": "Recommended newer endpoint that supersedes chat/completions for new projects; supports stateful Responses, tool search, and structured outputs via text.format."
+      },
+      "embeddings": {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "description": "Creates an embedding vector representing the input text.",
+        "key_request_params": [
+          "input (string | string[] | tokens | tokens[])",
+          "model",
+          "dimensions (text-embedding-3 and later only)",
+          "encoding_format (float | base64)",
+          "user"
+        ],
+        "response_object": "CreateEmbeddingResponse with data[], model, object=\"list\", usage{prompt_tokens,total_tokens}"
+      },
+      "models": {
+        "method": "GET",
+        "path": "/v1/models"
+      }
+    },
+    "message_roles": ["developer", "system", "user", "assistant", "tool", "function"],
+    "developer_vs_system_note": "With o1 models and newer, the `developer` role replaces the previous `system` role. New `prompt_cache_breakpoint` field allows explicit cache breakpoints on content blocks (gpt-5.6+).",
+    "tool_calling_2026": {
+      "tool_types": [
+        "function (JSON-schema parameters)",
+        "custom (free-form text input/output, type=\"custom\")",
+        "namespace (group related tools, type=\"namespace\")",
+        "built-in tools (web_search, code_interpreter, file_search, MCP connectors)"
+      ],
+      "tool_choice_values": ["none", "auto", "required", "ChatCompletionAllowedToolChoice"],
+      "strict_mode": "Setting strict=true enforces reliable schema adherence via Structured Outputs; requires additionalProperties=false and all fields listed in required[] (optional fields expressed via union with null type).",
+      "tool_search": "Only gpt-5.4 and later support tool_search with defer_loading; allows deferring rarely-used tools until needed."
+    },
+    "models_2026": [
+      "gpt-6-astra, gpt-6-sol, gpt-6-luna (frontier)",
+      "gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna",
+      "gpt-5.5, gpt-5.5-pro (24h-only cache)",
+      "gpt-5.4, gpt-5.4-mini, gpt-5.4-nano",
+      "gpt-5.3-chat-latest",
+      "gpt-5.2, gpt-5.2-pro, gpt-5.1, gpt-5.1-codex",
+      "gpt-5, gpt-5-mini, gpt-5-nano",
+      "o4-mini, o3, o3-mini, o1, o1-mini",
+      "gpt-4.1, gpt-4.1-mini, gpt-4.1-nano",
+      "gpt-4o, gpt-4o-mini, gpt-4-turbo, gpt-3.5-turbo (legacy)",
+      "gpt-audio-mini, gpt-4o-audio-preview (audio)",
+      "text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002 (embeddings)"
+    ]
+  },
+  "vllm_server": {
+    "command": "vllm serve <model>",
+    "launch_options": [
+      "--model <hf_repo_or_path>",
+      "--served-model-name <alias>",
+      "--port <port>",
+      "--host <host>",
+      "--chat-template <path_or_string>",
+      "--tool-call-parser <hermes|llama3_json|granite|mistral|pythonic|...>",
+      "--reasoning-parser <deepseek_r1|qwen3|...>",
+      "--enable-auto-tool-choice",
+      "--structured-outputs-backend <xgrammar|outlines|llguidance>",
+      "--guided-decoding-backend",
+      "--api-key <key>",
+      "--ssl-key-file / --ssl-cert-file",
+      "--lora-modules / --enable-lora",
+      "--max-model-len",
+      "--gpu-memory-utilization"
+    ],
+    "supported_endpoints": {
+      "openai": [
+        "/v1/completions",
+        "/v1/chat/completions",
+        "/v1/chat/completions/batch",
+        "/v1/responses",
+        "/v1/embeddings",
+        "/v1/audio/transcriptions",
+        "/v1/audio/translations"
+      ],
+      "anthropic": ["/v1/messages", "/v1/messages/count_tokens"],
+      "cohere": ["/v2/embed", "/rerank"],
+      "instrumentation": ["/version", "/health", "/v1/models", "/metrics", "/load"],
+      "lora": ["/v1/load_lora_adapter", "/v1/unload_lora_adapter"],
+      "tokenize": ["/tokenize", "/detokenize", "/tokenizer_info"],
+      "profiling": ["/start_profile", "/stop_profile"],
+      "scale_out_render": ["/v1/completions/render", "/v1/chat/completions/render", "/v1/responses/render"]
+    },
+    "compatibility_notes": [
+      "Only `suffix` parameter in /v1/completions is unsupported.",
+      "`user` parameter is ignored.",
+      "`parallel_tool_calls=true` (default) allows multiple tool calls; setting to false limits to zero or one.",
+      "Chat template is required (Jinja2) — model must have a chat template in tokenizer config or be passed via --chat-template.",
+      "Supports multimodal chat via OpenAI content-part format (type='text', 'image_url', etc.)."
+    ],
+    "structured_outputs": "Supports json_schema, regex, EBNF, structural_tag, and choice backends: xgrammar (default), outlines, llguidance.",
+    "auth": "Built-in --api-key flag; can integrate with auth proxies (e.g., LiteLLM) for virtual keys."
+  },
+  "sglang_server": {
+    "command": "python -m sglang.launch_server --model-path <model>",
+    "launch_options": [
+      "--model-path <model>",
+      "--host <host>",
+      "--port <port>",
+      "--chat-template <path>",
+      "--reasoning-parser <deepseek-r1|deepseek-v3|qwen3|qwen3-thinking|kimi|gpt-oss>",
+      "--tool-call-parser <hermes|llama3|qwen|...>",
+      "--enable-lora --lora-paths name=path",
+      "--default-chat-template-kwargs '<json>'",
+      "--grammar-backend <xgrammar|outlines|llguidance>",
+      "--enable-return-routed-experts",
+      "--mem-fraction-static"
+    ],
+    "client_pattern": "openai.Client(base_url='http://HOST:PORT/v1', api_key='None') — any OpenAI SDK works.",
+    "compatibility": "Fully implements OpenAI Chat Completions API, Completions API, Vision API, and Embeddings API.",
+    "extensions": {
+      "extra_body": "Used to pass chat_template_kwargs (e.g., enable_thinking for Qwen3) and separate_reasoning (bool) to separate reasoning content from final answer.",
+      "lora_routing": "Set model as 'base:adapter_name' in the `model` field to switch LoRA per request.",
+      "moe_experts": "return_routed_experts=true in extra_body returns base64-encoded int32 expert routing data; supported via --enable-return-routed-experts."
+    },
+    "reasoning_models": {
+      "deepseek_r1": "enable_thinking=true + --reasoning-parser deepseek-r1",
+      "deepseek_v3_1": "thinking=true + --reasoning-parser deepseek-v3",
+      "qwen3_standard": "enable_thinking (toggleable) + --reasoning-parser qwen3",
+      "qwen3_thinking": "Always thinking; --reasoning-parser qwen3-thinking"
+    },
+    "structured_outputs": "JSON schema, regex, EBNF, structural_tag via OpenAI response_format; xgrammar (default), outlines, llguidance backends.",
+    "logit_bias": "Supported via `logit_bias` parameter (token-id string keys, -100..100)."
+  },
+  "llama_cpp_server": {
+    "command": "llama-server -m model.gguf",
+    "binary_location": "tools/server in llama.cpp repo; binary `llama-server`",
+    "launch_options": [
+      "-m / --model FNAME (or --hf-repo <user>/<model>[:quant])",
+      "--alias NAME (sets API model name)",
+      "--host HOST (default 127.0.0.1)",
+      "--port PORT (default 8080)",
+      "-c / --ctx-size N",
+      "-n / --predict N",
+      "--n-gpu-layers / -ngl",
+      "--batch-size / -b",
+      "--threads / -t",
+      "--parallel / -np (number of server slots)",
+      "--cont-batching / -cb",
+      "--chat-template (built-in name OR jinja file)",
+      "--jinja / --no-jinja",
+      "--reasoning-format <none|deepseek|deepseek-legacy>",
+      "--reasoning-effort <minimal|low|medium|high|xhigh|max>",
+      "--reasoning-budget N",
+      "--api-key KEY (or --api-key-file FNAME)",
+      "--ssl-key-file / --ssl-cert-file",
+      "--grammar (BNF grammar)",
+      "--json-schema / -j (JSON schema)",
+      "--embedding / --embeddings (dedicated embedding mode)",
+      "--rerank / --reranking (rerank endpoint)",
+      "--lora FNAME (LoRA adapter)",
+      "--mmproj FILE (multimodal projector)",
+      "--cors-origins (default '*', 'localhost' for safety)",
+      "--api-prefix PREFIX"
+    ],
+    "supported_endpoints": {
+      "openai_compatible": [
+        "POST /v1/chat/completions",
+        "POST /v1/completions",
+        "POST /v1/embeddings",
+        "POST /v1/responses"
+      ],
+      "anthropic_compatible": "POST /v1/messages",
+      "reranking": "POST /v1/rerank (with --rerank flag)",
+      "monitoring": ["/health", "/metrics (Prometheus, --metrics)", "/slots", "/props"],
+      "static_webui": "GET / (default; can disable with --no-ui)"
+    },
+    "compatibility_features": [
+      "OpenAI API compatible chat completions, responses, and embeddings routes",
+      "Schema-constrained JSON response format (--json-schema or via API response_format)",
+      "Function calling / tool use for ~any model (documented in docs/function-calling.md)",
+      "Multimodal with OpenAI-compatible API",
+      "Anthropic Messages API compatible chat completions",
+      "Prefilling of assistant messages (Claude-style)",
+      "Speculative decoding (--spec-draft-model, --spec-type)",
+      "Continuous batching enabled by default"
+    ],
+    "auth": "--api-key (comma-separated list) or --api-key-file (lines, # for comments)."
+  },
+  "ollama": {
+    "default_endpoint": "http://localhost:11434",
+    "endpoints": [
+      "POST /api/generate",
+      "POST /api/chat",
+      "POST /api/embed",
+      "POST /api/create",
+      "POST /api/pull",
+      "POST /api/push",
+      "POST /api/show",
+      "POST /api/copy",
+      "DELETE /api/delete",
+      "GET /api/tags",
+      "POST /api/ps (running models)",
+      "GET /api/version"
+    ],
+    "openai_compat": "Ollama also exposes an OpenAI-compatible layer at /v1/chat/completions and /v1/embeddings (used by LiteLLM's `ollama` provider).",
+    "key_request_params": {
+      "generate": ["model", "prompt", "suffix", "images", "think", "format", "options", "system", "template", "stream", "raw", "keep_alive", "context (deprecated)"],
+      "chat": ["model", "messages", "tools", "think", "format", "options", "stream", "keep_alive"]
+    },
+    "message_object_fields": ["role", "content", "thinking", "images", "tool_calls", "tool_name"],
+    "streaming_format": "NDJSON — newline-delimited JSON objects, one per token delta, each carrying `{model, created_at, response/message, done}`. Final chunk includes `{done: true, total_duration, prompt_eval_count, eval_count, ...}` in nanoseconds.",
+    "structured_outputs": "`format` parameter accepts a JSON Schema (object). `format: 'json'` is legacy JSON-mode shortcut.",
+    "tool_calling": "Tools are passed in `tools: [{type: 'function', function: {name, description, parameters: <JSON schema>}}]`; assistant response includes `tool_calls: [{function: {name, arguments: <object>}}]`.",
+    "thinking_mode": "`think` param: bool or level ('low'|'medium'|'high'|'max'). Returns reasoning in `message.thinking`.",
+    "notable": "All durations returned in nanoseconds; streaming can be disabled by `{\"stream\": false}`."
+  },
+  "litellm": {
+    "modes": ["Python SDK", "AI Gateway (Proxy Server)"],
+    "provider_registration_for_openai_compat": "Use `openai/` prefix in model name with api_base pointing to the local endpoint.",
+    "sdk_usage_example": "litellm.completion(model='openai/<model>', api_key='EMPTY', api_base='http://host:port/v1', messages=[...])",
+    "proxy_server": {
+      "command": "litellm --config /path/to/config.yaml",
+      "config_yaml_example": "model_list:\n  - model_name: my-model\n    litellm_params:\n      model: openai/<your-model-name>\n      api_base: <model-api-base>\n      api_key: api-key",
+      "proxy_features": [
+        "Virtual keys with per-key budget/rate limits",
+        "Routing & load balancing (multiple deployments of one model)",
+        "Fallbacks / failover on errors",
+        "Caching (Redis, Qdrant, in-memory)",
+        "Spend tracking per team/user",
+        "Streaming passthrough for all OpenAI-compatible servers",
+        "MCP gateway, Agent gateway, A2A gateway",
+        "Guardrails (PII masking, content filtering, custom plugins)",
+        "Traffic mirroring for A/B testing",
+        "Secret managers (AWS, GCP, HashiCorp Vault, etc.)",
+        "LiteAdmin / Admin UI for key & team management"
+      ],
+      "auth_header": "Authorization: Bearer $LITELLM_API_KEY",
+      "openai_compat_caveat": "api_base must include the /v1 suffix when calling self-hosted endpoints.",
+      "supports_system_message_flag": "supports_system_message: False maps system→user for models like Gemma that lack system role."
+    },
+    "tool_choice_mapping": "Translates tool_choice='auto'/'none'/'required' across providers automatically.",
+    "embedding_routing": "litellm.embedding(model='openai/<model>', ...) routes through same proxy.",
+    "production_deployment": "Docker image, helm chart, and Rust-based gateway available."
+  },
+  "streaming_format": {
+    "openai_sse": {
+      "transport": "Server-Sent Events (text/event-stream)",
+      "format": "data: {json}\\n\\n",
+      "termination": "data: [DONE]\\n\\n",
+      "headers": "Content-Type: text/event-stream; charset=utf-8\\nCache-Control: no-cache\\nConnection: keep-alive",
+      "chunk_object": "ChatCompletionChunk { id, object='chat.completion.chunk', created, model, system_fingerprint, choices: [{delta, index, finish_reason, logprobs?}] }",
+      "stream_options": {
+        "include_usage": "If true, an extra chunk before [DONE] contains usage{prompt_tokens, completion_tokens, total_tokens}; all other chunks carry null usage.",
+        "include_obfuscation": "Adds an `obfuscation` field with random characters to mitigate side-channel token-count attacks; default true."
+      },
+      "first_chunk": "choices[0].delta.role='assistant'",
+      "content_chunks": "choices[0].delta.content='token'",
+      "tool_call_chunks": "choices[0].delta.tool_calls=[{index, id?, function: {name?, arguments?}}]",
+      "finish_reasons": ["stop", "length", "tool_calls", "content_filter", "function_call"]
+    },
+    "ollama_ndjson": {
+      "transport": "HTTP chunked newline-delimited JSON (NOT SSE)",
+      "format": "{json}\\n per chunk (no `data:` prefix, no [DONE] marker; stream terminates when done=true is emitted)",
+      "chunk_object": "{model, created_at, response, done} for /api/generate; {model, created_at, message: {role, content}, done} for /api/chat"
+    },
+    "vllm_terminator": "Emits OpenAI-compatible SSE including `data: [DONE]` terminator.",
+    "sglang_terminator": "Emits OpenAI-compatible SSE including `data: [DONE]` terminator.",
+    "llama_cpp_terminator": "Emits OpenAI-compatible SSE including `data: [DONE]` terminator."
+  },
+  "tool_calling": {
+    "openai_spec": {
+      "tool_definition": {
+        "type": "function",
+        "name": "<func_name>",
+        "description": "<when/how to use>",
+        "parameters": "JSON Schema object (with additionalProperties=false and all properties in required when strict=true)",
+        "strict": "bool (recommended true)"
+      },
+      "request_field": "tools: [Tool]",
+      "tool_choice": ["none", "auto", "required", "{type:'function', function:{name:'my_func'}}", "{type:'allowed_tools', mode, tools:[...]}"],
+      "non_streaming_response": "choices[].message.tool_calls: [{id:'call_xxx', type:'function', function:{name, arguments(JSON string)}}]",
+      "streaming_response": "choices[].delta.tool_calls: [{index, id?, type?, function:{name?, arguments?}}]; arguments streamed as deltas must be concatenated.",
+      "follow_up": "Append a `tool` role message with tool_call_id matching the call's id, containing the function output."
+    },
+    "server_implementations": {
+      "vllm": "--tool-call-parser <hermes|llama3_json|granite-20b-fc|granite|mistral|pythonic|internlm|phi-3-mini|phi-3-medium> plus --enable-auto-tool-choice. Each parser handles a specific chat-template tool-call format and converts to OpenAI-compatible tool_calls in the response.",
+      "sglang": "Supported natively via compatible chat templates and --tool-call-parser; OpenAI-shaped tool_calls returned.",
+      "llama_cpp": "Any model can be guided to emit function calls via grammar files or specialized chat templates; see docs/function-calling.md.",
+      "ollama": "Pass `tools: [{type:'function', function:{...}}]` to /api/chat; model returns `message.tool_calls: [{function: {name, arguments: <object>}}]` (arguments are an object, not a string, in Ollama's native format).",
+      "litellm": "Transparently passes through tool definitions and tool_calls; auto-translates provider-specific formats (Anthropic, Gemini, Bedrock) into OpenAI's tool_calls schema on the way out."
+    },
+    "parallel_tool_calls": "When `parallel_tool_calls=true` (default), a single turn may produce multiple tool_calls in one delta sequence. The client must collect all indices and reassemble arguments per index."
+  },
+  "structured_outputs": {
+    "openai_spec": {
+      "json_schema_mode": {
+        "field": "response_format",
+        "value": "{type:'json_schema', json_schema:{name, description?, schema, strict: true}}",
+        "requirements_for_strict": [
+          "All object schemas must have additionalProperties=false",
+          "All properties must be listed in required[] (use type:['string','null'] for optional fields)",
+          "Supported on gpt-4o-2024-08-06+, gpt-4o-mini-2024-07-18+, gpt-5.x family, gpt-6.x family"
+        ],
+        "alternative_legacy_json_mode": "response_format={type:'json_object'} — guarantees only that output is valid JSON, not schema adherence"
+      },
+      "tool_strict_mode": "tools[].strict=true applies the same constraints to function arguments."
+    },
+    "server_implementations": {
+      "vllm": "Pass response_format with type='json_schema' and json_schema.schema; backend chosen via --structured-outputs-backend (xgrammar/outlines/llguidance). Also supports guided_json, guided_regex, guided_grammar, guided_choice via SamplingParams in offline engine.",
+      "sglang": "Same OpenAI response_format pattern (json_schema). Additionally supports `regex` and `ebnf` via extra_body, plus structural_tag for tag-triggered JSON. Default backend XGrammar (GGML BNF format).",
+      "llama_cpp": "Server parameter --json-schema '<schema>' constrains generation. API request body can also include a JSON schema in the OpenAI response_format field for chat completions; llama.cpp compiles the schema into a GBNF grammar.",
+      "ollama": "Pass `format` as either 'json' (legacy JSON mode) or a full JSON Schema object — model is forced to conform. Works in both /api/generate and /api/chat.",
+      "litellm": "Passes response_format transparently to the underlying provider; for providers without native support, LiteLLM can wrap with prompt-based schema enforcement (less reliable)."
+    }
+  },
+  "auth": {
+    "openai_official": {
+      "scheme": "Authorization: Bearer <OPENAI_API_KEY>",
+      "env_var": "OPENAI_API_KEY",
+      "scope": "Project-scoped; org-level admin keys also exist; service accounts via API key management UI."
+    },
+    "vllm": {
+      "flag": "--api-key <key>",
+      "env": "VLLM_API_KEY",
+      "multi_key": "Comma-separated list accepted",
+      "external": "Most production deployments delegate auth to a reverse proxy or LiteLLM Gateway."
+    },
+    "sglang": {
+      "flag": "--api-key <key>",
+      "env": "SGLANG_API_KEY",
+      "default": "Empty string allowed; SDK passes api_key='None' for local use."
+    },
+    "llama_cpp": {
+      "flag": "--api-key KEY (or --api-key-file FNAME)",
+      "env": "LLAMA_API_KEY",
+      "notes": "Multiple keys allowed comma-separated in --api-key; lines starting with '#' are comments in --api-key-file.",
+      "transport_security": "Pair with --ssl-key-file and --ssl-cert-file for TLS."
+    },
+    "ollama": {
+      "built_in_auth": "None. Ollama binds to 127.0.0.1 by default; OLLAMA_HOST=0.0.0.0 exposes publicly — production deployments must front it with a reverse proxy (nginx, caddy) or run inside a VPN."
+    },
+    "litellm": {
+      "scheme": "Authorization: Bearer <LITELLM_API_KEY> (virtual key, distinct from upstream provider keys)",
+      "key_management": "Admin UI (/ui) or CLI (`litellm --create-key`); supports master key, virtual keys with budgets, rate limits (RPM/TPM), per-team/per-user scoping, expiry, models allowed list.",
+      "storage": "Database (Postgres recommended for prod), Redis, or in-memory.",
+      "rotation": "Master key rotation invalidates all virtual keys; JWT-based auth supported via config."
+    },
+    "best_practices_2026": [
+      "Always deploy local servers behind a reverse proxy that terminates TLS and enforces auth (nginx + auth_request, oauth2-proxy, Cloudflare Access).",
+      "Treat API keys as secrets — load from env vars or secret managers, never commit to repos.",
+      "Use LiteLLM as a unified auth + spend-tracking layer in front of heterogeneous self-hosted models.",
+      "Rotate keys regularly and audit usage via access logs."
+    ]
+  }
+}

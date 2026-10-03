@@ -1,0 +1,283 @@
+{
+  "total_sideline_jds": 2235,
+  "top_50_keywords": [
+    {
+      "category": "컨설팅",
+      "keyword": "PT",
+      "count": 2218
+    },
+    {
+      "category": "고급/심화",
+      "keyword": "전문가",
+      "count": 1998
+    },
+    {
+      "category": "이미지/영상",
+      "keyword": "image",
+      "count": 1978
+    },
+    {
+      "category": "디자인",
+      "keyword": "디자인",
+      "count": 706
+    },
+    {
+      "category": "마케팅",
+      "keyword": "마케팅",
+      "count": 364
+    },
+    {
+      "category": "이미지/영상",
+      "keyword": "영상",
+      "count": 351
+    },
+    {
+      "category": "AI/ML",
+      "keyword": "AI",
+      "count": 300
+    },
+    {
+      "category": "강의/멘토링",
+      "keyword": "강의",
+      "count": 213
+    },
+    {
+      "category": "실무/중급",
+      "keyword": "실무",
+      "count": 142
+    },
+    {
+      "category": "기초/입문",
+      "keyword": "입문",
+      "count": 130
+    },
+    {
+      "category": "번역/자막",
+      "keyword": "번역",
+      "count": 117
+    },
+    {
+      "category": "AI/ML",
+      "keyword": "GPT",
+      "count": 114
+    },
+    {
+      "category": "실무/중급",
+      "keyword": "실전",
+      "count": 110
+    },
+    {
+      "category": "기초/입문",
+      "keyword": "초급",
+      "count": 104
+    },
+    {
+      "category": "PM/기획",
+      "keyword": "기획",
+      "count": 98
+    },
+    {
+      "category": "자동화",
+      "keyword": "자동화",
+      "count": 96
+    },
+    {
+      "category": "챗봇",
+      "keyword": "ChatGPT",
+      "count": 91
+    },
+    {
+      "category": "마케팅",
+      "keyword": "광고",
+      "count": 91
+    },
+    {
+      "category": "Agent/에이전트",
+      "keyword": "에이전트",
+      "count": 88
+    },
+    {
+      "category": "실무/중급",
+      "keyword": "실습",
+      "count": 87
+    },
+    {
+      "category": "AI/ML",
+      "keyword": "LLM",
+      "count": 73
+    },
+    {
+      "category": "고급/심화",
+      "keyword": "마스터",
+      "count": 71
+    },
+    {
+      "category": "웹/앱 개발",
+      "keyword": "홈페이지",
+      "count": 66
+    },
+    {
+      "category": "마케팅",
+      "keyword": "콘텐츠",
+      "count": 62
+    },
+    {
+      "category": "교육",
+      "keyword": "취업",
+      "count": 62
+    },
+    {
+      "category": "컨설팅",
+      "keyword": "전략",
+      "count": 60
+    },
+    {
+      "category": "기초/입문",
+      "keyword": "기초",
+      "count": 59
+    },
+    {
+      "category": "PM/기획",
+      "keyword": "PO",
+      "count": 57
+    },
+    {
+      "category": "Agent/에이전트",
+      "keyword": "Agent",
+      "count": 55
+    },
+    {
+      "category": "컨설팅",
+      "keyword": "컨설팅",
+      "count": 54
+    },
+    {
+      "category": "이미지/영상",
+      "keyword": "이미지",
+      "count": 51
+    },
+    {
+      "category": "AI/ML",
+      "keyword": "Claude",
+      "count": 50
+    },
+    {
+      "category": "LLM API",
+      "keyword": "Claude",
+      "count": 50
+    },
+    {
+      "category": "디자인",
+      "keyword": "UI",
+      "count": 48
+    },
+    {
+      "category": "AI/ML",
+      "keyword": "인공지능",
+      "count": 46
+    },
+    {
+      "category": "교육",
+      "keyword": "입시",
+      "count": 46
+    },
+    {
+      "category": "웹/앱 개발",
+      "keyword": "쇼핑몰",
+      "count": 43
+    },
+    {
+      "category": "챗봇",
+      "keyword": "챗봇",
+      "count": 40
+    },
+    {
+      "category": "PM/기획",
+      "keyword": "PM",
+      "count": 36
+    },
+    {
+      "category": "실무/중급",
+      "keyword": "중급",
+      "count": 35
+    },
+    {
+      "category": "AI/ML",
+      "keyword": "ML",
+      "count": 34
+    },
+    {
+      "category": "RAG/검색",
+      "keyword": "RAG",
+      "count": 34
+    },
+    {
+      "category": "고급/심화",
+      "keyword": "고급",
+      "count": 34
+    },
+    {
+      "category": "마케팅",
+      "keyword": "SEO",
+      "count": 32
+    },
+    {
+      "category": "디자인",
+      "keyword": "UX",
+      "count": 31
+    },
+    {
+      "category": "마케팅",
+      "keyword": "SNS",
+      "count": 31
+    },
+    {
+      "category": "LLM API",
+      "keyword": "OpenAI",
+      "count": 29
+    },
+    {
+      "category": "강의/멘토링",
+      "keyword": "수업",
+      "count": 29
+    },
+    {
+      "category": "컨설팅",
+      "keyword": "제안서",
+      "count": 28
+    },
+    {
+      "category": "기초/입문",
+      "keyword": "초보",
+      "count": 28
+    }
+  ],
+  "category_sums": {
+    "AI/ML": 651,
+    "RAG/검색": 44,
+    "Agent/에이전트": 162,
+    "MCP": 32,
+    "Fine-tuning": 8,
+    "LangChain": 28,
+    "LLM API": 103,
+    "프레임워크": 34,
+    "On-Prem/AIRGAP": 15,
+    "챗봇": 154,
+    "자동화": 107,
+    "웹/앱 개발": 118,
+    "크롤링/데이터": 12,
+    "이미지/영상": 2388,
+    "번역/자막": 132,
+    "강의/멘토링": 252,
+    "컨설팅": 2365,
+    "바이브코딩": 65,
+    "디자인": 792,
+    "마케팅": 580,
+    "PM/기획": 191,
+    "비즈니스": 48,
+    "교육": 126,
+    "기초/입문": 343,
+    "실무/중급": 374,
+    "고급/심화": 2128
+  }
+}

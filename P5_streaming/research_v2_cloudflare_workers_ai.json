@@ -1,0 +1,601 @@
+{
+  "topic": "Cloudflare Workers AI + Durable Objects (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/",
+      "title": "Cloudflare Workers AI (overview)",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-04-21"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/models/",
+      "title": "Workers AI Models catalog",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-08-12"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "title": "Workers AI pricing (Neurons)",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-09-17"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/",
+      "title": "Workers AI bindings quickstart (Wrangler)",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-08-27"
+    },
+    {
+      "url": "https://developers.cloudflare.com/durable-objects/",
+      "title": "Cloudflare Durable Objects (overview)",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-07-15"
+    },
+    {
+      "url": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/",
+      "title": "Durable Objects WebSocket Hibernation API",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-06-19"
+    },
+    {
+      "url": "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "title": "Durable Objects pricing",
+      "publisher": "Cloudflare",
+      "date_accessed": "2026-09-29",
+      "last_updated": "2026-08-25"
+    },
+    {
+      "url": "https://blog.cloudflare.com/workers-ai-large-models/",
+      "title": "Workers AI now runs large models, starting with Kimi K2.5",
+      "publisher": "Cloudflare Blog",
+      "date": "2026-03-19",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "url": "https://blog.cloudflare.com/ai-platform/",
+      "title": "Cloudflare's AI Platform: an inference layer designed for agents",
+      "publisher": "Cloudflare Blog",
+      "date": "2026-04-16",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "url": "https://blog.cloudflare.com/workers-ai-gateway-unification/",
+      "title": "Unifying Workers AI and AI Gateway into a single AI control plane",
+      "publisher": "Cloudflare Blog",
+      "date": "2026-08-07",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "url": "https://blog.cloudflare.com/smaller-faster-safer-models/",
+      "title": "Smaller, faster, safer: running Kimi and GLM at scale",
+      "publisher": "Cloudflare Blog",
+      "date": "2026-08-03",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "url": "https://blog.cloudflare.com/high-performance-llms/",
+      "title": "Building the foundation for running extra-large language models",
+      "publisher": "Cloudflare Blog",
+      "date": "2026-04-16",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "url": "https://modal.com/pricing",
+      "title": "Modal pricing",
+      "publisher": "Modal Labs",
+      "date_accessed": "2026-09-29"
+    },
+    {
+      "url": "https://replicate.com/pricing",
+      "title": "Replicate pricing",
+      "publisher": "Replicate",
+      "date_accessed": "2026-09-29"
+    }
+  ],
+  "workers_ai": {
+    "overview": {
+      "description": "Workers AI is a serverless GPU inference platform that runs on Cloudflare's global network. It is generally available on both Free and Paid Workers plans.",
+      "tagline": "Run machine learning models, powered by serverless GPUs, on Cloudflare's global network.",
+      "key_capabilities": [
+        "50+ open-source models in the curated catalog (Cloudflare-hosted); a separate unified AI model catalog aggregates 14+ external providers",
+        "Pay-for-what-you-use pricing via Cloudflare's Neuron unit (billed at $0.011 per 1,000 Neurons)",
+        "Invoked from Workers, Pages Functions, or the Cloudflare REST API",
+        "Supports text generation, embeddings, image classification, text-to-image, ASR, TTS, translation, reranking, and multimodal/vision tasks",
+        "Tightly integrated with AI Gateway (caching, rate limiting, retries, model fallback, unified billing), Vectorize (vector DB), R2, D1, and Durable Objects"
+      ],
+      "access_methods": [
+        "Workers AI binding (`env.AI.run(modelId, input)`) inside a Cloudflare Worker",
+        "Pages Functions binding",
+        "Direct REST call via the Cloudflare API (`/ai/run/{model}`)"
+      ],
+      "status": "Generally Available",
+      "citation": "https://developers.cloudflare.com/workers-ai/"
+    },
+    "edge_inference": {
+      "summary": "Workers AI executes inference on Cloudflare's distributed GPU fleet (network of 500+ Tbps as of April 2026 blog post) rather than a single central region. Models are pinned to GPUs in Cloudflare points-of-presence to minimize WAN hops from the caller.",
+      "characteristics": [
+        "Serverless: no GPU rental, capacity planning, or scaling logic required",
+        "Cold-start friendly for small/medium models; large models (e.g. Kimi K2.5 1T params, DeepSeek V4 Pro 1M context) require careful cost/latency management",
+        "Quantized variants (FP8, INT8, 4-bit) offered for popular LLMs to fit on smaller GPUs and reduce per-token cost",
+        "Free daily allocation of 10,000 Neurons/day on every Workers plan (Free or Paid)",
+        "Local dev via `wrangler dev` still calls the cloud endpoint and incurs real usage charges"
+      ],
+      "engineering_notes": {
+        "kv_cache_quantization": "DeepSeek-style models rely on quantized KV caches to fit larger contexts on fewer GPUs",
+        "weight_compression": "Frontier open-weight models are shipped compressed (FP8/INT8) to reduce bandwidth and time-to-first-token",
+        "integrity_checks": "Model weights are verified on load to detect tampering",
+        "stack": "Custom inference stack optimized for serving large LLMs at edge; see blog.cloudflare.com/high-performance-llms"
+      },
+      "citation": "https://developers.cloudflare.com/workers-ai/, https://blog.cloudflare.com/smaller-faster-safer-models/, https://blog.cloudflare.com/high-performance-llms/"
+    },
+    "supported_models": {
+      "total_in_catalog": 65,
+      "notable_families": [
+        {
+          "family": "Meta Llama",
+          "models": [
+            "@cf/meta/llama-3.2-1b-instruct",
+            "@cf/meta/llama-3.2-3b-instruct",
+            "@cf/meta/llama-3.1-8b-instruct-fp8 / fp8-fast / awq",
+            "@cf/meta/llama-3.2-11b-vision-instruct",
+            "@cf/meta/llama-3.1-70b-instruct-fp8-fast",
+            "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "@cf/meta/llama-4-scout-17b-16e-instruct (multimodal MoE)",
+            "@cf/meta/llama-guard-3-8b (safety classifier)",
+            "@cf/meta/llama-2-7b-chat-hf-lora (LoRA inference)"
+          ]
+        },
+        {
+          "family": "Mistral AI",
+          "models": [
+            "@cf/mistral/mistral-7b-instruct-v0.1",
+            "@cf/mistralai/mistral-7b-instruct-v0.2-lora",
+            "@cf/mistralai/mistral-small-3.1-24b-instruct (vision + 128k context)"
+          ]
+        },
+        {
+          "family": "Google",
+          "models": [
+            "@cf/google/gemma-2b-it-lora",
+            "@cf/google/gemma-7b-it-lora",
+            "@cf/google/gemma-3-12b-it",
+            "@cf/google/gemma-4-26b-a4b-it",
+            "@cf/google/embeddinggemma-300m (multilingual embeddings, beta)"
+          ]
+        },
+        {
+          "family": "Qwen (Alibaba)",
+          "models": [
+            "@cf/qwen/qwen2.5-coder-32b-instruct",
+            "@cf/qwen/qwen3-30b-a3b-fp8",
+            "@cf/qwen/qwen3-8-27b",
+            "@cf/qwen/qwen3-embedding-0.6b",
+            "@cf/qwen/qwq-32b (reasoning)"
+          ]
+        },
+        {
+          "family": "DeepSeek",
+          "models": [
+            "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b (reasoning)",
+            "@cf/deepseek-ai/deepseek-v4-flash-0731 (paid billing)",
+            "@cf/deepseek-ai/deepseek-v4-pro-0813 (1M context, paid billing)"
+          ]
+        },
+        {
+          "family": "OpenAI",
+          "models": [
+            "@cf/openai/gpt-oss-120b (reasoning, open-weight)",
+            "@cf/openai/gpt-oss-20b (reasoning, low-latency)",
+            "@cf/openai/whisper (ASR)",
+            "@cf/openai/whisper-large-v3-turbo (ASR)",
+            "@cf/openai/whisper-tiny-en (ASR, beta)"
+          ]
+        },
+        {
+          "family": "Moonshot AI (Kimi)",
+          "models": [
+            "@cf/moonshotai/kimi-k2.5",
+            "@cf/moonshotai/kimi-k2.6 (paid billing)",
+            "@cf/moonshotai/kimi-k2.7-code (paid billing)"
+          ],
+          "notes": "1T-parameter open-source model, 262k context, multimodal, multi-turn tool calling"
+        },
+        {
+          "family": "Zhipu AI (GLM / Z.ai)",
+          "models": [
+            "@cf/zai-org/glm-4.7-flash (131k context, multilingual)",
+            "@cf/zai-org/glm-5.2 (paid billing, agentic coding)",
+            "@cf/zai-org/glm-5.3 (paid billing, 1M context, agentic)",
+            "@cf/zai-org/glm-5.3-flash (paid billing, 320B/18B-active MoE)"
+          ]
+        },
+        {
+          "family": "Other notable LLMs",
+          "models": [
+            "@cf/ibm-granite/granite-4.0-h-micro (small/edge-tuned)",
+            "@cf/nvidia/nemotron-3-120b-a12b (agentic MoE)",
+            "@cf/aisingapore/gemma-sea-lion-v4-27b-it (SEA languages)"
+          ]
+        },
+        {
+          "family": "Embeddings",
+          "models": [
+            "@cf/baai/bge-small-en-v1.5 (384d)",
+            "@cf/baai/bge-base-en-v1.5 (768d)",
+            "@cf/baai/bge-large-en-v1.5 (1024d)",
+            "@cf/baai/bge-m3 (multilingual)",
+            "@cf/baai/bge-reranker-base",
+            "@cf/qwen/qwen3-embedding-0.6b",
+            "@cf/google/embeddinggemma-300m",
+            "@cf/pfnet/plamo-embedding-1b (Japanese)"
+          ]
+        },
+        {
+          "family": "Text-to-Image",
+          "models": [
+            "@cf/black-forest-labs/flux-1-schnell",
+            "@cf/black-forest-labs/flux-2-dev",
+            "@cf/black-forest-labs/flux-2-klein-4b (ultra-fast, distilled)",
+            "@cf/black-forest-labs/flux-2-klein-9b (multi-reference editing)",
+            "@cf/leonardo/lucid-origin",
+            "@cf/leonardo/phoenix-1.0",
+            "@cf/stabilityai/stable-diffusion-xl-base-1.0",
+            "@cf/bytedance/stable-diffusion-xl-lightning",
+            "@cf/runwayml/stable-diffusion-v1-5-inpainting",
+            "@cf/lykon/dreamshaper-8-lcm"
+          ]
+        },
+        {
+          "family": "Image understanding / Vision",
+          "models": [
+            "@cf/meta/llama-3.2-11b-vision-instruct",
+            "@cf/meta/llama-4-scout-17b-16e-instruct",
+            "@cf/microsoft/resnet-50 (image classification)",
+            "@cf/llava-hf/llava-1.5-7b-hf (beta)",
+            "@cf/moondream/moondream3.1-9B-A2B (MoE vision)"
+          ]
+        },
+        {
+          "family": "Speech (ASR + TTS)",
+          "models": [
+            "@cf/openai/whisper",
+            "@cf/openai/whisper-large-v3-turbo",
+            "@cf/openai/whisper-tiny-en",
+            "@cf/deepgram/nova-3 (ASR; WebSocket variant available)",
+            "@cf/deepgram/flux (ASR; WebSocket only)",
+            "@cf/deepgram/aura-1 (TTS)",
+            "@cf/deepgram/aura-2-en / aura-2-es (TTS)",
+            "@cf/myshell-ai/melotts (multilingual TTS)",
+            "@cf/pipecat-ai/smart-turn-v2 (turn-taking for voice agents)"
+          ]
+        },
+        {
+          "family": "Translation",
+          "models": [
+            "@cf/meta/m2m100-1.2b (100 languages)",
+            "@cf/ai4bharat/indictrans2-en-indic-1B (22 Indic languages)"
+          ]
+        }
+      ],
+      "modalities_supported": [
+        "Text generation (chat completions, instruction following, reasoning, agentic)",
+        "Embeddings (text -> dense vectors)",
+        "Text classification (sentiment, safety, reranking)",
+        "Text-to-Image",
+        "Image-to-Text (captioning, VQA, OCR)",
+        "Automatic Speech Recognition (batch and streaming/WebSocket)",
+        "Text-to-Speech (multilingual)",
+        "Translation",
+        "LoRA-adapter inference on base LLMs"
+      ],
+      "citation": "https://developers.cloudflare.com/workers-ai/models/"
+    }
+  },
+  "durable_objects": {
+    "stateful_streaming": {
+      "description": "Durable Objects are Workers with built-in state. Each instance has a globally unique name and durable, strongly consistent storage co-located with the compute, enabling coordination, sessions, and long-lived stateful streaming without external coordination primitives.",
+      "positioning": "Build stateful serverless applications — including AI agents, real-time chat, collaborative apps, and live notifications — without separate storage or coordination infrastructure.",
+      "key_properties": [
+        "Globally unique name (deterministic addressing via name -> single instance)",
+        "Durable storage co-located with compute (SQLite Storage API in GA, formerly beta)",
+        "Geographically provisioned close to first request, can scale to millions of instances",
+        "Strongly consistent reads/writes (single-writer per object)",
+        "In-memory state + Alarms API for scheduled compute",
+        "WebSocket server with optional Hibernation (see websocket_support below)"
+      ],
+      "storage_backends": {
+        "sqlite": {
+          "status": "Generally Available (exited beta)",
+          "api": "SQL via sql.exec() — transactional, serializable, strongly consistent",
+          "availability": "Workers Free plan supports SQLite-backed Durable Objects (with limits); Workers Paid plan also supports them",
+          "recommended": true
+        },
+        "key_value": {
+          "status": "Legacy",
+          "notes": "Only available to accounts that already had key-value-backed namespaces; not for new classes"
+        }
+      },
+      "streaming_use_cases": [
+        "Real-time chat / multi-client fan-out (one DO = one chat room)",
+        "AI agent sessions with persistent memory across reconnects",
+        "Multiplayer game state coordination",
+        "Live notifications and presence",
+        "Voice agent orchestration (pairs with Workers AI Whisper/Nova ASR and Aura TTS over WebSocket)"
+      ],
+      "citation": "https://developers.cloudflare.com/durable-objects/"
+    },
+    "websocket_support": {
+      "description": "Durable Objects can act as WebSocket servers, terminating thousands of client connections per instance. Two APIs are offered: the Web Standard API and the recommended Hibernation API.",
+      "two_apis": {
+        "web_standard": {
+          "description": "Familiar `addEventListener('message', ...)` API. Connection stays in memory for the life of the object.",
+          "billing_implication": "Durable Object remains active (incurring duration charges) for the whole time the WebSocket is connected."
+        },
+        "hibernation": {
+          "description": "Calls `ctx.acceptWebSocket(server)` instead of `server.accept()`. The runtime may evict the object from memory between events; clients stay connected.",
+          "billing_implication": "No duration (GB-s) charges while hibernating; object wakes on incoming message or alarm.",
+          "recommended": true
+        }
+      },
+      "automatic_runtime_behaviors": [
+        "Auto-replies to WebSocket protocol ping frames (does not wake the DO)",
+        "Auto-replies to WebSocket Close frames when `web_socket_auto_reply_to_close` compat flag is enabled (>= 2026-04-07)",
+        "Per-connection state survives hibernation via `ws.serializeAttachment()` / `ws.deserializeAttachment()` (max 16,384 bytes; use SQLite for larger state)"
+      ],
+      "batch_recommendation": {
+        "reason": "Each WebSocket frame causes a JS-runtime <-> kernel context switch. Many small frames dominate overhead.",
+        "guidance": "Batch 10-100 logical messages into one WebSocket frame; use a JSON envelope with timestamp; flush every 50-100ms or every 50-100 messages, whichever first.",
+        "applicable_to": "High-frequency sensor data, game state updates, AI token-by-token streaming (consider batching at coarser boundaries to avoid excess overhead)"
+      },
+      "caveats": [
+        "Code deploys disconnect every WebSocket (every DO is restarted on rollout)",
+        "Outbound WebSockets do not hibernate; an active outbound connection keeps the DO warm up to 15 minutes per connection",
+        "setTimeout/setInterval prevent hibernation (use Alarms API for scheduled work)"
+      ],
+      "request_billing_for_websockets": {
+        "connection_request": "1 request (billed)",
+        "outgoing_messages": "Free",
+        "incoming_pings": "Free",
+        "incoming_messages": "Counted at a 20:1 ratio for billing purposes (100 incoming msgs = 5 billed requests), reflecting typical small message sizes; actual metrics/analytics still count every message"
+      },
+      "citation": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
+    }
+  },
+  "streaming_patterns": {
+    "summary": "Streaming on Cloudflare is built from three primitives: (1) Workers + Workers AI inference streaming, (2) WebSocket Hibernation on Durable Objects for long-lived sessions, (3) HTTP Response streaming (ReadableStream / SSE). The 2026 platform pushes these primitives together to enable low-latency, globally-distributed LLM and multimodal streaming.",
+    "patterns": [
+      {
+        "name": "Edge LLM token streaming via Workers AI binding",
+        "description": "Call `env.AI.run(model, {stream: true, messages: [...]})` from a Worker. The returned `ReadableStream` is a server-sent chunked HTTP response (text/event-stream compatible). The model runs on a nearby GPU and tokens stream back as they are generated.",
+        "best_for": "Server-to-client token streaming over fetch/SSE without stateful sessions.",
+        "limits_to_watch": [
+          "Worker CPU-time limits cap streaming duration; for long generations consider chunked responses",
+          "Free plan: 10,000 Neurons/day; Paid plan: $0.011 per 1,000 Neurons above the free tier"
+        ]
+      },
+      {
+        "name": "Durable Object WebSocket Hibernation for stateful AI streams",
+        "description": "Client opens WebSocket to a Worker, Worker proxies upgrade to a named Durable Object. The DO calls `ctx.acceptWebSocket(server)`, holds in-memory + SQLite state (chat history, agent plan, function-call state), and streams AI tokens back as they arrive from Workers AI.",
+        "best_for": "Multi-turn chat, AI agents with memory, voice agents, collaborative UIs.",
+        "advantages": [
+          "DO hibernates between bursts — no GB-s cost during quiet periods",
+          "Strong consistency for chat history and agent state (SQLite)",
+          "Globally unique session address (no sticky sessions needed)",
+          "Auto-ping/pong and auto-close-reply keep connections alive without waking the DO"
+        ]
+      },
+      {
+        "name": "Real-time voice agent (ASR + LLM + TTS over WebSocket)",
+        "description": "Client streams 16-kHz PCM audio into a Durable Object via WebSocket. The DO forwards audio frames to Deepgram Nova-3 / Flux (WebSocket-priced ASR on Workers AI), feeds transcripts into an LLM (e.g. Llama 3.3 70B fp8-fast or gpt-oss-20b for low latency), and streams synthesized speech back via Deepgram Aura TTS or MeloTTS.",
+        "best_for": "Voice assistants, customer support bots, real-time translation.",
+        "pricing_notes": {
+          "asr_websocket": "Deepgram nova-3 via WebSocket: $0.0092/audio-minute ($0.0052 for batch HTTP)",
+          "asr_flux": "Deepgram flux WebSocket-only ASR: $0.0077/audio-minute",
+          "tts": "Aura-2: $0.030 per 1k characters; MeloTTS: $0.0002/audio-minute"
+        }
+      },
+      {
+        "name": "Agent session with tool calls and durable memory",
+        "description": "A Durable Object stores the agent's working memory in SQLite (conversation history, plan, scratchpad, function-call results). On each request the DO queries Workers AI with the full context (or retrieves via Vectorize), executes tool calls, persists results, and streams the final answer to the client.",
+        "best_for": "Long-running autonomous agents, research assistants, multi-step workflows.",
+        "ai_gateway_role": "AI Gateway adds caching, rate limiting, retries, and dynamic fallback across multiple providers (Workers AI + 14+ external providers via unified catalog)."
+      },
+      {
+        "name": "Multi-client fan-out (broadcast pattern)",
+        "description": "A single Durable Object manages N WebSocket clients (e.g. room participants). Incoming events are broadcast to all `ctx.getWebSockets()`. One DO instance coordinates the room — strongly consistent ordering, no Redis/Kafka needed.",
+        "best_for": "Live dashboards, collaborative editing, multiplayer games, live auctions."
+      }
+    ],
+    "operational_guidance": [
+      "Use Hibernation whenever the WebSocket is server-side and idle time dominates — typically chat and notification workloads.",
+      "Use the standard WebSocket API when an active outbound connection must persist for <15 minutes (and avoid hibernation-blocking timers).",
+      "Batch messages on the wire to amortize context-switch overhead.",
+      "Use AI Gateway in front of Workers AI for caching (cuts Neuron spend for repeated prompts), observability, and graceful fallback.",
+      "Pin to quantized variants (llama-3.3-70b-instruct-fp8-fast, llama-3.1-8b-instruct-awq) for sub-second TTFB at edge.",
+      "For paid-only frontier models (Kimi K2.6/2.7, GLM 5.2/5.3/5.3-flash, DeepSeek V4 flash/pro), use AI Gateway prepaid credits to get higher rate limits."
+    ],
+    "citation": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/, https://blog.cloudflare.com/workers-ai-large-models/, https://blog.cloudflare.com/ai-platform/"
+  },
+  "pricing": {
+    "workers_ai": {
+      "currency": "USD",
+      "unit": "Neuron (1 Neuron = ~$0.000011; $0.011 per 1,000 Neurons)",
+      "free_tier": "10,000 Neurons/day on every Workers plan (Free or Paid)",
+      "paid_overage": "$0.011 per 1,000 Neurons",
+      "representative_llm_pricing": [
+        {"model": "@cf/meta/llama-3.2-1b-instruct", "input_per_m_tokens": 0.027, "output_per_m_tokens": 0.201},
+        {"model": "@cf/meta/llama-3.2-3b-instruct", "input_per_m_tokens": 0.051, "output_per_m_tokens": 0.335},
+        {"model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast", "input_per_m_tokens": 0.045, "output_per_m_tokens": 0.384},
+        {"model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "input_per_m_tokens": 0.293, "output_per_m_tokens": 2.253},
+        {"model": "@cf/meta/llama-4-scout-17b-16e-instruct", "input_per_m_tokens": 0.270, "output_per_m_tokens": 0.850},
+        {"model": "@cf/mistralai/mistral-small-3.1-24b-instruct", "input_per_m_tokens": 0.351, "output_per_m_tokens": 0.555},
+        {"model": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b", "input_per_m_tokens": 0.497, "output_per_m_tokens": 4.881},
+        {"model": "@cf/deepseek-ai/deepseek-v4-pro-0813", "input_per_m_tokens": 1.320, "output_per_m_tokens": 3.960, "cached_input_per_m": 0.044},
+        {"model": "@cf/qwen/qwen3-30b-a3b-fp8", "input_per_m_tokens": 0.051, "output_per_m_tokens": 0.335},
+        {"model": "@cf/openai/gpt-oss-120b", "input_per_m_tokens": 0.350, "output_per_m_tokens": 0.750},
+        {"model": "@cf/openai/gpt-oss-20b", "input_per_m_tokens": 0.200, "output_per_m_tokens": 0.300},
+        {"model": "@cf/ibm-granite/granite-4.0-h-micro", "input_per_m_tokens": 0.017, "output_per_m_tokens": 0.112}
+      ],
+      "image_pricing_examples": [
+        {"model": "@cf/black-forest-labs/flux-1-schnell", "per_512x512_tile": 0.0000528, "per_step": 0.0001056},
+        {"model": "@cf/black-forest-labs/flux-2-klein-4b", "per_input_512x512_tile": 0.000059, "per_output_512x512_tile": 0.000287}
+      ],
+      "audio_pricing_examples": [
+        {"model": "@cf/openai/whisper", "per_audio_minute": 0.0005},
+        {"model": "@cf/deepgram/nova-3 (WebSocket)", "per_audio_minute": 0.0092},
+        {"model": "@cf/deepgram/flux (WebSocket)", "per_audio_minute": 0.0077},
+        {"model": "@cf/deepgram/aura-2-en", "per_1k_chars": 0.030},
+        {"model": "@cf/myshell-ai/melotts", "per_audio_minute": 0.0002}
+      ],
+      "paid_only_models": [
+        "@cf/moonshotai/kimi-k2.6",
+        "@cf/moonshotai/kimi-k2.7-code",
+        "@cf/zai-org/glm-5.2",
+        "@cf/zai-org/glm-5.3",
+        "@cf/zai-org/glm-5.3-flash",
+        "@cf/deepseek-ai/deepseek-v4-flash-0731",
+        "@cf/deepseek-ai/deepseek-v4-pro-0813"
+      ],
+      "alternative_billing": "Prepaid AI Gateway credits can be used to pay for Workers AI inference (incl. paid-only models) with higher rate limits."
+    },
+    "durable_objects": {
+      "currency": "USD",
+      "free_tier": {
+        "available_on": "Workers Free (SQLite-backed only)",
+        "requests": "100,000/day",
+        "duration": "13,000 GB-s/day",
+        "sqlite_rows_read": "5 million/day",
+        "sqlite_rows_written": "100,000/day",
+        "sqlite_stored_data": "5 GB total"
+      },
+      "paid_plan_included": {
+        "requests": "1 million/month",
+        "duration": "400,000 GB-s/month",
+        "sqlite_rows_read": "25 billion/month",
+        "sqlite_rows_written": "50 million/month",
+        "sqlite_stored_data": "5 GB-month"
+      },
+      "paid_overage": {
+        "requests": "$0.15/million",
+        "duration": "$12.50/million GB-s",
+        "sqlite_rows_read": "$0.001/million",
+        "sqlite_rows_written": "$1.00/million",
+        "sqlite_stored_data": "$0.20/GB-month"
+      },
+      "websocket_request_ratio": "Incoming WebSocket messages billed at 20:1 ratio (small messages typical of streaming). Outgoing messages and pings free.",
+      "hibernation_savings": "Idle DOs eligible for hibernation incur NO duration charges; only request and storage fees apply. Practical example: 100 DOs each with 100 hibernating WebSockets handling 100 msgs/min @ 10ms processing = ~$20.65/month total (vs ~$419.30 without hibernation).",
+      "memory_billing": "Each DO billed as if allocated 128 MB regardless of actual usage (multiple co-located DOs share an isolate but each is still billed at 128 MB).",
+      "min_charge": "$5/month Workers Paid plan floor."
+    },
+    "citation": "https://developers.cloudflare.com/workers-ai/platform/pricing/, https://developers.cloudflare.com/durable-objects/platform/pricing/"
+  },
+  "comparison": {
+    "vs_modal": {
+      "summary": "Modal is a serverless GPU platform optimized for batch/async AI workloads and custom containers, with strong Python DX and bring-your-own-image support. Cloudflare Workers AI + Durable Objects targets low-latency edge streaming and globally distributed stateful applications rather than long-running custom training/inference containers.",
+      "dimensions": {
+        "deployment_model": {
+          "cloudflare": "Serverless functions (V8 isolates) + Workers AI bindings; no container management. Deploy via `wrangler deploy` from CLI.",
+          "modal": "Serverless containers (full Linux images, Python-first SDK). `@app.function()` decorator; image built via `modal.Image`."
+        },
+        "latency_model": {
+          "cloudflare": "Edge — inference runs in Cloudflare PoPs close to user; ideal for streaming to/from global clients.",
+          "modal": "Region-pinned by default (US East / EU / AP); no native edge presence; better for batch jobs than user-facing streaming."
+        },
+        "stateful_streaming": {
+          "cloudflare": "First-class: Durable Objects + WebSocket Hibernation + SQLite. Single global instance per session, hibernates idle.",
+          "modal": "No built-in stateful primitive. WebSockets supported via `@modal.asgi`, but no hibernation and you must run a container per session."
+        },
+        "model_catalog": {
+          "cloudflare": "65 Cloudflare-hosted open-source models in the curated catalog + 14+ external providers via AI Gateway unified catalog.",
+          "modal": "Bring your own (any HuggingFace / private model); run on Modal GPUs. No first-party model marketplace."
+        },
+        "billing_unit": {
+          "cloudflare": "Per-Neuron ($0.011/1k Neurons); free 10k/day; predictable per-token rates published per model.",
+          "modal": "Per-container-second (CPU) + per-GPU-second; ~$0.000164/CPU-s, ~$0.000145/GPU-s for T4, plus GB-s memory."
+        },
+        "cold_start": {
+          "cloudflare": "Sub-100ms for Workers; large LLMs may warm up on first request.",
+          "modal": "Container cold-start typically seconds (image pull). Keep-alive / snapshot features mitigate."
+        },
+        "free_tier": {
+          "cloudflare": "10,000 Neurons/day + 100k DO requests/day (Free plan).",
+          "modal": "$30/month free compute credit; usage-based above."
+        },
+        "best_for": {
+          "cloudflare": "Global streaming chat, voice agents, edge personalization, low-latency LLM tokens to end users, multi-client fan-out.",
+          "modal": "Async batch inference, custom GPU jobs, training/finetuning pipelines, one-off heavy jobs, full-codebase Python services."
+        }
+      },
+      "verdict": "Choose Cloudflare when your workload is end-user-facing, latency-sensitive, stateful, or globally distributed. Choose Modal when you need arbitrary Python containers, custom ML training, or batch GPU compute that doesn't need edge presence.",
+      "citation": "https://modal.com/pricing"
+    },
+    "vs_replicate": {
+      "summary": "Replicate is a hosted-model API marketplace — point at a community or official model (Cog image), pay per second of GPU time. Cloudflare Workers AI is a first-party platform with its own curated catalog of open-weight models priced per Neuron (essentially per-token), tightly integrated with Workers, Durable Objects, AI Gateway, and Vectorize.",
+      "dimensions": {
+        "model_catalog": {
+          "cloudflare": "Curated first-party catalog (65 models) + AI Gateway passthrough to 14+ external providers. Models are owned/hosted by Cloudflare on Cloudflare GPUs.",
+          "replicate": "Open marketplace of community Cog models plus official partner models (Stable Diffusion variants, Llama 2/3, Whisper, etc.). Anyone can publish."
+        },
+        "pricing_model": {
+          "cloudflare": "Per-token (LLMs), per-step/per-tile (image), per-audio-minute (ASR/TTS). Free 10k Neurons/day. Neuron cost is stable per model.",
+          "replicate": "Per-second of GPU time, varies by hardware (e.g. T4, A40G, A100, H100). Cold-start cost; idle time is not billed while models are warm."
+        },
+        "integration": {
+          "cloudflare": "Native bindings in the same runtime as the rest of the app (Workers, DO, R2, D1, Vectorize). No external HTTP hop.",
+          "replicate": "External HTTP API — call from anywhere (Workers, Modal, Vercel, EC2). Adds a network round-trip and per-request API key management."
+        },
+        "stateful_streaming": {
+          "cloudflare": "Durable Objects + WebSocket Hibernation are co-located with inference.",
+          "replicate": "Stateless API; client must own state. Streaming supported via chunked responses but no first-party session abstraction."
+        },
+        "model_variety_vs_curation": {
+          "cloudflare": "Higher curation, fewer but well-supported models (FP8/AWQ quantizations, LoRA adapters).",
+          "replicate": "Far larger variety (thousands of community models incl. niche fine-tunes), but quality and longevity vary."
+        },
+        "free_tier": {
+          "cloudflare": "10,000 Neurons/day on Free plan; ~few hundred thousand input tokens on small models.",
+          "replicate": "Limited free credits; mostly pay-as-you-go with no recurring free allotment."
+        },
+        "best_for": {
+          "cloudflare": "Production workloads that benefit from a single integrated platform, predictable per-token costs, edge latency, and stateful sessions.",
+          "replicate": "Trying out many models quickly, niche community fine-tunes, hobby projects, or workloads where per-second GPU pricing is more economical for a single bursty job."
+        }
+      },
+      "verdict": "Use Cloudflare for a production streaming/agent platform with predictable pricing, edge latency, and tight integration with state and storage. Use Replicate for breadth of models and quick experimentation across many open variants.",
+      "citation": "https://replicate.com/pricing"
+    },
+    "positioning_summary": {
+      "cloudflare_strengths": [
+        "Edge presence — inference runs close to user, not in a single region",
+        "First-class WebSocket Hibernation on Durable Objects (cheap idle sessions)",
+        "Single integrated platform (Workers, AI, AI Gateway, Vectorize, D1, R2, DO, Queues)",
+        "Pay-per-token (Neuron) pricing is predictable and publishable",
+        "Free daily Neuron allocation for prototyping",
+        "Unified billing via AI Gateway credits across 14+ providers"
+      ],
+      "cloudflare_weaknesses": [
+        "65-model catalog is smaller than Replicate's marketplace",
+        "Frontier/large models (Kimi 1T, GLM 5.x, DeepSeek V4 Pro) require prepaid credits and have higher rate limits gated behind AI Gateway",
+        "Worker CPU-time limits and DO 128 MB memory ceiling shape what can run",
+        "Not a fit for custom GPU training or arbitrary container workloads (Modal/Replicate better)"
+      ]
+    }
+  },
+  "key_takeaways_for_p5_streaming": [
+    "Cloudflare offers a fully integrated streaming stack: Workers AI (inference) + Durable Objects (state) + WebSocket Hibernation (transport) + AI Gateway (observability/caching).",
+    "Token streaming works out of the box via the `stream: true` flag on `env.AI.run()`; for stateful streaming, terminate the WebSocket inside a Durable Object that calls Workers AI and broadcasts tokens to attached clients.",
+    "WebSocket Hibernation makes long-lived AI chat/voice sessions cost-efficient (idle DOs bill nothing for duration). Example: 100 DOs x 100 hibernating WebSockets = ~$20.65/month vs $419.30 without hibernation.",
+    "Llama 3.3 70B fp8-fast ($0.293/$2.253 per M tokens), gpt-oss-20b ($0.20/$0.30), and gemma-4-26b-a4b-it ($0.10/$0.30) are competitive low-latency options; DeepSeek R1 distill Qwen 32B and QwQ-32B are available for reasoning workloads.",
+    "Real-time voice agents are first-class: Deepgram Nova-3 / Flux WebSocket ASR + Aura TTS + Workers AI LLM, all routed through the same WebSocket terminated in a Durable Object.",
+    "Versus Modal: Cloudflare wins on edge latency, stateful WebSockets, and per-token pricing; Modal wins on arbitrary Python containers and long-running custom GPU jobs.",
+    "Versus Replicate: Cloudflare wins on integration, predictable per-Neuron pricing, and production hardening; Replicate wins on model breadth and quick experimentation."
+  ]
+}

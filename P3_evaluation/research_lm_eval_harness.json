@@ -1,0 +1,746 @@
+{
+  "topic": "LM Evaluation Harness & Benchmarks 2026",
+  "research_date": "2026-09-29",
+  "summary": "Comprehensive research on EleutherAI's LM Evaluation Harness (v0.4+) and the academic benchmark ecosystem in 2026, with emphasis on Korean-language benchmarks, contamination concerns, the Open LLM Leaderboard (v1, v2, arena), custom dataset integration, few-shot patterns, and statistical significance testing.",
+  "sources": [
+    {
+      "title": "EleutherAI/lm-evaluation-harness GitHub Repository",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "type": "official_repo",
+      "retrieved": "2026-09-29",
+      "key_facts": ["v0.4.0 release announced", "14.1k stars, 3.6k forks", "Plugin system added 2026/09", "CLI refactored with subcommands 2025/12", "Lighter install with optional extras 2025/12"]
+    },
+    {
+      "title": "LM Evaluation Harness — Leaderboard Tasks README",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/leaderboard/README.md",
+      "type": "official_docs",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Open LLM Leaderboard v2 tasks: BBH, GPQA, MMLU-Pro, MuSR, IFEval, MATH-Lvl-5", "Few-shot counts documented per task"]
+    },
+    {
+      "title": "LM Evaluation Harness — Task Guide",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/task_guide.md",
+      "type": "official_docs",
+      "retrieved": "2026-09-29",
+      "key_facts": ["YAML config-based task creation", "should_decontaminate flag", "Filters API (regex, majority_vote, take_first)", "Custom datasets via Callable"]
+    },
+    {
+      "title": "LM Evaluation Harness — CLI Reference",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md",
+      "type": "official_docs",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Subcommands: run / ls / validate", "think_end_token for CoT reasoning models (2025/07)", "YAML config via --config", "lm-eval validate command introduced 2025/12"]
+    },
+    {
+      "title": "Open-LLM performances are plateauing, let's make the leaderboard steep again",
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/blog",
+      "type": "blog",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Rationale for Leaderboard v2 task changes", "Harder, less-saturated benchmarks"]
+    },
+    {
+      "title": "Open LLM Leaderboard (v2)",
+      "url": "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "type": "leaderboard",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Live leaderboard backed by lm-evaluation-harness"]
+    },
+    {
+      "title": "Chatbot Arena (LMArena) — Official LLM Leaderboard",
+      "url": "https://lmarena.ai/",
+      "type": "leaderboard",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Crowd-sourced human preference ranking via Elo", "Arena-style evaluation complementary to static benchmarks"]
+    },
+    {
+      "title": "KMMLU: Measuring Massive Multitask Language Understanding in Korean",
+      "url": "https://arxiv.org/abs/2402.11548",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["35,030 expert-level multiple-choice questions across 45 Korean subjects", "Original Korean exam questions (not translations)", "Integrated into EleutherAI's LM Evaluation Harness"]
+    },
+    {
+      "title": "HAERAE-HUB/KMMLU — Hugging Face Dataset",
+      "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU",
+      "type": "dataset",
+      "retrieved": "2026-09-29",
+      "key_facts": ["cc-by-nd-4.0 license", "8,650 downloads last month", "Categories include HUMSS, STEM, Applied Science, Other"]
+    },
+    {
+      "title": "KLUE Benchmark Dataset (klue/klue)",
+      "url": "https://huggingface.co/datasets/klue/klue",
+      "type": "dataset",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Korean Language Understanding Evaluation benchmark", "8 subtasks: DP, MRC, NER, NLI, RE, STS, WOS, YNAT", "Paper arXiv:2105.09680"]
+    },
+    {
+      "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+      "url": "https://huggingface.co/papers/2311.12022",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["448 multiple-choice questions in biology, physics, chemistry", "PhD experts reach 65% (74% discounting clear mistakes)", "Non-experts 34% with web access"]
+    },
+    {
+      "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+      "url": "https://huggingface.co/papers/2406.01574",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Expands MMLU from 4 to 10 choices", "16-33% drop in accuracy vs MMLU", "Score sensitivity to prompt variation drops from 4-5% (MMLU) to 2% (MMLU-Pro)"]
+    },
+    {
+      "title": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning",
+      "url": "https://huggingface.co/papers/2310.16049",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Multistep soft reasoning over free-text narratives", "Murder mysteries ~1000 words long"]
+    },
+    {
+      "title": "IFEval: Instruction-Following Evaluation for Large Language Models",
+      "url": "https://huggingface.co/papers/2311.07911",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["~500 prompts with verifiable instructions", "25 instruction types (word count, keyword mentions, formatting)"]
+    },
+    {
+      "title": "BIG-Bench Hard (BBH) — original paper",
+      "url": "https://huggingface.co/papers/2210.09261",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["23 challenging BIG-Bench tasks where models fall short of average human", "Chain-of-thought unlocks emergent performance"]
+    },
+    {
+      "title": "MATH dataset — Hendrycks et al.",
+      "url": "https://huggingface.co/papers/2103.03874",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["12,500 competition mathematics problems", "Used with Minerva 4-shot prompting + sympy extraction"]
+    },
+    {
+      "title": "Self-Consistency Improves Chain of Thought Prompting",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Standard technique for maj@k benchmarks in lm-eval (e.g., maj@8, maj@64)"]
+    },
+    {
+      "title": "Hugging Face Open LLM Leaderboard blog post on plateauing",
+      "url": "https://huggingface.co/blog/leaderboard-plateauing",
+      "type": "blog",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Reference cited in leaderboard/README; rationale for v2 task swap"]
+    },
+    {
+      "title": "SKTBrain/KoBEST — Korean Benchmark Suite (GitHub)",
+      "url": "https://github.com/SKTBrain/KoBEST",
+      "type": "repo",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Korean Benchmark for Salient language understanding Tasks", "5 tasks: boolq, copa, wic, hellaswag, storycloze"]
+    },
+    {
+      "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+      "url": "https://arxiv.org/abs/2310.12931",
+      "type": "paper",
+      "retrieved": "2026-09-29",
+      "key_facts": ["Background reference for code-reasoning / RLHF agent evaluation"]
+    }
+  ],
+  "lm_eval_harness": {
+    "current_state_2026": {
+      "release_line": "v0.4.x on main, with major 2025–2026 refactors merged",
+      "latest_news_oct_2026": [
+        "Plugins (2026/09): model backends, filters, metrics and aggregations can now be registered from your own package via lm_eval.* entry points (zero-config discovery) or --plugins CLI flag for local modules.",
+        "CLI refactored (2025/12) into subcommands: run, ls, validate. YAML config file support via --config.",
+        "Lighter install (2025/12): base package no longer requires transformers/torch. Backends are extras: lm_eval[hf], lm_eval[vllm], lm_eval[api], etc.",
+        "think_end_token (2025/07): added to hf (token/str), vllm and sglang (str) for stripping chain-of-thought reasoning traces from models like Qwen3 and DeepSeek-R1.",
+        "HF model steering support (2025/03).",
+        "SGLang backend support (2025/02).",
+        "Multimodal (hf-multimodal, vllm-vlm) prototype + mmmu task (2024/09); lmms-eval recommended for production multimodal."
+      ],
+      "scale": {
+        "github_stars": 14100,
+        "forks": 3600,
+        "commits_main": 4122,
+        "organizations_using_internally": ["NVIDIA", "Cohere", "BigScience", "BigCode", "Nous Research", "Mosaic ML", "Hugging Face"]
+      },
+      "supported_backends_2026": [
+        "hf (HuggingFace transformers; AutoModelForCausalLM and AutoModelForSeq2SeqLM)",
+        "vllm (tensor + data parallel; ray-backed data_parallel_size>1)",
+        "sglang (fast offline batching inference)",
+        "hf-multimodal / vllm-vlm (prototype multimodal)",
+        "gguf (GGUF files via HF AutoModel)",
+        "gguf-server (llama.cpp's OpenAI-compatible /v1/completions)",
+        "steered (HF with steering vectors from sparsify / sae_lens)",
+        "nemo_lm (NVIDIA NeMo, data replication or TP/PP)",
+        "megatron_lm (NVIDIA Megatron-LM, DP/TP/EP)",
+        "openvino (with pipeline parallelism, HETERO devices)",
+        "hf-inference-endpoints, openai-api, anthropic-api, local-chat-completions"
+      ],
+      "paradigm": "Unified few-shot evaluation framework: prompt rendering → loglikelihood or generate_until → filter pipeline → metric + aggregation. Tasks are YAML-config-first, plugin-discoverable, and reproducible via Git commit + dataset hash."
+    },
+    "v0_4_announcement": {
+      "highlights": [
+        "Config-based task creation and configuration",
+        "Easier import and sharing of externally-defined task config YAMLs",
+        "Jinja2 prompt design + Promptsource prompt imports",
+        "Advanced output post-processing, answer extraction, multiple generations per document",
+        "Configurable fewshot settings, filter_list, repeats",
+        "vLLM support, faster data-parallel HF usage, MPS support",
+        "New tasks: CoT BIG-Bench-Hard, Belebele, user-defined task groupings"
+      ]
+    },
+    "task_definition": {
+      "config_format": "YAML",
+      "config_object": "TaskConfig",
+      "key_fields": [
+        "task", "task_alias", "tag",
+        "dataset_path", "dataset_name", "dataset_kwargs", "custom_dataset (Callable returning dict[str, Dataset])",
+        "training_split", "validation_split", "test_split", "fewshot_split",
+        "process_docs (Callable)",
+        "use_prompt", "description", "doc_to_text", "doc_to_target", "doc_to_choice", "fewshot_delimiter", "target_delimiter", "gen_prefix",
+        "num_fewshot", "batch_size",
+        "metric_list", "output_type (generate_until | loglikelihood | loglikelihood_rolling | multiple_choice)",
+        "generation_kwargs", "repeats (for self-consistency)",
+        "filter_list (named pipelines with regex, take_first, take_first_k, majority_vote)",
+        "should_decontaminate", "doc_to_decontamination_query",
+        "metadata (version, num_fewshot override, custom_dataset kwargs)"
+      ],
+      "groups": "GroupConfig collects subtasks under a single CLI name with aggregate_metric_list (mean over per-subtask accuracies, micro/macro weighted).",
+      "extends": "include: <yaml> lets a new task inherit + override fields from a base YAML.",
+      "metrics_native": ["acc", "acc_norm", "acc_mutual_info", "perplexity", "word_perplexity", "byte_perplexity", "bits_per_byte", "matthews_corrcoef", "f1", "bleu", "chrf", "ter"],
+      "aggregations_native": ["mean", "median", "perplexity", "weighted_perplexity", "bits_per_byte"]
+    },
+    "few_shot_support": {
+      "mechanism": "num_fewshot samples are drawn from fewshot_split, formatted via doc_to_text/doc_to_target, joined with fewshot_delimiter, and prepended to the test doc.",
+      "as_multiturn_chat": "fewshot_as_multiturn=true (auto-enabled with --apply_chat_template) formats few-shot examples as alternating user/assistant turns.",
+      "system_instruction": "--system_instruction prepends a custom system prompt.",
+      "examples_in_yaml": "gsm8k-cot-self-consistency.yaml uses repeats:64 + majority_vote filter to implement maj@k."
+    },
+    "thinking_reasoning_eval": {
+      "feature": "think_end_token strips the model's chain-of-thought block before scoring.",
+      "backends": "hf (str|int), vllm (str), sglang (str), local-chat-completions (str)",
+      "caveat": "enable_thinking=True is only valid with generate_until tasks, not loglikelihood tasks.",
+      "models_using_it": ["Qwen3", "DeepSeek-R1", "other reasoning-tuned models with </think>-style delimiters"]
+    },
+    "plugin_system_2026": {
+      "entry_point_group": "lm_eval.*",
+      "registration_targets": ["model backends", "filters", "metrics", "aggregations"],
+      "discovery": "Zero-config via Python entry points, or explicit --plugins path/to/module.py",
+      "rationale": "Avoid forking the harness to add custom components."
+    },
+    "common_cli_patterns_2026": [
+      "lm-eval ls tasks",
+      "lm-eval run --model hf --model_args pretrained=<model> --tasks hellaswag",
+      "lm-eval run --config eval_config.yaml",
+      "lm-eval validate --tasks hellaswag,arc_challenge",
+      "lm-eval run --model vllm --model_args pretrained=Qwen/Qwen3-32B,enable_thinking=True,think_end_token=\"</think>\" --tasks gsm8k --apply_chat_template",
+      "lm-eval run --model hf --model_args pretrained=EleutherAI/pythia-160m,revision=step100000,dtype=float --tasks lambada_openai,hellaswag --batch_size auto:4",
+      "lm-eval run --model hf --model_args parallelize=True --tasks lambada_openai,arc_easy (multi-GPU model sharding)"
+    ],
+    "logging_integration": [
+      "Local JSON output via --output_path + --log_samples",
+      "HuggingFace Hub via --hf_hub_log_args (hub_results_org, details_repo_name, push_results_to_hub, push_samples_to_hub)",
+      "Weights & Biases via --wandb_args + --wandb_config_args"
+    ]
+  },
+  "standard_benchmarks": {
+    "MMLU": {
+      "full_name": "Massive Multitask Language Understanding",
+      "paper": "https://huggingface.co/papers/2009.03300",
+      "domains": 57,
+      "format": "Multiple choice, 4 options",
+      "task_group_in_harness": "mmlu (group with 57 subtasks) + mmlu_continuation, mmlu_generative variants",
+      "few_shot_in_harness": "Typically 5-shot",
+      "metric": "acc, acc_norm",
+      "2026_status": "Saturated — top frontier models reach ~88-90%; replaced by MMLU-Pro on leaderboards"
+    },
+    "HellaSwag": {
+      "full_name": "Harder Endings, Longer contexts, and Low-shot Activities for Situations With Adversarial Generations",
+      "paper": "https://huggingface.co/papers/1905.07830",
+      "format": "Sentence completion, 4 endings",
+      "task_group_in_harness": "hellaswag",
+      "few_shot_in_harness": "0-shot by default; 10-shot also common",
+      "metric": "acc, acc_norm",
+      "2026_status": "Heavily saturated for >7B models (>95%); still used as sanity check"
+    },
+    "ARC": {
+      "full_name": "AI2 Reasoning Challenge",
+      "subtasks": ["arc_easy (ARC-Easy)", "arc_challenge (ARC-Challenge)"],
+      "format": "Grade-school science MCQs, 4 options",
+      "few_shot_in_harness": "0-shot to 25-shot (commonly 3-shot)",
+      "metric": "acc, acc_norm",
+      "2026_status": "ARC-Challenge near saturation (>96%); useful for smaller models"
+    },
+    "WinoGrande": {
+      "format": "Pronoun resolution, 2 options",
+      "size": "44k problems (Winogender schema scaled to adversarial crowd-sourcing)",
+      "task_group_in_harness": "winogrande (with xl/l variants)",
+      "metric": "acc",
+      "2026_status": "Mostly saturated but retained on some leaderboards"
+    },
+    "GSM8K": {
+      "full_name": "Grade School Math 8K",
+      "format": "Grade-school math word problems, free-form numeric answer",
+      "size": "8.5K problems (7.5K train / 1K test)",
+      "variants_in_harness": ["gsm8k (8-shot CoT, regex extraction)", "gsm8k-cot-self-consistency (64 samples, maj@8 and maj@64)"],
+      "metric": "exact_match",
+      "2026_status": "Top reasoning models reach >95%; still a standard sanity check for arithmetic"
+    },
+    "HumanEval": {
+      "format": "164 hand-written Python programming problems; pass@1 / pass@10 / pass@100",
+      "integration_in_harness": "Implemented as generate_until task; pass@k via --num_fewshot and sampling temperature",
+      "metric": "pass@1 (with sample-level execution)",
+      "2026_status": "Heavily saturated and partly contaminated; HumanEval+ and MBPP+ preferred"
+    },
+    "MBPP": {
+      "full_name": "Mostly Basic Python Problems",
+      "size": "~1K Python problems",
+      "task_group_in_harness": "mbpp (+ mbpp_plus, sanitized variants)",
+      "metric": "pass@1",
+      "2026_status": "Standard code benchmark; sanitized splits (MBPP-Plus) used to reduce contamination"
+    },
+    "MATH": {
+      "size": "12.5K competition math problems",
+      "format": "Free-form with sympy-based answer extraction",
+      "variants_in_harness": ["math", "math_lvl5 (4-shot, leaderboard version using Minerva formatting)", "leaderboard_math_*_hard (lvl-5 only)"],
+      "metric": "exact_match (via sympy equivalence)",
+      "2026_status": "Top reasoning models reach 80%+; MATH-Hard (lvl 5 only) is the leaderboard proxy"
+    },
+    "BBH": {
+      "full_name": "BIG-Bench Hard",
+      "size": "23 challenging BIG-Bench tasks where models underperform average humans",
+      "format": "Mixed: multichoice (most) + generative",
+      "task_group_in_harness": "leaderboard_bbh (3-shot multichoice, 23 subtasks)",
+      "metric": "acc, exact_match",
+      "2026_status": "Saturation concerns; CoT BBH still on Open LLM Leaderboard v2"
+    },
+    "IFEval": {
+      "size": "~500 prompts with verifiable instructions",
+      "format": "25 instruction types (word count, keywords, formatting, JSON)",
+      "task_group_in_harness": "leaderboard_ifeval (0-shot generative)",
+      "metric": "strict and loose accuracy by instruction category",
+      "2026_status": "Standard for instruction-following in 2026; Open LLM Leaderboard v2 component"
+    },
+    "additional_notable_benchmarks": {
+      "TriviaQA": "Reading comprehension, exact match",
+      "NaturalQuestions": "Open-domain QA, F1/EM",
+      "Lambada": "Predict the last word (lambada_openai, lambada_standard)",
+      "PIQA": "Physical interaction QA",
+      "SIQA": "Social interaction QA",
+      "BoolQ": "Boolean QA",
+      "OpenBookQA": "Open-book science QA",
+      "RACE": "Reading comprehension",
+      "SuperGLUE": "Multi-task NLU suite",
+      "MMLU-Pro": "10-option, reasoning-heavy MMLU successor — leaderboard v2",
+      "GPQA": "Graduate-level Google-proof Q&A (Diamond/Main/Extended) — leaderboard v2",
+      "MuSR": "Multistep soft reasoning over narratives — leaderboard v2"
+    }
+  },
+  "korean_benchmarks": {
+    "KMMLU": {
+      "name": "KMMLU (Korean-MMLU)",
+      "paper": "https://arxiv.org/abs/2402.11548",
+      "huggingface": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU",
+      "size": "35,030 expert-level multiple-choice questions across 45 subjects (test split)",
+      "total_pool": "243,777 questions (train 208,522 / validation 225 / test 35,030)",
+      "source": "Collected from original Korean exams (not translations of English benchmarks) — captures Korean linguistic and cultural aspects",
+      "subject_groups": ["STEM", "Applied Science", "HUMSS (Humanities & Social Sciences)", "Other"],
+      "license": "cc-by-nd-4.0",
+      "human_accuracy_reference": "Average human accuracy 62.6%",
+      "key_finding_2024": "Best public model (primarily trained on English+Chinese): 50.54%; GPT-4: 59.95%; HyperCLOVA X: 53.40% — no model exceeded 60%, indicating significant headroom",
+      "integration": "Integrated into EleutherAI's LM Evaluation Harness",
+      "use_cases_2026": "Standard Korean knowledge / cultural competency benchmark for general-purpose Korean LLMs"
+    },
+    "KoBEST": {
+      "name": "Korean Benchmark for Salient Language Understanding",
+      "owner": "SKT (SKTBrain)",
+      "github": "https://github.com/SKTBrain/KoBEST",
+      "structure": "5 tasks adapted from SuperGLUE-style English benchmarks, professionally translated and culturally adapted for Korean",
+      "subtasks": [
+        "KoBEST-BoolQ (Boolean questions)",
+        "KoBEST-COPA (Causal reasoning, choice of plausible alternatives)",
+        "KoBEST-WiC (Word-in-Context, sense disambiguation)",
+        "KoBEST-HellaSwag (sentence completion)",
+        "KoBEST-StoryCloze (story ending prediction)"
+      ],
+      "use_cases_2026": "Cheaper, lightweight general NLU probe for Korean models; widely used in Korean LLM technical reports"
+    },
+    "Korean_HellaSwag": {
+      "name": "Korean-HellaSwag",
+      "huggingface_examples": ["HAERAE-HUB/Ko-Hellaswag", "SKTBrain KoBEST-HellaSwag variant"],
+      "format": "Korean-translated HellaSwag-style adversarial sentence completion",
+      "use_cases_2026": "Common-sense reasoning probe for Korean models; also serves as a complement to KMMLU's knowledge focus"
+    },
+    "KLUE": {
+      "name": "Korean Language Understanding Evaluation",
+      "paper": "arXiv:2105.09680",
+      "huggingface": "https://huggingface.co/datasets/klue/klue",
+      "license": "cc-by-sa-4.0",
+      "subtasks_8": {
+        "DP": "Dependency Parsing (10k examples)",
+        "MRC": "Machine Reading Comprehension, extractive QA (23.4k)",
+        "NER": "Named Entity Recognition (26k)",
+        "NLI": "Natural Language Inference (28k)",
+        "RE": "Relation Extraction (40.2k)",
+        "STS": "Semantic Textual Similarity (12.2k)",
+        "WOS": "Word Sense Disambiguation (9k)",
+        "YNAT": "Yahoo-style News Topic Classification (54.8k)"
+      },
+      "use_cases_2026": "Foundational Korean NLU benchmark; still the standard for classification, NER, NLI; less used as frontier models saturate these tasks"
+    },
+    "korean_reasoning_and_2026_additions": {
+      "Kor-Bench_aime_2024": "Translated / adapted AIME-style competition math for Korean models",
+      "Ko-IFEval": "Korean instruction-following evaluation; emerging in 2025–2026",
+      "KoMT-Bench": "Korean multi-turn instruction benchmark",
+      "Korean specific reasoning suites": "Under active development by NAVER HyperCLOVA X, LG Exaone, Kakao Kanana, and HAE-RAE teams"
+    },
+    "haerae_hub_collection": {
+      "organization": "HAERAE-HUB",
+      "datasets": ["KMMLU", "Ko-Hellaswag", "Korean cultural reasoning sets", "Korean code reasoning subsets"],
+      "significance": "Primary aggregator of Korean benchmarks aligned with lm-evaluation-harness conventions; many of these are integrated as lm_eval tasks."
+    }
+  },
+  "new_benchmarks_2026": {
+    "frontier_reasoning": [
+      {
+        "name": "FrontierMath",
+        "category": "advanced mathematics, PhD-level",
+        "publisher": "Epoch AI (2024), expanded 2025–2026",
+        "purpose": "Test frontier reasoning on never-before-published mathematical problems",
+        "lm_eval_status": "Custom evaluation; not a standard lm_eval task yet"
+      },
+      {
+        "name": "AIME 2024/2025",
+        "category": "high-school competition math",
+        "purpose": "Annual AIME problems; standard for testing competition-level reasoning without overfitting",
+        "lm_eval_status": "Addable via custom task YAML; many groups report pass@1 on AIME 2024"
+      },
+      {
+        "name": "GPQA Diamond",
+        "category": "graduate-level science MCQ",
+        "lm_eval_task": "leaderboard_gpqa_diamond (0-shot multichoice)",
+        "purpose": "Hardest subset of GPQA; Open LLM Leaderboard v2 component"
+      },
+      {
+        "name": "ARC-AGI",
+        "category": "Abstraction and Reasoning Corpus",
+        "publisher": "François Chollet (2024)",
+        "purpose": "Test general fluid reasoning; O3 reportedly breaks through the 2024–2025 plateau"
+      },
+      {
+        "name": "MuSR / MuSR-Hard",
+        "category": "Multistep soft reasoning over free-text narratives (murder mysteries, object placements, team allocation)",
+        "lm_eval_task": "leaderboard_musr (0-shot multichoice)"
+      }
+    ],
+    "agent_eval": [
+      {
+        "name": "SWE-bench",
+        "category": "Real-world GitHub issue resolution",
+        "size": "~2.4K problems (Python)",
+        "lm_eval_status": "External harness (SWE-bench); partially reproducible through custom lm_eval configurations in 2026",
+        "purpose": "Standard agent-coding benchmark"
+      },
+      {
+        "name": "SWE-bench Verified",
+        "publisher": "OpenAI (2024)",
+        "purpose": "Curated 500-problem subset for reliable measurement"
+      },
+      {
+        "name": "GAIA",
+        "category": "General AI Assistants benchmark",
+        "publisher": "Meta + HuggingFace (2023), expanded 2024–2025",
+        "purpose": "Multi-modal, tool-using agent tasks"
+      },
+      {
+        "name": "WebArena / VisualWebArena",
+        "category": "Web agent task completion",
+        "publisher": "CMU / Yale (2023–2024)",
+        "purpose": "End-to-end web tasks with browser interaction"
+      },
+      {
+        "name": "AgentBench",
+        "category": "Multi-domain agent benchmark",
+        "publisher": "THUDM (2023), updated 2025",
+        "purpose": "Eight environments including web, database, OS, knowledge graph"
+      },
+      {
+        "name": "τ-bench",
+        "category": "Tool-Agent benchmark for customer-service style tool use",
+        "purpose": "Test reliability of multi-turn agent trajectories"
+      }
+    ],
+    "code_reasoning_2026": [
+      {
+        "name": "HumanEval+ / MBPP+",
+        "category": "Sanitized code benchmarks by EvalPlus",
+        "purpose": "Harder, contamination-resistant versions of HumanEval and MBPP via additional test cases"
+      },
+      {
+        "name": "LiveCodeBench",
+        "publisher": "ICLR 2025 / NYU (2024)",
+        "purpose": "Continuously updated competitive programming problems from LeetCode, AtCoder, CodeForces — anti-contamination by design",
+        "lm_eval_status": "Community lm_eval task wrappers exist"
+      },
+      {
+        "name": "BigCodeBench",
+        "publisher": "BigCode (2024)",
+        "purpose": "139 fine-grained programming tasks across 7 domains; tests libraries and tool use"
+      },
+      {
+        "name": "CodeContests",
+        "publisher": "DeepMind (2022), updated 2024",
+        "purpose": "Competitive programming contests"
+      },
+      {
+        "name": "CRUXEval / RepoCoder",
+        "purpose": "Code reasoning about input-output behavior; repository-level code synthesis"
+      }
+    ],
+    "long_context_2026": [
+      {"name": "RULER", "purpose": "Extends needle-in-haystack to multi-hop tracing, variable tracking, aggregation"},
+      {"name": "LongBench v2", "publisher": "THUDM (2024)", "purpose": "Bilingual (Chinese/English) long-context reasoning"}
+    ],
+    "instruction_and_safety_2026": [
+      {"name": "IFEval", "lm_eval_task": "leaderboard_ifeval"},
+      {"name": "MT-Bench / MT-Bench++", "purpose": "Multi-turn instruction following, GPT-4 judge"},
+      {"name": "AlpacaEval 2.0 LC", "purpose": "Length-controlled win rate against reference"},
+      {"name": "Arena-Hard", "purpose": "Hard subset of Chatbot Arena prompts; GPT-4 judge"},
+      {"name": "HarmBench / Sorry-Bench / JailbreakBench", "purpose": "Safety, refusal, jailbreak resistance"}
+    ]
+  },
+  "contamination": {
+    "why_it_matters_2026": [
+      "Static public benchmarks (MMLU, GSM8K, HumanEval) have likely leaked into web-scale pretraining corpora",
+      "MMLU and HumanEval are widely considered saturated/contaminated as of 2025–2026; their scores no longer reliably track capability",
+      "Code benchmarks are particularly exposed because GitHub is a primary pretraining source",
+      "Reported benchmark scores are systematically inflated relative to true generalization"
+    ],
+    "mitigation_strategies_in_harness": [
+      {
+        "feature": "should_decontaminate + doc_to_decontamination_query (task_guide.md)",
+        "purpose": "Per-task flag to opt in to overlap checking against training corpora",
+        "how": "When True, each doc's decontamination query (default = doc_to_text) is checked against a reference; matches indicate leakage"
+      },
+      {
+        "feature": "should_decontaminate in TaskConfig YAML",
+        "example": "Set should_decontaminate: true; optionally provide doc_to_decontamination_query"
+      },
+      {
+        "feature": "Held-out / held-out-by-time benchmark design",
+        "examples": ["LiveCodeBench (controlling problems from 2023+ onward)", "ARC-AGI private test", "FrontierMath", "AIME 2024+"]
+      },
+      {
+        "feature": "Sanitized variants with extra hidden tests",
+        "examples": ["HumanEval+", "MBPP+", "GPQA (Google-proof by design)"]
+      },
+      {
+        "feature": "Contamination-resistant benchmarking projects",
+        "examples": ["EvalPlus (HumanEval+/MBPP+)", "LiveCodeBench authors' contamination_checker", "BIG-Bench contamination checks"]
+      }
+    ],
+    "best_practices_2026": [
+      "Always report held-out / time-shifted test results when claiming frontier performance",
+      "Use multiple variants (e.g., MMLU + MMLU-Pro + GPQA) rather than single-benchmark claims",
+      "For code, prefer LiveCodeBench or BigCodeBench over HumanEval/MBPP",
+      "Decontaminate few-shot examples too (avoid leaking test questions as in-context examples)",
+      "Report contamination checks in technical reports; many labs release decontamination scripts",
+      "Dynamic benchmarks (e.g., LiveCodeBench, Chatbot Arena, ARC-AGI) gain importance because the test set is rotated/never-public"
+    ],
+    "industry_response": [
+      "OpenAI, Anthropic, Google report decontamination procedures in system cards",
+      "Hugging Face's Open LLM Leaderboard v2 explicitly swapped in BBH/GPQA/MMLU-Pro/MuSR/IFEval/MATH-Lvl-5 because v1 was saturated",
+      "Frontier labs increasingly rely on human preference arenas (LMArena, Chatbot Arena) and private held-out sets"
+    ]
+  },
+  "leaderboards": {
+    "open_llm_leaderboard_v1": {
+      "publisher": "Hugging Face H4 team (2023)",
+      "tasks": ["ARC", "HellaSwag", "MMLU", "TruthfulQA", "Winogrande", "GSM8K"],
+      "status": "Deprecated / archived 2024–2025 due to saturation"
+    },
+    "open_llm_leaderboard_v2": {
+      "publisher": "Hugging Face open-llm-leaderboard (2024–2026)",
+      "rationale": "Open-LLM performances are plateauing, let's make the leaderboard steep again (huggingface.co/spaces/open-llm-leaderboard/blog)",
+      "task_set": [
+        "BBH (3-shot, multichoice) — leaderboard_bbh",
+        "GPQA (0-shot, multichoice) — leaderboard_gpqa (extended/diamond/main)",
+        "MMLU-Pro (5-shot, multichoice) — leaderboard_mmlu_pro",
+        "MuSR (0-shot, multichoice) — leaderboard_musr",
+        "IFEval (0-shot, generative) — leaderboard_ifeval",
+        "Math-Lvl-5 (4-shot, generative, Minerva version) — leaderboard_math_*_hard"
+      ],
+      "install": "pip install -e \".[math,ifeval,sentencepiece]\"",
+      "live_app": "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "2026_status": "Active and being further rotated as components saturate"
+    },
+    "lmarena_chatbot_arena": {
+      "url": "https://lmarena.ai/",
+      "method": "Crowd-sourced pairwise human preference → Bradley-Terry / Elo ratings",
+      "categories": ["Overall", "Coding", "Math", "Hard Prompts", "Longer Query", "Multi-Turn", "Style"],
+      "2026_strengths": [
+        "Robust to benchmark contamination because prompts are user-generated and continually refreshed",
+        "Captures real-world preferences and instruction-following nuance",
+        "Complementary to static lm_eval leaderboards"
+      ],
+      "2026_limitations": [
+        "Subject to stylistic bias (length, formatting), voting population bias",
+        "Confidence intervals non-trivial; system rankings can fluctuate",
+        "Not directly comparable to lm_eval loglikelihood-based metrics"
+      ]
+    },
+    "leaderboard_methodology_evolution": {
+      "v1_to_v2_transition": "Swapped saturated benchmarks (HellaSwag, MMLU, GSM8K) for harder, less-leaked ones (BBH, GPQA, MMLU-Pro, MuSR, MATH-Lvl-5).",
+      "v2_to_v3_signals_2026": "Discussions of further rotation toward LiveCodeBench, FrontierMath, GPQA-Diamond-only, and dynamic benchmarks",
+      "modern_methodology_pillars": [
+        "Held-out test sets (not public, not searchable)",
+        "Time-shifted evaluation (problems created after training cutoff)",
+        "Multiple metrics: loglikelihood accuracy, exact match, judge-based",
+        "Reasoning-trace stripping (think_end_token) so CoT leakage doesn't inflate scores",
+        "Statistical significance reporting (bootstrap CIs over seeds and splits)",
+        "Human preference arena as a complementary signal"
+      ]
+    },
+    "how_to_submit_2026": [
+      "Run lm_eval run with --hf_hub_log_args push_results_to_hub=True push_samples_to_hub=True hub_results_org=<org>",
+      "Or submit via the leaderboard UI at huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "Arena scores submitted via lmarena.ai after API-graded battles"
+    ]
+  },
+  "custom_datasets": {
+    "yaml_first_workflow": {
+      "step_1": "Write lm_eval/tasks/<my_task>/<my_task>.yaml describing dataset_path, splits, doc_to_text, doc_to_target, metric_list, output_type.",
+      "step_2": "Either (a) place the YAML inside the lm-evaluation-harness repo under lm_eval/tasks/, or (b) point --include_path to an external directory of YAMLs.",
+      "step_3": "Validate: lm-eval validate --tasks <my_task> --include_path <dir>",
+      "step_4": "Run: lm-eval run --tasks <my_task> --include_path <dir> ..."
+    },
+    "custom_dataset_callable": {
+      "field": "custom_dataset (Callable)",
+      "purpose": "Return a dict[str, datasets.Dataset] mapping split name → Dataset; receives metadata from config and model_args from runtime.",
+      "use_case": "Load from non-HF source (local CSV/Parquet, database, API), apply preprocessing not supported by HuggingFace datasets.",
+      "example_shape": "def build_dataset(metadata, model_args=None) -> dict[str, Dataset]: ..."
+    },
+    "python_api": {
+      "entry_point": "lm_eval.simple_evaluate(model='hf', model_args=..., tasks=[...], num_fewshot=..., batch_size=...)",
+      "use_case": "Programmatic runs, CI integration, custom sweeps, hyperparameter tuning"
+    },
+    "plugins_2026": {
+      "models": "@register_model decorator on a subclass of lm_eval.api.model.LM",
+      "filters": "@register_filter decorator on a subclass of lm_eval.api.filter.Filter",
+      "metrics": "@register_metric decorator on a metric function",
+      "aggregations": "@register_aggregation decorator on an aggregation function",
+      "discovery": "Add lm_eval.* entry points in pyproject.toml/setup.py for zero-config discovery, OR use --plugins my_pkg.module"
+    },
+    "examples_in_ecosystem": [
+      "lmms-eval (multimodal) — separate project that forked from lm-eval-harness",
+      "Open-llm-leaderboard tasks under lm_eval/tasks/leaderboard/ (BBH, GPQA, MMLU-Pro, IFEval, MuSR, MATH-Hard)",
+      "Korean custom tasks: KMMLU, KoBEST, Korean-HellaSwag wrappers in community repos"
+    ],
+    "decontamination_in_custom_tasks": {
+      "field": "should_decontaminate (bool)",
+      "default": "false",
+      "use": "Set True to mark this task for n-gram overlap checking against a corpus; optionally provide doc_to_decontamination_query as the canonical leakage query string"
+    }
+  },
+  "few_shot_evaluation_patterns": {
+    "core_parameters": {
+      "num_fewshot": "Integer count of in-context examples prepended before the test instance",
+      "fewshot_split": "Split name from which to draw the few-shot exemplars (defaults to train)",
+      "fewshot_delimiter": "String inserted between few-shot examples (default '\\n\\n')",
+      "target_delimiter": "String between input and target output (default ' ')",
+      "fewshot_as_multiturn": "When true (auto-enabled with --apply_chat_template), few-shot examples are formatted as user/assistant turns"
+    },
+    "standard_few_shot_counts_2026": {
+      "MMLU": "5-shot (standard) — also 0-shot and 25-shot variants",
+      "ARC": "0-shot, 3-shot, 25-shot variants",
+      "HellaSwag": "0-shot (default), 10-shot",
+      "GSM8K": "8-shot chain-of-thought",
+      "MATH": "4-shot Minerva-style",
+      "BBH": "3-shot (leaderboard) / CoT variants in lm_eval/tasks/bbh/ for direct and CoT",
+      "GPQA": "0-shot (leaderboard)",
+      "MMLU-Pro": "5-shot (leaderboard)",
+      "IFEval": "0-shot",
+      "MuSR": "0-shot"
+    },
+    "chain_of_thought_patterns": [
+      {
+        "pattern": "Direct CoT",
+        "example_yaml": "lm_eval/tasks/gsm8k/gsm8k-cot.yaml",
+        "how": "Few-shot examples include step-by-step reasoning ending with 'The answer is N'; doc_to_target extracts the number via regex"
+      },
+      {
+        "pattern": "Self-Consistency (maj@k)",
+        "example_yaml": "lm_eval/tasks/gsm8k/gsm8k-cot-self-consistency.yaml",
+        "how": "repeats:64; multiple filter pipelines (score-first, maj@8, maj@64) using regex → majority_vote → take_first",
+        "paper": "Wang et al. 2022 (arXiv:2203.11171)"
+      },
+      {
+        "pattern": "Reasoning-trace stripping (think_end_token)",
+        "use_case": "Qwen3, DeepSeek-R1, other reasoning models — strips the CoT block before scoring",
+        "caveat": "Only with generate_until tasks; not loglikelihood"
+      }
+    ],
+    "prompt_design_2026": [
+      "Jinja2 templates for doc_to_text / doc_to_target",
+      "Promptsource integration (use_prompt='<name>')",
+      "Chat template support via --apply_chat_template",
+      "Multi-turn chat via --fewshot_as_multiturn",
+      "System instruction via --system_instruction",
+      "JSON / structured-output evaluation via filter pipelines"
+    ]
+  },
+  "statistical_significance": {
+    "why_it_matters_2026": [
+      "Leaderboard score differences <1-2 percentage points are often within noise of evaluator settings (few-shot seed, prompt template, decoding temperature, chat template, batch composition)",
+      "Claims like 'Model A beats Model B by 0.4 pp on MMLU' are not meaningful without confidence intervals",
+      "Reasoning models with CoT can have very high run-to-run variance if temperature > 0"
+    ],
+    "in_harness_features": {
+      "seeds_via_cli": "--seed python,numpy,torch,fewshot (comma-separated; default 0,1234,1234,1234). Pass 'None' to skip seeding.",
+      "repeats": "repeats field in TaskConfig (or --repeats at the CLI) runs each doc N times for self-consistency and variance estimation",
+      "log_samples": "--log_samples (or -s) saves every (input, output, target) pair; enables offline bootstrap and paired-tests",
+      "output_path": "--output_path saves full JSON of metrics; downstream analysis scripts can compute CIs",
+      "should_decontaminate": "Prevents inflated metrics from corpus leakage"
+    },
+    "recommended_practices_2026": [
+      "Run with ≥3 random seeds and report mean ± bootstrap 95% CI",
+      "Use paired bootstrap or permutation tests when comparing two models on the same task (less variance than unpaired)",
+      "For multi-choice accuracy differences, McNemar's test or paired bootstrap on the per-document correct/incorrect labels is appropriate",
+      "For continuous metrics (BLEU, perplexity), bootstrap on documents",
+      "Account for multiple comparisons when ranking across many tasks (Holm-Bonferroni, BH-FDR)",
+      "Bootstrap CIs for ratio metrics (pass@k, maj@k) via re-sampling of problem IDs",
+      "Report variance from few-shot exemplar sampling separately from model sampling",
+      "For chat / instruction-following, compute inter-rater agreement if using LLM judges (Cohen's κ, Krippendorff's α)"
+    ],
+    "external_tools_2026": [
+      "lm-eval-harness --seed flag for basic reproducibility",
+      "scipy.stats / statsmodels for paired bootstrap, McNemar, permutation tests",
+      "inspect_ai (UK AISI / Apollo) for cross-model significance and contamination tracking",
+      "Weights & Biases Sweeps for hyperparameter CIs",
+      "Arena bootstrap CIs published on lmarena.ai leaderboard pages"
+    ],
+    "community_conventions_2026": [
+      "Table columns often include 'stderr' or '95% CI' in addition to the metric value",
+      "Tech reports include 'Model A vs B on MMLU: +0.4pp (95% CI: -0.3 to +1.1, n.s.)' style annotations",
+      "Hugging Face Open LLM Leaderboard displays per-task bootstrap CIs in 2025–2026",
+      "ARC-AGI uses bootstrap over problem difficulty buckets"
+    ],
+    "open_questions_2026": [
+      "Standardization of CIs across papers/labs is incomplete",
+      "Statistical methods for chain-of-thought self-consistency are still evolving (variance reduction via diverse prompts)",
+      "Methods for hierarchical comparison (multiple tasks + multiple models + multiple seeds) lack a consensus standard",
+      "Cross-leaderboard comparisons (lm_eval vs Arena) are not well-defined statistically because the underlying populations differ"
+    ]
+  },
+  "key_takeaways_for_2026_portfolio": [
+    "lm-evaluation-harness is the de facto standard backend for most open LLM evaluations and the Open LLM Leaderboard (v2).",
+    "v0.4+ introduced a plugin system (Sep 2026), CLI subcommands (run/ls/validate), lighter install via optional extras, and reasoning-trace stripping (think_end_token).",
+    "Standard benchmarks MMLU/HellaSwag/ARC/GSM8K/HumanEval/MBPP are saturated; v2 leaderboard and 2026 frontier labs rely on MMLU-Pro, GPQA, BBH, MATH-Hard, MuSR, IFEval.",
+    "For Korean evaluation, KMMLU (35k Korean MCQ, 45 subjects), KoBEST, Korean-HellaSwag, and KLUE are the canonical choices; KMMLU is integrated into lm_eval.",
+    "Contamination is a top concern in 2026: rely on held-out/time-shifted benchmarks (LiveCodeBench, GPQA, FrontierMath, AIME) and report decontamination.",
+    "Open LLM Leaderboard v2 (BBH/GPQA/MMLU-Pro/MuSR/IFEval/MATH-Lvl-5) replaced the saturated v1 (ARC/HellaSwag/MMLU/TruthfulQA/Winogrande/GSM8K).",
+    "LMArena provides complementary human-preference signal that is robust to static-benchmark contamination.",
+    "Custom dataset integration is YAML-first with optional custom_dataset Callable and 2026 plugin decorators for models/filters/metrics/aggregations.",
+    "Few-shot patterns (num_fewshot, fewshot_split, CoT, maj@k self-consistency, think_end_token) are first-class in lm_eval.",
+    "Statistical significance: report bootstrap CIs and paired tests; replicate across seeds; account for few-shot exemplar sampling variance."
+  ]
+}

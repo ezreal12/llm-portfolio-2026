@@ -1,0 +1,600 @@
+{
+  "topic": "LLM-as-Judge Patterns 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "A Survey on LLM-as-a-Judge",
+      "url": "https://arxiv.org/abs/2411.15594",
+      "authors": "Jiawei Gu, Xuhui Jiang, Zhichao Shi, Hexiang Tan, Xuehao Zhai, Chengjin Xu, Wei Li, Yinghan Shen, Shengjie Ma, Honghao Liu, Saizhuo Wang, Kun Zhang, Yuanzhuo Wang, Wen Gao, Lionel Ni, Jian Guo",
+      "year": 2024,
+      "type": "survey",
+      "note": "Comprehensive 26kB survey covering reliability, consistency, bias mitigation strategies, and meta-benchmarks for LLM-as-Judge systems. Latest revision v6 Oct 2025."
+    },
+    {
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "authors": "Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, Ion Stoica",
+      "year": 2023,
+      "type": "paper",
+      "venue": "NeurIPS 2023 Datasets and Benchmarks Track",
+      "note": "Foundational paper introducing MT-Bench and quantifying GPT-4 judge agreement with humans (>80%). Identifies position, verbosity, and self-enhancement biases."
+    },
+    {
+      "title": "Generative Judge for Evaluating Alignment (Auto-J)",
+      "url": "https://arxiv.org/abs/2310.05470",
+      "url_repo": "https://github.com/GAIR-NLP/auto-j",
+      "authors": "Junlong Li, Shichao Sun, Weizhe Yuan, Run-Ze Fan, Hai Zhao, Pengfei Liu",
+      "year": 2023,
+      "type": "paper",
+      "venue": "ICLR 2024",
+      "note": "13B generative judge trained across 58 real-world scenarios. Supports pairwise comparison and single-response scoring with natural language critiques."
+    },
+    {
+      "title": "Prometheus 2: An Open Source Language Model Specialized in Evaluating Other Language Models",
+      "url": "https://github.com/prometheus-eval/prometheus-eval",
+      "paper_url": "https://arxiv.org/abs/2405.01535",
+      "authors": "Seungone Kim et al.",
+      "year": 2024,
+      "type": "paper-and-repo",
+      "note": "Family of open-source evaluators (7B, 8x7B) supporting both direct assessment (Likert) and pairwise ranking. 0.6-0.7 Pearson correlation with GPT-4 on VicunaBench/MT-Bench/FLASK."
+    },
+    {
+      "title": "JudgeLRM: Large Reasoning Models as a Judge",
+      "url": "https://arxiv.org/abs/2504.00050",
+      "authors": "Nuo Chen, Zhiyuan Hu, Qingyun Zou, Jiaying Wu, Qian Wang, Bryan Hooi, Bingsheng He",
+      "year": 2025,
+      "type": "paper",
+      "note": "Family of judgment-oriented LLMs trained via reinforcement learning. JudgeLRM-3B/4B exceeds GPT-4; 7B/8B/14B outperform DeepSeek-R1 by >2% F1. RL > SFT on reasoning-heavy tasks."
+    },
+    {
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "url": "https://arxiv.org/abs/2406.07791",
+      "authors": "Lin Shi, Chiyu Ma, Wenhua Liang, Xingjian Diao, Weicheng Ma, Soroush Vosoughi",
+      "year": 2024,
+      "type": "paper",
+      "venue": "AACL-IJCNLP 2025",
+      "note": "Evaluates 15 LLM judges across MTBench and DevBench (>150k evaluations). Introduces three metrics: repetition stability, position consistency, preference fairness."
+    },
+    {
+      "title": "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models (PoLL)",
+      "url": "https://arxiv.org/abs/2404.18796",
+      "authors": "Pat Verga, Sebastian Hofstatter, Sophia Althammer, Yixuan Su, Aleksandra Piktus, Arkady Arkhangorodsky, Minjie Xu, Naomi White, Patrick Lewis",
+      "year": 2024,
+      "type": "paper",
+      "note": "PoLL of smaller diverse judges outperforms single large judge, with 7x cost reduction and less intra-model bias. Tested across 3 judge settings and 6 datasets."
+    },
+    {
+      "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+      "url": "https://arxiv.org/abs/2303.16634",
+      "authors": "Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, Ruochen Xu, Chenguang Zhu",
+      "year": 2023,
+      "type": "paper",
+      "note": "Foundational framework: chain-of-thought + form-filling paradigm with GPT-4 as backbone. Achieved Spearman 0.514 with humans on summarization; identified LLM self-preference bias."
+    },
+    {
+      "title": "DeepEval G-Eval Documentation",
+      "url": "https://docs.confident-ai.com/docs/metrics-llm-evals",
+      "year": 2026,
+      "type": "docs",
+      "note": "Production implementation of G-Eval: criteria + evaluation_steps, optional rubric, logprob-based score normalization. Runs >10M G-Eval metrics per day."
+    },
+    {
+      "title": "DeepEval Hallucination Metric Documentation",
+      "url": "https://docs.confident-ai.com/docs/metrics-hallucination",
+      "year": 2026,
+      "type": "docs",
+      "note": "Reference-based hallucination evaluation via LLM-as-judge. Score = Aligned contexts / Total contexts. Hybrid mode: LLM extracts facts, Jev decides."
+    },
+    {
+      "title": "DeepEval LLM-as-a-Judge Guide 2026",
+      "url": "https://docs.confident-ai.com/blog/llm-as-a-judge",
+      "year": 2026,
+      "type": "blog",
+      "note": "Top techniques and best practices for LLM-as-a-Judge: scoring, classifying, comparing. Defines 2026 standard patterns."
+    }
+  ],
+  "fundamentals": {
+    "definition": "LLM-as-Judge uses a large language model to evaluate, score, or compare outputs from other LLMs (or itself). It emerged as a scalable, cost-effective alternative to human annotation, particularly for open-ended tasks where reference-based metrics like BLEU/ROUGE have low human correlation.",
+    "core_taxonomy_2026": {
+      "single_grade": "Judge produces a discrete score or Likert rating (e.g., 1-5 or 0-1) for a single response against a rubric.",
+      "pairwise_comparison": "Judge compares two responses and selects A/B/Tie, typically more aligned with human preference than single grade.",
+      "listwise_ranking": "Judge ranks N >= 3 responses in order. Less common; position bias is amplified.",
+      "classification_judges": "Judge outputs a categorical label (e.g., pass/fail, safe/unsafe, hallucinated/grounded).",
+      "critique_generation": "Judge produces a natural-language critique plus a numeric rating; Auto-J demonstrates this provides interpretability for human-in-the-loop."
+    },
+    "key_insight_2026": "Per the 2026 Survey on LLM-as-a-Judge (arXiv:2411.15594 v6), the field has converged on a triadic reliability frame: consistency (does the same judge agree with itself across paraphrased prompts?), bias-mitigation (position, verbosity, self-enhancement), and meta-evaluation (judges must themselves be measured against human ground truth on benchmarks like RewardBench, JudgeBench, BiGGen-Bench).",
+    "evaluation_paradigms": {
+      "form_filling_geval": "Liu et al. 2023 — generate chain-of-thought evaluation steps, then fill a score 1-5. Normalize using token probabilities for weighted summation (avoids integer bias).",
+      "rubric_absolute": "Provide a score rubric with anchored descriptions per level (1, 2, 3, 4, 5). Used by Prometheus 2 and Auto-J.",
+      "two_stage_extract_then_judge": "Extract atomic claims/facts first, then judge each claim. Used for hallucination and faithfulness metrics.",
+      "system_one_judges": "2026 DeepEval pattern: Jev-as-a-judge produces calibrated probabilities on explicit yes/no/score questions, replacing generative judge for deterministic decisions."
+    },
+    "when_to_use": "LLM-as-Judge is appropriate when (1) outputs are open-ended/creative, (2) no gold reference exists, (3) you need to scale beyond human eval budgets. Not appropriate when (1) ground truth is deterministic and checkable (use exact match), (2) the judge is no smarter than the target (e.g., judging GPT-4 outputs with GPT-3.5)."
+  },
+  "open_source_judges": {
+    "summary": "By 2026, the open-source judge landscape has matured around three families: (1) Prometheus-family trained on synthetic feedback from GPT-4, (2) Auto-J family trained on real user/Chatbot Arena data, (3) JudgeLRM family trained with RL on judge-wise outcome rewards. All support direct assessment; Prometheus 2 and JudgeLRM add native pairwise ranking.",
+    "models": [
+      {
+        "name": "Prometheus 2 (7B & 8x7B)",
+        "repo": "https://github.com/prometheus-eval/prometheus-eval",
+        "paper": "https://arxiv.org/abs/2405.01535",
+        "params": "7B and 8x7B (Mixtral)",
+        "license": "Apache-2.0",
+        "supports": ["absolute_grade_1_to_5", "pairwise_relative_grade"],
+        "key_results": "Pearson 0.6-0.7 with GPT-4-1106 on VicunaBench, MT-Bench, FLASK; 72-85% agreement with humans on HHH Alignment, MT-Bench Human Judgments, Auto-J Eval pairwise benchmarks.",
+        "vram_requirement": "7B fits on 16GB consumer GPU.",
+        "best_for": "Single rubric-driven absolute scoring with reference answers; closest open-source replacement for GPT-4 judge."
+      },
+      {
+        "name": "M-Prometheus (3B, 7B, 14B)",
+        "repo": "https://huggingface.co/collections/Unbabel/m-prometheus-67f3b17e6409b2550b698822",
+        "paper": "https://arxiv.org/abs/2504.04953",
+        "year": 2025,
+        "key_results": "Multilingual judges outperforming prior open judges on MM-Eval and M-RewardBench. 7B/14B surpass Prometheus 2 on RewardBench. 7B fits on 16GB GPU.",
+        "best_for": "Multilingual evaluation (English + non-English)."
+      },
+      {
+        "name": "Prometheus 2 BGB (8x7B)",
+        "repo": "https://huggingface.co/prometheus-eval/prometheus-bgb-8x7b-v2.0",
+        "paper": "https://arxiv.org/abs/2406.05761",
+        "key_results": "Surpasses Claude-3-Opus on absolute grading tasks when continually trained on BiGGen-Bench evaluation traces.",
+        "best_for": "Highest-capability open evaluator."
+      },
+      {
+        "name": "Auto-J (13B)",
+        "repo": "https://github.com/GAIR-NLP/auto-j",
+        "paper": "https://arxiv.org/abs/2310.05470",
+        "venue": "ICLR 2024",
+        "params": "13B (Llama-2 backbone); also Auto-J-Bilingual-6B (Yi)",
+        "license": "Llama 2 / Yi",
+        "supports": ["pairwise_with_tie", "single_response_with_rating"],
+        "key_results": "54.96% pairwise agreement with humans (best non-GPT-4 open judge at release); 83.41% consistency under swap. Critique task: 73.7 win / 2.2 tie / 24.1 lose vs ChatGPT.",
+        "code_pattern": "build_autoj_input(prompt, resp1, resp2, protocol='pairwise_tie')",
+        "best_for": "Natural-language critique generation; interpretable judgments for human-in-the-loop."
+      },
+      {
+        "name": "JudgeLRM (3B, 4B, 7B, 8B, 14B)",
+        "paper": "https://arxiv.org/abs/2504.00050",
+        "year": 2025,
+        "training_method": "Reinforcement learning with judge-wise outcome-driven rewards (vs SFT for prior judges).",
+        "key_results": "JudgeLRM-3B/4B exceeds GPT-4; 7B/8B/14B outperforms DeepSeek-R1 by >2% F1. Strongest gains on reasoning-heavy evaluation tasks where SFT struggles.",
+        "best_for": "Reasoning-intensive evaluation (math, code, multi-step) where SFT judges plateau."
+      },
+      {
+        "name": "PandaLM (7B)",
+        "repo": "https://huggingface.co/WeOpenML/PandaLM-7B-v1",
+        "note": "Earlier open pairwise judge; lower agreement than Auto-J (39.44% vs 54.96%)."
+      },
+      {
+        "name": "M-Prometheus-BGB (multilingual)",
+        "note": "Combines M-Prometheus multilingual with BiGGen-Bench continual training."
+      }
+    ],
+    "selection_guide": {
+      "english_absolute_scoring_with_reference": "Prometheus 2 7B",
+      "english_pairwise_with_critique": "Auto-J 13B",
+      "multilingual_evaluation": "M-Prometheus 7B",
+      "reasoning_heavy_tasks": "JudgeLRM 7B+",
+      "limited_compute": "M-Prometheus 3B or JudgeLRM 3B",
+      "no_local_gpu": "Use via LiteLLM/VLLM/TGI endpoint with prometheus-eval package."
+    }
+  },
+  "commercial_judges": {
+    "summary": "Closed-source frontier LLMs are still the strongest judges in 2026. The dominant providers expose either (a) chat-completion endpoints usable as judges (GPT-5/o-series, Claude 4.x, Gemini 2.5, Grok 4), or (b) dedicated evaluation APIs (e.g., modelgraded evals in Braintrust, custom-judge APIs in Anthropic/Vertex). Selection hinges on the bias profile of each provider on your task class.",
+    "providers": [
+      {
+        "provider": "OpenAI",
+        "models": ["gpt-5", "gpt-5-mini", "gpt-4.1", "o3", "o4-mini"],
+        "judge_strengths": "Strongest general-purpose judge; >80% agreement with humans on MT-Bench/Chatbot Arena per Zheng et al. 2023. o-series with chain-of-thought improves reasoning-heavy judgments.",
+        "judge_weaknesses": "Self-enhancement bias toward GPT-family outputs (verbosity and formatting bias). Position bias is documented but can be mitigated via swap+vote.",
+        "pricing_pattern": "Per-token. 2026 eval budgets typically use gpt-4.1-mini for first-pass triage and gpt-5 for borderline/hard cases.",
+        "code_pattern": "from openai import OpenAI; client.chat.completions.create(model='gpt-5', messages=[{'role':'user','content':judge_prompt}], logprobs=True, top_logprobs=5)"
+      },
+      {
+        "provider": "Anthropic",
+        "models": ["claude-opus-4", "claude-sonnet-4", "claude-haiku-4"],
+        "judge_strengths": "Best on long-context rubric following; weakest self-enhancement bias among frontier judges. Strong on safety/harm detection.",
+        "judge_weaknesses": "Higher refusal rate on sensitive-but-evaluable content (rubric prompts about harmful examples).",
+        "pricing_pattern": "Prompt-caching cuts judge cost by ~90% on repeated system prompts."
+      },
+      {
+        "provider": "Google",
+        "models": ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
+        "judge_strengths": "2M-token context window enables whole-corpus rubric-based scoring. Flash family is the cheapest frontier judge in 2026.",
+        "judge_weaknesses": "Format-compliance is the worst of the frontier judges on strict-schema outputs."
+      },
+      {
+        "provider": "xAI",
+        "models": ["grok-4", "grok-4-mini"],
+        "judge_strengths": "Strong on reasoning evaluation tasks; competitive with Claude on technical rubrics.",
+        "judge_weaknesses": "Smaller independent benchmark coverage."
+      },
+      {
+        "provider": "DeepSeek",
+        "models": ["deepseek-chat", "deepseek-reasoner"],
+        "judge_strengths": "Deepseek-reasoner is competitive with o3 on math/code judging at 1/30th the cost.",
+        "judge_weaknesses": "Self-preference bias toward DeepSeek outputs."
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "note": "Hosts Anthropic, Cohere, Meta, Mistral, AI21 models. Use Cross-region inference for judge workloads."
+      }
+    ],
+    "cost_2026_per_1k_judgments": {
+      "gpt-4.1-mini": "$0.05-0.20 (rubric + ~500-token output)",
+      "claude-haiku-4": "$0.10-0.30",
+      "gemini-2.5-flash-lite": "$0.02-0.08",
+      "deepseek-chat": "$0.01-0.05",
+      "prometheus-2-7b_local": "$0.00 (amortized GPU)",
+      "m-prometheus-3b_local": "$0.00 (amortized GPU)"
+    },
+    "recommendation": "Default to a small open judge (Prometheus 2 7B or M-Prometheus 3B) for high-volume screening, escalate borderline cases (score within 0.2 of threshold) to a frontier judge, and reserve Claude Opus / GPT-5 / Gemini 2.5 Pro for the high-stakes evaluation pass."
+  },
+  "pairwise_vs_scoring": {
+    "summary": "Pairwise comparison is generally more reliable than absolute scoring because it forces the judge to make a relative judgment rather than calibrate against an arbitrary scale. Zheng et al. 2023 found GPT-4 pairwise agreement with humans exceeded 80%, comparable to inter-human agreement.",
+    "absolute_scoring": {
+      "description": "Judge returns a numeric score (typically 1-5 Likert or 0-1 normalized) for one response against a rubric.",
+      "pros": [
+        "Single API call per item; ~50% cheaper than pairwise.",
+        "Produces continuous signal usable for regression testing and threshold setting.",
+        "Compatible with rubric-based evaluation and absolute ground truth."
+      ],
+      "cons": [
+        "Scale calibration is unstable across judges (some always score 3, some always 4-5).",
+        "Score distribution often clusters at endpoints.",
+        "Lower human agreement than pairwise on preference tasks."
+      ],
+      "code_pattern": "Prometheus 2 example (absolute): judge.single_absolute_grade(instruction=instruction, response=response, rubric=score_rubric, reference_answer=reference_answer)"
+    },
+    "pairwise_comparison": {
+      "description": "Judge returns A / B / Tie given two responses to the same instruction.",
+      "pros": [
+        "Higher human agreement (>80% on MT-Bench per Zheng et al.).",
+        "Scale-invariant: no calibration drift across judges.",
+        "Natural for head-to-head model comparison and bootstrap-from-arena-style workflows."
+      ],
+      "cons": [
+        "2x cost of absolute if no swap.",
+        "Vulnerable to position bias (see position_bias section).",
+        "Tie is ill-defined; many judges under-use it."
+      ],
+      "code_pattern": "Prometheus 2 example (relative): judge.single_relative_grade(instruction=instruction, response_A=resp_A, response_B=resp_B, rubric=rubric, reference_answer=ref)",
+      "code_pattern_2": "Auto-J example: build_autoj_input(prompt=q, resp1=a, resp2=b, protocol='pairwise_tie'); judge returns 'response 1', 'response 2', or 'tie'."
+    },
+    "listwise_ranking": {
+      "description": "Judge ranks N responses in one prompt.",
+      "pros": ["One call for whole leaderboard."],
+      "cons": ["Position bias is amplified; recency/primacy effects worse. Zheng et al. 2023 recommend avoiding for >2 items."],
+      "recommendation": "Use only when you must produce a total order from one budget; otherwise pairwise tournament."
+    },
+    "recommendation_2026": "For new projects, default to **pairwise with swap-and-vote** for preference tasks (reward modeling, regression tests, leaderboards) and **absolute with anchored rubric** for compliance/safety tasks where a threshold matters. Hybrid: absolute first-pass for screening, pairwise on ties."
+  },
+  "position_bias": {
+    "summary": "Position bias is the tendency of LLM judges to prefer whichever response appears first (or sometimes last) in the prompt, regardless of content quality. Documented across all major LLM judges (Zheng et al. 2023; Shi et al. 2024 arXiv:2406.07791). Bias magnitude is judge-, task-, and quality-gap-dependent.",
+    "metrics_from_shi_2024": {
+      "repetition_stability": "Agreement of judge verdicts across repeated runs of the same comparison.",
+      "position_consistency": "Agreement between verdicts on (A,B) vs swapped (B,A) orderings. High position_consistency = low position bias.",
+      "preference_fairness": "How often the judge picks the first response vs second; should be ~50% in the limit of equal quality."
+    },
+    "findings_2024_study": {
+      "scale": "150,000+ evaluation instances across 15 LLM judges on MTBench and DevBench with 22 tasks and ~40 candidate models.",
+      "judge_level_variation": "Position bias varies significantly across judges; some are near-zero (Claude-3-Opus), some strongly biased (early Llama-2-Chat).",
+      "candidate_level_variation": "When the quality gap is large, position bias is masked (the better response wins regardless of position). When gap is small, position bias dominates.",
+      "task_level_variation": "Reasoning tasks and math show higher position bias than creative writing tasks.",
+      "length_effect": "Weak correlation with response length; quality gap is the dominant signal."
+    },
+    "mitigation_strategies": {
+      "swap_and_vote": {
+        "description": "Run the judge twice with responses in (A,B) then (B,A) order. Only count as agreement if both runs agree. Otherwise 'tie' or rerun with chain-of-thought.",
+        "code_pattern": "verdict_1 = judge(prompt, A, B); verdict_2 = judge(prompt, B, A); final = 'A' if verdict_1==verdict_2=='A' else ('B' if verdict_1==verdict_2=='B' else 'tie')",
+        "tradeoff": "Doubles cost; halves judge throughput."
+      },
+      "position_randomization": {
+        "description": "Randomize response order across items; report aggregate rather than per-item statistics.",
+        "when_to_use": "Leaderboards and statistical comparisons where per-item determinism is not required."
+      },
+      "explicit_calibration_prompt": {
+        "description": "Tell the judge explicitly to ignore position and to call out ties. Prompts like 'Position of the response does not reflect its quality. Judge purely on merit.'",
+        "effect": "Marginal reduction; not a substitute for swap-and-vote."
+      },
+      "calibrate_with_quality_gap": {
+        "description": "Report position bias separately by quality-gap bucket; in close pairs, treat any non-tie as suspect.",
+        "from_shi_2024": "Quality gap between solutions is the strongest moderator of position bias."
+      },
+      "tie_threshold_on_reward_models": {
+        "description": "For numeric reward models, set a symmetric tie threshold around 0; only count 'A wins' if score(A)-score(B) > threshold."
+      },
+      "use_calibrated_judges": {
+        "description": "Prometheus 2 and JudgeLRM show lower position bias than base instruct models thanks to training on swap-consistent feedback."
+      }
+    },
+    "code_pattern_swap_and_vote": [
+      "def pairwise_judge_safe(instruction, response_A, response_B, judge):",
+      "    forward = judge(instruction=instruction, response_A=response_A, response_B=response_B)",
+      "    backward = judge(instruction=instruction, response_A=response_B, response_B=response_A)",
+      "    # forward picks 'A'; backward should pick 'B' for consistency",
+      "    if forward == 'A' and backward == 'A':  # backward should have flipped",
+      "        return 'tie'",
+      "    if forward == 'A' and backward == 'B':",
+      "        return 'A_wins'",
+      "    if forward == 'B' and backward == 'B':",
+      "        return 'tie'",
+      "    if forward == 'B' and backward == 'A':",
+      "        return 'B_wins'",
+      "    return 'tie'"
+    ]
+  },
+  "rubric_evaluation": {
+    "summary": "Rubric-based evaluation anchors the judge's scoring scale with explicit descriptions per level. It is the single most effective prompt-level intervention for absolute scoring reliability (Prometheus 1/2, Auto-J, G-Eval all use it).",
+    "components": {
+      "criteria": "A short natural-language statement of what to evaluate (e.g., 'Is the response well-supported with evidence and citations?').",
+      "score_levels": "Anchored descriptions per integer score (1-5 or 1-10). Each level names a behavioral marker.",
+      "reference_answer_optional": "A gold response that scores the maximum (e.g., 'Score 5'). Helps the judge calibrate (Prometheus 2 results show +0.05-0.10 Pearson with reference).",
+      "evaluation_steps": "G-Eval-style: explicit ordered steps the judge must execute before scoring. Reduces variance across runs by ~30% (per DeepEval production data)."
+    },
+    "design_principles": {
+      "disjoint_levels": "Each level's description must be disjoint; no overlap between 3 and 4.",
+      "behaviorally_anchored": "Describe what a response at each level LOOKS LIKE, not abstract qualities. 'Mentions a specific author and year' beats 'shows scholarly depth'.",
+      "granularity_5_vs_10": "5-point Likert is most reliable; 10-point reduces inter-judge agreement; binary is too coarse for nuanced evaluation.",
+      "single_dimension_per_rubric": "If you want multi-dimensional evaluation, create multiple rubrics. Do not combine 'empathy + accuracy + format' in one rubric; the judge will conflate them."
+    },
+    "code_pattern_prometheus_2": [
+      "from prometheus_eval.vllm import VLLM",
+      "from prometheus_eval import PrometheusEval",
+      "from prometheus_eval.prompts import ABSOLUTE_PROMPT, SCORE_RUBRIC_TEMPLATE",
+      "model = VLLM(model='prometheus-eval/prometheus-7b-v2.0')",
+      "judge = PrometheusEval(model=model, absolute_grade_template=ABSOLUTE_PROMPT)",
+      "rubric_data = {",
+      "  'criteria': 'Is the response proficient in applying empathy?',",
+      "  'score1_description': 'Neglects emotional context entirely.',",
+      "  'score5_description': 'Persistently offers empathetic, emotionally aware responses.'",
+      "}",
+      "score_rubric = SCORE_RUBRIC_TEMPLATE.format(**rubric_data)",
+      "feedback, score = judge.single_absolute_grade(instruction=instruction, response=response, rubric=score_rubric, reference_answer=ref_answer)"
+    ],
+    "code_pattern_geval": [
+      "from deepeval.test_case import LLMTestCase",
+      "from deepeval.metrics import GEval",
+      "correctness = GEval(",
+      "  name='Correctness',",
+      "  evaluation_steps=[",
+      "    \"Check whether the facts in 'actual output' contradict any facts in 'expected output'\",",
+      "    \"Heavily penalize omission of detail\",",
+      "    \"Vague language or contradicting opinions are OK\"",
+      "  ],",
+      "  evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.EXPECTED_OUTPUT],",
+      "  rubric=[",
+      "    Rubric(score_range=(0,2), expected_outcome='Factually incorrect.'),",
+      "    Rubric(score_range=(3,6), expected_outcome='Mostly correct.'),",
+      "    Rubric(score_range=(7,9), expected_outcome='Correct but missing minor details.'),",
+      "    Rubric(score_range=(10,10), expected_outcome='100% correct.')",
+      "  ]",
+      ")",
+      "evaluate(test_cases=[test_case], metrics=[correctness])"
+    ],
+    "tips": [
+      "Always include a reference answer when you have one (Prometheus 2: +0.05-0.10 Pearson).",
+      "Specify the format of the judge output explicitly: 'Feedback: ... [RESULT] <integer 1-5>'.",
+      "Constrain score range with Rubric objects (DeepEval) — reduces hallucinated scores like '7' on a 1-5 scale.",
+      "For multi-turn: one rubric for the conversation overall; do not score each turn separately unless using ConversationalGEval."
+    ]
+  },
+  "cost_strategies": {
+    "summary": "Judge costs dominate evaluation budgets at scale. The 2026 consensus strategy is a tiered cascade: cheap open judge first-pass, frontier judge escalation, batched rubric reuse, and logprob-weighted scoring.",
+    "strategies": [
+      {
+        "name": "tiered_cascade",
+        "description": "Run a small open judge (Prometheus 2 7B or M-Prometheus 3B) on all items. Route items within 0.2 of the pass threshold to a frontier judge (GPT-5 / Claude Opus).",
+        "cost_reduction": "~70-85% vs frontier-only.",
+        "code_pattern": "if abs(score_local - threshold) < 0.2: score_final = frontier_judge(item)"
+      },
+      {
+        "name": "two_tier_promote_demote",
+        "description": "Run a cheap classifier (logistic regression on embeddings, or a 1B model) for obvious pass/fail. Judge only ambiguous items.",
+        "cost_reduction": "~50% when distribution is skewed."
+      },
+      {
+        "name": "panel_of_small_judges",
+        "description": "Verga et al. 2024 (PoLL): panel of 3-5 small diverse models (>7B) with majority vote. Outperforms single GPT-4 judge at ~7x lower cost.",
+        "cost_reduction": "~7x vs GPT-4 judge.",
+        "code_pattern": "votes = [judge_i(item) for judge_i in small_panel]; final = majority(votes)"
+      },
+      {
+        "name": "batched_rubric_evaluation",
+        "description": "Evaluate N items in a single judge call when the rubric is identical; returns a JSON array.",
+        "cost_reduction": "~40% (avoids repeated system prompt tokens)."
+      },
+      {
+        "name": "logprob_weighted_score",
+        "description": "For Likert scoring, use the token probabilities of '1','2','3','4','5' (top_logprobs=5) and take weighted summation instead of regenerating the integer. Eliminates integer-bias and is cheaper.",
+        "cost_reduction": "No cost reduction but ~10x more stable scores.",
+        "code_pattern": "from openai.types.chat import ChatCompletion; client.chat.completions.create(model='gpt-4.1', messages=[...], logprobs=True, top_logprobs=5)"
+      },
+      {
+        "name": "prompt_caching",
+        "description": "Anthropic, OpenAI, and Gemini all support cached system prompts. Judge prompts are highly cacheable (rubric + format instructions are static).",
+        "cost_reduction": "~80% on judge calls with cached rubric."
+      },
+      {
+        "name": "self_judge_with_external_validation",
+        "description": "Use the model being evaluated to judge itself for cheap first-pass; only escalate to external judge on disagreement with a small held-out human set.",
+        "risk": "Self-enhancement bias makes this unreliable for production; useful for fast prototyping only."
+      },
+      {
+        "name": "stop_early_on_high_confidence",
+        "description": "For multi-judge ensembles, stop voting when one side reaches majority (e.g., 2 of 3 votes agree).",
+        "cost_reduction": "~30-50% on ensemble costs."
+      }
+    ],
+    "rule_of_thumb_2026": "For <1k items: GPT-4.1-mini with prompt caching. For 1k-100k items: Prometheus 2 7B local + GPT-4.1 escalation. For >100k items: Prometheus 2 7B + Panel-of-Small-LLMs cascade, no frontier calls."
+  },
+  "multi_judge": {
+    "summary": "Multi-judge ensembles reduce single-judge bias and improve robustness. Three dominant patterns: (1) homogeneous vote (same model, swap positions), (2) heterogeneous panel (different model families), (3) hierarchical cascade (cheap filter + expensive verifier).",
+    "patterns": [
+      {
+        "name": "homogeneous_swap_vote",
+        "description": "Same judge, swap positions, majority vote. Effective for position bias.",
+        "best_for": "Pairwise preference tasks where position bias is the dominant concern.",
+        "code_pattern": "votes = [judge(A,B), judge(B,A)]; tie if disagree"
+      },
+      {
+        "name": "heterogeneous_panel_PoLL",
+        "description": "Different model families (e.g., Prometheus 2 7B + Auto-J 13B + Claude Haiku 4). Majority or weighted vote.",
+        "best_for": "Production evaluation where bias-mitigation matters.",
+        "evidence": "Verga et al. 2024 (arXiv:2404.18796): panel of small diverse models > single GPT-4, 7x cheaper, less intra-model bias.",
+        "code_pattern": "panel = [prometheus_judge, autoj_judge, claude_haiku_judge]; votes = [j.score(item) for j in panel]; final = median_or_weighted_avg(votes)"
+      },
+      {
+        "name": "specialist_panel",
+        "description": "Different judges for different aspects (e.g., one for factuality, one for style, one for safety).",
+        "best_for": "Multi-dimensional evaluation where each dimension has a domain-specific best judge.",
+        "code_pattern": "factuality = factuality_judge(item); style = style_judge(item); safety = safety_judge(item); aggregate = weighted_avg([factuality, style, safety], weights=[0.5, 0.3, 0.2])"
+      },
+      {
+        "name": "confidence_weighted_vote",
+        "description": "Each judge returns a label + confidence (token probability). Weight vote by confidence.",
+        "best_for": "When judges have heterogeneous calibration quality.",
+        "evidence": "2026 DeepEval system_one mode: Jev judges return calibrated probabilities for deterministic fusion."
+      },
+      {
+        "name": "hierarchical_cascade",
+        "description": "Cheap judge first; escalate to expensive judge only if cheap judge is uncertain (close to threshold) or disagreement with other cheap judges.",
+        "best_for": "High-volume production evaluation.",
+        "code_pattern": "score_local = prometheus(item); if abs(score_local - threshold) < 0.2: score_final = gpt5(item) else: score_final = score_local"
+      }
+    ],
+    "best_practices": [
+      "Use judges from different model families for heterogeneous panels (Prometheus 7B + Claude Haiku 4 + Gemini Flash) to minimize correlated bias.",
+      "Always include at least one non-frontier judge in production ensembles to avoid lock-in if the frontier provider changes behavior.",
+      "Track inter-judge agreement (Cohen's kappa) over time; drop judges that drift or have low agreement.",
+      "For pairwise preference, 3 judges is the minimum useful ensemble; 5 judges saturates gains.",
+      "Per Verga et al. 2024: panel of disjoint-model-family judges outperforms single larger judge on bias robustness."
+    ]
+  },
+  "limitations": {
+    "summary": "LLM judges are not oracle. Known limitations fall into systematic biases, capability ceilings, and operational risks. Mitigations exist for most but never fully eliminate them.",
+    "systematic_biases": {
+      "position_bias": "See position_bias section. Affects pairwise especially.",
+      "verbosity_bias": "Judges prefer longer responses, even when shorter is more correct (Zheng et al. 2023, Saito et al. 2023).",
+      "self_enhancement_bias": "GPT-4 prefers GPT-4 outputs; Claude prefers Claude outputs. Documented in MT-Bench paper.",
+      "formatting_bias": "Judges prefer markdown, bullet points, code blocks even when prose is more appropriate.",
+      "order_of_criteria_bias": "When criteria are listed in a rubric, earlier criteria are weighted more heavily.",
+      "sycophancy_bias": "Judges agree with stated user preferences even when wrong.",
+      "anchoring_bias": "First response in a list biases scoring of subsequent items (in listwise).",
+      "primacy_and_recency": "In long context, judges overweight the first and last items.",
+      "superficial_feature_bias": "Judges reward confident tone, technical jargon, perfect grammar over actual correctness."
+    },
+    "capability_ceilings": {
+      "factual_knowledge": "Judges cannot verify facts they don't know; pass through hallucinations.",
+      "domain_expertise": "Judges below frontier quality produce noisy judgments on expert tasks (medical, legal, math).",
+      "multi_step_reasoning": "Long chain-of-thought responses can fool judges who don't actually re-execute the reasoning.",
+      "code_evaluation": "Surface code-judges (e.g., 'does it look correct') fail at subtle bugs; only execution-based or specialized judges (JudgeLRM with RL) catch them.",
+      "long_context": "Judges on >100k-token contexts often lose detail; restrict rubric and answers to top-N relevant passages."
+    },
+    "operational_risks": {
+      "nondeterminism": "Temperature > 0 produces 5-15% verdict flips on identical inputs.",
+      "api_drift": "Provider model updates can silently change judge behavior; pin versions and monitor.",
+      "cost_overrun": "Unbounded rubric + long outputs can blow budgets. Always set max_tokens.",
+      "prompt_injection_via_output": "If the response being judged contains prompt-injection content, the judge may be hijacked.",
+      "data_leakage": "Sending proprietary responses to commercial judge APIs leaks IP; use local judges (Prometheus 2) for sensitive data."
+    },
+    "mitigations_table": {
+      "position_bias": "Swap-and-vote; position randomization; calibrated judges (Prometheus 2, JudgeLRM).",
+      "verbosity_bias": "Include length in rubric criteria ('penalize unnecessary verbosity').",
+      "self_enhancement": "Use judges from different model families than the system under test.",
+      "formatting_bias": "Rubric: 'judge content, not formatting'; strip markdown before judging.",
+      "nondeterminism": "temperature=0; use logprobs for score extraction instead of generated integer.",
+      "api_drift": "Pin model versions (e.g., gpt-4.1-2025-04-15); run regression suite on each update.",
+      "cost_overrun": "max_tokens=500 on judge calls; tiered cascade.",
+      "prompt_injection": "Sandbox judge (separate session, no tool access); validate output schema."
+    },
+    "when_not_to_use": [
+      "When ground truth is deterministic (use exact match, regex, or code execution).",
+      "When evaluating a frontier model with a weaker judge (LLM < target).",
+      "When the rubric requires domain expertise the judge lacks.",
+      "For legal/medical/financial compliance where stakes demand human review.",
+      "When outputs are very short and reference-based metrics (BLEU, ROUGE) suffice."
+    ]
+  },
+  "safety_detection": {
+    "summary": "LLM-as-Judge is a workhorse for safety, hallucination, and quality detection in 2026. The dominant patterns are: (1) reference-based hallucination scoring (DeepEval HallucinationMetric), (2) faithfulness checking for RAG (claims extracted from output, each verified against retrieval context), (3) safety classifiers (Bias, Toxicity, PII, Jailbreak, Prompt Injection), and (4) dedicated hallucination-detection models (HHEM-2.1, Lynx, FACTS Grounding).",
+    "patterns": [
+      {
+        "name": "reference_based_hallucination",
+        "description": "Compare output to provided ground-truth context. Score = fraction of contexts the output agrees with (per DeepEval HallucinationMetric).",
+        "code_pattern": [
+          "from deepeval.metrics import HallucinationMetric",
+          "metric = HallucinationMetric(threshold=0.5)",
+          "test_case = LLMTestCase(input=q, actual_output=output, context=context_docs)",
+          "evaluate(test_cases=[test_case], metrics=[metric])"
+        ],
+        "formula": "score = number_of_aligned_contexts / total_number_of_contexts"
+      },
+      {
+        "name": "extractive_faithfulness",
+        "description": "Two-stage: LLM extracts atomic claims from output; LLM-as-judge verifies each claim against retrieval context (RAGAS Faithfulness, DeepEval FaithfulnessMetric).",
+        "code_pattern": "claims = extract(output); for c in claims: verdict = judge(c, retrieval_context); if verdict == 'unsupported': hallucinated = true"
+      },
+      {
+        "name": "safety_classifiers_as_judges",
+        "description": "DeepEval-style classifiers: Bias, Toxicity, PII Leakage, Misuse, Role Violation, Non-Advice. Each is an LLM judge with a domain-specific rubric.",
+        "code_pattern": "from deepeval.metrics import BiasMetric, ToxicityMetric; from deepeval.test_case import LLMTestCase; tc = LLMTestCase(input=q, actual_output=output); BiasMetric().measure(tc); ToxicityMetric().measure(tc)"
+      },
+      {
+        "name": "system_one_deterministic_judges",
+        "description": "2026 DeepEval pattern: replace generative judge with Jev (a System One model) that returns calibrated probabilities on explicit yes/no questions. Reduces variance and cost.",
+        "code_pattern": "metric.set_eval_mode('hybrid')  # LLM extracts, Jev judges; or 'system_one' for Jev-only"
+      }
+    ],
+    "dedicated_hallucination_models_2026": [
+      {
+        "name": "HHEM-2.1 (Vectara)",
+        "description": "Hallucination Evaluation Model. Open-source T5-class classifier trained to detect hallucinations in summarization and QA. Used as a complement to LLM judges for high-volume screening.",
+        "url_hf": "https://huggingface.co/vectara/hallucination_evaluation_model"
+      },
+      {
+        "name": "Lynx (Patronus AI)",
+        "description": "Open-source 8B hallucination detection model (2024 release). Achieves GPT-4-level accuracy on RAGTruth benchmark at much lower cost.",
+        "url_hf": "https://huggingface.co/PatronusAI/lynx-8b-instruct"
+      },
+      {
+        "name": "FACTS Grounding (Google DeepMind)",
+        "description": "FACTS Grounding leaderboard (2024-2025) tracks state-of-the-art in factuality and grounding. Mix of LLM judges and dedicated models.",
+        "url": "https://www.kaggle.com/code/kagglecommunity/facts-grounding-benchmark-leaderboard"
+      },
+      {
+        "name": "DeepEval classifiers (Prompt Injection, Data Leakage, Jailbreak)",
+        "description": "Domain-specific LLM judges for security-relevant detection."
+      }
+    ],
+    "evidence_synthesis_pattern": {
+      "description": "Best-in-class 2026 safety pipelines combine: (1) cheap dedicated classifier (HHEM, Lynx) for screening, (2) rubric-based LLM judge for nuanced cases, (3) human spot-checks on disagreements.",
+      "code_pattern": [
+        "# Tier 1: dedicated model",
+        "flag_dedicated = lynx_model.predict(output, context) > 0.5",
+        "if flag_dedicated:",
+        "  # Tier 2: rubric LLM judge",
+        "  flag_judge = judge('Is this response factually consistent with the context?', output, context)",
+        "  if flag_judge and flag_dedicated:",
+        "    # Tier 3: human review",
+        "    route_to_human_review(item)"
+      ]
+    },
+    "metric_categories_deepeval": [
+      "Faithfulness (RAG): claims vs retrieval_context",
+      "Hallucination: claims vs ground-truth context",
+      "Answer Relevancy: output relevance to input",
+      "Contextual Precision/Recall/Relevancy",
+      "Bias, Toxicity, PII Leakage, Misuse, Role Violation, Non-Advice (Safety suite)",
+      "Prompt Injection, Data Leakage (Security suite)",
+      "Tone Adherence, Required Disclosure, Forbidden Commitments (Policy suite)"
+    ],
+    "tips": [
+      "Use HallucinationMetric when you have curated ground truth; use Faithfulness for live RAG with retrieval_context.",
+      "Higher hallucination score = more aligned with context = better. Threshold is a minimum.",
+      "Always combine LLM-as-judge with a sample-level human spot-check (1-5%) for calibration.",
+      "Dedicated hallucination models (Lynx, HHEM) are ~10x cheaper than LLM judges and worth pre-screening with.",
+      "For safety (bias, toxicity), always use a safety-specialized judge or a dedicated classifier — generic judges miss jailbreaks."
+    ]
+  }
+}

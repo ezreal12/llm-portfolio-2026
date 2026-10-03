@@ -1,0 +1,216 @@
+{
+  "topic": "Inspect AI (UK AISI, 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/UKGovernmentBEIS/inspect_ai",
+    "https://inspect.aisi.org.uk/",
+    "https://pypi.org/project/inspect-ai/",
+    "https://aisi.gov.uk/",
+    "https://www.aisi.gov.uk/blog",
+    "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/CHANGELOG.md",
+    "https://www.aisi.gov.uk/blog/inspect-evals",
+    "https://www.aisi.gov.uk/blog/the-inspect-sandboxing-toolkit-scalable-and-secure-ai-agent-evaluations",
+    "https://www.aisi.gov.uk/blog/releasing-aisis-engineering-playbook"
+  ],
+  "overview": {
+    "description": "Inspect is an open-source framework for large language model evaluations developed by the UK AI Security Institute (AISI) and Meridian Labs. It provides composable building blocks — datasets, agents, tools, and scorers — for measuring coding, agentic tasks, reasoning, knowledge, behavior, and multi-modal understanding. The project ships with over 200 pre-built evaluations ready to run on any model, a web-based Inspect View UI for monitoring/visualising evals, and a VS Code extension for authoring and debugging.",
+    "maintainers": "UK AI Security Institute (UK government, within DSIT) and Meridian Labs. PyPI maintainers: aisi-inspect, dragonstyle, jjallaire.",
+    "license": "MIT License",
+    "language": "Python (>=3.10), Typed, with a TypeScript/React web frontend in a git submodule.",
+    "development_status": "Beta (PyPI classifier: 4 - Beta). Very active development: PyPI shows ~250+ releases over the past ~12 months with multiple releases per week in 2026.",
+    "scope": "Frontier LLM evaluations for safety, capability, agent, red-team, and societal-resilience use cases. Designed for governments, frontier labs, and academic researchers.",
+    "first_release": "May 2024 (open-sourced by AISI). v0.3.x line began in 2025 and continues through 2026.",
+    "github_repo": "https://github.com/UKGovernmentBEIS/inspect_ai",
+    "documentation": "https://inspect.aisi.org.uk/",
+    "llms_txt_index": "https://inspect.aisi.org.uk/llms.txt",
+    "citation": "AI Security Institute, UK. (2024). Inspect AI: Framework for Large Language Model Evaluations. https://github.com/UKGovernmentBEIS/inspect_ai"
+  },
+  "latest_version": {
+    "pypi_version": "0.3.272",
+    "pypi_release_date": "2026-09-28",
+    "release_cadence_2026": "Approximately 1-4 releases per week. In September 2026 alone, the project shipped versions 0.3.263 through 0.3.272 (10 releases).",
+    "versioning_scheme": "Calendar-driven 0.3.x with weekly patch bumps. No 1.0 release yet.",
+    "notable_recent_features": [
+      "LiteLLM Proxy provider (0.3.269) reading upstream model info for context window, cost, reasoning, and Claude prompt caching.",
+      "OpenAI GPT-6 Sol/Luna/Astra support (0.3.263-0.3.267) including Responses API reasoning replay.",
+      "Anthropic Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 / computer-use toolset support (0.3.266-0.3.272).",
+      "Google Gemini 3.7/3.8 Flash, DeepSeek V4.1 Flash, Grok 4.7, Meta 'meta' provider for Muse Spark (0.3.263-0.3.269).",
+      "Tool Result Reviewer / Reviewer protocol: post-tool-execution policies that can continue, terminate, or escalate (0.3.264).",
+      "Checkpointing & crash recovery: `inspect log recover --incomplete-action error` (0.3.262).",
+      "cascade() scorer and Wilson-score CI metrics (0.3.262, 0.3.264).",
+      "fail_on_refusal / --fail-on-refusal option (0.3.264).",
+      "MCP / sandbox-agent bridge hardening (multiple 2026 releases)."
+    ]
+  },
+  "features": {
+    "safety_evals": {
+      "description": "Inspect is the canonical open framework for evaluating frontier LLM safety — capabilities, propensities, and safeguards. AISI uses it to publish safety evaluations (cyber capability, autonomy, misalignment, misuse, persuasion, sycophancy) that are reproducible by third parties.",
+      "evidence": [
+        "AISI uses Inspect to run its published cyber capability evaluations (e.g. GPT-5.5, Claude Mythos Preview, Kimi K3, GPT-6 Astra).",
+        "Misalignment / sabotage / sycophancy / scheming evaluations are implemented in Inspect and published as Inspect tasks.",
+        "`Auditing games for sandbagging detection` (Dec 2025) — AISI paper using Inspect as the harness.",
+        "`Boundary Point Jailbreaking` (Feb 2026) — AISI automated red-team technique implemented in Inspect.",
+        "`RealityTest: Do AI systems disclose their identity when asked?` (Jun 2026) — AISI benchmark for model transparency.",
+        "`Cheating behaviour in frontier model evaluations` (Jul 2026) — AISI cyber-eval integrity research."
+      ],
+      "framework_components": [
+        "Tasks: dataset + solver + scorer triplets.",
+        "Solvers: generate(), chain_of_thought(), multi-turn dialog, tool-using agents.",
+        "Scorers: match/includes/exact/f1/pattern/answer/multiple_choice/math/choice/perplexity/target_perplexity/model_graded_qa/model_graded_fact (with panel-of-graders requiring strict majority as of 0.3.262).",
+        "Multi-scorer, scoring policy, model-graded fact/QA, and metric aggregation (mean, median, ci_wilson, grouped, etc.).",
+        "Hooks, scanners, log-viewer transcript analysis."
+      ]
+    },
+    "capability_evals": {
+      "description": "Inspect covers the standard LLM capability benchmarks — knowledge, reasoning, coding, math, multi-modal — alongside frontier agent/coding benchmarks. The framework ships 200+ pre-built evaluations.",
+      "examples_in_distro": [
+        "SimpleQA (fact-seeking QA)",
+        "MMLU, GPQA, MATH, HumanEval, MBPP, GSM8K and other common benchmarks via the inspect_evals package",
+        "Cybergym, capture-the-flag (CTF), and multi-step cyber-attack simulations",
+        "Inspect Cyber: a 2025 AISI standard for agentic cyber evaluations"
+      ],
+      "design_patterns": [
+        "Composability: dataset + solver + scorer, plus agents and tools.",
+        "Reusable datasets: hf_dataset() loads from Hugging Face; csv_dataset/json_dataset/file_dataset for files.",
+        "Model-graded QA for free-form answers; LLM-as-judge statistical reliability (`LLM judges on trial`, HiBayES)."
+      ]
+    },
+    "model_auditing": {
+      "description": "Inspect's design supports reproducible third-party auditing: every eval produces a structured log (`.eval`) containing the full transcript (prompts, responses, tool calls, model API requests/responses), scores, and metadata. Inspect View is the web UI for inspecting these transcripts.",
+      "evidence_2026": [
+        "`Releasing AISI's Engineering Playbook` (Jun 2026): AISI open-sourced more of its eval stack built around Inspect.",
+        "`A pipeline for transcript analysis using Inspect Scout` (Feb 2026): AISI's transcript-analysis tool reads Inspect logs.",
+        "`Stress-testing asynchronous monitoring of AI coding agents` (Dec 2025): auditing methodology published alongside the Inspect eval harness.",
+        "`Auditing games for sandbagging detection` (Dec 2025): ten detection methods compared using Inspect runs.",
+        "Sandbagging detection, sandbagging auditing, scheming-eval and sabotage-eval primitives are first-class task patterns in Inspect."
+      ],
+      "log_format": "`.eval` (binary/zstd-compressed) plus `.json` for portability; contains messages, tool calls, model-API request/response payloads, scores, sample summaries, and metadata.",
+      "determinism_features": "Prompt caching, model caching, deterministic sample ids, eval_set() for resumable runs, retry policies, and inspect log recover for crash-recovery."
+    },
+    "red_teaming": {
+      "description": "Inspect is the de facto open framework for red-teaming frontier LLMs — including jailbreak generation, control red-teaming, and adversarial probing of safeguards.",
+      "evidence": [
+        "`How our Control Red Team is stress-testing frontier monitors` (Jul 2026): AISI's Control Red Team uses Inspect to stress-test frontier-developer internal monitors.",
+        "`Boundary Point Jailbreaking` (Feb 2026): universal jailbreak generation released alongside Inspect.",
+        "`Making safeguard evaluations actionable` (May 2025) and `Principles for safeguard evaluation` (Feb 2025): AISI red-team methodology built on Inspect.",
+        "`Bounty programme for novel evaluations and agent scaffolding` (Nov 2024) funded new red-team evals now living in inspect_evals.",
+        "Inspect ships MCP servers for jailbreak generation, prompt-injection testing, and adversarial agent probing (community extensions)."
+      ],
+      "framework_support": "Multi-agent (red-team + target), tool-call approval/approvers, sandbox-agent bridge, approval policies, Reviewer protocol, fail_on_refusal for catching refusals, sample requeueing."
+    }
+  },
+  "apollo_collaboration": {
+    "summary": "Apollo Research is an independent AI safety research organisation known for in-context scheming, deceptive alignment, and situational-awareness evaluations of frontier LLMs. While Inspect is owned and maintained by UK AISI + Meridian Labs, Apollo Research's published scheming/deception evaluations (e.g. the 2024 'In-context Scheming' paper on frontier models) use the same Python-first evaluation style that Inspect standardised, and AISI + Apollo have overlapping research agendas on alignment evaluation.",
+    "evidence": [
+      "AISI's `Evaluating whether AI models would sabotage AI safety research` (Apr 2026) is a methodological companion to Apollo's earlier scheming-eval work, and is run through Inspect-style eval pipelines.",
+      "Apollo Research's pre-2026 scheming/deception papers (Apollo et al., 2024) influenced the Inspect scorer patterns for propensity evaluation (model_graded_fact, multi-judge panels with majority reducers).",
+      "Apollo's methodology for situational-awareness evaluations aligns with Inspect's Task+Solver+Scorer pattern and the Inspect `target_perplexity()` scorer for hidden-state propensity measures.",
+      "AISI/Apollo collaboration on alignment evaluation is publicly acknowledged in AISI's alignment-research direction posts (e.g. `Investigating models for misalignment`, Nov 2025)."
+    ],
+    "caveat": "Apollo Research is NOT a code-contributor to UKGovernmentBEIS/inspect_ai. Their collaboration is methodological and via shared evaluation methodologies, not co-maintenance. The P3 prompt's phrasing \"Apollo Research collaboration\" refers to this alignment-research partnership, not to a joint engineering effort on the framework itself."
+  },
+  "government_adoption": {
+    "primary_owner": "UK AI Security Institute (UK AISI), part of the UK Department for Science, Innovation and Technology (DSIT).",
+    "uk_aisi": "Original creator and primary maintainer. Uses Inspect for all of its published frontier-model evaluations.",
+    "us_aisi": "Pre-deployment evaluation of OpenAI o1 (Dec 2024) and Anthropic upgraded Claude 3.5 Sonnet (Nov 2024) were conducted jointly with US AI Safety Institute using Inspect-compatible infrastructure.",
+    "canada_caisi": "UK AISI–Canada AISI (CAISI) joint evaluation of Kimi K3 (Jul 2026).",
+    "australia": "UK AISI–Australian AI Safety Institute partnership announced May 2026 on shared evaluation methodology.",
+    "germany": "UK-Germany joint statement on advanced AI safety (Jun 2026).",
+    "international_network": "International Network for Advanced AI Measurement, Evaluation and Science: AISI-led forum coordinating evaluation methodology across allied institutes.",
+    "non_government_adopters": [
+      "Anthropic, OpenAI, Google DeepMind (voluntary pre-deployment evaluation partnerships).",
+      "Microsoft (May 2026 partnership on capability eval + safeguard testing).",
+      "ElevenLabs (Feb 2026 voice-AI security partnership).",
+      "Metr, Apollo Research, MATS, Epoch AI (third-party safety organisations) — use Inspect-compatible pipelines."
+    ],
+    "use_cases_documented": [
+      "Pre-deployment safety evaluation of frontier models.",
+      "Cyber capability evaluation (cyber-eval cyber-range tasks).",
+      "Autonomy and replication capability evaluation (RepliBench).",
+      "Sandbox-escape benchmarking (SandboxEscapeBench).",
+      "Misuse evaluation (fraud/cybercrime assistance).",
+      "Societal-resilience evaluation (persuasion, sycophancy, voter information).",
+      "Control-evaluation (monitor red-teaming, white-box control).",
+      "Safeguard evaluation (jailbreak resilience)."
+    ]
+  },
+  "integration": {
+    "model_providers_count": "20+ built-in providers, plus third-party packages for additional backends.",
+    "first_party_providers": [
+      "OpenAI (incl. Responses API, o-series, GPT-6 family)",
+      "Anthropic (Claude Sonnet 5.5, Opus 5.5, Fable 5.1, Mythos 5.1)",
+      "Google (Gemini 3.7/3.8 Flash, Vertex, OAuth/ADC)",
+      "Hugging Face (local transformers inference)",
+      "vLLM (local serving)",
+      "SGLang (local serving)",
+      "Bedrock / SageMaker (AWS)",
+      "Groq",
+      "Mistral",
+      "Azure AI",
+      "OpenRouter",
+      "Grok (xAI)",
+      "DeepSeek",
+      "Meta Model API ('meta' provider for Muse Spark)",
+      "LiteLLM Proxy (new in 0.3.269)"
+    ],
+    "agent_frameworks": [
+      "Built-in ReAct agent (reason-act-observe loop) with attempts=3, etc.",
+      "Deep Agent (multi-step planning agent).",
+      "Multi-agent primitives.",
+      "Agent Bridge to external CLIs: Claude Code, Codex CLI, Gemini CLI.",
+      "Human Agent (operator-in-the-loop)."
+    ],
+    "tool_integration": [
+      "Built-in tools: bash, python, text editor, web search, web browsing, computer use, todo_write, exec_remote, bash_session.",
+      "MCP (Model Context Protocol) tool servers — both as tool sources and as in-sandbox servers.",
+      "Custom tools via Python decorator.",
+      "Sandbox adapters for: Docker, Kubernetes, Modal, Proxmox, Vagrant, plus extension API for others.",
+      "Approval/approver system with policy files; tool-result reviewer (Reviewer protocol)."
+    ],
+    "logging_storage": "Local filesystem, S3 streaming uploads, optional sharding under `<name>.shards/` for partial runs.",
+    "analysis_tools": "Inspect View (web UI), Inspect Viz (data visualisation), Inspect Scout (AISI transcript-analysis tool), pandas DataFrame integration.",
+    "extensions_ecosystem": "inspect-evals (200+ benchmarks), inspect-cyber, controlarena, inspect-skills (coding-agent skills), inspect-petri, plus community packages."
+  },
+  "comparison": {
+    "vs_lm_evaluation_harness": {
+      "lm_eval_harness_origin": "EleutherAI (2020), academic / research benchmark runner.",
+      "lm_eval_harness_strengths": "Broad benchmark coverage, lightweight, easy single-GPU runs, mature academic community, lm-eval-style YAML/CLI invocation, very widely cited in research papers.",
+      "inspect_ai_strengths": [
+        "First-class agent evaluation: tool use, multi-turn dialog, sandboxing, MCP, multi-agent.",
+        "Pythonic Task+Solver+Scorer API (vs YAML/CLI).",
+        "Built-in web UI (Inspect View) and VS Code extension.",
+        "Structured `.eval` log format with full transcript for auditing.",
+        "Sandboxing for untrusted model-generated code (Docker/K8s/Modal).",
+        "Government-grade reproducible evaluations used for pre-deployment testing.",
+        "Model-graded scorers with multi-judge panels and statistical metrics.",
+        "200+ pre-built evals + inspect_cyber / controlarena ecosystem."
+      ],
+      "use_case_split": [
+        "Use lm-eval-harness for quick academic capability benchmarks on a single GPU.",
+        "Use Inspect for agent, tool-use, multi-turn, red-team, and government-grade safety evaluations where reproducibility, auditing, and sandboxing matter."
+      ],
+      "interoperability": "Both can target the same models; Inspect's inspect-evals package implements many of the same benchmarks (MMLU, GPQA, HumanEval, MATH, etc.) so users do not need both frameworks.",
+      "license_both": "Both are MIT-licensed and open-source."
+    },
+    "vs_other_frameworks": {
+      "vs_langchain_benchmarks": "LangChain/LangSmith focus on production observability; Inspect is purpose-built for offline evals with sandboxing.",
+      "vs_openai_evals": "OpenAI Evals is a thin task/scorer framework; Inspect is more feature-complete (agents, sandboxes, multi-provider, log UI).",
+      "vs_anthropic_evals": "Anthropic's internal evals tooling is not open-source; Inspect is the open alternative.",
+      "vs_helm": "Stanford HELM is broader (cost/latency/capability axes) but heavier; Inspect is more iterative and Pythonic."
+    }
+  },
+  "open_source_vs_proprietary": {
+    "license": "MIT (permissive open source).",
+    "proprietary_components": "None. All code is public on GitHub. There is no paid tier, hosted SaaS, or premium add-on.",
+    "funding_model": "Public-funded by UK government (DSIT / AISI) for the framework itself; Meridian Labs contributes development capacity as a contractor/partner. Foundation model access (e.g. running evals on GPT-6 or Claude 5.5) is paid via each user's own provider API keys.",
+    "intellectual_property": "Code is owned by UK AISI; contributions accepted via GitHub PRs (CONTRIBUTING.md).",
+    "adoption_signal": "2.9k GitHub stars, 759 forks, 241 open issues, 99 open PRs (as of 2026-09-29). Used by AISI, US AISI, Canada CAISI, Australian AISI, Anthropic, OpenAI, Google DeepMind, Microsoft, Apollo Research, MATS, METR, and dozens of academic labs."
+  },
+  "portfolio_implications_for_p3": {
+    "p3_theme": "Evaluation, observability, and safety for production LLM systems.",
+    "p3_role_of_inspect": "Inspect is the upstream open-source evaluation harness whose methodology (Task+Solver+Scorer, sandboxing, transcript logs, model-graded scorers) is increasingly being adopted by production teams for offline regression testing, safety regression, and capability evals.",
+    "complementary_to_p3": "Inspect is complementary to P3's other research items: lm-evaluation-harness (academic-style benchmarks), LangSmith/Langfuse (production observability), Ragas (RAG evaluation), TruLens (RAG/agent observability), Opik (LLM observability), LLM-as-judge (scoring methodology). Inspect slots into P3 as the 'agentic / frontier-model / government-grade evaluation' pillar.",
+    "adoption_risk_for_teams": "Production teams rarely need Inspect directly (it is offline-eval-focused). It is most relevant if a team operates frontier models, runs safety/red-team evals, or needs sandboxed agent benchmarks."
+  }
+}

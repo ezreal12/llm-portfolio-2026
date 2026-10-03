@@ -1,0 +1,324 @@
+{
+  "topic": "Docker + Containers for LLM 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.docker.com/engine/release-notes/",
+      "title": "Docker Engine version 29 release notes",
+      "use": "Docker latest version 2026"
+    },
+    {
+      "url": "https://github.com/NVIDIA/nvidia-docker",
+      "title": "NVIDIA/nvidia-docker (DEPRECATED, archived Jan 22 2024)",
+      "use": "NVIDIA Container Toolkit supersedes nvidia-docker2"
+    },
+    {
+      "url": "https://github.com/NVIDIA/nvidia-container-toolkit",
+      "title": "NVIDIA/nvidia-container-toolkit",
+      "use": "NVIDIA Container Toolkit current project for GPU containers"
+    },
+    {
+      "url": "https://hub.docker.com/r/nvidia/cuda/tags",
+      "title": "nvidia/cuda Docker Hub tags",
+      "use": "CUDA base images and tags"
+    },
+    {
+      "url": "https://docs.nvidia.com/deeplearning/frameworks/user-guide/index.html",
+      "title": "Containers For Deep Learning Frameworks User Guide",
+      "use": "GPU container best practices, Docker native GPU support since 19.03"
+    },
+    {
+      "url": "https://docs.docker.com/build/building/multi-stage/",
+      "title": "Docker multi-stage builds",
+      "use": "Multi-stage Dockerfile patterns, BuildKit DAG"
+    },
+    {
+      "url": "https://docs.docker.com/build/cache/",
+      "title": "Docker build cache",
+      "use": "Docker layer caching model and invalidation"
+    },
+    {
+      "url": "https://docs.docker.com/compose/",
+      "title": "Docker Compose overview",
+      "use": "Docker Compose for multi-service apps"
+    },
+    {
+      "url": "https://docs.vllm.ai/en/latest/deployment/docker.html",
+      "title": "vLLM Using Docker",
+      "use": "vLLM serving in Docker, model weight caching, non-root user"
+    },
+    {
+      "url": "https://dvc.org/doc/use-cases/data-and-model-files-versioning",
+      "title": "DVC Versioning Data and Models",
+      "use": "DVC for model and data versioning in containers"
+    },
+    {
+      "url": "https://mlflow.org/docs/latest/ml/deployment/",
+      "title": "MLflow Model Serving (Docker)",
+      "use": "MLflow models build-docker for registry-driven container builds"
+    },
+    {
+      "url": "https://trivy.dev/docs/latest/scanner/vulnerability/",
+      "title": "Trivy Vulnerability Scanning",
+      "use": "Container image CVE scanning, OS + language package sources"
+    },
+    {
+      "url": "https://github.com/GoogleContainerTools/distroless",
+      "title": "GoogleContainerTools/distroless",
+      "use": "Distroless base images (Debian 13), image-size optimization"
+    },
+    {
+      "url": "https://docs.docker.com/build/building/best-practices/",
+      "title": "Dockerfile building best practices",
+      "use": "Image size optimization, base image selection, .dockerignore"
+    }
+  ],
+  "docker_version": {
+    "latest_line": "Docker Engine v29.x (latest documented: v29.8.1, released 2026-09-15)",
+    "release_line_in_active_use_2026": "Docker Engine 29.x",
+    "key_2026_features_relevant_to_ml": [
+      "CVE-2026-17106 fix in go-archive (v29.7.0)",
+      "Mount type `image` no longer experimental (v29.7.0)",
+      "default-stop-timeout daemon option (v29.7.0)",
+      "HostConfig.Umask option for docker create/run (v29.8.0)",
+      "AWS CloudWatch entity attributes for awslogs driver (v29.8.0)",
+      "Per-device blkio settings in /containers/{id}/update (v29.6.0)",
+      "GET /images/{name}/attestations for SLSA provenance + SPDX SBOM (v29.6.0)",
+      "Default container AppArmor profile template support (v29.8.0)",
+      "containerd image store improvements (pull concurrency, prune accuracy)",
+      "BuildKit v0.33.0, containerd v2.3.5, runc v1.5.1 (v29.8.1)"
+    ],
+    "ml_relevance": "The v29 line ships improved SLSA/SBOM attestation endpoints (POST/GET in-toto attestations) and fine-grained blkio device control, both directly applicable to GPU-bound LLM serving with predictable resource limits and supply-chain integrity.",
+    "notes": "Docker Engine 28 reached end-of-life in 2026; production should target the v29 line.",
+    "url": "https://docs.docker.com/engine/release-notes/"
+  },
+  "nvidia_toolkit": {
+    "name": "NVIDIA Container Toolkit (successor to nvidia-docker2)",
+    "status": "nvidia-docker2 has been DEPRECATED. The nvidia-docker GitHub repo was archived by NVIDIA on 2024-01-22 and points users to the NVIDIA Container Toolkit.",
+    "latest_recommended_setup": "Install the NVIDIA Container Toolkit; configure Docker to use the NVIDIA container runtime via nvidia-ctk runtime configure --runtime=docker (or rely on automatic CDI integration in recent versions).",
+    "key_features": [
+      "Native GPU support in Docker since Docker 19.03 — `--gpus all` no longer requires nvidia-docker2 wrapper",
+      "libnvidia-container provides the OCI runtime hook",
+      "Container Device Interface (CDI) for declarative device injection (works with Podman, containerd, CRI-O)",
+      "Supported by all major distributions; tested on Ubuntu 22.04/24.04/26.04, RHEL 9, etc."
+    ],
+    "container_runtime_choice_for_llm": "For LLM serving with CUDA, use the NVIDIA runtime (`--gpus all`) on Docker Engine v29 + NVIDIA Container Toolkit. vLLM, TGI, and SGLang all run on this stack with no special wrappers.",
+    "url_install": "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html",
+    "url_repo": "https://github.com/NVIDIA/nvidia-container-toolkit"
+  },
+  "cuda_base_images": {
+    "image": "nvidia/cuda on Docker Hub (also distributed via nvcr.io)",
+    "latest_tag_observed_2026": "13.4.1 (cuDNN / TensorRT variants available)",
+    "tag_format": "<CUDA_VERSION>-<PACKAGE_SUITE>-<BASE_OS>",
+    "package_suites": {
+      "base": "Bare CUDA runtime, no libraries; smallest",
+      "runtime": "Adds CUDA runtime + math libraries (cuBLAS, cuFFT, cuRAND); no compiler",
+      "devel": "Adds nvcc, headers, and all dev tools; large (~7+ GB compressed)",
+      "cudnn": "Adds cuDNN for deep learning (runtime + devel variants)",
+      "cudnn-devel": "Adds cuDNN headers for building custom kernels",
+      "tensorrt": "Adds TensorRT for optimized inference",
+      "tensorrt-runtime": "TensorRT without compiler"
+    },
+    "base_os_options_2026": ["ubuntu22.04", "ubuntu24.04", "ubuntu26.04", "ubi8", "ubi9", "ubi10", "rockylinux8", "rockylinux9", "rockylinux10", "oraclelinux9", "oraclelinux10"],
+    "size_examples_compressed": {
+      "13.4.1-cudnn-runtime-ubuntu24.04-amd64": "2.28 GB",
+      "13.4.1-cudnn-runtime-ubi9-amd64": "2.31 GB",
+      "13.4.1-cudnn-devel-ubuntu24.04-amd64": "4.71 GB",
+      "13.4.1-tensorrt-runtime-ubuntu24.04-amd64": "5.03 GB",
+      "13.4.1-tensorrt-devel-ubuntu24.04-amd64": "7.33 GB"
+    },
+    "best_practices_for_llm_serving": [
+      "Production: pick `runtime` or `cudnn-runtime` (no compiler in container), not `devel`",
+      "Inference: prefer `runtime` + your own Python wheel install to avoid bloat",
+      "Pin to a CUDA minor version that matches your host driver support window; use CUDA forward-compat (VLLM_ENABLE_CUDA_COMPATIBILITY=1) on hosts with older drivers",
+      "For multi-arch (arm64 on GH200/GB300, etc.) choose ubuntu24.04+ tags that are multi-arch published",
+      "For UBI/redhat-friendly supply chains, use the `ubi9`/`ubi10` variants"
+    ],
+    "url": "https://hub.docker.com/r/nvidia/cuda/tags"
+  },
+  "multi_stage_builds": {
+    "purpose": "Reduce final image size and attack surface by building in a heavy `devel`/`buildpack-deps` stage and copying only runtime artifacts into a minimal final stage.",
+    "syntax_basics": [
+      "Multiple FROM statements, optionally named with AS <name>",
+      "`COPY --from=<stage|index|image>` selects the source stage",
+      "BuildKit only builds stages transitively reachable from the `--target` stage (vs legacy builder which builds all stages up to target)"
+    ],
+    "patterns_for_ml_llm": [
+      "Builder stage on `nvidia/cuda:<ver>-devel-ubuntu<os>` with full nvcc + pip install + `pip wheel` for any custom CUDA kernels",
+      "Final stage on `nvidia/cuda:<ver>-cudnn-runtime-ubuntu<os>` (no compiler, ~2.3 GB vs ~4.7 GB)",
+      "For pure Python servers: `python:3.x-slim` as final stage for inference-only images (no CUDA toolkit needed)",
+      "Stage name vs index: use AS names — robust to reorder"
+    ],
+    "vllm_reference_pattern": {
+      "source": "vLLM's docker/Dockerfile builds with multiple stages (e.g. `vllm-openai`, `vllm-openai-nonroot`) and uses BuildKit (`DOCKER_BUILDKIT=1`)",
+      "build_command": "DOCKER_BUILDKIT=1 docker build . --target vllm-openai --tag vllm/vllm-openai --file docker/Dockerfile",
+      "notes": [
+        "`--build-arg VLLM_USE_PRECOMPILED=1` skips recompilation by pulling prebuilt wheels from nightly builds",
+        "Separate `vllm-openai-nonroot` target ships a UID 2000 image for OpenShift / non-root runtimes",
+        "aarch64 (GH200 / GB300) builds cross-compile via `multiarch/qemu-user-static`"
+      ]
+    },
+    "url": "https://docs.docker.com/build/building/multi-stage/"
+  },
+  "docker_layer_caching": {
+    "how_it_works": "Each Dockerfile instruction becomes an image layer. BuildKit fingerprints each step (instruction + inputs). When fingerprint matches a cached layer, it reuses; otherwise rebuilds that layer and all downstream layers.",
+    "cache_invalidation_rules": [
+      "Changing source files invalidates the `COPY` step and every subsequent step",
+      "`RUN apt-get update` cached in its own layer is the classic 'cache poisoning' pitfall — combine with install in one RUN",
+      "Pinning package versions (e.g. `curl=8.x.*`) explicitly busts the cache",
+      "BuildKit `--mount=type=cache` (e.g. for `~/.cache/pip`) keeps package caches out of layers but reuses them across builds",
+      "BuildKit `--mount=type=bind` for source code on a hot path keeps dev-loop iteration fast"
+    ],
+    "model_weights_caching_patterns": [
+      "Option A — Don't bake weights into the image. Mount them as a Docker volume at runtime: `-v ~/.cache/huggingface:/root/.cache/huggingface` (vLLM official pattern). Keeps images lean and lets multiple replicas share one cache.",
+      "Option B — Bake weights into the image with `COPY` then `RUN rm <file>` in the same layer if you need the build to be self-contained for air-gapped deployments. Drawback: rebuilds whenever weights change.",
+      "Option C — Use a sidecar init container to `dvc pull` / `mlflow artifacts download` into a shared volume, then start the inference container.",
+      "Option D — Bake a tiny loader into the image that downloads from S3/GCS at startup (S3 mount via s3fs or goofys), pulling into a persistent Docker volume."
+    ],
+    "vllm_specific_cache_recommendations": [
+      "`VLLM_CACHE_ROOT` (default ~/.cache/vllm) holds torch.compile / Triton / AOT artifacts — mount a named volume `vllm-cache` to persist across containers and shave minutes off cold starts",
+      "Hugging Face Hub cache (~/.cache/huggingface) should be a host bind or named volume",
+      "`--ipc=host` or `--shm-size` so PyTorch tensor-parallel can use shared memory"
+    ],
+    "buildx_external_cache": "BuildKit supports `--cache-to=type=registry` (push/pull cache from a registry), `--cache-to=type=local,dest=path`, and inline cache (`--build-arg BUILDKIT_INLINE_CACHE=1`) — all useful for CI/CD of ML images.",
+    "url": "https://docs.docker.com/build/cache/"
+  },
+  "docker_compose": {
+    "purpose": "Define and run multi-container applications (LLM inference, frontend, observability stack) from a single YAML file with one command.",
+    "version_2026": "Docker Compose v2 (`docker compose`, no hyphen) is the current CLI; Compose Spec is the standard file format.",
+    "typical_llm_stack_topology": [
+      "vllm service — OpenAI-compatible inference server",
+      "frontend service — Open WebUI / Chainlit / Next.js chat UI",
+      "observability — Prometheus + Grafana + OpenTelemetry Collector",
+      "model-registry — MLflow Tracking + Model Registry (with Postgres + S3/MinIO backend)",
+      "reverse-proxy — Traefik or Caddy with TLS"
+    ],
+    "key_compose_features_for_ml": [
+      "`deploy.resources.reservations.devices` to request GPUs natively in Compose (uses CDI / nvidia runtime under the hood)",
+      "`healthcheck` blocks for ordered startup (wait for vLLM /ready before frontend)",
+      "Named volumes for `huggingface_cache`, `vllm_cache`, `mlflow_artifacts`",
+      "`profiles` to separate `dev` (with hot-reload) from `prod` (with pinned images)",
+      "`x-*` extension fields for Compose Spec extensions (e.g. `x-cache-from`)"
+    ],
+    "example_topology": {
+      "services": {
+        "vllm": "vllm/vllm-openai:latest, --gpus all, --model Qwen/Qwen3-0.6B, port 8000",
+        "open-webui": "ghcr.io/open-webui/open-webui:main, depends_on vllm.healthcheck, port 8080",
+        "prometheus": "prom/prometheus:v2.55.x, scrape vllm /metrics",
+        "grafana": "grafana/grafana:11.x, depends_on prometheus",
+        "mlflow": "ghcr.io/mlflow/mlflow:v2.20.x, with postgres + minio sidecars"
+      }
+    },
+    "url": "https://docs.docker.com/compose/"
+  },
+  "model_registry": {
+    "purpose": "Track model versions, lineage (data + code + params), and serve reproducible artifacts in containers.",
+    "dvc": {
+      "role": "Git-native data/model versioning — stores lightweight `.dvc` pointer files in Git and large artifacts on S3/GCS/Azure/SFTP/HDFS",
+      "container_usage": "Run `dvc pull` inside a container (init container sidecar, or a wrapper ENTRYPOINT) to fetch the model referenced by the pinned `.dvc` file at startup. Keeps images small.",
+      "url": "https://dvc.org/doc/use-cases/data-and-model-files-versioning"
+    },
+    "mlflow": {
+      "role": "Model registry + tracking + standard packaging format (MLmodel)",
+      "container_usage": "Built-in `mlflow models build-docker` produces a Docker image containing the model + dependencies + a FastAPI server. Supports many flavors: python_function, sklearn, pytorch, tensorflow, onnx, langchain, etc.",
+      "deployment_targets": ["local", "SageMaker", "AzureML", "Databricks Model Serving", "Modal", "Kubernetes"],
+      "registry_backend": "MLflow Registry is backed by a relational DB (Postgres / MySQL / SQLite) plus an artifact store (S3 / GCS / Azure Blob / NFS)",
+      "url": "https://mlflow.org/docs/latest/ml/deployment/"
+    },
+    "alternative_registries": [
+      "Hugging Face Hub (model-as-a-registry; vLLM pulls via `--model org/repo`)",
+      "BentoML / BentoCloud (similar model packaging + containerization)",
+      "Harbor / Quay (OCI registry with vulnerability scanning + RBAC; stores model artifacts as OCI artifacts)",
+      "JFrog Artifactory (binary + OCI)"
+    ],
+    "best_practice_for_llm_serving": "Use HF Hub for foundation-model weights (signed downloads, version tags) + DVC or MLflow for fine-tuned LoRA adapters / domain-specific weights — reference both at container start via small env vars (`MODEL_ID`, `ADAPTER_URI`) instead of baking weights in."
+  },
+  "security": {
+    "trivy": {
+      "vendor": "Aqua Security",
+      "what_it_scans": "OS packages, language packages (PyPI/npm/Maven/Go/Cargo/etc.), IaC (Dockerfile/Kubernetes/Terraform), secrets, licenses, SBOM",
+      "data_sources": [
+        "Ubuntu CVE Tracker, Debian Security Tracker, RHEL OVAL, Alpine secdb, Amazon ALAS, etc.",
+        "GitHub Advisory Database, GitLab Advisories Community, OSV.dev",
+        "Google Distroless images, Chainguard, Wolfi"
+      ],
+      "flags_relevant_to_ml": [
+        "`trivy image <image>` — full image scan",
+        "`--pkg-types os,library` — narrow to language deps vs OS",
+        "`--detection-priority precise|comprehensive` — precision/recall trade-off",
+        "`--ignore-unfixed` — suppress vulns without available patches",
+        "`--format sarif` — feed results into GitHub code-scanning dashboards",
+        "`trivy image --scanners vuln,secret,license,misconfig`"
+      ],
+      "ml_specific_notes": "Pin base images to specific digests (e.g., `nvidia/cuda@sha256:...`) so Trivy's vendor-advisory matching stays deterministic across rebuilds.",
+      "url": "https://trivy.dev/docs/latest/scanner/vulnerability/"
+    },
+    "snyk": {
+      "what_it_offers": "Snyk Container scans Dockerfiles and images against the Snyk vulnerability database; integrates with CI, Docker Desktop, GitHub Actions, Kubernetes admission controllers",
+      "ml_specific_notes": "Snyk's free tier covers OS + language packages for public images; Snyk Open Source + Snyk Container together cover model weights' origin and dependencies in a single dashboard"
+    },
+    "docker_engine_security_2026": [
+      "CVE-2026-17106 (go-archive) fixed in v29.7.0",
+      "CVE-2026-15793 / 15792 / 15791 / 15789 / 15788 (BuildKit) fixed in v29.6.2",
+      "CVE-2026-32288 (sparse tar OOM) fixed in v29.5.0",
+      "CVE-2026-41567 / 41568 / 42306 (docker cp TOCTOU) fixed in v29.5.1",
+      "CVE-2026-31431 (AF_ALG / socketcall hardening) hardened in v29.4.2 + v29.4.3"
+    ],
+    "additional_practices_for_ml_containers": [
+      "Run as non-root (`USER` instruction); vLLM ships `vllm-openai-nonroot` target (UID 2000)",
+      "Read-only root filesystem (`--read-only`) + tmpfs for /tmp",
+      "Drop ALL Linux capabilities and re-add only NET_BIND_SERVICE if needed",
+      "Apply custom seccomp profile (default is fine; for older kernels needing 32-bit support, use `seccomp/v0.2.1` from moby/profiles)",
+      "Image signing with `cosign` (keyless via OIDC, or KMS-backed); verify on pull with admission controller",
+      "SBOM generation at build: `docker buildx imagetools inspect <image>` retrieves in-toto/SLSA attestations (Engine v29.6+)"
+    ]
+  },
+  "optimization": {
+    "size_reduction_techniques": [
+      "Pick the smallest base that runs your code: `python:3.x-slim` (~120 MB) for pure CPU/Python; `nvidia/cuda:<v>-cudnn-runtime-ubuntu<os>` (~2.3 GB) for GPU inference; `gcr.io/distroless/python3-debian13` (~50 MB) for hardened Python inference",
+      "Multi-stage builds: build in `devel`, ship from `runtime`",
+      "Use `--no-install-recommends` with apt-get; combine `apt-get update` and `install` in one RUN; `rm -rf /var/lib/apt/lists/*` in the same layer",
+      "Pin Python wheels (uv or pip) and `--mount=type=cache,target=/root/.cache/pip` to keep caches out of layers",
+      "`.dockerignore` to exclude `__pycache__`, `.git`, `*.md`, `.venv`, tests, notebooks, sample data",
+      "Avoid `ADD` of large remote artifacts when you can fetch + extract in one layer and clean up in the same layer",
+      "Use `docker-slim` / `docker squash` (deprecated) / BuildKit's `--output type=image,push=true` to drop unused files",
+      "Use BuildKit cache backends (`--cache-to=type=registry`) instead of local layers to shrink CI images"
+    ],
+    "distroless": {
+      "vendor": "GoogleContainerTools (Google)",
+      "smallest_image": "gcr.io/distroless/static-debian13 ~2 MiB (~50% of alpine, <2% of debian)",
+      "current_line_2026": "Debian 13 (trixie) based, UsrMerge layout, signed by cosign (keyless, verify with: `cosign verify $IMAGE --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com`)",
+      "available_variants": [
+        "static-debian13 — only libc + ca-certificates; suitable for Go/Rust static binaries",
+        "base-debian13 — adds glib, libssl, libsqlite",
+        "cc-debian13 — adds libgcc + libstdc++ (C/C++ runtime)",
+        "python3-debian13 — Python 3 interpreter for pyfunc/MLflow python_function models",
+        "java17/21/25-debian13 — JREs",
+        "nodejs22/24/26-debian13 — Node.js"
+      ],
+      "tradeoffs": [
+        "No shell by default — use `:debug` variants (busybox) for troubleshooting; ENTRYPOINT must be exec-form",
+        "Cannot `apt install` — must COPY in binaries; for Python use `python3-debian13`",
+        "For LLM inference with CUDA, distroless cannot host the nvidia/cuda runtime — keep distroless for the lightweight frontend/API layer, and use `nvidia/cuda` runtime images for the GPU inference container"
+      ],
+      "used_by": ["Kubernetes (since v1.15)", "Knative", "Tekton", "Teleport"],
+      "url": "https://github.com/GoogleContainerTools/distroless"
+    },
+    "alternative_minimal_bases": [
+      "Chainguard Images — distroless-derived, zero-CVE daily rebuilds, free for OSS",
+      "Wolfi (by Chainguard) — `cgr.dev/chainguard/wolfi-base`",
+      "Alpine (~5 MB) — glibc-vs-musl compatibility is a known issue for some Python wheels",
+      "Bottlerocket — AWS minimal container OS host"
+    ],
+    "url_dockerfile_best_practices": "https://docs.docker.com/build/building/best-practices/"
+  },
+  "ml_serving_stack_recommended_2026": {
+    "inference_runtime": "vLLM v0.11.x on `vllm/vllm-openai:latest` or custom-built from source with CUDA 13 + precompiled wheels",
+    "base_image_for_custom_builds": "nvidia/cuda:13.4.1-cudnn-runtime-ubuntu24.04 (production) or nvidia/cuda:13.4.1-cudnn-devel-ubuntu24.04 (build stage)",
+    "registry": "MLflow Tracking + Model Registry backed by Postgres + S3/MinIO for fine-tuned weights; HF Hub for foundation models",
+    "orchestration": "Docker Compose v2 for local + single-host; Kubernetes (k8s 1.32+) with NVIDIA device plugin + DRA for production",
+    "security_scanning": "Trivy in CI (image + IaC + secrets) on every push; Snyk Container as enterprise complement",
+    "observability": "OpenTelemetry Collector → Prometheus + Grafana; vLLM exposes /metrics out of the box",
+    "ci_cd": "BuildKit cache-to registry; cosign sign; SLSA provenance attestations (Engine v29.6+)"
+  }
+}

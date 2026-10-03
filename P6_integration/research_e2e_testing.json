@@ -1,0 +1,435 @@
+{
+  "topic": "LLM E2E Testing 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "Playwright Installation / Introduction",
+      "url": "https://playwright.dev/docs/intro",
+      "publisher": "Microsoft / Playwright team",
+      "accessed": "2026-09-29",
+      "use": "E2E framework reference (Node/Python/Java/.NET)"
+    },
+    {
+      "title": "Why Cypress?",
+      "url": "https://docs.cypress.io/guides/overview/why-cypress",
+      "publisher": "Cypress.io",
+      "accessed": "2026-09-29",
+      "use": "E2E + component testing for browser-driven LLM UIs"
+    },
+    {
+      "title": "pytest documentation (root)",
+      "url": "https://docs.pytest.org/en/stable/",
+      "publisher": "pytest-dev",
+      "accessed": "2026-09-29",
+      "use": "Python E2E / integration test runner and fixtures"
+    },
+    {
+      "title": "Pact Docs – Introduction (Contract testing)",
+      "url": "https://docs.pact.io/",
+      "publisher": "Pact Foundation",
+      "accessed": "2026-09-29",
+      "use": "Consumer-driven contract testing reference"
+    },
+    {
+      "title": "LangSmith – Evaluation concepts",
+      "url": "https://docs.smith.langchain.com/evaluation",
+      "publisher": "LangChain",
+      "accessed": "2026-09-29",
+      "use": "Offline/online LLM evaluation, datasets, evaluators, LLM-as-judge"
+    },
+    {
+      "title": "DeepEval – Introduction",
+      "url": "https://www.deepeval.com/docs/introduction",
+      "publisher": "Confident AI",
+      "accessed": "2026-09-29",
+      "use": "Pytest-style LLM unit/integration tests, metrics, CI/CD"
+    },
+    {
+      "title": "LangSmith – Observability quickstart",
+      "url": "https://docs.smith.langchain.com/",
+      "publisher": "LangChain",
+      "accessed": "2026-09-29",
+      "use": "Tracing for non-deterministic LLM apps + online eval hooks"
+    },
+    {
+      "title": "Playwright – CI intro",
+      "url": "https://playwright.dev/docs/ci-intro",
+      "publisher": "Microsoft / Playwright team",
+      "accessed": "2026-09-29",
+      "use": "CI/CD integration patterns (GitHub Actions, sharding, retries)"
+    },
+    {
+      "title": "Cypress – Continuous integration overview",
+      "url": "https://docs.cypress.io/guides/continuous-integration/overview",
+      "publisher": "Cypress.io",
+      "accessed": "2026-09-29",
+      "use": "Cypress in CI (parallelization, flake management, smart orchestration)"
+    },
+    {
+      "title": "pytest – CI Pipelines",
+      "url": "https://docs.pytest.org/en/stable/explanation/ci.html",
+      "publisher": "pytest-dev",
+      "accessed": "2026-09-29",
+      "use": "pytest-xdist, retries, caching, junit XML in CI"
+    },
+    {
+      "title": "Pact – How Pact works",
+      "url": "https://docs.pact.io/getting_started/how_pact_works",
+      "publisher": "Pact Foundation",
+      "accessed": "2026-09-29",
+      "use": "Broker, can-i-deploy gates, CI usage"
+    },
+    {
+      "title": "DeepEval – Metrics introduction",
+      "url": "https://www.deepeval.com/docs/metrics-introduction",
+      "publisher": "Confident AI",
+      "accessed": "2026-09-29",
+      "use": "GEval, AnswerRelevancy, Faithfulness, hallucination, custom metrics"
+    },
+    {
+      "title": "Playwright – Visual comparisons / snapshot testing",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "publisher": "Microsoft / Playwright team",
+      "accessed": "2026-09-29",
+      "use": "Snapshot diff for rendered LLM UIs"
+    },
+    {
+      "title": "Playwright – Mock APIs",
+      "url": "https://playwright.dev/docs/mock",
+      "publisher": "Microsoft / Playwright team",
+      "accessed": "2026-09-29",
+      "use": "Stubbing upstream LLM providers in browser E2E"
+    },
+    {
+      "title": "LangSmith – Manage datasets",
+      "url": "https://docs.smith.langchain.com/manage-datasets",
+      "publisher": "LangChain",
+      "accessed": "2026-09-29",
+      "use": "Versioning golden datasets, splits, dataset-as-test-fixture"
+    }
+  ],
+  "frameworks": {
+    "summary": "Three layers cover the 2026 LLM-stack E2E surface: a browser E2E runner for the chat UI, a Python test runner for backend + LLM-calling code, and a dedicated LLM-eval framework that plugs into the same runner.",
+    "playwright": {
+      "publisher": "Microsoft",
+      "languages": ["TypeScript", "JavaScript", "Python", "Java", ".NET"],
+      "strengths": [
+        "Cross-browser (Chromium, WebKit, Firefox) + mobile emulation",
+        "Native HTTP/2, tracing, UI Mode, codegen",
+        "route() interception for stubbing LLM provider responses",
+        "Auto-waiting + trace viewer help debug non-deterministic UI failures",
+        "Built-in GitHub Actions workflow"
+      ],
+      "use_in_llm_e2e": "Drives the chat UI, asserts streaming tokens render, captures ARIA + visual snapshots, intercepts /v1/chat/completions to mock provider output for deterministic screenshots.",
+      "url": "https://playwright.dev/docs/intro"
+    },
+    "cypress": {
+      "publisher": "Cypress.io",
+      "languages": ["JavaScript", "TypeScript"],
+      "strengths": [
+        "In-browser execution, time-travel debug snapshots",
+        "cy.intercept() for LLM endpoint stubbing and fixture injection",
+        "Cloud features: Test Replay, Flake Management, Smart Orchestration, Branch Review",
+        "UI Coverage surfaces which DOM regions the suite actually exercised"
+      ],
+      "use_in_llm_e2e": "Suites that pair browser assertions with network intercepts; good when LLM UI is a SPA and team values debugger-first DX.",
+      "url": "https://docs.cypress.io/guides/overview/why-cypress"
+    },
+    "pytest": {
+      "publisher": "pytest-dev",
+      "languages": ["Python"],
+      "strengths": [
+        "Fixtures, parametrize, markers, tmp_path",
+        "Mature plugin ecosystem: pytest-asyncio, pytest-xdist, pytest-postgresql",
+        "Pairs natively with LLM eval libs (DeepEval, LangSmith pytest integration)"
+      ],
+      "use_in_llm_e2e": "Runs backend integration tests: invokes FastAPI/Flask endpoints, hits a real or stubbed LLM, asserts structured outputs, runs async agent loops via pytest-asyncio.",
+      "url": "https://docs.pytest.org/en/stable/"
+    },
+    "deepeval": {
+      "publisher": "Confident AI",
+      "languages": ["Python"],
+      "strengths": [
+        "pytest-style assertions for LLM outputs",
+        "50+ metrics: G-Eval, Answer Relevancy, Faithfulness, Hallucination, Toxicity, Bias, Tool-Correctness, Agent-Trajectory",
+        "Synthetic dataset generation + golden dataset management",
+        "Local-first; Confident AI cloud for dashboards + regression tracking"
+      ],
+      "use_in_llm_e2e": "Replaces traditional unit/integration assertions with metric-based assertions (e.g. assert_test(..., metrics=[GEval(...), Faithfulness()])).",
+      "url": "https://www.deepeval.com/docs/introduction"
+    },
+    "langsmith": {
+      "publisher": "LangChain",
+      "languages": ["Python", "TypeScript"],
+      "strengths": [
+        "Tracing + offline eval + online eval + dataset versioning",
+        "Built-in evaluator types: human, code, LLM-as-judge, decision-model, pairwise",
+        "Can be invoked from pytest/Vitest/Jest as plain asserts"
+      ],
+      "use_in_llm_e2e": "Captures traces per test run, replays them through evaluators, stores experiments on datasets for regression comparison.",
+      "url": "https://docs.smith.langchain.com/evaluation"
+    }
+  },
+  "nondeterministic_testing": {
+    "core_problem": "LLM outputs vary across runs at temperature > 0; identical prompts can yield different tokens. Traditional assertEqual fails immediately.",
+    "patterns_2026": [
+      {
+        "name": "Set temperature to 0",
+        "rule": "In deterministic E2E / integration tests, set model temperature=0 (or seed where supported) to maximize stability. Acceptance tests may use higher temperature with tolerance.",
+        "tradeoff": "Stability gain vs. doesn't reflect real UX variance"
+      },
+      {
+        "name": "Threshold-based assertions",
+        "rule": "Don't compare output strings; compare scores: cosine similarity vs reference embedding, exact-match for structured outputs (JSON schema), or numeric metric scores above a threshold.",
+        "example_metric": "assert_similarity >= 0.85 on sentence-transformers embeddings"
+      },
+      {
+        "name": "Semantic evaluators (LLM-as-judge)",
+        "rule": "Use a second LLM with a rubric to grade the first LLM. Return numeric or categorical feedback. Few-shot judges > zero-shot.",
+        "limitations": "Judge has its own noise; bootstrap with human-labeled exemplars"
+      },
+      {
+        "name": "Property assertions vs output assertions",
+        "rule": "Assert on what is guaranteed: schema validity, refusal when expected, citation presence, tool-call structure, latency budget, token-cost budget. Avoid asserting on prose.",
+        "example": "response.choices[0].message.tool_calls[0].function.name == 'get_weather'"
+      },
+      {
+        "name": "Run-N-times / pass-rate",
+        "rule": "Repeat the same prompt N times (e.g. N=10) at production temperature and require P% pass on the metric (e.g. 8/10).",
+        "cost_note": "Use a cheap fast model for the judge loop"
+      },
+      {
+        "name": "Snapshot with tolerance",
+        "rule": "Snapshot stores the reference; on mismatch, compute diff metric (BLEU, ROUGE, embedding similarity) and allow a delta.",
+        "example_tool": "playwright snapshot, snapshot-serengeti, DeepEval's snapshot metrics"
+      }
+    ],
+    "sources": [
+      "https://docs.smith.langchain.com/evaluation",
+      "https://www.deepeval.com/docs/metrics-introduction"
+    ]
+  },
+  "snapshot_testing": {
+    "ui_snapshots": {
+      "tool": "Playwright visual comparisons",
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "rule": "Capture full-page or element screenshots; compare with a baseline image; allow update on intentional UI changes.",
+      "llm_specific_risk": "Streaming tokens, shimmering cursors, and timestamp labels cause flake. Use deterministic stub fixtures when validating visual contract; do not snapshot live LLM streams.",
+      "cypress_alternative": "Cypress snapshot plugin + cypress-visual-regression; cy.intercept() to freeze LLM responses before snapshotting."
+    },
+    "api_snapshots": {
+      "rule": "Persist canonical response objects (or canonical JSON schemas) per prompt; diff via deep equality or JSON Patch.",
+      "tooling_2026": [
+        "Jest snapshot tests for JSON",
+        "pytest + syrupy / pytest-snapshot",
+        "DeepEval's Golden dataset + answer field"
+      ],
+      "gotchas": [
+        "Strip provider-specific fields (id, created, model fingerprint) before snapshotting",
+        "Normalize whitespace and key order",
+        "Snapshot the schema, not the values, when output is open-ended"
+      ]
+    },
+    "trace_snapshots": {
+      "tool": "LangSmith datasets",
+      "url": "https://docs.smith.langchain.com/manage-datasets",
+      "rule": "Snapshot the full agent trace (tool calls, intermediate steps, token counts) per example; compare across prompt/model versions to spot regressions in the trajectory even when final answer is identical."
+    }
+  },
+  "integration_testing": {
+    "philosophy": "Test components together with realistic seams; for LLM apps the seams are the provider API, the vector store, the tool endpoints, and the agent runtime.",
+    "patterns": [
+      {
+        "name": "Mock the provider, not the SDK",
+        "rule": "Use a recorded VCR-style cassette (vcr.py, pytest-recording) or a wiremock/VélocyMock imitation of /v1/chat/completions. Keep your own code under test; do not mock your own wrapper.",
+        "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html"
+      },
+      {
+        "name": "Containerized dependency mocks",
+        "rule": "Spin up Postgres + Redis + vector DB via testcontainers-python; mock only the LLM provider with a tiny stub server (e.g. openai-mock). End-to-end fidelity without $LLM bills.",
+        "rationale": "Real DB joins vs LLM only — most bugs hide in the deterministic seams"
+      },
+      {
+        "name": "Browser-level mocking",
+        "rule": "Playwright page.route('/v1/chat/completions', route => route.fulfill(...)) or Cypress cy.intercept() to stub streaming responses. Lets you screenshot the UI without paying for tokens.",
+        "url": "https://playwright.dev/docs/mock"
+      },
+      {
+        "name": "Test the orchestrator, not the model",
+        "rule": "Inject a fake LLM client returning scripted responses; assert the agent called tool X with arg Y, in order Z. This is the highest-leverage integration test for agentic systems.",
+        "frameworks": ["pytest + dependency-injector", "DeepEval component evals"]
+      },
+      {
+        "name": "Streaming-aware tests",
+        "rule": "For SSE/streaming endpoints, assert the first chunk within SLO, the final concatenated content matches schema, and the stream terminates cleanly.",
+        "tools": ["httpx.AsyncClient + aiter_lines", "aiostream"]
+      }
+    ],
+    "fixtures_best_practices": [
+      "Session-scoped fixture for vector index, function-scoped for LLM stub",
+      "Use pytest tmp_path for per-test golden answer writes",
+      "Parametrize over (input, model_version, expected_metric_threshold)"
+    ]
+  },
+  "contract_testing": {
+    "definition": "Verify that each side of an LLM integration (prompt+response shape, tool schemas, embedding shape) honors a shared contract without standing up the full system.",
+    "stack": [
+      {
+        "tool": "Pact",
+        "url": "https://docs.pact.io/",
+        "model": "Consumer-driven contracts: the consumer (e.g. your agent) records what it expects from the provider (e.g. an internal tool endpoint). Provider verifies in isolation. Pact Broker can-i-deploy gates releases.",
+        "llm_application": "Use Pact for any HTTP tool the agent calls (search API, CRM, internal RAG endpoint). LLM provider itself does not need a Pact contract — it's the system under test."
+      },
+      {
+        "tool": "OpenAPI / JSON Schema",
+        "rule": "Validate every LLM structured output against a JSON Schema. Tools: openapi-spec-validator, jsonschema, Pandera. Schema diff in PR review catches drift."
+      },
+      {
+        "tool": "DeepEval + Custom Metric",
+        "rule": "Use DeepEval GEval or a custom metric as a contract on output quality: 'responses must contain a citation', 'must refuse on topic X', 'tool-call args must validate against Zod schema'."
+      }
+    ],
+    "broker_gates": "Wire can-i-deploy into CI: release is blocked unless all consumer contracts on the target environment are verified. Critical when multiple services depend on a shared LLM-powered endpoint whose prompt changes often.",
+    "sources": [
+      "https://docs.pact.io/",
+      "https://docs.pact.io/getting_started/how_pact_works"
+    ]
+  },
+  "regression_testing": {
+    "goal": "Detect when a prompt, model upgrade, or tool change degrades quality on a fixed, versioned input set.",
+    "golden_datasets": {
+      "what": "Curated set of input + reference_output pairs (and sometimes reference_trajectory) that represent real and adversarial cases.",
+      "size_guidance_2026": "Start with 50-200 hand-labeled examples; expand from production traces (negative feedback, errors, long latency) and synthetic generation (DeepEval's Synthesizer).",
+      "versioning": "Tag dataset versions in LangSmith; commit hashes for offline JSONL; never overwrite a version in place.",
+      "url": "https://docs.smith.langchain.com/manage-datasets"
+    },
+    "experiment_loop": [
+      "Run candidate app on dataset (LangSmith evaluate() / DeepEval deepeval test run)",
+      "Compute metrics per example + aggregate",
+      "Compare to baseline experiment (paired diffs, not just means)",
+      "Fail CI if any metric drops >X% on >Y% of examples",
+      "Tag winning experiment as the new baseline"
+    ],
+    "sources_of_regression_examples": [
+      "Production traces with thumbs-down feedback",
+      "Heuristics: long latency, retried calls, hallucinations flagged by LLM-as-judge",
+      "Synthetic from existing examples (DeepEval Synthesizer, Ragas TestsetGenerator)",
+      "Adversarial: prompt-injection, jailbreak, off-topic, schema-busting"
+    ],
+    "tools": [
+      "DeepEval + Confident AI dashboards for diff view",
+      "LangSmith Experiment comparison view",
+      "Braintrust, Helicone, Honeycomb (commercial observability/eval)"
+    ]
+  },
+  "cicd": {
+    "principles": [
+      "Tests run on every PR and every merge to main",
+      "Deterministic, fast unit/integration tests (<5 min) gate the merge",
+      "Slow eval jobs (LLM calls) run async and post status checks back",
+      "Golden dataset versions are pinned per pipeline"
+    ],
+    "playwright_in_ci": {
+      "url": "https://playwright.dev/docs/ci-intro",
+      "patterns": [
+        "GitHub Actions official workflow",
+        "Sharding across N workers for parallel browser runs",
+        "Trace + video + screenshot artifacts on failure only",
+        "Cache node_modules + ~/.cache/ms-playwright"
+      ]
+    },
+    "cypress_in_ci": {
+      "url": "https://docs.cypress.io/guides/continuous-integration/overview",
+      "patterns": [
+        "cypress-io/github-action",
+        "Smart Orchestration: prioritize specs likely to fail, auto-cancel broken runs",
+        "Flaky-test quarantine and dashboard visibility via Cypress Cloud"
+      ]
+    },
+    "pytest_in_ci": {
+      "url": "https://docs.pytest.org/en/stable/explanation/ci.html",
+      "patterns": [
+        "pytest -n auto with pytest-xdist",
+        "--junitxml=report.xml for GitHub Actions test reporter",
+        "pytest --lf to rerun only last-failed in a quick pass",
+        "Cache pip wheels + .pytest_cache"
+      ]
+    },
+    "llm_eval_jobs_in_ci": {
+      "recommended_pattern": "Separation of concerns: a fast unit/integration job (mocked LLM) must pass before merge; a slow 'evals' job runs nightly + on-demand with real models, posts results to PR comment or Slack.",
+      "budget_controls": [
+        "Hard token-cost ceiling per PR run",
+        "Use cheaper models for judge in CI",
+        "Cache identical prompt -> response pairs during a build"
+      ],
+      "gate_logic": "Merge gated by 'all green tests pass + no metric regresses > X%' on the golden dataset."
+    }
+  },
+  "test_data": {
+    "principles": [
+      "Never use real customer PII in tests — anonymize or synthesize",
+      "Pin dataset versions used in CI; reject drift mid-run",
+      "Cover edge cases: empty input, max-length input, multi-language, injection attempts"
+    ],
+    "sources": [
+      "Hand-curated by SMEs",
+      "Production traces (with consent + PII redaction)",
+      "Synthetic generation: DeepEval Synthesizer, Ragas TestsetGenerator, LangSmith synthetic data generator",
+      "Adversarial corpora (prompt-injection datasets, jailbreak benchmarks)"
+    ],
+    "storage": [
+      "Git-LFS for large JSONL",
+      "LangSmith Datasets (hosted, versioned)",
+      "Confident AI dataset store",
+      "S3 + dvc / lakeFS for self-hosted",
+      "Hugging Face Datasets for open-source corpora"
+    ],
+    "freshness": "Schedule a weekly job that pulls a sample of fresh production traces (last 7d, stratified by intent), filters failures, and appends to the regression corpus. Keep the golden core stable; let the long tail grow.",
+    "pii_handling": "Run presidio / Microsoft Presidio / LangSmith PII redaction before any trace is added to a dataset. Block lists for credit cards, SSNs, emails."
+  },
+  "coverage": {
+    "classic_line_coverage": {
+      "applicability": "Still useful for the deterministic shell around the LLM (tool wrappers, parsers, validation).",
+      "tooling": ["coverage.py", "Istanbul for JS", "pytest-cov", "nyc"]
+    },
+    "limitations_for_llm": [
+      "100% line coverage tells you nothing about whether the LLM call behaves correctly on edge inputs",
+      "Prompt logic often lives in strings, not control flow — branch coverage misses it"
+    ],
+    "ai_specific_metrics": [
+      {
+        "name": "Prompt coverage",
+        "definition": "Fraction of (input_intent x prompt_variant x model_version) cells exercised by tests. Track in a coverage matrix in CI.",
+        "url": "https://docs.smith.langchain.com/manage-datasets"
+      },
+      {
+        "name": "Dataset coverage",
+        "definition": "Production traffic intents represented in the golden dataset, measured by intent classifier overlap. A new intent in prod not in dataset -> coverage gap alert."
+      },
+      {
+        "name": "Behavior coverage (trajectory)",
+        "definition": "For agents, coverage = (states × tools × branches in the agent's decision graph) actually traversed by tests. Visualize as a state-machine map."
+      },
+      {
+        "name": "Risk-based coverage",
+        "definition": "Each critical risk (PII leak, hallucination on regulated topics, jailbreak) gets a dedicated test class with a pass/fail threshold. Coverage = % of risks with at least one passing test."
+      },
+      {
+        "name": "Mutation testing on prompts",
+        "definition": "Apply small prompt perturbations (negation, role swap, ordering) and require the metric to remain stable. Equivalent to mutation testing for code."
+      }
+    ],
+    "dashboards_2026": [
+      "LangSmith Experiments + Comparison view",
+      "Confident AI regression dashboards",
+      "Braintrust / Helicone eval dashboards",
+      "Cypress UI Coverage for browser-surface coverage",
+      "Codecov / SonarQube for code coverage"
+    ],
+    "ci_gates_for_coverage": [
+      "Block merge if prompt coverage drops below 80% of intents",
+      "Block if new tool added without integration test (behavior coverage gap)",
+      "Block if dataset coverage drops (a previously tested intent no longer hits)"
+    ]
+  }
+}

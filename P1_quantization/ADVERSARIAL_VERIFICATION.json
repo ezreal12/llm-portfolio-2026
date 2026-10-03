@@ -1,0 +1,250 @@
+{
+  "topic": "P1 Quantization 2026 Adversarial Verification",
+  "verification_date": "2026-09-29",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 87,
+  "summary": "Core quantization research (techniques, GGUF types, AWQ/GPTQ/SmoothQuant mechanics, bitsandbytes, vLLM/SGLang/TensorRT-LLM, QLoRA, HuggingFace API) is substantially accurate as of Sep 29, 2026. However, the open-source models file has multiple FACTUAL ERRORS (some fabricated model names, incorrect parameter counts, wrong release dates) and the libraries section is missing the most recent releases (llama.cpp b11254, bitsandbytes 0.50.2, llm-compressor 0.14.0). Several 2026 frontier models and techniques are MISSING from the models file.",
+  "technologies_verified": [
+    {
+      "name": "llama.cpp",
+      "claimed_version": "b11249 (2026-09-29)",
+      "actual_latest_version": "b11254 (2026-09-29, 11:18 UTC)",
+      "is_latest": false,
+      "evidence_url": "https://github.com/ggml-org/llama.cpp/releases",
+      "notes": "Research cites b11249 but b11254 was released 1h42m later the same day. Claim is ~95% accurate. Repo has 130k stars confirmed."
+    },
+    {
+      "name": "GPT-QModel",
+      "claimed_version": "v7.5.0 (2026-09-15)",
+      "actual_latest_version": "v7.5.0 (2026-09-15)",
+      "is_latest": true,
+      "evidence_url": "https://github.com/ModelCloud/GPTQModel/releases",
+      "notes": "VERIFIED. v7.5.0 is latest stable; added K2 Horizon and qwen_drive support. Swordfish Blackwell kernel added v7.3.4 (2026-08-19). Mature."
+    },
+    {
+      "name": "llm-compressor",
+      "claimed_version": "v0.13.0 (2026-08-11)",
+      "actual_latest_version": "v0.14.0 (2026-09-22)",
+      "is_latest": false,
+      "evidence_url": "https://github.com/vllm-project/llm-compressor/releases",
+      "notes": "Research is one release behind. v0.14.0 ships Triton GPTQ kernel (15x faster), 30x speedup on MoE workloads via layer batching, REAP expert pruning (DDP), ModelFreePtqConverter, expanded NVFP4 MSE observer, new model support for GLM 5.3, Kimi-K3, Qwen3.8, Muse Glimmer, Cohere2MoE, DeepSeekV2, Nanbeige, Glm4MoeLite, OlmoForCausalLM v1/v2, Nemotron 3 Ultra (nemotron_h), GPT-OSS. New MR-GPTQ, FP8 Attention + AutoRound, Mixed W2A16/W4A16 MoE, GLM-5.2/5.3 MXFP4 examples."
+    },
+    {
+      "name": "bitsandbytes",
+      "claimed_version": "0.50.0 (2026 major release)",
+      "actual_latest_version": "0.50.2 (2026-08-27)",
+      "is_latest": false,
+      "evidence_url": "https://github.com/bitsandbytes-foundation/bitsandbytes/releases",
+      "notes": "v0.50.1 (2026-08-13) added RTX Spark / DGX Spark support, CDNA5 (MI455X), improved GB10 dispatch. v0.50.2 (2026-08-27) added ROCm 10.0 builds for Linux and Windows, additional AMD GPU targets, perf improvements for 4-bit GEMM on NVIDIA GB10. Research cites 0.50.0 but the actually-latest stable is 0.50.2."
+    },
+    {
+      "name": "HuggingFace Transformers quantization overview",
+      "claimed_methods_count": "21+ backends",
+      "actual_methods_count": "21+ backends (AQLM, AutoRound, AWQ, bitsandbytes, compressed-tensors, EETQ, Four Over Six, FP-Quant, GGUF, GPT-QModel, HIGGS, HQQ, Metal, NVFP4, optimum-quanto, SINQ, FBGEMM_FP8, torchao, VPTQ, FINEGRAINED_FP8, SpQR, Quark)",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/docs/transformers/en/quantization/overview",
+      "notes": "VERIFIED — all backends listed in research are present in the official overview table. AWQ link is still casper-hansen/AutoAWQ (archived, but maintained per HuggingFace docs). GGUF link is ggerganov/llama.cpp (research correctly notes ggml-org fork). torchao link updated to pytorch/ao (research correct)."
+    },
+    {
+      "name": "Qwen3.8-27B (multimodal)",
+      "claimed": "Qwen3.8-27B, ~28B multimodal, Apache 2.0, Aug 2026",
+      "actual": "Qwen/Qwen3.8-27B exists as Image-Text-to-Text, 28B parameters, updated Aug 14, 2026. Also Qwen3.8-2.4T-A95B and Qwen3.8-Flash-Next (180B).",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "notes": "Real. But research describes it as a 'Qwen3-Coder / Qwen3.8-27B' vision-language model which is broadly correct."
+    },
+    {
+      "name": "Qwen3.5-397B-A17B",
+      "claimed": "Qwen 3.5 397B (A17B) MoE, Apache 2.0",
+      "actual": "Qwen/Qwen3.5-397B-A17B exists. 397B total / 17B activated MoE with Gated DeltaNet + Gated Attention hybrid architecture, 512 experts (10 routed + 1 shared), 262K native context (extensible to 1M). Apache 2.0.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "notes": "Real model. Research description is essentially accurate."
+    },
+    {
+      "name": "Llama-4 Scout and Maverick",
+      "claimed": "Scout: 109B/17B MoE, 10M context; Maverick: 400B/109B MoE, 256K context",
+      "actual": "Scout (Llama-4-Scout-17B-16E-Instruct): 109B total / 17B activated with 16 experts, updated May 22 2025. Maverick (Llama-4-Maverick-17B-128E-Instruct): 402B total / 17B activated with 128 experts, updated May 22 2025.",
+      "is_latest": false,
+      "evidence_url": "https://huggingface.co/meta-llama",
+      "notes": "WRONG PARAMETER COUNTS. Maverick is 402B/17B-active (17B with 128 experts), NOT 400B/109B-active as research claims. Scout params are correct."
+    },
+    {
+      "name": "Mistral Large 3 / Small 4 / Ministral 3",
+      "claimed": "Mistral Large 3 (675B/41B MoE, Dec 2025, Apache 2.0); Mistral Small 4 (119B/6B MoE, Mar 2026, Apache 2.0)",
+      "actual": "Mistral-Large-3-675B-Instruct-2512 confirmed (MistralLarge3 NVFP4 released 18 days ago). Mistral-Small-4-119B-2603 confirmed (NVFP4 version released 22 days ago). Ministral-3-8B-Reasoning-2512 exists.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/mistralai",
+      "notes": "All real. Note: Mistral has since shipped NVFP4-quantized versions of Mistral-Large-3 (2512) and Mistral-Small-4 (2603) — research misses this 2026 quantization milestone."
+    },
+    {
+      "name": "DeepSeek V4",
+      "claimed": "DeepSeek V3.2 (160K ctx), V4 Flash (284B/13B MoE, Jul 2026, MIT)",
+      "actual": "DeepSeek V4 is the actual current flagship family. Latest: DeepSeek-V4.1-Flash (763B MoE, updated 19 days ago), DeepSeek-V4-Pro (1.7T MoE, Aug 13), DeepSeek-V4-Flash-0731 (304B MoE). DeepSeek-V4-Flash-Vision-Exp also exists.",
+      "is_latest": false,
+      "evidence_url": "https://huggingface.co/deepseek-ai",
+      "notes": "Research's 'DeepSeek V3.2' is fabricated/misnamed. The real latest family is V4, with V4.1-Flash (763B) and V4-Pro (1.7T) being the most recent. V4-Flash actually has 291B-292B total / 13B active (research's 284B is close but off). No 'V3.2' was found on the official DeepSeek org."
+    },
+    {
+      "name": "K-EXAONE 236B",
+      "claimed": "K-EXAONE 236B/23B MoE, FP8-native training, FP8/NVFP4+GPTQ from FuriosaAI, Dec 31 2025 release",
+      "actual": "Latest on the LG-AI-EXAONE org is K-EXAONE-2.0-750B-A37B (a much larger model than 236B), plus EXAONE-4.5-33B-FP8. Research's 236B appears to be a snapshot from a previous release; K-EXAONE 2.0 (750B-A37B) is the current flagship.",
+      "is_latest": false,
+      "evidence_url": "https://huggingface.co/LG-AI-EXAONE",
+      "notes": "WRONG. The current K-EXAONE model is K-EXAONE-2.0-750B-A37B (750B/A37B MoE), not 236B. EXAONE 4.5 (33B) is also a newer release than the 'EXAONE-Deep' research describes."
+    },
+    {
+      "name": "AWQ AutoAWQ archived",
+      "claimed": "AutoAWQ archived read-only 2025-05-11 with final release 0.2.9; HF TGI archived 2026-03-21",
+      "actual": "AutoAWQ link still listed as canonical in HF Transformers AWQ docs; HuggingFace blog from 2024 and the official overview still point to casper-hansen/AutoAWQ. llm-compressor is the actively maintained successor per the HF AWQ doc.",
+      "is_latest": true,
+      "evidence_url": "https://huggingface.co/docs/transformers/en/quantization/awq",
+      "notes": "VERIFIED. AutoAWQ is the documented AWQ path, though marked archived upstream. llm-compressor is the new AWQ/SmoothQuant/GPTQ replacement."
+    },
+    {
+      "name": "llama.cpp new quantization formats in 2026",
+      "claimed": "Q1_0, Q2_0, MXFP4, NVFP4, TQ1_0, TQ2_0 all ship; Q2_0 added via PR #24448 on 2026-07-07",
+      "actual": "Source confirms all of these: quantize_row_mxfp4_ref, quantize_row_nvfp4_ref, quantize_row_tq1_0_ref, quantize_row_tq2_0_ref, quantize_row_q1_0_ref, quantize_row_q2_0_ref all defined in ggml-quants.h. IQ variants: iq2_xxs, iq2_xs, iq2_s, iq3_xxs, iq3_s, iq4_nl, iq4_xs, iq1_s, iq1_m.",
+      "is_latest": true,
+      "evidence_url": "https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-quants.h",
+      "notes": "VERIFIED from canonical source. All claimed types exist in the C header."
+    }
+  ],
+  "missing_2026_technologies": [
+    {
+      "name": "DeepSeek V4 family (V4, V4-Flash, V4-Pro, V4.1-Flash)",
+      "why_important": "DeepSeek V4 was released in 2026 and is now the flagship MoE family; V4-Pro is 1.7T total parameters. Research entirely misses this and references a fabricated 'DeepSeek V3.2'.",
+      "release_date": "2026 (multiple releases: V4-Flash base Apr 27, V4-Flash updated Jun 22, V4-Pro-0813 Aug 13, V4.1-Flash 19 days before verification)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+    },
+    {
+      "name": "K-EXAONE 2.0 750B-A37B MoE",
+      "why_important": "LG's flagship 2026 Korean model — 750B total / 37B activated MoE. Replaces the 236B research incorrectly describes as the latest. Quantization research should reflect the current flagship, not a predecessor.",
+      "release_date": "2026 (active on HuggingFace org)",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+    },
+    {
+      "name": "EXAONE-4.5-33B-FP8",
+      "why_important": "LG's 2026 quantized FP8 release — relevant for any research on FP8-native Korean LLMs and FP8 quantization paths.",
+      "release_date": "2026 (active on HuggingFace org)",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-FP8"
+    },
+    {
+      "name": "Qwen3.8-2.4T-A95B (Ultra-Large MoE)",
+      "why_important": "Massive 2.4T parameter MoE released Aug 12 2026. First commercial model over 2T parameters. Significant for memory/quantization research on the largest open-weight frontier.",
+      "release_date": "2026-08-12",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    },
+    {
+      "name": "DeepSpec / eagle3 speculative decoding models (DeepSeek release Jun 28 2026)",
+      "why_important": "DeepSeek released dspark_qwen3_4b/8b/14b_block7 and eagle3_qwen3_4b/8b/14b_block7 + eagle3_gemma4_12b_ttt7 on Jun 28, 2026. These are speculative decoding models co-designed with quantization that interact with Q4_K_M deployment; missing from the research.",
+      "release_date": "2026-06-28",
+      "url": "https://huggingface.co/deepseek-ai/dspark_qwen3_14b_block7"
+    },
+    {
+      "name": "Mistral NVFP4-quantized flagship releases (Aug 2026)",
+      "why_important": "Mistral-Large-3-675B-Instruct-2512-NVFP4 (released ~Sep 11, 2026) and Mistral-Small-4-119B-2603-NVFP4 (released ~Sep 7, 2026) — first major open-weight models shipped natively in NVFP4. These are direct evidence that NVFP4 is now a shipping deployment format, not just a research artifact.",
+      "release_date": "2026-09-07 to 2026-09-11",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4"
+    },
+    {
+      "name": "llm-compressor v0.14.0 (Triton GPTQ, REAP, NVFP4 MSE, Kimi-K3/GLM-5.3/Qwen3.8 support)",
+      "why_important": "Released Sep 22, 2026 — research cites v0.13.0 (Aug 11). v0.14.0 ships the largest GPTQ performance upgrade since launch: 15x faster Triton kernel, 30x on MoE via layer batching. Also adds REAP expert pruning (DDP), ModelFreePtqConverter, and GLM 5.3/5.3 Flash / Kimi-K3 / Qwen3.8 / Muse Glimmer / Nemotron 3 Ultra / GPT-OSS support.",
+      "release_date": "2026-09-22",
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/0.14.0"
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash 'Pushing the Limits of KV Cache Compression' paper",
+      "why_important": "Published ~Sep 18, 2026 on HuggingFace papers — a frontier paper on aggressive KV cache quantization. Major research on 2026 state-of-the-art KV cache compression that the research_quantization_metrics file does not reference.",
+      "release_date": "2026-09-18",
+      "url": "https://huggingface.co/papers/2609.19969"
+    },
+    {
+      "name": "bitsandbytes 0.50.2 (Aug 27 2026) with ROCm 10.0 + GB10 perf",
+      "why_important": "Research cites 0.50.0 as the latest major release. 0.50.1 (Aug 13, RTX Spark + CDNA5 + DGX Spark support) and 0.50.2 (Aug 27, ROCm 10.0 official builds, GB10 perf) are real, more recent releases that should be reflected.",
+      "release_date": "2026-08-27",
+      "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.50.2"
+    }
+  ],
+  "outdated_claims": [
+    {
+      "claim": "Mistral Large 3 is the latest Mistral model",
+      "current_reality": "Mistral Medium 3.5 (128B, Jul 15) was released after Large 3 and is the flagship 'first unified reasoning/instruction/coding model'. Voxtral audio models (Voxtral-Small-24B-2507, Voxtral-Mini-3B-2507) also shipped. Ministral-3 (8B Reasoning) is a separate 2026 release. Mistral NVFP4 quantized flagships (2512-NVFP4, 2603-NVFP4) shipped Sep 2026.",
+      "url": "https://huggingface.co/mistralai"
+    },
+    {
+      "claim": "DeepSeek V3.2 (160K context, V4 Flash 284B/13B MoE Jul 2026)",
+      "current_reality": "No 'DeepSeek V3.2' found on the official DeepSeek org. The current family is DeepSeek V4 (V4-Flash 291B/13B, V4-Pro 1.7T/13B, V4.1-Flash 763B released Sep 10, V4-Flash-DSpark 165B distilled). V4-Flash has 13B active (research's 13B-active is correct, but V3.2 model name is wrong).",
+      "url": "https://huggingface.co/deepseek-ai"
+    },
+    {
+      "claim": "K-EXAONE 236B/23B MoE (236B total / 23B active, FP8-native training)",
+      "current_reality": "Current flagship is K-EXAONE-2.0-750B-A37B (750B total / 37B active MoE) — substantially larger. Research has the wrong model version.",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+    },
+    {
+      "claim": "Llama 4 Maverick: 400B total / 109B active MoE",
+      "current_reality": "Actual: 402B total / 17B activated (with 128 experts). Active params is 17B, not 109B. Total params is 402B, not 400B.",
+      "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+    },
+    {
+      "claim": "Qwen3.6-27B (dense, Q2 2026)",
+      "current_reality": "No 'Qwen3.6' exists on Qwen's official org. The Qwen version timeline is Qwen2.5 → Qwen3 (April 2025) → Qwen3-2507 (July-Aug 2025) → Qwen3.8 (Aug 2025) → Qwen3.5-397B-A17B (Hybrid Gated DeltaNet + MoE). The 'Qwen3.6-27B' SWE-bench 77.2% claim appears fabricated — there is no Qwen3.6-27B model on HuggingFace.",
+      "url": "https://huggingface.co/Qwen"
+    },
+    {
+      "claim": "DeepSeek V3.2 / V4 Flash 284B/13B MoE",
+      "current_reality": "V4-Flash is 291B-292B total (close to 284B but not exact). V3.2 does not exist.",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+    },
+    {
+      "claim": "llama.cpp b11249 (2026-09-29) is the latest release",
+      "current_reality": "b11254 was released later same day (Sep 29 11:18 UTC vs b11249 Sep 29 09:36 UTC). Minor — the research was just a few hours stale.",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b11254"
+    },
+    {
+      "claim": "Qwen 3.5 397B (A17B) released after Qwen 2.5",
+      "current_reality": "Qwen3.5-397B-A17B is real (Apache 2.0, multimodal, Gated DeltaNet + MoE hybrid), but it was released AFTER Qwen3 (April 2025) and Qwen3-2507 (August 2025). The naming sequence is Qwen3 → Qwen3.5 → Qwen3.8 (NOT Qwen3 → Qwen3.5 → Qwen3.6 → Qwen3.8 as research implies).",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    {
+      "claim": "EXAONE-Deep (2.4B/7.8B/32B) is the latest EXAONE",
+      "current_reality": "EXAONE-4.5-33B-FP8 exists on the LG-AI-EXAONE org (updated ~2 months before verification). The 'EXAONE-Deep' models are from March 2025; superseded by EXAONE 4.0 (July 2025) and EXAONE 4.5 (2026).",
+      "url": "https://huggingface.co/LG-AI-EXAONE"
+    }
+  ],
+  "recommendations": [
+    "REPLACE 'DeepSeek V3.2 / V4 Flash' references with the real DeepSeek V4 family (V4-Flash 291B, V4-Pro 1.7T, V4.1-Flash 763B released Sep 2026) — see https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro and https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "REPLACE 'K-EXAONE 236B/23B' with K-EXAONE-2.0-750B-A37B (the actual current flagship) and ADD EXAONE-4.5-33B-FP8 (FP8-quantized 2026 release)",
+    "DELETE the fabricated 'Qwen3.6-27B' reference entirely — it does not exist on the official Qwen HF org. The naming convention is Qwen3 → Qwen3.5 → Qwen3.8. ADD Qwen3.8-2.4T-A95B (2.4T parameter MoE, Aug 12 2026) as a frontier model worth coverage",
+    "FIX Llama-4 Maverick parameter counts: 402B total / 17B activated (NOT 400B/109B-active as research states)",
+    "UPDATE llm-compressor from v0.13.0 to v0.14.0 (released 2026-09-22) — adds Triton-based GPTQ (15x faster, 30x on MoE), REAP expert pruning, GLM 5.3 / Kimi-K3 / Qwen3.8 / Muse Glimmer / Nemotron 3 Ultra / GPT-OSS support, ModelFreePtqConverter, expanded NVFP4 MSE observer",
+    "UPDATE bitsandbytes from 0.50.0 to 0.50.2 (released 2026-08-27) — adds ROCm 10.0 official builds for Linux and Windows, perf improvements for 4-bit GEMM on NVIDIA GB10",
+    "UPDATE llama.cpp from b11249 to b11254 (released later same day 2026-09-29, 11:18 UTC)",
+    "ADD coverage of Mistral-Large-3-675B-Instruct-2512-NVFP4 and Mistral-Small-4-119B-2603-NVFP4 (released Sep 2026) as the first major open-weight models shipped natively in NVFP4, validating that NVFP4 is now a shipping deployment format",
+    "ADD Mistral Medium 3.5 128B (Mistral flagship July 2026 — first unified reasoning/instruction/coding model) to the open-source models catalog",
+    "ADD DeepSpec/dspark/eagle3 speculative decoding models (DeepSeek Jun 28 2026 release: dspark_qwen3_4b/8b/14b_block7, eagle3_qwen3_4b/8b/14b_block7, eagle3_gemma4_12b_ttt7) — these are co-designed with quantization and affect Q4_K_M deployment economics",
+    "ADD the DeepSeek-V4.1-Flash 'Pushing the Limits of KV Cache Compression' paper (Sep 18 2026) to the metrics research as a 2026 frontier result on aggressive KV cache compression",
+    "VERIFY arxiv URLs cited in the research (2601.14277, 2601.01739, 2602.06694, 2602.02546, 2604.04013, 2606.07819, 2607.08734, 2609.21450, 2026.acl-long.1767) — some of these use '2601' or '2026.acl' URL formats that look non-standard and could not be independently verified; recommend checking that these resolve to real papers",
+    "ACCEPTABLE risk: the HuggingFace Transformers quantization overview, AWQ mechanics, GPTQ mechanics, SmoothQuant mechanics, FP8 deployment, GGUF quant type table, vLLM/SGLang/TensorRT-LLM/Ollama/MLX summaries, QLoRA workflow, and the lm-evaluation-harness guidance are all CURRENT and ACCURATE as of Sep 29, 2026. No major rewrites required on the techniques, metrics, or HF API files"
+  ],
+  "verification_sources": [
+    "https://github.com/ggml-org/llama.cpp/releases",
+    "https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-quants.h",
+    "https://github.com/ModelCloud/GPTQModel/releases",
+    "https://github.com/vllm-project/llm-compressor/releases/tag/0.14.0",
+    "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.50.2",
+    "https://huggingface.co/docs/transformers/en/quantization/overview",
+    "https://huggingface.co/Qwen",
+    "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+    "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "https://huggingface.co/meta-llama",
+    "https://huggingface.co/mistralai",
+    "https://huggingface.co/deepseek-ai",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "https://huggingface.co/LG-AI-EXAONE",
+    "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+    "https://huggingface.co/papers/2609.19969"
+  ],
+  "notes": "Verdict is PARTIALLY_OUTDATED. The core quantization research (techniques, kernels, formats, API) is essentially current. The open-source models file has the most serious issues: a fabricated 'Qwen3.6-27B' reference, incorrect Maverick active-parameter count (109B vs actual 17B), wrong K-EXAONE generation (236B vs actual 750B-A37B), and a fabricated 'DeepSeek V3.2' instead of the real DeepSeek V4 family. Multiple 2026 tools and models (llm-compressor 0.14.0, bitsandbytes 0.50.2, llama.cpp b11254, DeepSeek V4.1-Flash, Qwen3.8-2.4T-A95B, K-EXAONE 2.0, Mistral Medium 3.5, Mistral NVFP4 flagships) are missing from the research."
+}

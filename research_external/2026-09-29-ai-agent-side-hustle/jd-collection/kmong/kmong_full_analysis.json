@@ -1,0 +1,209 @@
+{
+  "total": 1997,
+  "closed": 0,
+  "viable_5plus_active": 4,
+  "viable_3plus_active": 12,
+  "viable_1plus_active": 59,
+  "top_30_viable": [
+    {
+      "gig_id": "218007",
+      "url": "https://kmong.com/gig/218007",
+      "title": "IT 방향성, 자소서 및 취업 코칭해 드립니다. - 크몽",
+      "description_snippet": "Twodragon 전문가의 취업·입시 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt; 서비스 소개: IT 취업 준비를 위한 맞춤형 멘...",
+      "price": "32,000원~65,000원",
+      "price_low": 32000,
+      "rating": 5,
+      "reviews": 42,
+      "score": 10,
+      "matched_kw": [
+        "RAG"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "99825",
+      "url": "https://kmong.com/gig/99825",
+      "title": "chatgpt 카카오톡 챗봇 레슨해 드립니다 - 크몽",
+      "description_snippet": "YunHyeongKim 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;업데이트 2026 - 현재 수업&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;b...",
+      "price": "200,000원~600,000원",
+      "price_low": 200000,
+      "rating": 5,
+      "reviews": 57,
+      "score": 7,
+      "matched_kw": [
+        "챗봇",
+        "ChatGPT",
+        "GPT"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "103041",
+      "url": "https://kmong.com/gig/103041",
+      "title": "비개발자 AI바이브코딩 1대1 코칭 - 서비스 런칭까지 - 크몽",
+      "description_snippet": "herohunking 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;20년차 개발 베이스 기획자 겸 PM이 직접 1대1로 진행하는 AI 개발 ...",
+      "price": "150,000원~700,000원",
+      "price_low": 150000,
+      "rating": 4.9,
+      "reviews": 60,
+      "score": 5,
+      "matched_kw": [
+        "AI 개발",
+        "AI"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "173889",
+      "url": "https://kmong.com/gig/173889",
+      "title": "챗GTP 제미나이로 만들 로고 .ai 일러스트 파일변환 - 크몽",
+      "description_snippet": "친절한나비 전문가의 디자인 서비스를 만나보세요. &amp;quot;AI로 만든 내 소중한 로고, 인쇄하려니 깨지시나요?&amp;quot;챗GPT, 제미나...",
+      "price": "33,000원~77,000원",
+      "price_low": 33000,
+      "rating": 4.97,
+      "reviews": 57,
+      "score": 5,
+      "matched_kw": [
+        "챗GPT",
+        "GPT",
+        "AI"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "66093",
+      "url": "https://kmong.com/gig/66093",
+      "title": "AI 업무자동화 크롤링 프로그램 제작 - 크몽",
+      "description_snippet": "비트박 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;AI 업무자동화, 웹 크롤링, 엑셀 정리 프로그램...",
+      "price": "90,000원~600,000원",
+      "price_low": 90000,
+      "rating": 4.99,
+      "reviews": 463,
+      "score": 4,
+      "matched_kw": [
+        "자동화",
+        "AI"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "78513",
+      "url": "https://kmong.com/gig/78513",
+      "title": "베테랑 개발자의 웹크롤링 스크래핑 데이터수집 업무자동화 - 크몽",
+      "description_snippet": "GenieProgram 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;크몽에서 9년간 활동하며 &amp;lt;strong&amp;gt;1,200&amp;lt;/str...",
+      "price": "55,000원~1,100,000원",
+      "price_low": 55000,
+      "rating": 4.99,
+      "reviews": 671,
+      "score": 3,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "122005",
+      "url": "https://kmong.com/gig/122005",
+      "title": "텔레그램 다양한 맞춤 챗봇과 관리봇 제작 설정드립니다. - 크몽",
+      "description_snippet": "마케롱 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;================&amp;lt;/strong...",
+      "price": "150,000원~550,000원",
+      "price_low": 150000,
+      "rating": 4.98,
+      "reviews": 146,
+      "score": 3,
+      "matched_kw": [
+        "챗봇"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "61797",
+      "url": "https://kmong.com/gig/61797",
+      "title": "생산,재고,급여,데이터 자동화로 업무효율을 높여드립니다 - 크몽",
+      "description_snippet": "이지엑셀 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;10년 동안 직장인의 칼퇴근을 위해&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;엑셀 ...",
+      "price": "100,000원~100,000원",
+      "price_low": 100000,
+      "rating": 4.97,
+      "reviews": 135,
+      "score": 3,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "179053",
+      "url": "https://kmong.com/gig/179053",
+      "title": "다재다능한 챗봇 만들어드립니다 - 크몽",
+      "description_snippet": "Mokky 전문가의 IT·프로그래밍 서비스를 만나보세요. &amp;lt;p&amp;gt;[사용 언어]&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;G...",
+      "price": "40,000원~100,000원",
+      "price_low": 40000,
+      "rating": 5,
+      "reviews": 115,
+      "score": 3,
+      "matched_kw": [
+        "챗봇"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "148150",
+      "url": "https://kmong.com/gig/148150",
+      "title": "투자대비47배 원페이지 자동화 머니파이프라인 실전노하우 - 크몽",
+      "description_snippet": "인디라 전문가의 전자책 서비스를 만나보세요. &amp;lt;p&amp;gt;&amp;lt;strong&amp;gt;**공지사항: 2025 을사년 슈퍼 얼리버드 특별...",
+      "price": "149,000원~399,000원",
+      "price_low": 149000,
+      "rating": 4.96,
+      "reviews": 70,
+      "score": 3,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "218015",
+      "url": "https://kmong.com/gig/218015",
+      "title": "디스코드 챗봇을 제작해 드립니다. - 크몽",
+      "description_snippet": "CistusF 전문가의 IT·프로그래밍 서비스를 만나보세요. &lt;p&gt;&lt;strong style=&quot;font-size: 24px;&quot;&gt;경험? 아뇨! 저의 개발은...",
+      "price": "150,000원~500,000원",
+      "price_low": 150000,
+      "rating": 4.98,
+      "reviews": 50,
+      "score": 3,
+      "matched_kw": [
+        "챗봇"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    },
+    {
+      "gig_id": "128946",
+      "url": "https://kmong.com/gig/128946",
+      "title": "게임 개발. 개발자 구하기. 취업 컨설팅해 드립니다. - 크몽",
+      "description_snippet": "자동화수익연구소 전문가의 직무역량 레슨 서비스를 만나보세요. &amp;lt;p&amp;gt;안녕하세요.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;&amp;lt;br&amp;gt;&amp;lt;/p...",
+      "price": "18,000원~150,000원",
+      "price_low": 18000,
+      "rating": 5,
+      "reviews": 12,
+      "score": 3,
+      "matched_kw": [
+        "자동화"
+      ],
+      "is_closed": false,
+      "closed_reason": ""
+    }
+  ],
+  "closed_list": [],
+  "parse_errors": 0
+}

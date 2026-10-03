@@ -1,0 +1,523 @@
+{
+  "metadata": {
+    "generated_at": "2026-09-29T20:36:51.784589",
+    "total_files": 131,
+    "total_size_kb": 2385.4,
+    "description": "LLM 포트폴리오 프로젝트 관련 모든 리서치 데이터 인덱스"
+  },
+  "category_summary": {
+    "P1_P6_research": {
+      "description": "6개 포트폴리오 프로젝트의 웹조사 결과 (5개 서브에이전트 × 프로젝트)",
+      "file_count": 30,
+      "size_kb": 964.8,
+      "total_url_sources": 458,
+      "projects": [
+        "P1_quantization",
+        "P2_gpu_optimization",
+        "P3_evaluation",
+        "P4_mlops",
+        "P5_streaming",
+        "P6_integration"
+      ]
+    },
+    "job_market_analysis": {
+      "description": "한국/글로벌 LLM/AI 채용 시장 분석 (76 JD 백업 + 6 인사이트 파일)",
+      "file_count": 99,
+      "size_kb": 1325.7,
+      "insights_files": 6,
+      "jd_files": 80,
+      "data_sources": [
+        "Wanted",
+        "Jumpit",
+        "LinkedIn",
+        "사람인",
+        "잡코리아",
+        "로켓펀치",
+        "인크루트"
+      ]
+    },
+    "root_design_docs": {
+      "description": "통합 설계 문서 + 적대적 검증 보고서",
+      "file_count": 2,
+      "files": [
+        "ADVERSARIAL_AUDIT_REPORT.md",
+        "INTEGRATED_DESIGN.json"
+      ]
+    },
+    "build_scripts": {
+      "description": "JD 추출/빌드 스크립트 (Python/Shell/JS)",
+      "file_count": 0,
+      "files": []
+    }
+  },
+  "detailed_index": {
+    "P1_quantization": [
+      "P1_quantization/research_huggingface_quantization_api.json",
+      "P1_quantization/research_open_source_models.json",
+      "P1_quantization/research_practical_workflows.json",
+      "P1_quantization/research_quantization_metrics.json",
+      "P1_quantization/research_quantization_techniques.json"
+    ],
+    "P2_gpu_optimization": [
+      "P2_gpu_optimization/research_cuda_fundamentals.json",
+      "P2_gpu_optimization/research_kernel_fusion.json",
+      "P2_gpu_optimization/research_tensorrt_llm.json",
+      "P2_gpu_optimization/research_triton_programming.json",
+      "P2_gpu_optimization/research_vllm_sglang.json"
+    ],
+    "P3_evaluation": [
+      "P3_evaluation/research_langsmith_langfuse.json",
+      "P3_evaluation/research_llm_as_judge.json",
+      "P3_evaluation/research_lm_eval_harness.json",
+      "P3_evaluation/research_ragas.json",
+      "P3_evaluation/research_trulens.json"
+    ],
+    "P4_mlops": [
+      "P4_mlops/research_docker_containers.json",
+      "P4_mlops/research_kubernetes_gpu.json",
+      "P4_mlops/research_mlops_cicd.json",
+      "P4_mlops/research_observability.json",
+      "P4_mlops/research_ray_bentoml.json"
+    ],
+    "P5_streaming": [
+      "P5_streaming/research_async_concurrent.json",
+      "P5_streaming/research_fastapi_streaming.json",
+      "P5_streaming/research_openai_compat_api.json",
+      "P5_streaming/research_sse_websocket.json",
+      "P5_streaming/research_token_streaming_opt.json"
+    ],
+    "P6_integration": [
+      "P6_integration/research_architecture_patterns.json",
+      "P6_integration/research_autoscaling.json",
+      "P6_integration/research_e2e_testing.json",
+      "P6_integration/research_integrated_architecture.json",
+      "P6_integration/research_load_testing.json"
+    ],
+    "job_market_analysis": [
+      [
+        "job_market_analysis/INTEGRATED_INSIGHTS.json",
+        116175
+      ],
+      [
+        "job_market_analysis/company_recommendations.json",
+        63784
+      ],
+      [
+        "job_market_analysis/gap_analysis.json",
+        8243
+      ],
+      [
+        "job_market_analysis/insights_raw_data.json",
+        13788
+      ],
+      [
+        "job_market_analysis/jd_backups/extract_jobkorea.sh",
+        3287
+      ],
+      [
+        "job_market_analysis/jd_backups/extract_jobs.sh",
+        3519
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2608080000050.json",
+        33061
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2608080000053.json",
+        31935
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2609140000544.json",
+        15015
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2609170001053.json",
+        43196
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2609180003857.json",
+        31294
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2609220003255.json",
+        20518
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2609230003041.json",
+        33276
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/2609240000368.json",
+        20747
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/build_records.py",
+        6989
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/extract.js",
+        2980
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2608080000050.json",
+        18251
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2608080000053.json",
+        17385
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2609140000544.json",
+        7926
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2609170001053.json",
+        23352
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2609180003857.json",
+        21657
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2609220003255.json",
+        11457
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2609230003041.json",
+        18436
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/raw/2609240000368.json",
+        11629
+      ],
+      [
+        "job_market_analysis/jd_backups/incruit/run.py",
+        8233
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49834664.json",
+        6967
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49843194.json",
+        7479
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49891292.json",
+        8035
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49919535.json",
+        7372
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49941022.json",
+        8882
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49951775.json",
+        6212
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49972963.json",
+        6707
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49978514.json",
+        6959
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/49997142.json",
+        7296
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/50027373.json",
+        2903
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/50029861.json",
+        6510
+      ],
+      [
+        "job_market_analysis/jd_backups/jobkorea/50033675.json",
+        7490
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/54917021.json",
+        5764
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/54941667.json",
+        5415
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/54973704.json",
+        5730
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/55010143.json",
+        12409
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/_raw_54917021.json",
+        4262
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/_raw_54941667.json",
+        4286
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/_raw_54973704.json",
+        4518
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/_raw_55010143.json",
+        8002
+      ],
+      [
+        "job_market_analysis/jd_backups/jumpit/parse.py",
+        4902
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4416503482.json",
+        3927
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4418857631.json",
+        20400
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4429347091.json",
+        3117
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4429651249.json",
+        19280
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4431428608.json",
+        13863
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4439084546.json",
+        12666
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4440938650.json",
+        13503
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4440954072.json",
+        13309
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4455600944.json",
+        18305
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4462795110.json",
+        3659
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4464447291.json",
+        21436
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4468708238.json",
+        3200
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4468714389.json",
+        3316
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4469930853.json",
+        10621
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4469938832.json",
+        2594
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4469947626.json",
+        2993
+      ],
+      [
+        "job_market_analysis/jd_backups/linkedin/4470278525.json",
+        22920
+      ],
+      [
+        "job_market_analysis/jd_backups/master_index.json",
+        51842
+      ],
+      [
+        "job_market_analysis/jd_backups/matrix_v5.json",
+        7933
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/dayonecompany-industrial-manufacturing-ax-principal.json",
+        6418
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/quantumai-technical-presales-engineer.json",
+        4612
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/spaceai-data-multimodal-gpu-infra-engineer.json",
+        6615
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/spaceai-opensource-benchmark-platform-engineer.json",
+        7466
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/voxai-agent-infrastructure-engineer.json",
+        6877
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/voxai-forward-deployed-engineer.json",
+        8524
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/wmatchgroup-ai-native-po.json",
+        7696
+      ],
+      [
+        "job_market_analysis/jd_backups/rocketpunch/wmatchgroup-ai-product-engineer-backend.json",
+        7997
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/54573076.json",
+        5833
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/54588288.json",
+        7933
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/54983982.json",
+        5354
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55037890.json",
+        3703
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55051610.json",
+        16676
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55055044.json",
+        2655
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55077421.json",
+        10503
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55077446.json",
+        10135
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55077460.json",
+        10179
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/55110284.json",
+        9507
+      ],
+      [
+        "job_market_analysis/jd_backups/saramin/normalize.py",
+        2750
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/363748.json",
+        16252
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/371314.json",
+        12764
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/372407.json",
+        14418
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/372675.json",
+        5041
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/374789.json",
+        14083
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/375108.json",
+        12315
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/376493.json",
+        13314
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/376924.json",
+        14776
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/379774.json",
+        12143
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/382243.json",
+        11895
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/384653.json",
+        20501
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/384691.json",
+        14998
+      ],
+      [
+        "job_market_analysis/jd_backups/wanted/385904.json",
+        31157
+      ],
+      [
+        "job_market_analysis/portfolio_insights.json",
+        4126
+      ],
+      [
+        "job_market_analysis/user_match_detailed.json",
+        45190
+      ]
+    ],
+    "root": [
+      [
+        "ADVERSARIAL_AUDIT_REPORT.md",
+        4972
+      ],
+      [
+        "INTEGRATED_DESIGN.json",
+        92136
+      ]
+    ],
+    "scripts": []
+  },
+  "notes": {
+    "exclusions": [
+      "market-scans/ 디렉토리 — 다른 목적 (부업 시장 조사) — 제외",
+      ".omo/, .playwright-mcp/ — 시스템 메타데이터 — 제외"
+    ],
+    "directory_purpose": {
+      "P1_quantization/": "Quantization/모델 압축 (GGUF/INT4/INT8) — 사용자 요구 1번 영역",
+      "P2_gpu_optimization/": "GPU 최적화/저수준 (CUDA/Triton/TensorRT) — 사용자 요구 2번 영역",
+      "P3_evaluation/": "RAG/LLM 평가 시스템 (RAGAS/TruLens) — 사용자 요구 3번 영역",
+      "P4_mlops/": "MLOps/LLMOps 운영 (Ray/K8s) — 사용자 요구 4번 영역",
+      "P5_streaming/": "LLM 실시간 시스템 (Streaming/WebSocket) — 사용자 요구 5번 영역",
+      "P6_integration/": "시스템 통합 프로젝트 — 최종 통합",
+      "job_market_analysis/": "포트폴리오 갭 분석 + 매칭 점수 산출 데이터",
+      "INTEGRATED_DESIGN.json": "6개 프로젝트 통합 설계 문서 (430 URL)",
+      "ADVERSARIAL_AUDIT_REPORT.md": "적대적 검증 보고서"
+    }
+  }
+}

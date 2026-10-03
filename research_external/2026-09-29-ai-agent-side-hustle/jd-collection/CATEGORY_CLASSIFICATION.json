@@ -1,0 +1,633 @@
+{
+  "categories": {
+    "강의录制/판매": {
+      "info": {
+        "keywords": [
+          "강의",
+          "강좌",
+          "수강",
+          "인프런",
+          "mentor",
+          "멘토",
+          "멘토링",
+          "교재",
+          "수업"
+        ],
+        "sites": [
+          "inflearn"
+        ],
+        "subtype": "콘텐츠 录制 후 영구 판매",
+        "revenue": "건당 50K~200K원 × N명 수강"
+      },
+      "total": 266,
+      "inhouse_excluded": 12,
+      "user_matched": 148,
+      "sample": [
+        {
+          "site": "inflearn",
+          "title": "바로 쓰는 AI 에이전트 첫걸음 – 누구나 필요한 지금 당장 써먹는 핵심부터 실무 지식까지!",
+          "path": "/jd-collection/inflearn/raw-jds/JD-167-338868.md",
+          "user_score": 77,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "LangGraph를 활용한 AI Agent 개발 (feat. MCP)",
+          "path": "/jd-collection/inflearn/raw-jds/JD-001-335334.md",
+          "user_score": 72,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "딥러닝부터 AI Agent, MCP까지: 한번에 끝내는 생성형 AI 구현",
+          "path": "/jd-collection/inflearn/raw-jds/JD-045-339628.md",
+          "user_score": 70,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "실전 LangChain Agent : 중급자를 위한 AI 에이전트 워크플로우와 서비스 구축",
+          "path": "/jd-collection/inflearn/raw-jds/JD-055-341707.md",
+          "user_score": 61,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "AI Agent 개발을 위한 모든 지식 [얼리버드]",
+          "path": "/jd-collection/inflearn/raw-jds/JD-187-340722.md",
+          "user_score": 60,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "Spring AI Multi-LLM & Orchestrated Multi-Agent 시스템",
+          "path": "/jd-collection/inflearn/raw-jds/JD-051-341086.md",
+          "user_score": 59,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "Agentic(Modular) RAG with LangGraph version 1 기초부터 고급까지",
+          "path": "/jd-collection/inflearn/raw-jds/JD-013-340097.md",
+          "user_score": 57,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "AI Agent with LangGraph version 1 기초부터 고급까지",
+          "path": "/jd-collection/inflearn/raw-jds/JD-046-339726.md",
+          "user_score": 54,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "로컬 LLM(Local LLM) 활용 가이드 Part 1 - small LLM(sLLM) 활용하기 & LLM의 성능 평가(Evaluation) 및 개선하기",
+          "path": "/jd-collection/inflearn/raw-jds/JD-114-334415.md",
+          "user_score": 49,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "[Sionic MCP 시리즈 1] Model Context Protocol 을 이용하여 IntelliJ 와 코딩해보자!",
+          "path": "/jd-collection/inflearn/raw-jds/JD-145-336732.md",
+          "user_score": 49,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "LLM Application 개발 경험 공유회",
+          "path": "/jd-collection/inflearn/raw-jds/JD-096-332116.md",
+          "user_score": 47,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "AI 에이전트로 구현하는 RAG 시스템(w. LangGraph)",
+          "path": "/jd-collection/inflearn/raw-jds/JD-006-335103.md",
+          "user_score": 47,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "실전! LangChain과 LangGraph로 구축하는 중급 AI 에이전트 서비스: RAG부터 멀티 에이전트까지",
+          "path": "/jd-collection/inflearn/raw-jds/JD-002-340024.md",
+          "user_score": 47,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "모두를 위한 대규모 언어 모델 LLM Part 3 - 구글 제미나이(Google Gemini) API, OpenAI API와 젬마(Gemma)로 AI 어플리케이션 만들기",
+          "path": "/jd-collection/inflearn/raw-jds/JD-024-332911.md",
+          "user_score": 46,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "누구보다 빠르게 배우는 클로드 코드 | 개발자편",
+          "path": "/jd-collection/inflearn/raw-jds/JD-079-342377.md",
+          "user_score": 45,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "개발자의 미래! AI를 이용한 바이브 코딩 Part 1 - Cursor를 이용한 나만의 MCP 서버 만들기",
+          "path": "/jd-collection/inflearn/raw-jds/JD-004-331820.md",
+          "user_score": 43,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "카카오 PlayMCP와 Spring AI가 만나는 실전 에이전트 개발",
+          "path": "/jd-collection/inflearn/raw-jds/JD-047-340216.md",
+          "user_score": 43,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "누구나 쉽게 배우는 Claude 코딩",
+          "path": "/jd-collection/inflearn/raw-jds/JD-084-343415.md",
+          "user_score": 42,
+          "matched_keywords": [
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "AI가 웹을 직접 조사합니다 — Antigravity Browser MCP 30분 완성",
+          "path": "/jd-collection/inflearn/raw-jds/JD-193-341160.md",
+          "user_score": 41,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "30분만에 Antigravity로 만드는 나만의 MCP",
+          "path": "/jd-collection/inflearn/raw-jds/JD-217-344189.md",
+          "user_score": 41,
+          "matched_keywords": [
+            "강의",
+            "수강",
+            "인프런"
+          ],
+          "is_inhouse": false
+        }
+      ]
+    },
+    "1-shot 외주 (크몽)": {
+      "info": {
+        "keywords": [
+          "gig",
+          "1회성",
+          "건당",
+          "건별",
+          "맞춤",
+          "제작해",
+          "구축해"
+        ],
+        "sites": [
+          "kmong"
+        ],
+        "subtype": "RAG 챗봇/LLM Agent/MCP 서버 구축",
+        "revenue": "500K~3M원/건"
+      },
+      "total": 1999,
+      "inhouse_excluded": 18,
+      "user_matched": 5,
+      "sample": [
+        {
+          "site": "kmong",
+          "title": "비개발자 AI바이브코딩 1대1 코칭 - 서비스 런칭까지",
+          "path": "/jd-collection/kmong/A2-JD-001-gig-103041.md",
+          "user_score": 26,
+          "matched_keywords": [
+            "gig"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "kmong",
+          "title": "사내문서 RAG 챗봇 - 출처표시 - 하이브리드검색",
+          "path": "/jd-collection/kmong/A1-JD-001-gig-674435.md",
+          "user_score": 25,
+          "matched_keywords": [
+            "gig",
+            "맞춤"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "kmong",
+          "title": "IT 방향성, 자소서 및 취업 코칭해 드립니다. - 크몽",
+          "path": "/jd-collection/kmong/all-kmong-jds/gig-218007.md",
+          "user_score": 10,
+          "matched_keywords": [
+            "gig",
+            "맞춤"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "kmong",
+          "title": "왕초보 UX강의 UX리서치 UX라이팅 피그마 바이브코딩 - 크몽",
+          "path": "/jd-collection/kmong/all-kmong-jds/gig-92528.md",
+          "user_score": 8,
+          "matched_keywords": [
+            "gig"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "kmong",
+          "title": "비개발자 AI바이브코딩 1대1 코칭 - 서비스 런칭까지 - 크몽",
+          "path": "/jd-collection/kmong/all-kmong-jds/gig-103041.md",
+          "user_score": 8,
+          "matched_keywords": [
+            "gig"
+          ],
+          "is_inhouse": false
+        }
+      ]
+    },
+    "원격 외주 (프리랜서)": {
+      "info": {
+        "keywords": [
+          "원격",
+          "원격/상주",
+          "프리랜서",
+          "외주",
+          "도급",
+          "용역",
+          "계약",
+          "건당"
+        ],
+        "sites": [
+          "wanted",
+          "freemoa"
+        ],
+        "subtype": "단기 프로젝트 (1~6개월)",
+        "revenue": "월 300K~1,500K원"
+      },
+      "total": 24,
+      "inhouse_excluded": 3,
+      "user_matched": 10,
+      "sample": [
+        {
+          "site": "wanted",
+          "title": "[원격/상주] 온디바이스 AI 전문 강사 (프리랜서)",
+          "path": "/jd-collection/wanted/JD-14618-원격-상주-온디바이스-AI-전문-강사-(프리랜서).md",
+          "user_score": 15,
+          "matched_keywords": [
+            "원격",
+            "원격/상주",
+            "프리랜서"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "wanted",
+          "title": "[원격/상주] [마포] 커머스 브랜드 AI 광고 자동화 서비스 상세 기획 PM",
+          "path": "/jd-collection/wanted/JD-14626-원격-상주-마포-커머스-브랜드-AI-광고-자동화.md",
+          "user_score": 10,
+          "matched_keywords": [
+            "원격",
+            "원격/상주"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-001-w____o.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-006-팀 (PM+개발+디자이너).md",
+          "user_score": 5,
+          "matched_keywords": [
+            "프리랜서",
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-007-y_____0.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-003-m_____r (개발).md",
+          "user_score": 5,
+          "matched_keywords": [
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-005-c____s.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-004-l_____d.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "프리랜서",
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-008-m_____r.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "계약"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-002-w____o (variant).md",
+          "user_score": 5,
+          "matched_keywords": [
+            "계약"
+          ],
+          "is_inhouse": false
+        }
+      ]
+    },
+    "기술 컨설팅": {
+      "info": {
+        "keywords": [
+          "컨설팅",
+          "consulting",
+          "제안서",
+          "PT",
+          "발표",
+          "전략",
+          "자문",
+          "강의 (기업)"
+        ],
+        "sites": [
+          "wanted",
+          "freemoa"
+        ],
+        "subtype": "기업 대상 LLM 도입 자문",
+        "revenue": "500K~5,000K원/건"
+      },
+      "total": 12,
+      "inhouse_excluded": 9,
+      "user_matched": 1,
+      "sample": [
+        {
+          "site": "freemoa",
+          "title": "",
+          "path": "/jd-collection/freemoa/E1-JD-001-w____o.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "PT"
+          ],
+          "is_inhouse": false
+        }
+      ]
+    },
+    "글로벌 bounty": {
+      "info": {
+        "keywords": [
+          "bounty",
+          "task",
+          "evaluation",
+          "RLHF",
+          "red team",
+          "annotation",
+          "data labeling"
+        ],
+        "sites": [],
+        "subtype": "Braintrust/Alignerr 원격 AI 태스크",
+        "revenue": "$20~80/hr"
+      },
+      "total": 3,
+      "inhouse_excluded": 0,
+      "user_matched": 3,
+      "sample": [
+        {
+          "site": "inflearn",
+          "title": "Spring AI Multi-LLM & Orchestrated Multi-Agent 시스템",
+          "path": "/jd-collection/inflearn/raw-jds/JD-051-341086.md",
+          "user_score": 59,
+          "matched_keywords": [
+            "task"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "로컬 LLM(Local LLM) 활용 가이드 Part 1 - small LLM(sLLM) 활용하기 & LLM의 성능 평가(Evaluation) 및 개선하기",
+          "path": "/jd-collection/inflearn/raw-jds/JD-114-334415.md",
+          "user_score": 49,
+          "matched_keywords": [
+            "evaluation"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "LLM Application In Production",
+          "path": "/jd-collection/inflearn/raw-jds/JD-109-333851.md",
+          "user_score": 23,
+          "matched_keywords": [
+            "evaluation"
+          ],
+          "is_inhouse": false
+        }
+      ]
+    },
+    "오픈소스/MCP 공개": {
+      "info": {
+        "keywords": [
+          "github",
+          "open source",
+          "오픈소스",
+          "sponsor",
+          "후원",
+          "MCP 서버"
+        ],
+        "sites": [],
+        "subtype": "공개 후 스폰서십",
+        "revenue": "~$50~500/월 (후원)"
+      },
+      "total": 7,
+      "inhouse_excluded": 0,
+      "user_matched": 6,
+      "sample": [
+        {
+          "site": "inflearn",
+          "title": "개발자의 미래! AI를 이용한 바이브 코딩 Part 1 - Cursor를 이용한 나만의 MCP 서버 만들기",
+          "path": "/jd-collection/inflearn/raw-jds/JD-004-331820.md",
+          "user_score": 43,
+          "matched_keywords": [
+            "MCP 서버"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "2026 최신 Claude Code 실전 마스터: 설계부터 구현·테스트·PR까지 AI 개발 자동화",
+          "path": "/jd-collection/inflearn/raw-jds/JD-091-344337.md",
+          "user_score": 27,
+          "matched_keywords": [
+            "github"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "최초로 공개된 OpenAI ChatGPT 오픈소스 GPT-OSS 누구보다 빠르게 찍먹하기",
+          "path": "/jd-collection/inflearn/raw-jds/JD-162-338434.md",
+          "user_score": 17,
+          "matched_keywords": [
+            "오픈소스"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "GitHub Copilot으로 경험하는 바이브코딩(feat. Java, Spring)",
+          "path": "/jd-collection/inflearn/raw-jds/JD-052-341185.md",
+          "user_score": 12,
+          "matched_keywords": [
+            "github"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "Claude Code 완벽 마스터: AI 개발, GitHub 자동화, 멀티 에이전트 협업 실전",
+          "path": "/jd-collection/inflearn/raw-jds/JD-021-344400.md",
+          "user_score": 12,
+          "matched_keywords": [
+            "github"
+          ],
+          "is_inhouse": false
+        },
+        {
+          "site": "inflearn",
+          "title": "<밑바닥부터 만들면서 배우는 LLM> 해설 강의",
+          "path": "/jd-collection/inflearn/raw-jds/JD-168-338961.md",
+          "user_score": 5,
+          "matched_keywords": [
+            "github"
+          ],
+          "is_inhouse": false
+        }
+      ]
+    }
+  }
+}

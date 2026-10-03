@@ -1,0 +1,228 @@
+{
+  "version": "v5",
+  "date": "2026-09-29",
+  "total_jds": 76,
+  "matching_jobs": [
+    {
+      "site": "점핏",
+      "file": "54917021.json",
+      "title": "IT/AI부문(전문연구요원 포함)신입",
+      "company": "연합인포맥스",
+      "career": "신입",
+      "education": "대학교졸업(4년) 이상",
+      "location": "서울 종로구 율곡로2길25, 10층",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "54917021",
+      "url": "https://jumpit.saramin.co.kr/position/54917021"
+    },
+    {
+      "site": "사람인",
+      "file": "55055044.json",
+      "title": "2026년 팜스코 신입/경력 공개채용",
+      "company": "(주)팜스코",
+      "career": "신입·경력",
+      "education": "대졸(4년제) 이상",
+      "location": "경기 성남시, 경기전체, 안성시, 강원 강릉시, 경북전체, 경북 칠곡군, 충북 음성군, 충남전체, 제주전체, 전국",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "55055044",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55055044"
+    },
+    {
+      "site": "사람인",
+      "file": "54573076.json",
+      "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+      "company": "한국쓰리엠(주)",
+      "career": "신입·경력",
+      "education": "대졸(4년제) 이상",
+      "location": "서울 영등포구, 경기 화성시, 부산전체, 경남전체, 경북전체, 전남광주 나주시 지도보기",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "54573076",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=54573076"
+    },
+    {
+      "site": "사람인",
+      "file": "54983982.json",
+      "title": "[병역특례]비전 AI 개발자 전문연구요원",
+      "company": "다겸(주)",
+      "career": "경력무관(신입포함)",
+      "education": "대졸(4년제) 이상 석사 이상",
+      "location": "서울 금천구, 강서구, 구로구, 양천구, 영등포구, 경기 광명시, 부천시, 시흥시, 안양시 만안구, 의왕시 (재택근무 가능) 지도보기",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "54983982",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=54983982"
+    },
+    {
+      "site": "사람인",
+      "file": "55051610.json",
+      "title": "하반기 신입/경력 수시채용",
+      "company": "(주)동일캔바스엔지니어링",
+      "career": "신입·경력",
+      "education": "대졸(2,3년제) 이상",
+      "location": "경기 평택시, 이천시 지도보기",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "55051610",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55051610"
+    },
+    {
+      "site": "잡코리아",
+      "file": "49891292.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n서울 강남구",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "49891292",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49891292?Oem_Code=C1"
+    },
+    {
+      "site": "잡코리아",
+      "file": "49978514.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n대졸이상",
+      "location": "근무지역\n서울 금천구",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "49978514",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49978514?Oem_Code=C1"
+    },
+    {
+      "site": "잡코리아",
+      "file": "49843194.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n신입",
+      "education": "학력\n대졸이상",
+      "location": "근무지역\n서울 강남구",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "49843194",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49843194?Oem_Code=C1"
+    },
+    {
+      "site": "잡코리아",
+      "file": "49919535.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n학력무관",
+      "location": "근무지역\n서울 중구",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "49919535",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49919535?Oem_Code=C1"
+    },
+    {
+      "site": "로켓팬치",
+      "file": "spaceai-data-multimodal-gpu-infra-engineer.json",
+      "title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+      "company": "주식회사 스페이스에이아이",
+      "career": "신입, 주니어, 미들, 시니어",
+      "education": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+      "location": "서울 금천구 디지털로10길 9, KICKUP 5F 5호 (주 5일 서울 가산 오피스 근무)",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "spaceai-data-multimodal-gpu-infra-engineer",
+      "url": "https://www.rocketpunch.com/jobs?keyword=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=159189"
+    },
+    {
+      "site": "로켓팬치",
+      "file": "spaceai-opensource-benchmark-platform-engineer.json",
+      "title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
+      "company": "주식회사 스페이스에이아이",
+      "career": "신입, 미들, 시니어, 주니어",
+      "education": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+      "location": "서울 금천구 디지털로10길 9, KICKUP 5F 5호 (주 5일 서울 가산 오피스 근무)",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "spaceai-opensource-benchmark-platform-engineer",
+      "url": "https://www.rocketpunch.com/jobs?keyword=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=159194"
+    },
+    {
+      "site": "인크루트",
+      "file": "2609140000544.json",
+      "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+      "company": "NHN",
+      "career": "경력 2년↑",
+      "education": "학력무관",
+      "location": "경기 > 성남시 분당구",
+      "match_score": 4,
+      "match_reasons": [
+        "학사 OK",
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "2609140000544",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609140000544&src=etc*search"
+    },
+    {
+      "site": "잡코리아",
+      "file": "50027373.json",
+      "title": "",
+      "company": "",
+      "career": "경력\n경력무관",
+      "education": "학력\n고졸이상",
+      "location": "근무지역\n경기 안산시 단원구",
+      "match_score": 3,
+      "match_reasons": [
+        "코테 명시 없음",
+        "2년 매치 OK"
+      ],
+      "job_id": "50027373",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50027373?Oem_Code=C1"
+    }
+  ],
+  "category_summary": {}
+}

@@ -1,0 +1,464 @@
+{
+  "topic": "LLM Attention Optimization & Kernel Fusion 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "id": "src_01",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (paper)",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "type": "arxiv_paper",
+      "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Re",
+      "year": 2022,
+      "venue": "NeurIPS 2022"
+    },
+    {
+      "id": "src_02",
+      "title": "FlashAttention GitHub Repository (official)",
+      "url": "https://github.com/Dao-AILab/flash-attention",
+      "type": "code_repo",
+      "note": "Canonical reference for FA1/FA2/FA3/FA4 changelog and usage"
+    },
+    {
+      "id": "src_03",
+      "title": "FlashAttention-3 blogpost",
+      "url": "https://tridao.me/blog/2024/flash3/",
+      "type": "blog",
+      "author": "Tri Dao",
+      "note": "Details on Hopper WGMMA/TMA/FP8, asynchrony, pingpong scheduling"
+    },
+    {
+      "id": "src_04",
+      "title": "FlashAttention-3 paper (arXiv)",
+      "url": "https://arxiv.org/abs/2407.08608",
+      "type": "arxiv_paper",
+      "authors": "Jay Shah, Ganesh Bikshandi, Ying Zhang, Vijay Thakkar, Pradeep Ramani, Tri Dao",
+      "year": 2024
+    },
+    {
+      "id": "src_05",
+      "title": "FlashDecoding++: Faster Large Language Model Inference on GPUs",
+      "url": "https://arxiv.org/abs/2311.01282",
+      "type": "arxiv_paper",
+      "authors": "Ke Hong, Guohao Dai, Jiaming Xu, Qiuli Mao, Xiuhong Li, Jun Liu, Kangdi Chen, Yuhan Dong, Yu Wang",
+      "year": 2023,
+      "note": "Asynchronized softmax, flat-GEMM optimization, heuristic dataflow; up to 4.86x speedup"
+    },
+    {
+      "id": "src_06",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "type": "arxiv_paper",
+      "authors": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica",
+      "venue": "SOSP 2023"
+    },
+    {
+      "id": "src_07",
+      "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+      "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "type": "blog",
+      "note": "24x over HF Transformers, 3.5x over TGI; <4% KV cache waste"
+    },
+    {
+      "id": "src_08",
+      "title": "Notes on vLLM v.s. DeepSpeed-FastGen",
+      "url": "https://blog.vllm.ai/2023/11/14/notes-vllm-vs-deepspeed.html",
+      "type": "blog",
+      "note": "vLLM up to 1.8x faster than DeepSpeed-FastGen in typical scenarios"
+    },
+    {
+      "id": "src_09",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "type": "arxiv_paper",
+      "authors": "Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebron, Sumit Sanghai",
+      "venue": "EMNLP 2023",
+      "note": "GQA + 5% compute uptraining recipe from MHA checkpoints"
+    },
+    {
+      "id": "src_10",
+      "title": "Mistral 7B announcement",
+      "url": "https://mistral.ai/news/announcing-mistral-7b/",
+      "type": "blog",
+      "note": "Mistral 7B uses GQA + Sliding Window Attention (window=4096)"
+    },
+    {
+      "id": "src_11",
+      "title": "Longformer: The Long-Document Transformer",
+      "url": "https://arxiv.org/abs/2004.05150",
+      "type": "arxiv_paper",
+      "authors": "Iz Beltagy, Matthew E. Peters, Arman Cohan",
+      "year": 2020,
+      "note": "Sliding window local attention + task-motivated global attention"
+    },
+    {
+      "id": "src_12",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "url": "https://arxiv.org/abs/2312.00752",
+      "type": "arxiv_paper",
+      "authors": "Albert Gu, Tri Dao",
+      "year": 2023
+    },
+    {
+      "id": "src_13",
+      "title": "Transformers are SSMs (Mamba-2)",
+      "url": "https://arxiv.org/abs/2405.21060",
+      "type": "arxiv_paper",
+      "authors": "Tri Dao, Albert Gu",
+      "venue": "ICML 2024",
+      "note": "State Space Duality; Mamba-2 SSD 2-8x faster than Mamba-1"
+    },
+    {
+      "id": "src_14",
+      "title": "Mamba GitHub Repository (state-spaces/mamba)",
+      "url": "https://github.com/state-spaces/mamba",
+      "type": "code_repo",
+      "note": "Mamba-1, Mamba-2, Mamba-3 (arXiv:2603.15569, 2026) reference implementations"
+    },
+    {
+      "id": "src_15",
+      "title": "Rethinking Attention with Performers (linear attention FAVOR+)",
+      "url": "https://arxiv.org/abs/2009.14794",
+      "type": "arxiv_paper",
+      "authors": "Choromanski et al.",
+      "venue": "ICLR 2021",
+      "note": "Historical baseline for linear-time attention approximations"
+    },
+    {
+      "id": "src_16",
+      "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+      "url": "https://arxiv.org/abs/2402.02750",
+      "type": "arxiv_paper",
+      "authors": "Zirui Liu, Jiayi Yuan, Hongye Jin, Shaochen Zhong, Zhaozhuo Xu, Vladimir Braverman, Beidi Chen, Xia Hu",
+      "venue": "ICML 2024",
+      "note": "Per-channel K quantization + per-token V quantization; 2.6x less peak memory, 2.35-3.47x throughput"
+    },
+    {
+      "id": "src_17",
+      "title": "Train Short, Test Long: Attention with Linear Biases (ALiBi)",
+      "url": "https://arxiv.org/abs/2108.12409",
+      "type": "arxiv_paper",
+      "authors": "Ofir Press, Noah A. Smith, Mike Lewis",
+      "year": 2021
+    },
+    {
+      "id": "src_18",
+      "title": "Ring Attention with Blockwise Transformers for Near-Infinite Context",
+      "url": "https://arxiv.org/abs/2310.01889",
+      "type": "arxiv_paper",
+      "authors": "Hao Liu, Matei Zaharia, Pieter Abbeel",
+      "year": 2023
+    },
+    {
+      "id": "src_19",
+      "title": "Accelerating PyTorch with CUDA Graphs",
+      "url": "https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/",
+      "type": "blog",
+      "note": "Native PyTorch CUDA Graphs; 1.7x on Mask R-CNN, 1.12x on BERT at MLPerf"
+    },
+    {
+      "id": "src_20",
+      "title": "Introduction to torch.compile tutorial",
+      "url": "https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html",
+      "type": "docs",
+      "note": "TorchDynamo + AOTAutograd + Inductor pipeline; minimal-code-change speedups"
+    },
+    {
+      "id": "src_21",
+      "title": "Performers (Google AI Blog)",
+      "url": "https://arxiv.org/abs/2009.14794",
+      "type": "arxiv_paper",
+      "note": "FAVOR+ linear attention approximation, theoretical guarantees"
+    }
+  ],
+  "flash_attention": {
+    "v1_v2_v3": {
+      "overview": "FlashAttention is an IO-aware exact attention algorithm that reorders attention computation and uses tiling + recomputation to reduce HBM<->SRAM traffic from quadratic to linear in sequence length. The lineage (FA1->FA2->FA3->FA4) progressively adds hardware-specific optimizations: (1) basic tiling on Ampere, (2) better work partitioning on Ampere/Ada, (3) Hopper-specific WGMMA/TMA/FP8 with asynchrony, (4) CuTeDSL for Hopper+Blackwell.",
+      "v1": {
+        "paper_url": "https://arxiv.org/abs/2205.14135",
+        "year": 2022,
+        "venue": "NeurIPS 2022",
+        "key_idea": "Tile Q,K,V blocks in SRAM; never materialize the full N x N attention matrix to HBM; use online softmax (running max + sum) to fuse softmax with matmul. Recompute attention in backward instead of storing it.",
+        "io_complexity": "O(N^2 d / M) HBM accesses vs O(N^2 + Nd) for standard attention, where M is SRAM size (typically ~100KB per SM on A100). Theoretical 2-4x wall-clock improvement, achieves close to optimal for SRAM sizes in a wide range.",
+        "speedups_claimed": "15% end-to-end BERT-large (seq 512) vs MLPerf 1.1 record; 3x on GPT-2 seq 1K; 2.4x on long-range arena (seq 1K-4K); enables Path-X (16K) at 61.4% and Path-256 (64K) at 63.1% accuracy for the first time."
+      },
+      "v2": {
+        "paper_url": "https://tridao.me/publications/flash2/flash2.pdf",
+        "year": 2023,
+        "venue": "ICLR 2024",
+        "key_improvements": [
+          "Better work partitioning across thread blocks (split-K parallelism)",
+          "Coalesced loads of Q,K,V",
+          "No synchronization between attention and the value matmul in forward pass",
+          "Reordered the softmax/rescale loop for better register reuse"
+        ],
+        "speedups_claimed": "~2x faster than FA1; up to 70% of A100 theoretical FLOPs (225 TFLOPs/sec); used as default attention in PyTorch SDPA",
+        "features_added_in_subsequent_releases": {
+          "2.2": "Optimization for inference (small Q seq length); flash_attn_with_kvcache kernel merges RoPE, KV cache write and attention in one kernel",
+          "2.3": "Sliding window local attention (Mistral 7B integration)",
+          "2.4": "ALiBi bias; deterministic backward pass",
+          "2.5": "Paged KV cache (block_table API) - integrated with vLLM PagedAttention",
+          "2.6": "Softcapping for Gemma-2/Grok",
+          "2.7": "torch.compile compatibility"
+        }
+      },
+      "v3": {
+        "paper_url": "https://arxiv.org/abs/2407.08608",
+        "blog_url": "https://tridao.me/blog/2024/flash3/",
+        "year": 2024,
+        "target_hardware": "Hopper (H100/H200) — uses WGMMA (warpgroup matrix-multiply-accumulate), TMA (Tensor Memory Accelerator), FP8 Tensor Cores",
+        "techniques": [
+          {
+            "name": "Inter-warpgroup pingpong scheduling",
+            "benefit": "Overlap GEMM and softmax across two warpgroups; manual sync via bar.sync raises FP16 fwd from ~570 TFLOPS to ~620 TFLOPS (head_dim 128, seq 8K)"
+          },
+          {
+            "name": "Intra-warpgroup GEMM-softmax pipelining",
+            "benefit": "Two-stage pipeline within a single warpgroup; FP16 fwd reaches ~640-660 TFLOPS at the cost of higher register pressure"
+          },
+          {
+            "name": "Incoherent processing for FP8",
+            "benefit": "Hadamard-transform-with-random-signs on Q/K spreads outliers; 2.6x reduction in FP8 quantization error; can be fused with RoPE for free"
+          },
+          {
+            "name": "Persistent kernel and in-kernel transpose for FP8",
+            "note": "Covers variable-length sequences; reduces launch overhead and avoids an extra FP8->FP16 transpose"
+          }
+        ],
+        "speedups_claimed": {
+          "fp16_vs_fa2": "1.6x-2.0x over FA2; up to 740 TFLOPS (75% of H100 theoretical max, vs 35% for FA2)",
+          "fp8_throughput": "close to 1.2 PFLOPS",
+          "fp8_quality": "2.6x smaller error than baseline FP8 attention"
+        },
+        "implementation": "Built on NVIDIA CUTLASS; CUDA >= 12.3 required (12.8 recommended); FP16/BF16 fwd+bwd and FP8 fwd at launch."
+      },
+      "v4": {
+        "year": 2026,
+        "status": "Released as flash-attn-4, written in CuTeDSL. Targets Hopper and Blackwell (B200). Installed via pip install flash-attn-4; cu13 extra for CUDA 13. Newer Hopper- and Blackwell-specific optimizations. (Footnote: 2026 FA-4 blog describes asymmetric hardware scaling algorithm/kernel pipelining co-design.)"
+      },
+      "current_2026_status": "FA2 is the de-facto standard cross-platform attention (PyTorch SDPA, HF Transformers, vLLM, xFormers, MLC-LLM); FA3 is the production kernel on H100/H200; FA4 covers Blackwell B200. ROCm support via Composable Kernel (default) and Triton backends (MI300/MI355 and RDNA3/4)."
+    },
+    "flash_decoding": {
+      "motivation": "Standard FlashAttention parallelizes over the Q dimension only. In autoregressive decoding, Q is small (often 1 token) so most SMs sit idle. FlashDecoding splits the KV dimension across thread blocks, then merges partial results with a reduction kernel. This recovers GPU utilization during single-token decoding when KV cache is large.",
+      "flash_attn_with_kvcache_kernel": "Since FA 2.2 the official kernel merges: KV cache write (inplace), RoPE on Q and K, causal/local masking, and attention in one launch — passed to xFormers collaboration. Accepts block_table for paged KV cache; cache_seqlens tracked per request.",
+      "flash_decoding_plus_plus": {
+        "paper_url": "https://arxiv.org/abs/2311.01282",
+        "year": 2023,
+        "techniques": [
+          "Asynchronized softmax with unified max value: avoids ~20% sync overhead in partial softmax reductions across thread blocks",
+          "Flat-GEMM optimization with double buffering: >50% perf loss in padded flat GEMMs eliminated",
+          "Heuristic dataflow with hardware resource adaptation: chooses dataflow based on input shape and hardware — recovers 50.25% perf loss in static dataflow"
+        ],
+        "speedup_claimed": "up to 4.86x vs HuggingFace implementations on NVIDIA GPUs; up to 2.18x on AMD GPUs; avg 1.37x over state-of-the-art LLM inference engines (e.g., vLLM) on mainstream LLMs"
+      },
+      "ecosystem_adoption": "vLLM uses FA-decoding with PagedAttention for long-context prefill+decode; Text Generation Inference (TGI) and llama.cpp use similar decode-stage parallelism; SGLang radix attention complements with prefix sharing."
+    }
+  },
+  "attention_variants": {
+    "mqa": {
+      "name": "Multi-Query Attention",
+      "description": "All query heads share a single K and V head (n_kv = 1). Drastically reduces KV cache size and memory bandwidth, accelerating decoder inference. Originally from Shazeer 2019 (Fast Transformer Decoding).",
+      "tradeoffs": "Best inference speed but quality degradation vs MHA — uptraining required for tight parity. Adopted in PaLM, Gemini, and StarCoder.",
+      "adoption_2026": "Mostly superseded by GQA; still used in some low-latency code-completion models."
+    },
+    "gqa": {
+      "name": "Grouped-Query Attention",
+      "paper_url": "https://arxiv.org/abs/2305.13245",
+      "venue": "EMNLP 2023",
+      "description": "Generalization of MQA: n_kv is an intermediate number between 1 and n_heads (typically 2, 4 or 8). Q heads are evenly partitioned into groups sharing the same KV head. Approaches MHA quality while keeping most of MQA's KV-cache savings.",
+      "uptraining_recipe": "Convert existing MHA checkpoint to GQA using only 5% of original pre-training compute while preserving quality.",
+      "adoption": [
+        "Mistral 7B (n_heads=32, n_kv=8) — first major OSS adopter",
+        "Llama 2 70B (n_kv=8), Llama 3, Llama 4 (all GQA)",
+        "Qwen 2/3, Gemma 2, DeepSeek-V3 (multi-latent attention is a further extension)"
+      ],
+      "kv_cache_savings_example": "Llama 3 8B with GQA-4 vs MHA: KV cache is 4x smaller per token; for 128K context that is ~5 GB -> ~1.25 GB savings per sequence."
+    },
+    "paged_attention": {
+      "name": "PagedAttention (vLLM)",
+      "paper_url": "https://arxiv.org/abs/2309.06180",
+      "venue": "SOSP 2023",
+      "blog_url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "key_idea": "Borrow virtual-memory paging from OS design. Partition each sequence's KV cache into fixed-size blocks (typically 16 tokens); blocks need not be contiguous. A block table maps logical -> physical blocks per sequence, allocated on demand.",
+      "waste_reduction": "KV-cache memory waste from fragmentation/over-reservation drops from 60-80% to under 4% (only the last block per sequence has slack).",
+      "memory_sharing": "Reference counts + Copy-on-Write enable sharing KV-cache blocks across: (1) parallel sampling from same prompt, (2) beam search, (3) prefix caching. Memory reduction up to 55% in beam search, +2.2x throughput.",
+      "throughput_claimed": "vLLM 14-24x higher throughput than HuggingFace Transformers; 2.2-3.5x over HuggingFace TGI. Up to 30x in early LMSYS Chatbot Arena deployment (HF baseline). 2-4x over FasterTransformer/Orca in paper.",
+      "integration_with_flashattention": "vLLM kernels consume paged block tables directly; FA 2.5 added block_table parameter for non-contiguous KV layouts; FA-3 Hopper path supports paged KV.",
+      "2026_status": "vLLM v0 still default engine; extended with prefix caching, chunked prefill, speculative decoding, multi-LoRA. SGLang (RadixAttention), TensorRT-LLM, and llama.cpp all implement variants."
+    },
+    "sliding_window": {
+      "longformer": {
+        "paper_url": "https://arxiv.org/abs/2004.05150",
+        "year": 2020,
+        "idea": "Windowed local attention of fixed size w around each token (O(N*w) cost); plus a few designated global-attention tokens. Drop-in replacement for self-attention."
+      },
+      "mistral_swa": {
+        "blog_url": "https://mistral.ai/news/announcing-mistral-7b/",
+        "config": "Sliding window of 4096 tokens per layer; combined with GQA-8.",
+        "effective_receptive_field": "Because each token in layer k attends to layer k-1's tokens which themselves attend to layer k-2 etc., a stack of L layers reaches back N * w tokens. 32 layers x 4096 = ~131K effective context in theory.",
+        "kv_cache_saving": "Cache size pinned to w instead of full sequence — at 8K context, KV cache is half the size of MHA; key for fitting longer contexts on commodity GPUs.",
+        "performance_claim": "2x speedup for seq length 16K with window=4K on H100 vs naive windowed attention."
+      },
+      "sliding_chunk_attention": {
+        "description": "Generalization used in Anthropic Claude and some 2025-2026 models; combines a sliding window with periodic 'anchor' tokens (or blocks) that attend globally to preserve long-range recall.",
+        "combinability": "Works with GQA and RoPE; FlashAttention 2.x exposes window_size=(left,right) parameter; FA-3 supports arbitrary window with paged KV."
+      }
+    },
+    "linear_attention": {
+      "performers_favor_plus": {
+        "paper_url": "https://arxiv.org/abs/2009.14794",
+        "venue": "ICLR 2021",
+        "idea": "Approximate softmax kernel with positive orthogonal random features (FAVOR+). Linear O(N) time/space, unbiased estimator with provable convergence. Did not gain quality parity with softmax attention at scale."
+      },
+      "mamba_1": {
+        "paper_url": "https://arxiv.org/abs/2312.00752",
+        "year": 2023,
+        "repo_url": "https://github.com/state-spaces/mamba",
+        "idea": "Selective state space model: input-dependent B,C,Delta parameters make the SSM content-aware. Hardware-aware parallel scan in recurrent mode -> 5x higher inference throughput than Transformer at small/medium scale.",
+        "result": "Mamba-3B matches Transformer-6B on language modeling; linear scaling in sequence length; strong on language/audio/genomics."
+      },
+      "mamba_2": {
+        "paper_url": "https://arxiv.org/abs/2405.21060",
+        "venue": "ICML 2024",
+        "idea": "State Space Duality (SSD): bridges SSMs and linear attention through structured semiseparable matrices. New SSD layer is 2-8x faster than Mamba-1 while competitive with Transformers.",
+        "implementation": "Uses large tiled matmul kernels (similar to FlashAttention tiling). Trained models: mamba2-130m to mamba2-2.7b; also hybrid mamba2attn-2.7b (interleaved attention layers)."
+      },
+      "mamba_3": {
+        "paper_url": "https://arxiv.org/abs/2603.15569",
+        "year": 2026,
+        "idea": "Inference-first SSM: introduces MIMO mode (multi-input multi-output) with d_state=128, headdim=64, chunk_size=16 in bf16. Adds Structured State Space Duality 2 algorithm with hybrid attention layers.",
+        "result": "Mamba-3-Hybrid (interleaved SSM and attention) closes the gap to Transformer quality at long context with linear-time inference."
+      },
+      "rwkv": {
+        "description": "Linear RNN with time-decay and token-shift; linear-time training (parallelizable via WKV) and constant-memory inference. RWKV-7 (2025) adds value residual and dynamic delta rules.",
+        "status_2026": "Active for edge deployment; niche vs Mamba/Transformer."
+      },
+      "hybrid_attention_linear": {
+        "description": "2026 dominant pattern: pure-attention, pure-SSM, and hybrid models all coexist. NVIDIA/Mamba-3, Jamba (Mamba+attention), Zamba, RecurrentGemma, Hymba use mixed architectures.",
+        "production_status_2026": "Hybrids (e.g., Jamba, Hymba, Mamba-3 hybrid) used in long-context serving because they keep attention's in-context recall while paying only O(N) for most layers."
+      }
+    }
+  },
+  "kv_cache": {
+    "quantization": {
+      "motivation": "KV cache grows linearly with batch x seq x layers x 2 x head_dim x n_kv. At seq=128K, 70B model FP16 = ~120 GB per request; FP8 cuts to ~60 GB, INT4 to ~30 GB.",
+      "kivi": {
+        "paper_url": "https://arxiv.org/abs/2402.02750",
+        "venue": "ICML 2024",
+        "key_insight": "K cache should be quantized per-channel (large outliers in specific channels); V cache should be quantized per-token (consistent magnitudes per token). Naive uniform quantization collapses K cache quality.",
+        "result": "2.6x lower peak memory with Llama/Falcon/Mistral at 2-bit; up to 4x larger batch size; 2.35-3.47x throughput on real inference workloads. Tuning-free."
+      },
+      "fp8_kv_cache": {
+        "adoption": "H100/H200 KV cache can be stored as FP8 (E4M3) with blockwise quantization; ~2x memory savings vs FP16 with small quality loss.",
+        "frameworks": "vLLM FP8 KV cache option, TensorRT-LLM, SGLang; gated by FA-3 Hopper path support."
+      },
+      "int4_int2_kv_cache": {
+        "examples": "KIVI 2-bit; KVQuant; Atom; QoQ; QUIP# for KV cache.",
+        "tradeoff": "Up to 4-8x memory savings; quality requires careful per-channel/per-token handling, calibration, or mixed precision (e.g., 4-bit K + 8-bit V)."
+      },
+      "compressed_kv_cache": {
+        "methods": "Scissorhands, FastGen, H2O, Dynamic Memory Compression, SnapKV — eviction/selection policies that drop low-importance tokens from KV cache while keeping perplexity within 1-2%."
+      }
+    },
+    "management": {
+      "paged_kv_cache": "vLLM PagedAttention: block tables, reference counts, copy-on-write. Standard for serving frameworks.",
+      "prefix_caching": "SGLang RadixAttention; vLLM automatic prefix caching; caches KV blocks keyed by token-prefix hashes, enables sub-second TTFT on repeated prompts.",
+      "chunked_prefill": "Mix prefill (prompt processing) and decode (single-token generation) in one batch. Avoids prefill-induced decode latency spikes. vLLM chunked prefill, SARATHI, DeepSpeed-FastGen SplitFuse.",
+      "offloading": "Layer-wise or tiered offload of KV cache to CPU/NVMe when GPU memory is exhausted (e.g., FlexKV, Llama.cpp mmap, InfiniteLLM)."
+    }
+  },
+  "kernel_fusion": {
+    "torch_compile": {
+      "overview": "torch.compile (PyTorch 2.0+, March 2023) is a JIT compiler that traces Python/PyTorch code and lowers it to optimized kernels with minimal user changes.",
+      "pipeline": [
+        "TorchDynamo: traces Python bytecode, extracts clean FX graphs (handles dynamic shapes, custom ops, control flow via graph breaks).",
+        "AOTAutograd: traces backward pass and joint forward+backward graph ahead of time (decomposes into aten ops, enables automatic differentiation of generated kernels).",
+        "TorchInductor: lowers FX graphs to Triton kernels for GPU; uses advanced fusion for pointwise, reduction, persistent kernels."
+      ],
+      "tutorial_url": "https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html",
+      "features": [
+        "Decorator API: torch.compile(fn), torch.compile(fullgraph=True)",
+        "Module API: model.compile() or torch.compile(model)",
+        "Handles arbitrary Python (data-dependent control flow becomes graph breaks; torch.cond enables fullgraph)",
+        "Custom Triton/CUDA kernels registerable via torch.library"
+      ],
+      "speedups_typical": "1.3-2x on real LLM inference workloads; up to 2.4x on simple elementwise+matmul (PyTorch docs example); 1.7x on Mask R-CNN and 1.12x on BERT at MLPerf scale (with CUDA Graphs).",
+      "graph_breaks": "Major source of lost performance. Common culprits: data-dependent control flow, CPU sync, third-party C++ ops, .item(), .tolist(). Dynamo logs and reason categorizes them."
+    },
+    "aot_autograd": {
+      "role": "Generates the backward graph during tracing, enabling fusion of forward and backward ops. Supports per-op decomposition (e.g., splitting complex aten ops into Triton-friendly primitives).",
+      "key_features": [
+        "Forward-mode tracing of FX graphs",
+        "Backward pass decomposition for memory-efficient gradient computation",
+        "Composable with custom autograd functions",
+        "Underlies torch.export (graph serialization without Python)"
+      ]
+    },
+    "cuda_graphs": {
+      "overview": "CUDA Graphs (CUDA 10+) record a sequence of GPU kernel launches once, then replay with a single cudaGraphLaunch. Eliminates per-kernel Python/C++/driver overhead (~5-10 us per launch saved), making them essential for LLM decode loops where each step has many tiny kernels.",
+      "pytorch_support": "Native since 1.10 via torch.cuda.CUDAGraph, torch.cuda.graph (context manager), torch.cuda.make_graphed_callables (autograd-aware wrapper).",
+      "integration_with_torch_compile": "mode='reduce-overhead' uses CUDA Graphs internally for CUDA tensor inputs. Critical for decode-stage latency.",
+      "constraints": [
+        "Static input shapes (or use multiple captured graphs and dispatch by shape)",
+        "Static control flow inside capture",
+        "No CPU sync / data-dependent shapes",
+        "Fixed memory addresses for inputs/outputs (use copy_ to fill, then read after)"
+      ],
+      "mlperf_speedup_2026": "Up to 1.7x on Mask R-CNN backbone (31ms -> 6ms within graphed portion); 1.12x end-to-end BERT 4096-GPU run; significant for DLRM at small batch.",
+      "llm_inference_usage": "vLLM uses CUDA Graphs for decode; SGLang compiles the whole forward graph; HF Transformers Text Generation Inference does the same. Reduces per-token decode latency by 30-50%."
+    }
+  },
+  "recommendations": {
+    "training_default": {
+      "stack": "PyTorch 2.x + torch.compile + FlashAttention-3 (Hopper) or FlashAttention-2 (Ampere/Ada) + FSDP",
+      "rationale": "FA-3 reaches ~75% of H100 peak FLOPS at FP16, ~1.2 PFLOPS at FP8. torch.compile fuses surrounding ops (LayerNorm, MLP, RoPE). torch.compile('reduce-overhead') + CUDA Graphs amortize launch overhead for short kernels."
+    },
+    "inference_default": {
+      "stack": "vLLM with PagedAttention + FlashAttention-2/3 decode path + CUDA Graphs + chunked prefill + prefix caching",
+      "rationale": "vLLM is the throughput leader on OSS models; integrates FA + paged KV + GQA + sliding window. For long-context serving, enable FP8 KV cache (Hopper) and prefix caching. Combine with speculative decoding for 1.5-2x additional speedup on small models."
+    },
+    "memory_constrained": {
+      "techniques": [
+        "GQA over MHA (4x KV cache reduction typical)",
+        "FP8 or KIVI-2bit KV cache (2-8x further reduction)",
+        "PagedAttention (near-zero waste)",
+        "Offload to CPU/NVMe when batch x context exceeds GPU HBM",
+        "Mamba-2/Mamba-3 hybrid for the bulk of layers to drop the KV cache entirely on those layers"
+      ]
+    },
+    "long_context": {
+      "techniques": [
+        "Sliding window + occasional global anchors (Mistral-style SWA)",
+        "Ring Attention for context > single-GPU memory (Liu et al. 2023)",
+        "FA-3 + paged KV for >100K context prefill",
+        "FP8 KV cache to fit 1M context windows on H100/H200"
+      ]
+    },
+    "kernel_fusion_strategy": {
+      "use_torch_compile_when": [
+        "Most model code is standard PyTorch ops",
+        "You want minimal refactor and a few-line speedup",
+        "You are doing custom ops / eager experimentation"
+      ],
+      "use_cuda_graphs_when": [
+        "Static input shapes (LLM decode step is the canonical case)",
+        "Many tiny kernels per call (decode loop, embedding lookup)",
+        "CPU launch overhead is the bottleneck (small batch decode)"
+      ],
+      "use_custom_triton_or_cuda_kernels_when": [
+        "torch.compile fails to fuse (e.g., some FA backward patterns)",
+        "You need hardware-specific features (FP8 Tensor Cores, WGMMA, TMA) — call into CUTLASS / FA / cuDNN directly",
+        "You need deterministic latency for serving"
+      ]
+    },
+    "research_directions_2026": [
+      "Asymmetric hardware scaling kernels (FA-4 Hopper + Blackwell co-design)",
+      "Speculative decoding with draft-from-state (Medusa, EAGLE-3, ReDrafter)",
+      "Diffusion LLM kernels (block-wise parallel decoding like Mercury, Gemini Diffusion)",
+      "MoE expert dispatch + attention co-fusion (DeepSeek-V3, Qwen3-MoE)",
+      "Post-training quantization + KV cache quantization (SmoothQuant, AWQ, KIVI)",
+      "Persistent kernels for decode that fuse QKV+RoPE+Attn+OutProj in one launch",
+      "Native FP4/INT4 attention (Blackwell FP4 Tensor Cores) with FP4 KV cache",
+      "Compiler stack convergence: torch.compile + Triton + CUTLASS DSL + FlashAttention -> single frontend"
+    ]
+  }
+}

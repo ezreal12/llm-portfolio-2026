@@ -1,0 +1,485 @@
+{
+  "topic": "LLM Load Testing 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.vllm.ai/en/latest/benchmarking/cli/",
+      "title": "vLLM Benchmark CLI Documentation",
+      "description": "Official vLLM documentation covering benchmark_serving.py CLI, latency metric definitions (TTFT, TPOT, ITL), load pattern control (request-rate, burstiness, max-concurrency), and supported datasets (ShareGPT, BurstGPT, Spec-Bench, SPEED-Bench)."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/tree/main/benchmarks",
+      "title": "vLLM benchmarks directory",
+      "description": "Source for benchmark_throughput.py, benchmark_serving.py, benchmark_latency.py, benchmark_prefix_caching.py, structured output, multi-turn, and request prioritization benchmarks."
+    },
+    {
+      "url": "https://github.com/vllm-project/guidellm",
+      "title": "GuideLLM: SLO-aware Benchmarking and Evaluation Platform",
+      "description": "Neural Magic / vLLM-project benchmark platform with profiles (synchronous, concurrent, throughput, constant, poisson, sweep), backends (OpenAI-compatible), multimodal (text, image, audio, video), and trace replay (Mooncake, WEKA, OTEL)."
+    },
+    {
+      "url": "https://github.com/HPMLL/BurstGPT",
+      "title": "BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems",
+      "description": "Azure OpenAI GPT-3.5/GPT-4 trace dataset (10.31M traces over 213 days). Fields: Timestamp, Session ID, Elapsed time, Model, Request/Response/Total tokens, Log Type. Captures burstiness, conversation patterns, response lengths, system failures."
+    },
+    {
+      "url": "https://arxiv.org/abs/2401.17644",
+      "title": "BurstGPT paper (arXiv 2401.17644, KDD '25)",
+      "description": "Academic paper by Wang et al. on user request concurrency burstiness, conversation patterns, model response lengths, and system response failures in real-world LLM serving. Demonstrates how realistic workloads expose inefficiencies in KV cache management, scheduling, and disaggregation optimizations."
+    },
+    {
+      "url": "https://k6.io/docs/",
+      "title": "Grafana k6 Documentation",
+      "description": "Open-source, developer-friendly performance testing tool with low resource consumption; supports spike, stress, soak tests; CI/CD automation; thresholds; browser API; xk6 extensions; chaos engineering."
+    },
+    {
+      "url": "https://docs.locust.io/en/stable/",
+      "title": "Locust Documentation",
+      "description": "Python-based load testing framework with HttpUser/FastHttpUser, distributed load generation, async/aiolocust support, asyncio, OpenTelemetry integration, Kubernetes Operator, dedicated OpenAI example, and custom protocols (gRPC, MQTT, SocketIO)."
+    },
+    {
+      "url": "https://github.com/tsenart/vegeta",
+      "title": "Vegeta: HTTP load testing tool and library",
+      "description": "Go-based constant-rate HTTP load testing tool. Features open-source CLI/library, Coordinated Omission avoidance, HDR histogram reporting, JSON/CSV/Gob encoding, Prometheus exporter, distributed testing support."
+    },
+    {
+      "url": "https://jmeter.apache.org/usermanual/index.html",
+      "title": "Apache JMeter User's Manual",
+      "description": "Java-based load testing tool with Thread Groups, distributed (master-slave) remote testing, Dashboard Report generation, samplers for HTTP/FTP/LDAP/JDBC/JMS, plugins for streaming/SSE support."
+    }
+  ],
+  "load_tools": {
+    "summary": "Four mature load testing tools cover the spectrum of HTTP-level stress testing for OpenAI-compatible LLM endpoints. vLLM-specific tools (vllm bench serve, GuideLLM) handle streaming/SSE and token-level metrics natively, while generic tools (Locust, k6, JMeter, Vegeta) require custom SSE parsing for token-level metrics.",
+    "locust": {
+      "language": "Python",
+      "strengths": [
+        "Python-native HttpUser / FastHttpUser classes for OpenAI-compatible /v1/chat/completions",
+        "Distributed load generation across multiple worker processes/machines",
+        "Native asyncio / aiolocust for streaming async endpoints",
+        "Built-in OpenAI example and dedicated StreamingHttpUser patterns",
+        "OpenTelemetry integration for trace export",
+        "Web UI for live test control",
+        "Kubernetes Operator for declarative LocustTest CRDs"
+      ],
+      "limitations": [
+        "Per-worker concurrency limits via FastHttpUser require tuning for LLM streaming",
+        "Python GIL mitigations needed for very high (>10k) RPS",
+        "No native SSE token timing helpers (custom event listeners required)"
+      ],
+      "url": "https://docs.locust.io/en/stable/"
+    },
+    "k6": {
+      "language": "Go (JavaScript scripting)",
+      "strengths": [
+        "Low resource consumption, designed for high-load tests",
+        "Native spike/stress/soak test types",
+        "Thresholds for pass/fail SLO assertions",
+        "Built-in browser API for E2E chat UI testing",
+        "CI/CD integration for automated regression testing",
+        "xk6 extensions for protocol-specific load generation",
+        "Composable with Grafana Cloud Synthetic Monitoring"
+      ],
+      "limitations": [
+        "Streaming/SSE parsing requires k6/experimental streams API",
+        "Token-level metrics need custom Counter/Trend metrics over SSE events",
+        "No native OpenAI scenario helper (community xk6-openai exists)"
+      ],
+      "url": "https://k6.io/docs/"
+    },
+    "jmeter": {
+      "language": "Java",
+      "strengths": [
+        "Mature Thread Group model with ramp-up, hold, ramp-down phases",
+        "Distributed master-slave testing for high concurrency",
+        "Dashboard Report HTML generation for stakeholders",
+        "Rich plugin ecosystem including HTTP Streaming sampler",
+        "JSR223 scripting for custom token parsing"
+      ],
+      "limitations": [
+        "Heavy JVM footprint limits per-load-generator concurrency",
+        "GUI focus adds complexity for CI/CD pipelines",
+        "Streaming responses need JSR223 + WebSocket/SSE plugins"
+      ],
+      "url": "https://jmeter.apache.org/usermanual/index.html"
+    },
+    "vegeta": {
+      "language": "Go",
+      "strengths": [
+        "Constant-rate attacker with Coordinated Omission avoidance (correct tail latency)",
+        "Compact CLI/library; UNIX composability",
+        "HDR histogram output, JSON/CSV/Gob encoding",
+        "Prometheus exporter for live dashboards",
+        "Stateless distribution via JSON-encoded results"
+      ],
+      "limitations": [
+        "Designed for fixed-rate attacks rather than user-think-time simulation",
+        "Streaming SSE requires custom targets and post-processing",
+        "No native multi-turn conversation orchestration"
+      ],
+      "url": "https://github.com/tsenart/vegeta"
+    },
+    "llm_native": {
+      "guidellm": {
+        "purpose": "Production-grade LLM-specific benchmark tool from vLLM project / Neural Magic.",
+        "profiles": ["synchronous", "concurrent", "throughput", "constant", "poisson", "sweep"],
+        "backends": ["openai_http", "vllm (in-process)", "websocket audio"],
+        "data_modalities": ["text", "image", "audio", "video"],
+        "data_sources": ["HuggingFace", "local files", "synthetic", "trace replay (Mooncake, WEKA, OTEL)"],
+        "metrics": ["full TTFT/ITL distributions", "end-to-end latency", "token throughput", "output token distributions"],
+        "constraints": ["max_duration", "max_requests", "max_errors", "over_saturation"],
+        "outputs": ["console", "json", "csv", "html"],
+        "url": "https://github.com/vllm-project/guidellm"
+      },
+      "vllm_bench_serve": {
+        "purpose": "Built-in vLLM CLI for online serving benchmarks; deprecated benchmark_serving.py standalone script.",
+        "command": "vllm bench serve --backend <vllm|tgi|openai-chat|openai-audio|openai-responses> --model <model> --dataset-name <sharegpt|burstgpt|spec_bench|hf|custom|...> --num-prompts <N>",
+        "metrics_emitted": ["Successful requests", "Benchmark duration", "Total input/generated tokens", "Request throughput (req/s)", "Output token throughput (tok/s)", "Total token throughput (tok/s)", "Mean/Median/P99 TTFT (ms)", "Mean/Median/P99 TPOT (ms)", "Mean/Median/P99 ITL (ms)"],
+        "url": "https://docs.vllm.ai/en/latest/benchmarking/cli/"
+      }
+    }
+  },
+  "concurrent_simulation": {
+    "summary": "Concurrent user simulation for LLM serving must distinguish request concurrency (in-flight requests) from user think-time patterns. Three reference scales (100 / 1,000 / 10,000 concurrent users) map to different load-generator topologies and traffic-shaping requirements.",
+    "scales": {
+      "small_100": {
+        "description": "Single load generator sufficient; representative of departmental/internal tools or pilot deployments.",
+        "topology": "Single Locust/k6/Vegeta instance with concurrency 100 (Locust users, k6 VUs, Vegeta -max-workers 100).",
+        "considerations": "Tool overhead negligible; full streaming instrumentation feasible in-process.",
+        "throughput_target": "~100 concurrent requests; ~10-100 req/s aggregate for typical 1-10s response times."
+      },
+      "medium_1000": {
+        "description": "Mid-size SaaS product with regional load; typically requires distributed load generation.",
+        "topology": "Locust master with 4-8 workers (--worker), or k6 cloud/cluster, or Vegeta cluster mode. Each generator sustains 100-200 concurrent.",
+        "considerations": "Network latency between load gen and target can dominate TTFT measurements; co-locate load generators in same region/AZ.",
+        "throughput_target": "~1000 concurrent requests; ~100-1000 req/s aggregate."
+      },
+      "large_10000": {
+        "description": "Production-fronted LLM serving (OpenAI/Azure/Anthropic class scale); requires k6 cloud, Locust K8s operator, or Geopo / distributed Vegeta clusters.",
+        "topology": "Kubernetes-based load generation (Locust Operator, k8s-loadbalancer), or cloud-managed platforms (Grafana Cloud k6, Flood.io, BlazeMeter).",
+        "considerations": "Per-generator concurrency ceiling; results aggregation through Prometheus + object storage for raw event logs.",
+        "throughput_target": "~10000 concurrent requests; ~1000-10000 req/s aggregate.",
+        "saturation_warning": "KV cache size limit becomes primary bottleneck: max_concurrency = kv_cache_tokens / max_model_len. vLLM prints this on startup, e.g., 'GPU KV cache size: 15,728,640 tokens; Maximum concurrency for 8,192 tokens per request: 1920'."
+      }
+    },
+    "burstiness_modeling": {
+      "description": "vLLM bench serve parameterizes arrival distribution via Gamma distribution with shape = --burstiness and Coefficient of Variation = 1/sqrt(burstiness).",
+      "regimes": [
+        {"value": "burstiness=0.1", "cv": 3.16, "use_case": "Stress testing - highly bursty"},
+        {"value": "burstiness=1.0", "cv": 1.0, "use_case": "Realistic - natural Poisson"},
+        {"value": "burstiness=5.0", "cv": 0.45, "use_case": "Uniform arrival latency profiling"}
+      ],
+      "real_world_baseline": "BurstGPT shows Azure OpenAI workloads exhibit strong daily/weekly periodicity with sharp bursts. Replaying BurstGPT traces via GuideLLM's trace_synthetic data source (or vllm bench serve --dataset-name burstgpt) provides calibrated realism vs. synthetic Poisson."
+    },
+    "max_concurrency": {
+      "description": "Limits concurrent outstanding requests to simulate load balancer / API gateway backpressure.",
+      "vllm_param": "--max-concurrency <N>",
+      "guidellm_param": "--profile kind=concurrent,streams=N",
+      "metric_impact": "When set, --percentile-metrics client_queue_time reports time spent waiting for concurrency slot; e2el_including_client_queue reports schedule-relative end-to-end latency."
+    }
+  },
+  "throughput_metrics": {
+    "summary": "Token throughput is the canonical LLM throughput metric, decomposing into input (prefill), output (decode), and total. Request throughput (req/s) alone is insufficient because response lengths vary 10-100x across workloads.",
+    "request_throughput": {
+      "metric": "Requests per second (req/s)",
+      "definition": "Successful requests completed / benchmark duration.",
+      "use_case": "Low-level capacity planning; useful for short-output workloads.",
+      "limitation": "Hides token-cost variance; a 50-token completion and a 5000-token completion count equally."
+    },
+    "output_token_throughput": {
+      "metric": "Output tokens / second",
+      "definition": "Sum of all generated output tokens across all successful requests / benchmark duration.",
+      "vllm_field": "Output token throughput (tok/s)",
+      "use_case": "Measures actual generation capacity; the primary scaling bottleneck for LLM serving."
+    },
+    "total_token_throughput": {
+      "metric": "Total tokens / second (input + output)",
+      "definition": "Sum of (input_tokens + output_tokens) across all successful requests / benchmark duration.",
+      "vllm_field": "Total token throughput (tok/s)",
+      "use_case": "Measures aggregate compute cost; dominated by prefill vs decode depending on input:output ratio."
+    },
+    "prefill_vs_decode": {
+      "description": "Modern LLM serving (vLLM, TGI, SGLang) disaggregates prefill and decode; prefill is compute-bound, decode is memory-bound (KV cache + weight streaming).",
+      "measurement": "Output throughput measures decode capacity; total throughput captures prefill cost on shared models."
+    },
+    "typical_values_2026": {
+      "small_7b_model": "500-2000 tok/s aggregate on single H100; 200-500 tok/s on A100",
+      "large_70b_model": "100-400 tok/s on 8xH100; 50-150 tok/s on 8xA100",
+      "production_floor": "OpenAI/Anthropic-class APIs sustain 50-200 tok/s per customer-facing endpoint"
+    }
+  },
+  "ttft": {
+    "summary": "Time To First Token (TTFT) is the most user-perceptible LLM latency metric - it captures the perceived responsiveness of a chat completion before the answer starts streaming.",
+    "definition": "Time from sending a request to receiving the first streamed output (first `data:` line in SSE, first chunk in OpenAI streaming response).",
+    "primary_driver": "Prefill compute time + scheduling queueing + first decode step. Dominated by prompt length (prefill is O(prompt_tokens^2 * hidden_dim) attention) for long-context requests.",
+    "measurement_techniques": {
+      "sse_parsing": "Open OpenAI /v1/chat/completions with `stream: true`; measure wall-clock from request body flush to first `data: {` chunk arrival.",
+      "vllm_metrics": "Mean / Median / P99 TTFT (ms) reported by `vllm bench serve`.",
+      "guidellm_metrics": "Full TTFT distribution captured per request; supports P50/P90/P95/P99/P99.9 quantiles and HDR histogram export.",
+      "openai_sdk_streaming": "Python `openai` SDK exposes `chunk.choices[0].delta.content`; record `time.perf_counter()` between `client.chat.completions.create(...)` call and first non-empty chunk."
+    },
+    "slo_targets_2026": {
+      "interactive_chat": "P50 < 300ms, P95 < 800ms, P99 < 1500ms",
+      "code_completion": "P50 < 500ms, P99 < 2000ms (higher budget tolerated)",
+      "batch_summarization": "P50 < 5s (latency-tolerant)"
+    },
+    "isolation_strategy": "vLLM supports --probe-request-rate to inject unrelated lightweight probe requests and measure TTFT interference from concurrent heavy workloads; probe percentiles directly measure the interference inflicted by the main workload."
+  },
+  "itl": {
+    "summary": "Inter-Token Latency (ITL) measures the gap between consecutive streamed tokens after the first. It is the user-perceived 'speed of typing' metric and the strongest proxy for streaming UX quality.",
+    "definition": "Time between consecutive streamed outputs; reported ITL statistics aggregate these per-token gaps across all successful requests.",
+    "vllm_definition": "ITL records the time between consecutive streamed outputs. The reported ITL statistics aggregate these individual gaps across all successful requests.",
+    "tpot_distinction": {
+      "tpot": "Time per Output Token = (end-to-end_latency - TTFT) / (number_of_output_tokens - 1). Calculated once per request, excluding the first token, then aggregated. Sensitive to bundled tokens (speculative decoding accepted draft tokens).",
+      "itl": "Records gaps between streamed outputs only; does NOT add zero-duration gaps for tokens in same output.",
+      "example_with_speculative": "40ms ITL sample at token 1 -> token 2; then 40ms gap where stream emits 3 tokens in one chunk; then another 40ms gap. Mean ITL = 40ms. TPOT = (180ms - 100ms) / (5-1) = 20ms/token. Tools like vLLM and GuideLLM report both, allowing apples-to-apples comparison across decoding strategies."
+    },
+    "measurement": "For each successful streaming response, record timestamp of every chunk arrival (down to token granularity via chunk.choices[0].delta.content). Compute diff between consecutive timestamps.",
+    "slo_targets_2026": {
+      "interactive_chat": "P50 ITL < 30ms, P95 ITL < 80ms, P99 ITL < 200ms (human reading speed is ~250 wpm ~= 50ms/word)",
+      "code_completion": "P95 ITL < 100ms (developers tolerate slightly higher latency)",
+      "long_form_generation": "P95 ITL < 150ms acceptable for non-interactive"
+    },
+    "bottleneck_signals": {
+      "high_mean_low_p99": "Healthy steady-state; max throughput not yet reached.",
+      "p99_spike": "Queueing or batching delays; vLLM's continuous batching may be holding tokens for batch formation.",
+      "high_tail_correlates_with_concurrency": "Suggests KV cache pressure or scheduling fairness issues."
+    }
+  },
+  "streaming_validation": {
+    "summary": "Streaming validation verifies that the server actually streams tokens as they are produced (vs. buffering until completion) and that the streaming protocol conforms to OpenAI SSE spec.",
+    "validations": [
+      {
+        "name": "Server-Sent Events (SSE) conformance",
+        "check": "Each chunk starts with 'data: '; non-terminal chunks end with '\\n\\n'; final chunk is 'data: [DONE]\\n\\n'.",
+        "tool": "SSE parser (e.g., sse-starlette, eventsource-parser) or curl -N with manual line inspection."
+      },
+      {
+        "name": "Chunk monotonicity",
+        "check": "Each chunk's `choices[0].delta.content` is a non-empty continuation; no out-of-order or duplicated tokens; no skipped content vs. non-streaming baseline.",
+        "tool": "Custom validators in Locust HttpUser or k6 JavaScript event handlers."
+      },
+      {
+        "name": "Streaming vs non-streaming equivalence",
+        "check": "Concatenate all delta.content values from streaming response and assert equality with non-streaming completion for the same prompt and seed.",
+        "tool": "Integration test runner (pytest, k6 check()) comparing deterministic seeds at temperature=0."
+      },
+      {
+        "name": "First-chunk latency (TTFT cross-check)",
+        "check": "Time from request submit to first non-empty delta.content chunk arrival.",
+        "tool": "Wall-clock measurement in load generator or vllm bench serve output."
+      },
+      {
+        "name": "Connection liveness",
+        "check": "Streaming connection does not stall; chunks arrive at least every N seconds (idle timeout detection).",
+        "tool": "Assert inter-chunk gap < configured idle_timeout (default OpenAI: 60s)."
+      },
+      {
+        "name": "Backpressure handling",
+        "check": "When client reads slowly, server pauses (does not close) or buffers with documented limits.",
+        "tool": "Custom rate-limited consumer (e.g., sleep 100ms between reads); monitor server memory and chunk timing."
+      },
+      {
+        "name": "Cancellation",
+        "check": "Client disconnect mid-stream triggers server-side cancellation; no orphan generation slots consumed.",
+        "tool": "Compare slot/KV-cache release time between cancelled and completed requests via server metrics."
+      }
+    ],
+    "tools": {
+      "vllm_bench_serve": "Emits first-token timestamp and per-token timestamps via internal streaming parser.",
+      "openai_sdk": "openai.OpenAI().chat.completions.create(stream=True) yields ChatCompletionChunk objects natively.",
+      "genai_bench": "SGLang's tool for streaming benchmark with token-level timing.",
+      "guidellm": "Full multimodal SSE/streaming instrumentation including tool calling and Responses API."
+    }
+  },
+  "stress_testing": {
+    "summary": "Stress testing for LLM serving must identify the maximum sustainable throughput under user-perceived latency budgets. The canonical method is a ramp/sweep from low to high concurrency, observing the latency-throughput curve until the system saturates.",
+    "methodology_steps": [
+      "1. Define SLO budgets (e.g., P95 TTFT < 800ms, P95 ITL < 80ms, success rate > 99.9%).",
+      "2. Establish baseline: single-request latency (benchmark_latency.py / latency profile) on idle server.",
+      "3. Ramp concurrency from 1 to theoretical max (kv_cache_tokens / max_model_len) using either vllm bench serve --ramp-up-strategy (linear/exponential) or GuideLLM sweep.",
+      "4. At each concurrency level, measure: throughput (req/s, tok/s), tail latency (P95/P99 TTFT, ITL), error rate, KV cache utilization.",
+      "5. Identify 'knee of curve' - the highest concurrency at which SLOs are still met.",
+      "6. Push beyond knee to characterize graceful degradation (timeout behavior, queue length growth, OOM events).",
+      "7. Run soak test at knee for 1-24 hours to detect memory leaks, KV cache fragmentation, scheduler degradation."
+    ],
+    "ramp_up_strategies": {
+      "linear": "vllm bench serve --ramp-up-strategy linear --ramp-up-start-rps 1 --ramp-up-end-rps 1000",
+      "exponential": "vllm bench serve --ramp-up-strategy exponential --ramp-up-start-rps 1 --ramp-up-end-rps 1000",
+      "guidellm_sweep": "guidellm run --profile kind=sweep; identifies safe operating range automatically."
+    },
+    "failure_injection": {
+      "request_timeout": "Server timeout vs client timeout - which fires first?",
+      "oom_simulation": "Allocate large prompt to exceed KV cache; verify queueing/rejection behavior.",
+      "network_churn": "Packet loss / latency between load gen and target (tc netem or Toxiproxy).",
+      "graceful_shutdown": "SIGTERM during streaming; verify in-flight requests complete cleanly."
+    },
+    "anti_patterns": [
+      "Coordinated Omission: generator pauses while waiting for slow response, under-reporting tail latency. Vegeta explicitly avoids this; load generators should use open-loop arrivals, not closed-loop think-time.",
+      "Single representative workload: real workloads (BurstGPT) show wide prompt/output distribution; testing only one shape misses prefill-heavy or decode-heavy regimes.",
+      "Cold-start contamination: first 10-30 seconds include JIT compile, CUDA kernel autotune, weight loading. Use warmup=0.1 in GuideLLM or discard initial samples.",
+      "Prefix-cache pollution: repeating vllm bench serve against same server reuses prompts in prefix cache, inflating throughput. vllm docs explicitly warn about this; reset server, vary --seed, or use --sweep."
+    ]
+  },
+  "benchmark_scenarios": {
+    "summary": "Three reference scenarios (chat, code, summarization) exercise distinct generation regimes with different input/output length distributions and latency sensitivity.",
+    "chat": {
+      "description": "Multi-turn conversational completion; short-to-medium prompt, medium output.",
+      "datasets": [
+        "ShareGPT - real ChatGPT conversation traces (anon8231489123/ShareGPT_Vicuna_unfiltered)",
+        "BurstGPT - Azure OpenAI traces with Session ID for conversation continuity",
+        "HuggingFace-MTBench - philschmid/mt-bench",
+        "Custom multi-turn JSONL"
+      ],
+      "typical_lengths": "input 200-1000 tokens, output 100-500 tokens",
+      "latency_sensitivity": "High - P95 TTFT and ITL directly affect UX",
+      "metrics_priority": ["TTFT", "ITL", "request_throughput", "error_rate"],
+      "guidellm_scenario": "--config chat",
+      "vllm_command": "vllm bench serve --dataset-name sharegpt --endpoint /v1/chat/completions"
+    },
+    "code": {
+      "description": "Code completion / code generation; medium prompt (often with surrounding code context), variable output.",
+      "datasets": [
+        "HuggingFace-InstructCoder (likaixin/InstructCoder)",
+        "HuggingFace-HumanEval (openai/openai_humaneval)",
+        "Spec-Bench (hemingkx/Spec-Bench, 'coding' category)",
+        "SPEED-Bench (NVIDIA, 'coding' subset)"
+      ],
+      "typical_lengths": "input 500-4000 tokens, output 100-2000 tokens",
+      "latency_sensitivity": "Medium-high (autocompletion is latency-critical; full-file generation less so)",
+      "metrics_priority": ["TTFT", "TPOT", "spec_decode_acceptance_rate", "output_throughput"],
+      "vllm_command": "vllm bench serve --dataset-name hf --dataset-path likaixin/InstructCoder --num-prompts 2048"
+    },
+    "summarization": {
+      "description": "Long-input / short-output summarization; very long context, short output.",
+      "datasets": [
+        "HuggingFace-Other (CNN/DailyMail via abisee/cnn_dailymail)",
+        "HuggingFace-Blazedit (vdaita/edit_5k_char)",
+        "SPEED-Bench 8k/16k/32k configurations",
+        "benchmark_long_document_qa_throughput.py"
+      ],
+      "typical_lengths": "input 2000-32000 tokens, output 100-500 tokens",
+      "latency_sensitivity": "Low-medium (batch/async acceptable)",
+      "metrics_priority": ["prefill_throughput", "total_throughput", "P95_TTFT", "KV_cache_utilization"],
+      "vllm_command": "vllm bench serve --dataset-name random --random-input-len 8000 --random-output-len 256 --num-prompts 500"
+    },
+    "additional_scenarios": {
+      "rag": "Spec-Bench 'rag' category; medium input with retrieved context chunks; moderate output.",
+      "reasoning": "AI-MO/aimo-validation-aime, HuggingFace-GSM8K (openai/gsm8k); long chain-of-thought outputs.",
+      "multimodal": "HuggingFace-VisionArena (lmarena-ai/VisionArena-Chat), Custom Image/Video/Audio datasets; prefill cost dominated by vision encoder.",
+      "tool_calling": "BFCL (Berkeley-Function-Calling-Leaderboard); tool schema latency on top of generation latency.",
+      "structured_output": "benchmark_serving_structured_output.py; grammar parsing overhead measured separately.",
+      "speculative_decoding": "Spec-Bench, SPEED-Bench; metrics include acceptance rate, draft token efficiency."
+    }
+  },
+  "slo_sli": {
+    "summary": "SLI (Service Level Indicator) is the measured metric; SLO (Service Level Objective) is the target value. LLM serving requires multi-dimensional SLOs because no single metric captures both perceived responsiveness and capacity.",
+    "slis": {
+      "availability": {
+        "definition": "Fraction of requests that complete (any HTTP 2xx or expected 4xx).",
+        "measurement": "1 - (5xx_count + connection_errors) / total_requests",
+        "typical_target": ">99.9% over 30-day window"
+      },
+      "ttft_p50": {
+        "definition": "Median time to first token.",
+        "typical_target_chat": "<300ms",
+        "typical_target_code": "<500ms",
+        "typical_target_batch": "<5000ms"
+      },
+      "ttft_p95": {
+        "definition": "95th percentile TTFT.",
+        "typical_target_chat": "<800ms",
+        "typical_target_code": "<1500ms"
+      },
+      "itl_p95": {
+        "definition": "95th percentile inter-token latency.",
+        "typical_target_chat": "<80ms",
+        "typical_target_code": "<100ms"
+      },
+      "throughput_per_user": {
+        "definition": "Output tokens / second delivered to a single user session (mean across active users).",
+        "typical_target": ">30 tok/s/user for chat; >50 tok/s/user for code completion"
+      },
+      "aggregate_throughput": {
+        "definition": "Total output tokens / second across all requests.",
+        "typical_target": "Must exceed (peak_rps * avg_output_tokens_per_request) / acceptable_steering_latency"
+      },
+      "error_budget_burn_rate": {
+        "definition": "Rate at which the error budget (e.g., 0.1% over 30 days = 43 minutes of unavailability) is consumed.",
+        "typical_target": "<1x burn during business hours; <2x acceptable during weekends; page on >14.4x"
+      }
+    },
+    "slos_examples": {
+      "openai_class_api": [
+        "Availability: 99.9% over 30 days",
+        "TTFT P50 < 500ms, P95 < 1500ms",
+        "ITL P95 < 100ms",
+        "Sustained throughput >= peak_demand with 30% headroom"
+      ],
+      "internal_chatbot": [
+        "Availability: 99.5% during business hours",
+        "TTFT P50 < 400ms",
+        "ITL P95 < 150ms",
+        "User-perceived response time < 5s for 95% of queries"
+      ]
+    },
+    "sli_to_slo_mapping": {
+      "framework": "Google SRE Workbook multi-window multi-burn-rate alerts: 1h burn at 14.4x budget + 5min burn at 6x = fast burn; longer windows for slow burn.",
+      "tooling": "Prometheus + Grafana + SLO dashboards; Burn Rate alerts via Alertmanager; OpenSLO / Sloth for declarative definition."
+    }
+  },
+  "regression_detection": {
+    "summary": "Performance regression detection requires reproducible benchmark runs, statistical baselines, and CI/CD integration. The 2026 state-of-practice combines GitHub Actions + GuideLLM/vllm bench serve + Prometheus + automated threshold gates.",
+    "baseline_methodology": {
+      "golden_dataset": "Pin a fixed dataset (e.g., ShareGPT 1000 prompts, or BurstGPT v2.0 subset) with fixed seeds and prompt hashes to ensure reproducibility.",
+      "environment_lock": "Lock GPU driver, CUDA, vLLM/TGI version, model weights hash, and KV cache configuration. Any change requires baseline refresh.",
+      "warmup_handling": "Discard first 10-30s of metrics; GuideLLM warmup=0.1; ensures JIT/autotune effects excluded."
+    },
+    "statistical_tests": {
+      "two_sample_ttest": "Welch's t-test on per-request latencies; p-value < 0.01 indicates regression.",
+      "mann_whitney_u": "Non-parametric alternative for skewed latency distributions.",
+      "bootstrap_ci": "Resample 10k bootstrap iterations on P95/P99; compare CI overlap with baseline.",
+      "levene_test": "Variance change - higher variance under same load = reliability regression.",
+      "tools": "scipy.stats, perf-test-analyzer, GuideLLM's built-in CSV comparison via benchmark run diff."
+    },
+    "ci_cd_integration": {
+      "github_actions": "On PR: spin GPU runner, run vllm bench serve with pinned config, compare to baseline JSON in artifacts/, fail PR if P95 TTFT regression > 5%.",
+      "nightly_cron": "Full GuideLLM sweep on production-like config; report trends to Grafana dashboard; alert on >10% regression.",
+      "release_gating": "vLLM project uses CI benchmarks on every commit; SPEC-Bench/SPEED-Bench/ShareGPT regression suite catches accuracy+performance regressions.",
+      "tools": ["GitHub Actions", "Jenkins", "GitLab CI", "Argo Workflows on K8s", "Weights & Biases Reports"]
+    },
+    "prometheus_metrics": {
+      "server_side": [
+        "vllm:request_success_total",
+        "vllm:request_latency_seconds (histogram)",
+        "vllm:time_to_first_token_seconds (histogram)",
+        "vllm:inter_token_latency_seconds (histogram)",
+        "vllm:num_requests_running",
+        "vllm:num_requests_waiting",
+        "vllm:gpu_cache_usage_perc",
+        "vllm:kv_cache_usage_perc"
+      ],
+      "client_side": [
+        "custom:ttft_p95_ms (Gauge from load generator)",
+        "custom:itl_p95_ms (Gauge)",
+        "custom:requests_per_s (Rate)",
+        "custom:tokens_per_s (Rate)",
+        "custom:error_rate (Ratio)"
+      ]
+    },
+    "alerting_rules": {
+      "ttft_regression": "alert: P95TTFT > 1.1 * baseline_p95_ttft for 15min -> Slack",
+      "throughput_regression": "alert: tokens_per_s < 0.9 * baseline for 30min -> Slack",
+      "error_rate_spike": "alert: error_rate > 1% for 5min -> PagerDuty",
+      "kv_cache_pressure": "alert: kv_cache_usage > 90% for 10min -> warn; >95% -> page"
+    },
+    "trend_analysis": {
+      "longitudinal_plots": "Grafana dashboards with rolling P50/P95/P99 over 7d/30d windows.",
+      "per_release_comparison": "Tag every benchmark run with model version, server version, commit SHA; allow comparison in CI artifacts.",
+      "anomaly_detection": "Prometheus + ML-based detectors (e.g., PyOD, Facebook Prophet) on TTFT/ITL histograms."
+    },
+    "case_study_patterns": {
+      "vllm_internal_ci": "vLLM runs benchmark_throughput.py and benchmark_serving.py on every commit; publishes results to https://perf.vllm.ai (inferred from public CI artifacts).",
+      "guide_llm_sweep": "GuideLLM sweep profile finds knee of curve; regression = knee shift left (lower max throughput at same SLO)."
+    }
+  }
+}

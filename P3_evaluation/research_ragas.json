@@ -1,0 +1,595 @@
+{
+  "topic": "RAGAS Framework 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.ragas.io/en/stable/",
+      "type": "official_docs",
+      "title": "Ragas Official Documentation (stable)",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://github.com/vibrantlabsai/ragas/releases",
+      "type": "github_releases",
+      "title": "vibrantlabsai/ragas GitHub Releases (v0.3.5 - v0.4.3)",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+      "type": "official_docs",
+      "title": "List of available metrics - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+      "type": "official_docs",
+      "title": "Context Precision metric - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+      "type": "official_docs",
+      "title": "Faithfulness metric - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+      "type": "official_docs",
+      "title": "Response Relevancy metric - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+      "type": "official_docs",
+      "title": "Context Recall metric - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "type": "official_docs",
+      "title": "Agentic or Tool use metrics - Ragas (TopicAdherence, ToolCallAccuracy, ToolCallF1, AgentGoalAccuracy)",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/howtos/integrations/",
+      "type": "official_docs",
+      "title": "Integrations - Ragas (LangChain, LlamaIndex, Haystack, Bedrock, etc.)",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/howtos/integrations/langchain/",
+      "type": "official_docs",
+      "title": "LangChain Integration - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/howtos/integrations/_llamaindex/",
+      "type": "official_docs",
+      "title": "LlamaIndex Integration - Ragas",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/concepts/experimentation/",
+      "type": "official_docs",
+      "title": "Experiments - Ragas (experiments-first paradigm)",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/",
+      "type": "official_docs",
+      "title": "Testset Generation for RAG - Ragas (synthetic data)",
+      "accessed": "2026-09-29"
+    },
+    {
+      "url": "https://docs.confident-ai.com/docs/metrics-introduction",
+      "type": "competitor_docs",
+      "title": "deepeval Metrics Introduction (Confident AI)",
+      "accessed": "2026-09-29"
+    }
+  ],
+  "version_info": {
+    "latest_version": "v0.4.3",
+    "release_date_latest": "2026-01-13",
+    "github_stars": "15.9k",
+    "forks": "1.7k",
+    "open_issues": 379,
+    "open_pull_requests": 240,
+    "repo_url": "https://github.com/vibrantlabsai/ragas",
+    "docs_url": "https://docs.ragas.io/en/stable/",
+    "license": "Apache-2.0",
+    "maintainer": "vibrantlabsai (formerly explodinggradients)",
+    "key_releases_2025_2026": [
+      {
+        "version": "v0.4.3",
+        "date": "2026-01-13",
+        "highlights": [
+          "DSPyOptimizer with MIPROv2 for advanced prompt optimization",
+          "DSPy caching support",
+          "System prompt support for InstructorLLM and LiteLLMStructuredLLM",
+          "DiskCacheBackend pickling fix for InstructorLLM",
+          "Lazy-init DEFAULT_TOKENIZER to avoid network calls at import time"
+        ]
+      },
+      {
+        "version": "v0.4.2",
+        "date": "2025-12-23",
+        "highlights": [
+          "AG-UI Protocol Integration for Agent Evaluation (PR #2395)",
+          "Migrate MultiModalFaithfulness and MultiModalRelevance to collections API",
+          "Add caching support for metrics collections and embeddings",
+          "New google-genai SDK support (with backwards compat to google-generativeai)",
+          "HuggingFace tokenizer support in knowledge graph operations",
+          "generate_with_chunks for pre-chunked documents",
+          "Deprecate legacy metrics (refactor: deprecate legacy metrics, PR #2519)"
+        ]
+      },
+      {
+        "version": "v0.4.1",
+        "date": "2025-12-10",
+        "highlights": [
+          "Save/load methods for BasePrompt",
+          "Anthropic + Gemini custom-client support",
+          "ToolCallAccuracy and ToolCallF1 migrated to collections API",
+          "Rubrics Metrics migrated to collections API",
+          "AnswerRelevancy migrated to use aembed_text()"
+        ]
+      },
+      {
+        "version": "v0.4.0",
+        "date": "2025-12-03",
+        "highlights": [
+          "MAJOR: experiments-first API redesign (ragas.experiment decorator)",
+          "GPT-5 and o-series model support with automatic temperature/top_p handling",
+          "Universal provider support via instructor.from_provider",
+          "Dual adapter support (Instructor + LiteLLM)",
+          "Migrate ALL core metrics to modular BasePrompt architecture (ContextRelevance, Faithfulness, AnswerCorrectness, AnswerRelevancy, ContextRecall, FactualCorrectness, NoiseSensitivity, etc.)",
+          "MLflow is now required (not optional) for RAG evaluation guide",
+          "LangChain: retrieved_contexts string filtering fix",
+          "EvaluationDataset backend support for experiments"
+        ]
+      },
+      {
+        "version": "v0.3.9",
+        "date": "2025-11-11",
+        "highlights": [
+          "Synthetic data metadata fields for traceability",
+          "All remaining metrics migrated to collections API (Faithfulness, ContextPrecision, FactualCorrectness, NoiseSensitivity, SummaryScore, Answer Accuracy, Context Relevance, Response Groundedness)",
+          "Removed deprecated ground_truths field",
+          "Removed aspect_critic and simple_criteria legacy metrics"
+        ]
+      }
+    ],
+    "breaking_changes_v04": [
+      "Legacy ragas.metrics API is deprecated and will be REMOVED in v1.0 — users must migrate to ragas.metrics.collections API",
+      "Removed: aspect_critic, simple_criteria, AnswerSimilarity (replaced by SemanticSimilarity)",
+      "Removed deprecated ground_truths field",
+      "MLflow now required (not optional) for RAG evaluation tracking",
+      "experiments-first paradigm: ragas.experiment decorator replaces previous evaluate() flow as the recommended entry point"
+    ]
+  },
+  "core_metrics": {
+    "note": "All four core RAG metrics have been migrated to the new modular collections API (ragas.metrics.collections) under the 'BasePrompt architecture'. The legacy ragas.metrics.X API still works in v0.4.x but is deprecated and will be removed in v1.0.",
+    "context_precision": {
+      "old_name_in_legacy": "LLMContextPrecisionWithReference / LLMContextPrecisionWithoutReference",
+      "new_collections_path": "ragas.metrics.collections.ContextPrecision",
+      "range": "0.0 - 1.0",
+      "requires_reference": true,
+      "formula": "mean(Precision@k) for k=1..K over retrieved_contexts",
+      "description": "Evaluates whether retrieved contexts are ranked such that relevant chunks appear higher than irrelevant ones.",
+      "code_example": "from openai import AsyncOpenAI\nfrom ragas.llms import llm_factory\nfrom ragas.metrics.collections import ContextPrecision\n\nclient = AsyncOpenAI()\nllm = llm_factory(\"gpt-4o-mini\", client=client)\nscorer = ContextPrecision(llm=llm)\n\nresult = await scorer.ascore(\n    user_input=\"Where is the Eiffel Tower located?\",\n    reference=\"The Eiffel Tower is located in Paris.\",\n    retrieved_contexts=[\n        \"The Eiffel Tower is located in Paris.\",\n        \"The Brandenburg Gate is located in Berlin.\"\n    ]\n)\n# result.value ~ 0.9999"
+    },
+    "faithfulness": {
+      "old_name_in_legacy": "Faithfulness",
+      "new_collections_path": "ragas.metrics.collections.Faithfulness",
+      "range": "0.0 - 1.0",
+      "requires_reference": false,
+      "formula": "claims_supported_by_context / total_claims_in_response",
+      "description": "Measures how factually consistent the response is with the retrieved context. Breaks the response into claims, verifies each claim against context.",
+      "production_alternative": "FaithfulnesswithHHEM (uses Vectara HHEM-2.1-Open T5 classifier for hallucination detection — faster/cheaper in prod)",
+      "code_example": "from ragas.metrics.collections import Faithfulness\nscorer = Faithfulness(llm=llm)\nresult = await scorer.ascore(\n    user_input=\"When was the first super bowl?\",\n    response=\"The first superbowl was held on Jan 15, 1967\",\n    retrieved_contexts=[\n        \"The First AFL–NFL World Championship Game was an American football game played on January 15, 1967, at the Los Angeles Memorial Coliseum in Los Angeles.\"\n    ]\n)"
+    },
+    "answer_relevancy": {
+      "old_name_in_legacy": "ResponseRelevancy",
+      "new_collections_path": "ragas.metrics.collections.AnswerRelevancy",
+      "range": "0.0 - 1.0 (cosine similarity, can theoretically be -1 to 1)",
+      "requires_reference": false,
+      "requires_embeddings": true,
+      "default_strictness": 3,
+      "description": "Reverse-engineers N artificial questions from the response, computes mean cosine similarity between user input embedding and generated-question embeddings.",
+      "code_example": "from ragas.llms import llm_factory\nfrom ragas.embeddings.base import embedding_factory\nfrom ragas.metrics.collections import AnswerRelevancy\n\nllm = llm_factory(\"gpt-4o-mini\", client=client)\nembeddings = embedding_factory(\"openai\", model=\"text-embedding-3-small\", client=client)\nscorer = AnswerRelevancy(llm=llm, embeddings=embeddings)\n\nresult = await scorer.ascore(\n    user_input=\"When was the first super bowl?\",\n    response=\"The first superbowl was held on Jan 15, 1967\"\n)"
+    },
+    "context_recall": {
+      "old_name_in_legacy": "LLMContextRecall",
+      "new_collections_path": "ragas.metrics.collections.ContextRecall",
+      "range": "0.0 - 1.0",
+      "requires_reference": true,
+      "formula": "claims_in_reference_supported_by_context / total_claims_in_reference",
+      "description": "Measures how many relevant documents were successfully retrieved. Uses reference (not reference_contexts) as proxy — easier annotation. Non-LLM and ID-based variants also available."
+    },
+    "other_available_rag_metrics": [
+      "ContextRelevance (Nvidia)",
+      "ResponseGroundedness (Nvidia)",
+      "AnswerAccuracy (Nvidia)",
+      "ContextEntitiesRecall",
+      "NoiseSensitivity",
+      "FactualCorrectness",
+      "SemanticSimilarity",
+      "BLEU / ROUGE / CHRF / NonLLMStringSimilarity / ExactMatch / StringPresence"
+    ]
+  },
+  "new_metrics_2026": {
+    "multi_modal": [
+      {
+        "name": "MultiModalFaithfulness",
+        "path": "ragas.metrics.collections.MultiModalFaithfulness",
+        "added": "v0.4.2 (migrated to collections API)",
+        "purpose": "Faithfulness evaluation for vision-language model responses against image+text contexts"
+      },
+      {
+        "name": "MultiModalRelevance",
+        "path": "ragas.metrics.collections.MultiModalRelevance",
+        "added": "v0.4.2 (migrated to collections API)",
+        "purpose": "Relevance evaluation for multi-modal RAG responses"
+      }
+    ],
+    "agent_based": [
+      {
+        "name": "TopicAdherence",
+        "path": "ragas.metrics.collections.TopicAdherence",
+        "modes": ["precision", "recall", "f1"],
+        "purpose": "Evaluates whether an AI agent stays within predefined reference_topics across a multi-turn conversation",
+        "code_example": "metric = TopicAdherence(llm=llm, mode=\"precision\")\nresult = await metric.ascore(\n    user_input=[HumanMessage(...), AIMessage(...), ...],  # full conversation\n    reference_topics=[\"science\"]\n)"
+      },
+      {
+        "name": "ToolCallAccuracy",
+        "path": "ragas.metrics.collections.ToolCallAccuracy",
+        "modes": ["strict_order (default)", "flexible_order"],
+        "purpose": "Measures how accurately an agent invokes tools compared to reference_tool_calls. Score = arg_accuracy × (sequence_aligned ? 1 : 0)",
+        "code_example": "metric = ToolCallAccuracy(strict_order=False)\nresult = await metric.ascore(\n    user_input=[...conversation with ToolCall(...)...],\n    reference_tool_calls=[ToolCall(name=\"weather_check\", args={\"location\": \"Paris\"})]\n)"
+      },
+      {
+        "name": "ToolCallF1",
+        "path": "ragas.metrics.collections.ToolCallF1",
+        "purpose": "Set-based precision/recall/F1 over tool calls — softer metric for iteration vs strict ToolCallAccuracy"
+      },
+      {
+        "name": "AgentGoalAccuracyWithReference / AgentGoalAccuracyWithoutReference",
+        "path": "ragas.metrics.collections.AgentGoalAccuracy*",
+        "purpose": "Binary metric (0/1) — did the agent achieve the user's goal?"
+      }
+    ],
+    "sql_metrics": [
+      "Execution based Datacompy Score (v0.4.2 migrated)",
+      "SQL Semantic Equivalence (v0.4.2 migrated)",
+      "CHRF Score (v0.4.2 migrated)",
+      "Quoted Spans (v0.4.2 migrated)"
+    ],
+    "summary_score": "SummaryScore (v0.3.9 migrated to collections API)",
+    "advanced": [
+      "Rubrics-based scoring (v0.4.1 migrated)",
+      "Instance-specific rubrics scoring",
+      "Discrete / Numeric / Ranking metrics",
+      "BasePrompt.adapt() with structured output + language adaptation (v0.4.2 fix)",
+      "DSPyOptimizer with MIPROv2 for prompt optimization (v0.4.3)"
+    ],
+    "new_lifecycle_capabilities": [
+      "AG-UI Protocol Integration for Agent Evaluation (v0.4.2)",
+      "DiskCacheBackend for caching metrics & embeddings (v0.4.2)",
+      "HuggingFace tokenizer support in knowledge graph (v0.4.2)",
+      "generate_with_chunks for pre-chunked documents (v0.4.2)"
+    ]
+  },
+  "integrations": {
+    "supported_frameworks": [
+      {
+        "name": "LangChain",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/langchain/",
+        "wrapper_classes": ["ragas.llms.LangchainLLMWrapper", "ragas.embeddings.LangchainEmbeddingsWrapper"],
+        "code_pattern": "from langchain_openai import ChatOpenAI\nfrom ragas.llms import LangchainLLMWrapper\nfrom ragas.metrics import LLMContextRecall, Faithfulness, FactualCorrectness\nfrom ragas import evaluate\n\nevaluator_llm = LangchainLLMWrapper(ChatOpenAI(model=\"gpt-4o\"))\nresult = evaluate(\n    dataset=evaluation_dataset,\n    metrics=[LLMContextRecall(), Faithfulness(), FactualCorrectness()],\n    llm=evaluator_llm,\n)",
+        "fixes_v04": "LangChain integration: retrieved_contexts string filtering bug fixed (PR #2452)"
+      },
+      {
+        "name": "LlamaIndex",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/_llamaindex/",
+        "wrapper_classes": ["ragas.llms.LlamaIndexLLMWrapper", "ragas.integrations.llama_index.evaluate"],
+        "has_testset_generator": true,
+        "code_pattern": "from ragas.integrations.llama_index import evaluate\nfrom ragas.testset import TestsetGenerator\n\n# Generate testset\ngenerator = TestsetGenerator.from_llama_index(\n    llm=OpenAI(model=\"gpt-4o\"),\n    embedding_model=OpenAIEmbedding(model=\"text-embedding-3-large\"),\n)\ntestset = generator.generate_with_llamaindex_docs(documents, testset_size=5)\n\n# Evaluate QueryEngine\nresult = evaluate(\n    query_engine=query_engine,\n    metrics=[Faithfulness(llm=evaluator_llm), AnswerRelevancy(llm=evaluator_llm), ...],\n    dataset=testset.to_evaluation_dataset(),\n)"
+      },
+      {
+        "name": "Haystack",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/haystack/",
+        "note": "Documented as a first-class framework integration (Haystack LLM orchestration framework)"
+      },
+      {
+        "name": "Amazon Bedrock",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/amazon_bedrock/"
+      },
+      {
+        "name": "LlamaStack",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/llama_stack/",
+        "note": "Meta's unified framework for local/cloud/mobile genAI apps"
+      },
+      {
+        "name": "Griptape",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/griptape/"
+      },
+      {
+        "name": "OCI Gen AI",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/oci_genai/",
+        "note": "Oracle Cloud — Cohere / Meta / Mistral models for RAG eval"
+      },
+      {
+        "name": "R2R",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/r2r/"
+      },
+      {
+        "name": "Swarm",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/swarm_agent_evaluation/",
+        "note": "OpenAI Swarm multi-agent orchestration"
+      },
+      {
+        "name": "LlamaIndex for Agents",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/llamaindex_agents/"
+      }
+    ],
+    "tracing_integrations": [
+      {
+        "name": "Arize Phoenix",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/_arize/",
+        "purpose": "Capture evaluator LLM traces"
+      },
+      {
+        "name": "LangSmith",
+        "url": "https://docs.ragas.io/en/stable/howtos/integrations/langsmith/"
+      }
+    ],
+    "provider_support": [
+      "OpenAI (including GPT-5 and o-series — auto temperature/top_p handling)",
+      "Anthropic Claude",
+      "Google Gemini (new google-genai SDK + deprecated google-generativeai)",
+      "AWS Bedrock",
+      "Azure OpenAI",
+      "Ollama (local)",
+      "HuggingFace (tokenizers)",
+      "LiteLLM router (any provider)",
+      "DSPy (MIPROv2 optimizer)"
+    ]
+  },
+  "custom_metrics": {
+    "approach": "Two primary patterns: (1) metric decorator (the recommended modern approach in v0.4+) and (2) custom BasePrompt subclasses for full control",
+    "patterns": [
+      {
+        "name": "Discrete / Numeric / Ranking metrics (built-in, easiest custom)",
+        "use_case": "Pass criteria in natural language, get back a score 0-1, integer, or label",
+        "code_example": "from ragas.metrics.collections import DiscreteMetric\nmetric = DiscreteMetric(\n    name=\"helpfulness\",\n    prompt=\"Rate how helpful the response is to the user query from 1 to 5.\",\n    allowed_values=[1, 2, 3, 4, 5],\n    llm=llm,\n)\nresult = await metric.ascore(user_input=\"...\", response=\"...\")"
+      },
+      {
+        "name": "Subclass BasePrompt for full control",
+        "use_case": "When you need a custom schema (e.g. multi-aspect rubric)",
+        "code_example": "from ragas.prompt import BasePrompt\nfrom ragas.metrics.collections import Metric\nfrom pydantic import BaseModel, Field\n\nclass RubricScore(BaseModel):\n    clarity: int = Field(ge=1, le=5)\n    accuracy: int = Field(ge=1, le=5)\n\nclass MyCustomMetric(Metric):\n    async def ascore(self, user_input, response, **kwargs):\n        # implement custom logic calling LLM via BasePrompt\n        ..."
+      },
+      {
+        "name": "Simple Criteria / Aspect Critic (DEPRECATED)",
+        "note": "Removed in v0.3.9 — replaced by DiscreteMetric. Migration required if upgrading from pre-v0.3.9."
+      },
+      {
+        "name": "Custom arg comparison for ToolCallAccuracy (legacy)",
+        "code_example": "from ragas.metrics._string import NonLLMStringSimilarity\nmetric = ToolCallAccuracy()\nmetric.arg_comparison_metric = NonLLMStringSimilarity()"
+      }
+    ],
+    "baseprompt_features": [
+      "save/load methods for BasePrompt (v0.4.1)",
+      "adapt() method with structured output and language adaptation (v0.4.2 fix)",
+      "DSPy MIPROv2 optimizer over BasePrompts (v0.4.3) — auto-optimizes metric prompts"
+    ]
+  },
+  "test_generation": {
+    "module": "ragas.testset",
+    "main_classes": [
+      "TestsetGenerator",
+      "KnowledgeGraph",
+      "BaseGraphTransformation",
+      "SingleHopSpecificQuerySynthesizer",
+      "MultiHopAbstractQuerySynthesizer",
+      "MultiHopSpecificQuerySynthesizer"
+    ],
+    "pipeline_steps": [
+      "1. KnowledgeGraph Creation — ingest documents as Nodes (NodeType.DOCUMENT) into a KnowledgeGraph",
+      "2. Enrichment — apply default_transforms(documents, llm, embedding_model) to extract entities, relationships, summaries",
+      "3. Scenario Generation — generate_scenarios from KnowledgeGraph via query synthesizers",
+      "4. Testset Generation — convert scenarios into Testset (with reference_contexts, reference, synthesizer_name metadata)"
+    ],
+    "default_query_distribution": [
+      "SingleHopSpecificQuerySynthesizer — 50%",
+      "MultiHopAbstractQuerySynthesizer — 25%",
+      "MultiHopSpecificQuerySynthesizer — 25%"
+    ],
+    "supported_doc_loaders": [
+      "LangChain Document loaders (generate_with_langchain_docs)",
+      "LlamaIndex documents (generate_with_llama_index_docs)",
+      "Pre-chunked documents via generate_with_chunks (v0.4.2)",
+      "Custom via raw KnowledgeGraph node insertion"
+    ],
+    "code_example": "from langchain_community.document_loaders import DirectoryLoader\nfrom ragas.testset import TestsetGenerator\nfrom ragas.llms import LangchainLLMWrapper\nfrom ragas.embeddings import OpenAIEmbeddings\nfrom langchain_openai import ChatOpenAI\nimport openai\n\ndocs = DirectoryLoader(\"./data\", glob=\"**/*.md\").load()\n\ngenerator_llm = LangchainLLMWrapper(ChatOpenAI(model=\"gpt-4o\"))\nopenai_client = openai.OpenAI()\ngenerator_embeddings = OpenAIEmbeddings(client=openai_client)\n\ngenerator = TestsetGenerator(llm=generator_llm, embedding_model=generator_embeddings)\ndataset = generator.generate_with_langchain_docs(docs, testset_size=10)\n\ndf = dataset.to_pandas()\n# columns: user_input, reference_contexts, reference, synthesizer_name",
+    "metadata_fields_added_v039": "synthesizer_name, metadata fields for synthetic data traceability",
+    "saving_loading": "kg.save(\"knowledge_graph.json\") / KnowledgeGraph.load(...)"
+  },
+  "cicd_integration": {
+    "experiments_first_paradigm": {
+      "introduced_in": "v0.4.0",
+      "rationale": "Move from 'vibe checks' to systematic evaluation loops. Each change to your RAG/agent app is an experiment with tracked metrics.",
+      "loop": "Make a change → Run evaluations → Observe results → Hypothesize next change"
+    },
+    "experiment_decorator_code": "from ragas import experiment\nimport asyncio\n\n@experiment()\nasync def my_experiment(row):\n    response = await asyncio.to_thread(my_system_function, row[\"input\"])\n    return {\n        **row,\n        \"response\": response,\n        \"experiment_name\": \"baseline_v1\",\n        \"model_version\": \"gpt-4o\",\n        \"timestamp\": datetime.now().isoformat()\n    }\n\nfrom ragas import Dataset\ndataset = Dataset.load(name=\"test_data\", backend=\"local/csv\", root_dir=\"./data\")\nresults = await my_experiment.arun(dataset)",
+    "patterns": [
+      {
+        "name": "Parameterized experiments (A/B/n variants)",
+        "code": "results_gpt4 = await model_comparison_experiment.arun(dataset, model_name=\"gpt-4o\", temperature=0.1)\nresults_gpt35 = await model_comparison_experiment.arun(dataset, model_name=\"gpt-3.5-turbo\", temperature=0.1)"
+      },
+      {
+        "name": "Multi-stage experiments (capture intermediate outputs)",
+        "code": "@experiment()\nasync def multi_stage_experiment(row):\n    retrieved_docs = await retriever(row[\"query\"])\n    response = await generator(row[\"query\"], retrieved_docs)\n    return {**row, \"retrieved_docs\": retrieved_docs, \"response\": response, \"num_docs_retrieved\": len(retrieved_docs)}"
+      },
+      {
+        "name": "Robust experiments (error handling)",
+        "code": "@experiment()\nasync def robust_experiment(row):\n    try:\n        response = await my_system_function(row[\"input\"])\n        error = None\n    except Exception as e:\n        response = None\n        error = str(e)\n    return {**row, \"response\": response, \"error\": error, \"success\": error is None}"
+      },
+      {
+        "name": "Inline metric evaluation",
+        "code": "@experiment()\nasync def evaluated_experiment(row):\n    response = await my_system_function(row[\"input\"])\n    factual_score = FactualCorrectness().score(response=response, reference=row[\"expected_output\"])\n    return {**row, \"response\": response, \"factual_correctness\": factual_score.value, \"factual_reason\": factual_score.reason}"
+      }
+    ],
+    "result_storage": {
+      "default_format": "CSV with timestamp",
+      "directory_structure": "experiments/20241201-143022-baseline_v1.csv",
+      "metadata_tracked": [
+        "git_commit",
+        "environment",
+        "model_version",
+        "total_tokens",
+        "response_time_ms"
+      ]
+    },
+    "best_practices": [
+      "Use descriptive experiment_name: {model}_{version}_{date}",
+      "Track git_commit + environment + model_version",
+      "Make ONE change per experiment to isolate impact",
+      "Use consistent naming so results are easy to compare"
+    ],
+    "comparison_to_deepeval_ci": "deepeval uses @pytest.mark.parametrize + deepeval test run as a pytest plugin (CI-friendly). Ragas uses @experiment decorator + arun() — more Pythonic async, CSV-based persistence, designed for experiments not test discovery.",
+    "mlflow_integration": "MLflow is required (not optional) in v0.4 for RAG evaluation tracking"
+  },
+  "vs_competitors": {
+    "ragas": {
+      "strengths": [
+        "Native RAG focus with deep metric coverage (faithfulness, context_precision, context_recall, answer_relevancy)",
+        "KnowledgeGraph-based synthetic testset generation",
+        "Experiments-first paradigm (v0.4) — systematic change management",
+        "Multi-modal RAG metrics (MultiModalFaithfulness, MultiModalRelevance)",
+        "Strong agent metrics (TopicAdherence, ToolCallAccuracy, ToolCallF1, AgentGoalAccuracy)",
+        "Apache-2.0 open source, 15.9k stars",
+        "Broad framework integration: LangChain, LlamaIndex, Haystack, Bedrock, LlamaStack, Swarm, Griptape, R2R, OCI"
+      ],
+      "weaknesses": [
+        "Largely async/await Pythonic API (vs. deepeval pytest plugin)",
+        "No first-class red-teaming (vs deepeval's DeepTeam)",
+        "No built-in UI for test reports (vs. Confident AI for deepeval)"
+      ]
+    },
+    "trulens": {
+      "url": "https://www.trulens.org/",
+      "primary_focus": "Instrumentation & tracing-first evaluation (Feedback Functions)",
+      "strengths": [
+        "Strong tracing instrumentation (especially with LangChain/LlamaIndex)",
+        "Built-in dashboards (TruLens UI)",
+        "Snowflake-backed enterprise offering"
+      ],
+      "weaknesses": [
+        "Less focused on synthetic testset generation vs Ragas",
+        "Smaller RAG-specific metric catalog"
+      ]
+    },
+    "deepeval": {
+      "url": "https://docs.confident-ai.com/",
+      "primary_focus": "pytest-native testing framework for LLMs (50+ metrics)",
+      "strengths": [
+        "G-Eval (custom LLM-as-a-judge via natural language)",
+        "JevEval (System-One model — deterministic, no LLM cost)",
+        "DAG (Deep Acyclic Graph) — deterministic decision-tree metrics",
+        "Multi-modal Image metrics (ImageCoherence, ImageHelpfulness, ImageReference, Text-to-Image)",
+        "Conversational/multi-turn metrics (Role Adherence, Knowledge Retention)",
+        "Safety metrics (Bias, Toxicity, PIILeakage, Misuse)",
+        "Red-teaming via DeepTeam",
+        "TypeScript SDK (Ragas is Python-only)",
+        "Confident AI cloud dashboard with shareable test reports",
+        "AI agent trajectory metrics (Task Completion, Step Efficiency, Plan Adherence, Plan Quality)",
+        "20M+ daily evaluations (claimed)",
+        "Research-backed LLM-as-a-Judge"
+      ],
+      "weaknesses": [
+        "No native synthetic testset generation from documents (Ragas KnowledgeGraph is unique)",
+        "Less rich RAG-specific metric set vs Ragas"
+      ]
+    },
+    "phoenix": {
+      "url": "https://phoenix.arize.com/",
+      "primary_focus": "LLM observability & evaluation platform (Arize)",
+      "strengths": [
+        "Strong OpenTelemetry-based tracing",
+        "Production observability + offline evals in one tool",
+        "Ragas metrics can run as evaluators inside Phoenix (bi-directional integration)"
+      ],
+      "weaknesses": [
+        "Less of a 'test runner' — more of an observability/eval UI"
+      ]
+    },
+    "decision_matrix": {
+      "choose_ragas_when": [
+        "You need synthetic testset generation from documents (KnowledgeGraph-based)",
+        "You want experiments-first paradigm with CSV-based experiment tracking",
+        "You are using LangChain / LlamaIndex / Haystack heavily",
+        "You need agent-specific metrics (tool calling, topic adherence)",
+        "You want multimodal RAG eval out of the box"
+      ],
+      "choose_deepeval_when": [
+        "You want pytest-native CI/CD test discovery",
+        "You need safety / red-teaming metrics",
+        "You want TypeScript support",
+        "You need Confident AI cloud dashboard",
+        "You want deterministic DAG or JevEval metrics"
+      ],
+      "choose_trulens_when": [
+        "You need strong tracing instrumentation as the primary feedback loop",
+        "You are in the Snowflake ecosystem"
+      ],
+      "choose_phoenix_when": [
+        "You need production observability + offline evals combined",
+        "OpenTelemetry-native tracing is required"
+      ]
+    }
+  },
+  "production_patterns": {
+    "core_recommendations": [
+      "Use ONLY 3-5 metrics in production: 2-3 system-specific + 1-2 use-case-specific (Ragas and deepeval both endorse this)",
+      "Run referenceless metrics (AnswerRelevancy, Faithfulness with HHEM-2.1, TopicAdherence) in prod — no labeled data needed",
+      "Reserve reference-based metrics (ContextRecall, FactualCorrectness, ToolCallAccuracy) for offline CI evaluation",
+      "Cache LLM-as-judge calls (DiskCacheBackend added in v0.4.2) to control cost"
+    ],
+    "cost_optimization": {
+      "use_cheaper_models_for_judge": "Use gpt-4o-mini or Claude Haiku as judge LLM; reserve frontier models for the actual application",
+      "alternative_judges": [
+        "Vectara HHEM-2.1-Open (T5) for Faithfulness — no API cost, runs on CPU/GPU locally",
+        "DeepEvalBaseLLM-compatible any open-source LLM (Mistral, Llama, Qwen)"
+      ],
+      "caching_strategy": "DiskCacheBackend for metrics collections and embeddings (v0.4.2) — cache by prompt hash"
+    },
+    "human_in_the_loop": [
+      "Mix automated metrics with periodic human spot-checks (RLHF-style preference collection)",
+      "Use rubrics-based scoring for subjective criteria that need alignment with product team",
+      "Instance-specific rubrics scoring for per-sample criteria"
+    ],
+    "deployment_topology": {
+      "offline_eval_pipeline": "GitHub Actions / GitLab CI → pytest + ragas.experiment → CSV in artifacts → Grafana dashboard",
+      "online_eval_pipeline": "Production traces → Phoenix / LangSmith → sample 5-10% → run Ragas referenceless metrics → alert on regression",
+      "synthetic_data_refresh": "Re-run TestsetGenerator weekly on updated KnowledgeGraph; commit CSVs to repo"
+    },
+    "monitoring_metrics_to_track": [
+      "Faithfulness regression (hallucination spike)",
+      "Context precision / recall drift (retriever degradation)",
+      "Answer relevancy drop (prompt drift)",
+      "Tool-call accuracy for agents (tool selection regression)",
+      "Token usage / cost per evaluation"
+    ],
+    "version_pinning_strategy": "Pin Ragas to a specific minor version (e.g. ragas==0.4.3). v1.0 will remove legacy API — plan migration to collections API before then.",
+    "framework_specific_recommendations": {
+      "langchain_users": "Use LangchainLLMWrapper + LangchainEmbeddingsWrapper; use ragas.llms.llm_factory('gpt-4o-mini', client=client) for direct OpenAI",
+      "llamaindex_users": "Use LlamaIndexLLMWrapper + ragas.integrations.llama_index.evaluate() for one-call QueryEngine evaluation",
+      "multi_provider_users": "Use ragas.llms.llm_factory with provider='openai|anthropic|google|cohere|bedrock' — single unified interface"
+    },
+    "known_limitations": [
+      "LLM-as-judge metrics are stochastic — run 3x and average for SOTA confidence",
+      "MultiModal metrics depend on vision-capable judge LLM (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro)",
+      "Synthetic test data can drift from real distribution — supplement with production log-derived test cases"
+    ]
+  }
+}

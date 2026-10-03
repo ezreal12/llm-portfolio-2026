@@ -1,0 +1,536 @@
+{
+  "topic": "LLM Integration Architecture 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+      "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "publisher": "vLLM Project (UC Berkeley)",
+      "date": "2023-06-20 (project continues through 2026)",
+      "type": "engineering_blog",
+      "relevance": "Defines the de-facto LLM serving engine architecture: PagedAttention, continuous batching, KV-cache paging. Foundational reference for the inference layer."
+    },
+    {
+      "title": "NVIDIA Triton Inference Server - Architecture",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/architecture.html",
+      "publisher": "NVIDIA",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Reference architecture for multi-model, multi-backend inference server supporting HTTP/REST, gRPC, and C-API; per-model schedulers and dynamic batching."
+    },
+    {
+      "title": "Istio Architecture",
+      "url": "https://istio.io/latest/docs/ops/deployment/architecture/",
+      "publisher": "Istio Project / CNCF",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Data-plane (Envoy sidecar) vs control-plane (Istiod) decomposition; canonical service-mesh architecture for LLM serving clusters."
+    },
+    {
+      "title": "What is a service mesh?",
+      "url": "https://linkerd.io/what-is-a-service-mesh/",
+      "publisher": "Linkerd / CNCF",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Alternative service-mesh architecture: Rust-based micro-proxies (linkerd2-proxy), mTLS, latency-aware load balancing, traffic split for canary/blue-green."
+    },
+    {
+      "title": "Horizontal Pod Autoscaling",
+      "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+      "publisher": "Kubernetes Project / CNCF",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "HPA control loop algorithm, scaling math, stabilization windows - baseline for autoscaling LLM inference pods."
+    },
+    {
+      "title": "KEDA Scalers",
+      "url": "https://keda.sh/docs/latest/scalers/",
+      "publisher": "KEDA Project / CNCF",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Catalog of event-driven scalers (Kafka, NATS JetStream, Redis Streams, Prometheus, etc.) used to scale inference workers from queue depth."
+    },
+    {
+      "title": "Multi-tenancy in Kubernetes",
+      "url": "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+      "publisher": "Kubernetes Project / CNCF",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Control-plane and data-plane isolation patterns: namespaces, RBAC, NetworkPolicies, quotas, service-mesh L7 policies for multi-tenant LLM serving."
+    },
+    {
+      "title": "Managing Workloads (Deployments, StatefulSets, etc.)",
+      "url": "https://kubernetes.io/docs/concepts/workloads/management/",
+      "publisher": "Kubernetes Project / CNCF",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Workload primitives used to model LLM serving pods (Deployment for stateless frontends, StatefulSet for sharded model servers, DaemonSet for GPU device plugins)."
+    },
+    {
+      "title": "What is NATS?",
+      "url": "https://docs.nats.io/concepts/what-is-nats",
+      "publisher": "Synadia Communications",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Subject-based messaging with JetStream persistence, multi-tenancy via accounts, location transparency, agentic-AI use case (multi-region GPU inference routing)."
+    },
+    {
+      "title": "Apache Kafka Documentation",
+      "url": "https://kafka.apache.org/documentation/",
+      "publisher": "Apache Software Foundation",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Durable, partitioned log; standard for replayable inference telemetry, asynchronous batch jobs, request fan-out, and event sourcing."
+    },
+    {
+      "title": "Grafana Tempo (distributed tracing backend)",
+      "url": "https://grafana.com/oss/tempo/",
+      "publisher": "Grafana Labs",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Object-storage-backed tracing backend; ingests OpenTelemetry/Jaeger/Zipkin; pairs with Prometheus and Loki in the LGTM stack."
+    },
+    {
+      "title": "Grafana Loki (log aggregation)",
+      "url": "https://grafana.com/oss/loki/",
+      "publisher": "Grafana Labs",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Multi-tenant, label-indexed log store; designed to scale horizontally on object storage and integrate natively with Prometheus."
+    },
+    {
+      "title": "Microservices (Martin Fowler)",
+      "url": "https://martinfowler.com/articles/microservices.html",
+      "publisher": "Martin Fowler & James Lewis",
+      "date": "2014 (canonical, still cited in 2026)",
+      "type": "essay",
+      "relevance": "Canonical definition of microservice characteristics: smart endpoints, dumb pipes, decentralized governance, design for failure, evolutionary design."
+    },
+    {
+      "title": "Streaming (HuggingFace Text Generation Inference)",
+      "url": "https://huggingface.co/docs/text-generation-inference/en/conceptual/streaming",
+      "publisher": "HuggingFace",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "Defines SSE-based token streaming for LLM APIs, including backpressure via the `overloaded` error and max-concurrent-requests configuration."
+    },
+    {
+      "title": "gRPC Guides (Performance, Streaming, Retries)",
+      "url": "https://grpc.io/docs/guides/",
+      "publisher": "CNCF / gRPC Authors",
+      "date": "2026",
+      "type": "official_docs",
+      "relevance": "HTTP/2-based binary RPC; native bidirectional streaming, deadlines, hedging, OpenTelemetry metrics - widely used inside LLM serving control planes."
+    }
+  ],
+  "reference_architectures": [
+    {
+      "name": "NVIDIA Triton Inference Server (canonical 2026 reference)",
+      "description_text_diagram": "Client --> HTTP/REST or gRPC endpoint --> per-model Scheduler (configurable batching algorithm) --> Backend (TensorRT-LLM / vLLM / Python / PyTorch / ONNX) --> GPU(s). A separate Model Management API controls the on-disk Model Repository. Readiness/liveness endpoints and Prometheus-style metrics expose the server to Kubernetes.",
+      "components": [
+        "HTTP/REST + gRPC + C-API front-ends",
+        "Per-model schedulers with dynamic batching",
+        "Pluggable backends (TensorRT-LLM, vLLM, Python, PyTorch, ONNX)",
+        "Model repository (file-system or S3/GCS)",
+        "Ensemble/BLS pipelines for pre-/post-processing",
+        "Metrics + tracing + liveness probes"
+      ],
+      "source": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/architecture.html",
+      "use_case": "Backend inference engine for the LLM serving platform; wraps vLLM/TensorRT-LLM with model management and Kubernetes-friendly health/metrics."
+    },
+    {
+      "name": "vLLM PagedAttention serving (engine-internal reference)",
+      "description_text_diagram": "Client request -> AsyncLLM engine -> Continuous batching scheduler -> Block manager (PagedAttention, KV-cache partitioned into fixed-size blocks mapped via a Block Table) -> CUDA kernels. Sequences share physical blocks by reference count; Copy-on-Write on divergence.",
+      "components": [
+        "AsyncLLMEngine (Python async API)",
+        "Continuous batching scheduler",
+        "Block manager + Block table (KV paging)",
+        "Optimized CUDA attention kernels",
+        "OpenAI-compatible HTTP server (entrypoints/openai/api_server)",
+        "Distributed inference via tensor / pipeline parallelism"
+      ],
+      "source": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "use_case": "Reference for the actual LLM engine layer beneath Triton or any external API gateway; PagedAttention pattern has become the de-facto standard by 2026."
+    },
+    {
+      "name": "Unified LLM Serving Platform (composite 2026 architecture for P6)",
+      "description_text_diagram": "Tier 0 - Client SDKs / Web / Agents. Tier 1 - Edge: API Gateway + Auth + Rate-limit + WAF. Tier 2 - Routing & Streaming: SSE/WebSocket/gRPC stream multiplexer (often an Envoy-based gateway). Tier 3 - Batching & Scheduling: a request broker (Kafka/NATS/Redis Streams) feeding continuous-batch workers. Tier 4 - Inference workers (vLLM or Triton-with-vLLM-backend) running on GPU nodes. Tier 5 - Model registry (object storage: S3/GCS) + quantization pipeline (GPTQ/AWQ/FP8/INT4) + evaluation harness + MLOps (Kubeflow/MLflow/Argo). Tier 6 - Observability plane: OpenTelemetry -> Tempo (traces), Loki (logs), Prometheus/Mimir (metrics), Grafana dashboards; alertmanager -> PagerDuty. Cross-cutting: Service mesh (Istio ambient or Linkerd) for mTLS, traffic split, retry; HPA + KEDA + Karpenter for autoscaling; Argo Rollouts for canary/blue-green.",
+      "components": [
+        "Edge API gateway (Envoy / NGINX / Kong)",
+        "Streaming protocol layer (SSE over HTTP/1.1 + gRPC server-streaming)",
+        "Request broker (Kafka or NATS JetStream) feeding KEDA scalers",
+        "Inference worker pool (vLLM pods or Triton)",
+        "Quantization + model registry (object storage + OCI registry)",
+        "Evaluation & safety harness (lm-eval-harness, custom judges)",
+        "MLOps orchestration (Argo Workflows / Kubeflow / Flyte)",
+        "Service mesh (Istio ambient or Linkerd)",
+        "Observability stack (Prometheus + Loki + Tempo + Grafana)",
+        "Multi-tenant isolation (namespaces, RBAC, NetworkPolicy)"
+      ],
+      "source": "Synthesized from Triton, vLLM, Istio, KEDA, and Kubernetes references above.",
+      "use_case": "Canonical target architecture for a P6 portfolio project that integrates quantization + GPU optimization + evaluation + MLOps + streaming into one system."
+    }
+  ],
+  "microservices_vs_monolith": {
+    "summary": "In 2026 the consensus pattern for LLM serving is a hybrid: the hot-path inference engine (vLLM, TensorRT-LLM, Triton backend) is shipped as a tightly-coupled monolith for raw throughput, while the surrounding platform (API gateway, batching broker, quantization service, evaluation service, MLOps orchestrator) is decomposed into microservices. Pure end-to-end microservice decomposition of the inference loop is rejected because the inner loop is memory- and latency-bound (KV-cache pages, CUDA streams) and benefits from zero-copy in-process calls.",
+    "monolith_arguments_for_inference_loop": [
+      "PagedAttention and continuous batching require shared memory state across requests; cross-process serialization destroys throughput",
+      "GPU kernels benefit from contiguous CUDA contexts and zero-copy tensor sharing",
+      "vLLM, TensorRT-LLM, and Triton backends all ship as single-process engines for this reason"
+    ],
+    "microservice_arguments_for_surrounding_platform": [
+      "Independent deploy cadence: API gateway vs quantization pipeline vs evaluation harness",
+      "Independent scaling: gateway scales on RPS, GPU workers scale on queue depth",
+      "Failure isolation: an OOM in the evaluation service should not kill inference",
+      "Polyglot: gateway in Go/Envoy, inference in Python/C++, eval in Python, MLOps in Python"
+    ],
+    "bff_or_sidecar_pattern": [
+      "The microservice perimeter usually stops at the inference pod's API; inside the pod a Triton 'ensemble' or BLS model can compose pre-/post-processing as in-process steps (see Triton ensemble/BLS docs)"
+    ],
+    "smart_endpoints_dumb_pipes": {
+      "principle": "Business logic and streaming semantics live in the endpoint (inference service); the message bus (Kafka/NATS) only routes bytes, never transforms them. Aligns with the canonical microservice principle articulated by Lewis & Fowler (2014).",
+      "source": "https://martinfowler.com/articles/microservices.html"
+    },
+    "design_for_failure": [
+      "Inference is slow and expensive: every cross-service call must use circuit breakers, deadlines, and idempotency keys",
+      "Common pattern: inference gateway returns 503 with Retry-After when GPU workers are overloaded (TGI's `overloaded` error)"
+    ],
+    "recommended_boundary_for_p6": [
+      "Microservices: API Gateway, Auth/Rate-Limit, Request Broker, Quantization Service, Eval Service, Model Registry, MLOps Orchestrator, Observability Collector",
+      "Monolith (inside one binary per pod): vLLM or Triton + vLLM backend, optionally fronted by a Triton Ensemble for pre-/post-processing"
+    ]
+  },
+  "event_driven": {
+    "summary": "Event-driven architecture in 2026 LLM serving is used to decouple the user-facing request path from slow batch jobs and to fan-out GPU work across heterogeneous workers. Three dominant patterns: (1) request-broker pattern with backpressure for inference, (2) event-sourced telemetry with replayable history, (3) choreography between MLOps components (training -> eval -> deploy) using durable logs.",
+    "patterns": [
+      {
+        "name": "Request broker (async inference)",
+        "description_text_diagram": "Client -> API Gateway -> Request Broker (Kafka/NATS/Redis) -> Consumer (inference worker) -> Streams tokens back via SSE/gRPC. The broker length is the primary signal for KEDA autoscaling.",
+        "examples": ["Ray Serve with Kafka ingress", "Anyscale Endpoints", "Internal Anyscale / Modal / BentoML deployments"],
+        "latency_tradeoff": "Adds 5-50 ms vs synchronous; eliminates head-of-line blocking and enables scale-to-zero for low-traffic tenants."
+      },
+      {
+        "name": "Event-sourced telemetry",
+        "description_text_diagram": "Inference pod -> OpenTelemetry Collector -> Kafka (durable) -> Stream processor (Flink / ksqlDB / Benthos) -> Object storage + Prometheus/Tempo sinks.",
+        "examples": ["OpenLLMetry traces emitted to Kafka topic `otel.traces`"],
+        "benefit": "Replayable for post-hoc evals and incident forensics."
+      },
+      {
+        "name": "MLOps choreography",
+        "description_text_diagram": "Model registry push event -> eval service subscribed -> eval service publishes 'eval.passed' event -> deployment controller subscribed -> canary rollout -> 'deploy.completed' event.",
+        "examples": ["Argo Events + Argo Workflows", "Kubeflow Pipelines with Kafka events", "Tekton Chains with artifact publishing"]
+      }
+    ],
+    "anti_patterns": [
+      "Putting synchronous inference calls inside an event handler loop without circuit breakers",
+      "Using a chatty event mesh inside a single inference request (LLM streaming is best as a single long-lived stream, not as discrete events)"
+    ]
+  },
+  "grpc_vs_rest": {
+    "summary": "REST/HTTP with Server-Sent Events is the de-facto external API for LLM serving in 2026 (OpenAI-compatible), while gRPC is dominant for internal east-west traffic between the gateway, scheduler, and inference worker pool. The split is driven by ecosystem compatibility, browser streaming, and observability tooling.",
+    "comparison": {
+      "rest_http": {
+        "strengths": [
+          "Browser-native streaming via SSE (EventSource), widely supported",
+          "OpenAI-compatible schema unifies the ecosystem (TGI, vLLM, Triton, LiteLLM, Anyscale all conform)",
+          "Easy debugging with curl + text/event-stream inspection",
+          "Cloud-edge proxies (Cloudflare, Fastly, NGINX) terminate it natively"
+        ],
+        "weaknesses": [
+          "JSON encoding overhead vs Protobuf",
+          "No native server-streaming multiplexing (one HTTP/1.1 connection per stream)",
+          "No built-in deadlines / flow control"
+        ]
+      },
+      "grpc": {
+        "strengths": [
+          "Native bidirectional streaming over a single HTTP/2 connection",
+          "Binary Protobuf encoding (smaller, faster)",
+          "Built-in deadlines, cancellation, retry policies, hedging (see grpc.io/docs/guides/)",
+          "Auto-generated typed clients from .proto files"
+        ],
+        "weaknesses": [
+          "Browser support requires grpc-web proxy",
+          "Less human-readable for ad-hoc debugging",
+          "More complex load-balancer configuration (needs HTTP/2 aware LB)"
+        ]
+      }
+    },
+    "recommended_split_for_p6": [
+      "External client API: REST + SSE (OpenAI-compatible) on port 8080",
+      "Gateway <-> scheduler: gRPC server-streaming (low latency, typed)",
+      "Scheduler <-> inference worker: gRPC unary + streaming",
+      "Internal model management: gRPC (Triton exposes both REST and gRPC for this)",
+      "Telemetry: OTLP over gRPC to the collector"
+    ],
+    "source": [
+      "https://grpc.io/docs/guides/",
+      "https://huggingface.co/docs/text-generation-inference/en/conceptual/streaming"
+    ]
+  },
+  "message_queues": {
+    "summary": "Three queues dominate LLM serving infrastructure in 2026, each with a distinct role. Kafka is the default for high-throughput durable logs (telemetry, training-data shuffling, replayable inference job queue). NATS (with JetStream) is the default for lightweight in-cluster signaling (agent-to-agent, GPU worker discovery, multi-region routing) and is gaining ground in agentic-AI stacks. Redis Streams / Lists serve as low-latency hot-path request brokers and result caches.",
+    "comparison": {
+      "kafka": {
+        "strengths": [
+          "Durable, partitioned, replayable log; orders of magnitude higher throughput than NATS for fan-out workloads",
+          "Mature Kafka Connect ecosystem (S3, Elasticsearch, JDBC sinks)",
+          "Battle-tested for event sourcing and stream processing",
+          "Supported as KEDA scaler (Apache Kafka)"
+        ],
+        "weaknesses": [
+          "Operational overhead (ZooKeeper or KRaft, brokers, partitions)",
+          "Higher per-message latency than NATS or Redis",
+          "Heavy for low-rate control-plane messages"
+        ],
+        "fit": ["Inference job queues", "Telemetry pipelines", "Replayable eval datasets"]
+      },
+      "nats_jetstream": {
+        "strengths": [
+          "Sub-millisecond latency, ~15 MB memory footprint, single binary",
+          "Subject-based addressing without manual partition management",
+          "Built-in account-level multi-tenancy (used for GPU inference routing in NATS 2026 docs)",
+          "Recommended in NATS docs for 'Agentic AI' and 'multi-region GPU inference routing'"
+        ],
+        "weaknesses": [
+          "Lower throughput ceiling than Kafka",
+          "Smaller stream-processing ecosystem"
+        ],
+        "fit": ["Agent-to-agent signaling", "Cross-region GPU router", "Control-plane events"]
+      },
+      "redis_streams": {
+        "strengths": [
+          "Lowest latency option (in-memory)",
+          "Excellent KEDA support (Redis Lists, Redis Streams, Sentinel, Cluster)",
+          "Doubles as a result-cache and rate-limit counter",
+          "Pub/Sub plus Streams for both fire-and-forget and durable patterns"
+        ],
+        "weaknesses": [
+          "Limited durability vs Kafka/JetStream unless AOF+RDB tuned",
+          "Not ideal for very high fan-out workloads"
+        ],
+        "fit": ["Hot-path request broker", "Rate-limit / token-bucket store", "Result cache", "Session KV for stateful inference"]
+      }
+    },
+    "keda_scaler_support": [
+      "Kafka, Kafka (Go), Pulsar, NATS JetStream, NATS Streaming, Redis Lists, Redis Streams, Redis Cluster/Sentinel variants",
+      "Source: https://keda.sh/docs/latest/scalers/"
+    ],
+    "anti_patterns": [
+      "Using Kafka for control-plane heartbeats (use NATS or gRPC streams)",
+      "Using Redis Streams as the system of record (use Kafka or object storage)"
+    ]
+  },
+  "service_mesh": {
+    "summary": "A service mesh is 'a tool for adding security, reliability, and observability features to cloud native applications by transparently inserting this functionality at the platform layer rather than the application layer' (Linkerd docs). For LLM serving, a mesh decouples cross-cutting concerns (mTLS, retries, traffic split for canary/blue-green, L7 metrics) from the inference engine binary, which is critical because modifying that binary to add mesh features would require rebuilding GPU kernels.",
+    "istio": {
+      "architecture": "Data plane: Envoy sidecars (or ztunnel + waypoint in ambient mode) injected next to each workload. Control plane: Istiod handles service discovery (xDS), configuration, and certificate management (CA for mTLS).",
+      "strengths": [
+        "Most feature-rich mesh (traffic mirroring, fault injection, WASM/Lua extensions)",
+        "Deep integration with Kubernetes Gateway API",
+        "Ambient mode reduces sidecar overhead (significant for GPU pods where every CPU cycle counts)",
+        "Envoy's WASM filter model lets teams ship custom policy without redeploying inference"
+      ],
+      "weaknesses": [
+        "Higher operational complexity than Linkerd",
+        "Sidecars add latency and memory (mitigated in ambient mode)"
+      ],
+      "source": "https://istio.io/latest/docs/ops/deployment/architecture/"
+    },
+    "linkerd": {
+      "architecture": "Data plane: linkerd2-proxy (a purpose-built Rust micro-proxy) injected per pod. Control plane: identity, destination, proxy-injector controllers. The proxy is deliberately feature-minimal.",
+      "strengths": [
+        "Lightweight Rust proxy (lowest latency overhead of any mesh, important for token streaming)",
+        "Zero-config mTLS installation",
+        "Built-in traffic split for canary and blue/green deploys",
+        "Rate-limit-aware load balancing (Linkerd 2.20)"
+      ],
+      "weaknesses": [
+        "Smaller feature set than Istio (no fault injection, no WASM extensions)",
+        "Smaller ecosystem of integrations"
+      ],
+      "source": "https://linkerd.io/what-is-a-service-mesh/"
+    },
+    "ambient_vs_sidecar_for_llm": [
+      "Ambient mode (Istio) is generally preferred for GPU pods in 2026 because it eliminates the per-pod sidecar CPU overhead",
+      "If using Linkerd, native sidecars (GA in 2.x) reduce startup latency vs init containers"
+    ],
+    "mesh_features_used_by_llm_serving": [
+      "mTLS between gateway, scheduler, and inference workers (required for tenant isolation)",
+      "Traffic split for canary/blue-green model deploys (Linkerd TrafficSplit, Istio VirtualService weight)",
+      "Latency-aware load balancing to spread requests across GPU pods with different current loads",
+      "Distributed tracing header propagation (W3C tracecontext) into vLLM/Triton"
+    ]
+  },
+  "multi_tenant": {
+    "summary": "Multi-tenancy in LLM serving has three layers: (1) cluster-level isolation via Kubernetes namespaces, RBAC, NetworkPolicies, and quotas; (2) data-plane GPU sharing via MIG, MPS, time-slicing, or fractional vGPU; (3) application-level isolation via per-tenant routing, rate-limit tokens, and prompt/response caches. The Kubernetes docs explicitly call out service meshes as the L7 layer for namespace-based isolation.",
+    "kubernetes_control_plane_isolation": {
+      "namespaces": "One namespace per tenant team or per-tenant service; namespace-scoped RBAC and quota objects.",
+      "rbac": "Roles/RoleBindings scoped to tenant namespace; ClusterRoles reserved for platform admins.",
+      "quotas": "ResourceQuota + LimitRange to prevent noisy-neighbor; GPU quota enforced via NVIDIA device plugin extended resources."
+    },
+    "kubernetes_data_plane_isolation": {
+      "network": "Default-deny NetworkPolicy per tenant namespace; allow only DNS + explicitly permitted service traffic. Service-mesh AuthorizationPolicy adds L7 enforcement on top.",
+      "storage": "Per-tenant PVC with dedicated StorageClass; avoid node-local volumes that leak across tenants."
+    },
+    "gpu_sharing_patterns_2026": [
+      {
+        "pattern": "MIG (Multi-Instance GPU)",
+        "description": "Hardware partition of an H100/A100 into up to 7 isolated instances with guaranteed memory and compute. Best for hard isolation between tenants.",
+        "tradeoff": "Underutilization when tenant demand does not align with MIG profile size."
+      },
+      {
+        "pattern": "MPS (Multi-Process Service)",
+        "description": "Software-shared GPU; multiple processes share SMs with cooperative scheduling.",
+        "tradeoff": "Soft isolation; suitable when tenants are inside the same trust boundary."
+      },
+      {
+        "pattern": "Time-slicing",
+        "description": "Round-robin SM assignment via NVIDIA GPU operator.",
+        "tradeoff": "Best for development/test; not safe for production isolation."
+      },
+      {
+        "pattern": "Fractional vGPU (vGPU / GPU sharing via K8s device plugin)",
+        "description": "Software-defined fractional allocation; popular in 2026 for cost-efficient multi-tenant GPU clouds.",
+        "tradeoff": "Performance overhead depends on vendor."
+      }
+    ],
+    "application_level_isolation": [
+      "Tenant header propagated through mesh; inference gateway extracts and routes to per-tenant model adapter if needed",
+      "Per-tenant rate-limit tokens in Redis",
+      "Per-tenant semantic cache (e.g., GPTCache) to avoid cross-tenant prompt leakage",
+      "Per-tenant log/metric labels with strict Loki/Prometheus tenant boundaries"
+    ],
+    "hard_vs_soft": {
+      "hard": "Dedicated cluster or dedicated hardware; used when tenants do not trust each other or handle regulated data (PII, PHI).",
+      "soft": "Shared cluster with strong namespace + mesh isolation; used for SaaS multi-customer or internal team sharing.",
+      "source": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+    }
+  },
+  "autoscaling": {
+    "summary": "Three-tier autoscaling is the 2026 pattern: (1) cluster autoscaler / Karpenter for nodes (GPU nodes are slow to provision, so this is coarser); (2) Horizontal Pod Autoscaler for stateless gateways; (3) KEDA for inference workers driven by queue depth, Prometheus scrape, or NATS subject lag. CPU-based HPA alone is wrong for LLM serving because a fully loaded GPU saturates compute long before CPU shows load.",
+    "hpa": {
+      "summary": "Default Kubernetes controller. Scales Deployment/StatefulSet replicas based on CPU, memory, or custom metrics. Uses the formula desiredReplicas = ceil(currentReplicas * currentMetricValue / desiredMetricValue) and applies a 5-minute downscale stabilization window by default.",
+      "best_for": ["Stateless API gateways", "Eval service pods", "Tokenizer/preprocessing pods"],
+      "limitation": "Polled every 15 s; needs resource requests set; pure CPU-based scaling is a poor fit for GPU-bound workloads.",
+      "source": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+    },
+    "keda": {
+      "summary": "Event-driven autoscaler that turns external sources (Kafka lag, NATS JetStream pending messages, Redis Streams length, Prometheus query result, cron) into HPA metrics. Scales to zero when the source is empty.",
+      "best_for": ["Inference workers scaled on broker queue depth", "Embedding/eval workers scaled on Kafka batch topic", "Cold-start friendly tenants with intermittent traffic"],
+      "keda_scalers_for_llm": [
+        "Apache Kafka / Apache Kafka (Go experimental)",
+        "NATS JetStream / NATS Streaming",
+        "Redis Lists / Redis Streams (with Cluster/Sentinel variants)",
+        "Prometheus (custom metrics, e.g., vllm:num_requests_waiting)",
+        "Cron (for scheduled batch jobs)"
+      ],
+      "source": "https://keda.sh/docs/latest/scalers/"
+    },
+    "karpenter_for_gpu_nodes": {
+      "summary": "Just-in-time node provisioning, especially important for GPU SKUs that have long lead times. Karpenter can consolidate underutilized nodes and bin-pack onto larger instances to reduce fragmentation.",
+      "best_for": ["GPU node pools that need to scale fast without manual ASG tuning"],
+      "limitation": "Requires careful AMI/taint design; cold-start cost of pulling a multi-GB model image."
+    },
+    "three_tier_combination_for_p6": [
+      "Karpenter manages GPU node pool size based on pending inference pods",
+      "KEDA (Kafka/NATS/Prometheus scaler) drives inference Deployment replica count",
+      "HPA drives stateless gateway/control-plane replica count",
+      "VPA can right-size model-server pods' CPU/memory requests after observing steady state"
+    ]
+  },
+  "deployment_strategies": {
+    "summary": "LLM model deployment is distinct from typical stateless-app deployment because (a) the model artifact is multi-GB and slow to load into GPU memory, (b) GPU memory is a hard cap so two model versions cannot usually run side-by-side on the same pod, and (c) quality regressions are easier to ship than crash regressions. Progressive delivery with shadow/canary/blue-green and live evaluation is the 2026 baseline.",
+    "rolling_update": {
+      "summary": "Default Kubernetes Deployment strategy. New pods come up with the new model, old pods terminate.",
+      "use": "Safe for stateless model-server pods when HPA can absorb the extra replicas",
+      "limitation": "Both model versions briefly co-exist; doubles GPU memory during rollout"
+    },
+    "canary": {
+      "summary": "Route a small percentage (e.g., 5-10%) of production traffic to the new model version, observe latency and quality metrics, then ramp. Implement via Linkerd TrafficSplit, Istio VirtualService weight, or Argo Rollouts canary analysis.",
+      "use": "Standard pattern for promoting a new fine-tune or quantized variant",
+      "implementation": [
+        "Argo Rollouts with AnalysisTemplate running lm-eval-harness against canary traffic",
+        "Mesh traffic split (Linkerd / Istio) gated on metric thresholds",
+        "KEDA scaling canary pods to 0 when traffic share is 0"
+      ],
+      "source": "https://linkerd.io/what-is-a-service-mesh/ (mentions transparent traffic shifting)"
+    },
+    "blue_green": {
+      "summary": "Stand up the new version in parallel, swap traffic in one step. Useful for large model upgrades where rollback latency matters.",
+      "use": "GPU pool upgrades, framework version bumps (vLLM 0.x -> 1.x)",
+      "tradeoff": "Doubles GPU spend during the swap window; pre-warm with model load before cutover"
+    },
+    "shadow_or_dark_launch": {
+      "summary": "Mirror production traffic to the new model without returning its output to users. Use Envoy's tap or Istio's request mirroring.",
+      "use": "Behavioral comparison on real prompts without exposing users to risk; ideal for quality regression detection"
+    },
+    "gitops_and_progressive_delivery_tools": [
+      "Argo Rollouts (analysis-based canary, blue/green, traffic shaping)",
+      "Flagger (App Mesh / Linkerd / Istio canary automations)",
+      "Argo CD / Flux for declarative model-and-config deploys"
+    ],
+    "kubernetes_workload_choice": [
+      "Deployment for stateless pre/post-processing pods and API gateway",
+      "StatefulSet for sharded model servers (each shard keeps KV-cache and model weights on a stable PVC-backed pod identity)",
+      "Job / Argo Workflow for one-shot evaluation and quantization"
+    ],
+    "source": "https://kubernetes.io/docs/concepts/workloads/management/"
+  },
+  "observability": {
+    "summary": "The 2026 de-facto stack for LLM serving is the Grafana LGTM stack (Loki for logs, Grafana for visualization, Tempo for traces, Mimir/Prometheus for metrics), with OpenTelemetry as the instrumentation standard. Three pillars (metrics, logs, traces) are extended with a fourth LLM-specific pillar: evaluation/quality signals.",
+    "three_pillars": {
+      "metrics": {
+        "tool": "Prometheus (self-hosted) or Grafana Mimir (horizontally scalable, multi-tenant variant)",
+        "key_llm_metrics": [
+          "vllm:gpu_cache_usage_perc (KV-cache pressure)",
+          "vllm:num_requests_waiting (queue depth, fed into KEDA)",
+          "vllm:request_success_total / _error_total",
+          "vllm:time_to_first_token_seconds (TTFT histogram)",
+          "vllm:time_per_output_token_seconds (TPOT histogram)",
+          "vllm:e2e_request_latency_seconds",
+          "GPU: DCGM_FP16_UTIL, DCGM_GPU_UTIL, DCGM_FB_USED (NVIDIA DCGM exporter)"
+        ],
+        "source": "https://grafana.com/oss/tempo/ (mentions deep LGTM integration)"
+      },
+      "logs": {
+        "tool": "Grafana Loki (horizontally scalable, multi-tenant, label-indexed rather than full-text-indexed)",
+        "design": "Group logs into streams indexed by labels (tenant, model, pod); persist to object storage for cost-effective scale. Send via Promtail, Fluent Bit, or OpenTelemetry Collector.",
+        "strength": "Cheaper than Elasticsearch at scale; native PromQL-like query language (LogQL).",
+        "source": "https://grafana.com/oss/loki/"
+      },
+      "traces": {
+        "tool": "Grafana Tempo",
+        "design": "Object-storage-only backend; ingests OpenTelemetry, Jaeger, Zipkin. Does not index traces - relies on trace IDs + exemplar linkage from Prometheus metrics to find spans.",
+        "strength": "Scales to petabytes of trace data at low cost; deeply integrated with Grafana, Prometheus, Loki.",
+        "source": "https://grafana.com/oss/tempo/"
+      }
+    },
+    "llm_specific_pillar": {
+      "name": "Quality / Eval signals",
+      "examples": [
+        "Online eval harness sampling 1% of production traffic to grade with judge LLM",
+        "Per-tenant quality dashboards (latency p50/p95/p99, TTFT, TPOT)",
+        "Safety metrics (toxicity, PII leak rate, jailbreak refusal rate)",
+        "A/B comparison of model versions on shadow traffic"
+      ]
+    },
+    "instrumentation": {
+      "standard": "OpenTelemetry SDK + auto-instrumentation",
+      "inference_side": [
+        "vLLM exposes OpenTelemetry-compatible metrics",
+        "Triton exposes trace IDs via OpenTelemetry; can emit OTLP to a collector",
+        "GPU telemetry via DCGM exporter"
+      ],
+      "service_mesh_side": [
+        "Envoy access logs to Loki via OpenTelemetry Collector",
+        "Istio Telemetry API for mesh-level metrics",
+        "Linkerd viz extension for per-route golden signals"
+      ]
+    },
+    "alerting": [
+      "Grafana Alertmanager (or upstream Prometheus Alertmanager) for routing alerts to PagerDuty / Slack",
+      "Common SLO alerts: TTFT p95 > target, GPU utilization > 95% for N min, queue depth growing, eval-quality regression on canary"
+    ]
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "topic": "Practical Quantization Workflows 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "llama.cpp repository",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "type": "code",
+      "stars": 129800,
+      "notes": "130k-star C/C++ inference engine; GGUF format; supports 1.5-8 bit quantization; backends include CUDA, Metal (Apple Silicon), Vulkan, HIP (AMD), Hexagon (Snapdragon), SYCL, OpenCL"
+    },
+    {
+      "title": "vLLM",
+      "url": "https://github.com/vllm-project/vllm",
+      "type": "code",
+      "stars": 92900,
+      "notes": "PagedAttention + continuous batching; supports FP8, MXFP8/MXFP4, NVFP4, INT8, INT4, GPTQ/AWQ, GGUF, compressed-tensors, ModelOpt, TorchAO"
+    },
+    {
+      "title": "SGLang",
+      "url": "https://github.com/sgl-project/sglang",
+      "type": "code",
+      "stars": 36600,
+      "notes": "RadixAttention for prefix caching; FP4/FP8/INT4/AWQ/GPTQ quantization; structured output native"
+    },
+    {
+      "title": "TensorRT-LLM",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "type": "code",
+      "stars": 14700,
+      "notes": "NVIDIA's compiled inference engine; INT4/INT8/FP8/FP4; per-model engine build step"
+    },
+    {
+      "title": "AWQ (mit-han-lab)",
+      "url": "https://github.com/mit-han-lab/llm-awq",
+      "type": "code",
+      "stars": 3600,
+      "notes": "Original AWQ paper implementation; MLSys 2024 Best Paper Award; integrated into vLLM, TGI, TensorRT-LLM, LMDeploy"
+    },
+    {
+      "title": "AutoAWQ (casper-hansen)",
+      "url": "https://github.com/casper-hansen/AutoAWQ",
+      "type": "code",
+      "stars": 2300,
+      "notes": "Deprecated May 2025; succeeded by vllm-project/llm-compressor; still widely used"
+    },
+    {
+      "title": "AutoGPTQ",
+      "url": "https://github.com/AutoGPTQ/AutoGPTQ",
+      "type": "code",
+      "stars": 5100,
+      "notes": "GPTQ algorithm user-friendly API; archived April 2025; succeeded by ModelCloud/GPTQModel"
+    },
+    {
+      "title": "GPTQModel (ModelCloud)",
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "type": "code",
+      "stars": 1300,
+      "notes": "Active GPTQ/AWQ/ParoQuant/QQQ/FP8/EXL3/GGUF multi-backend toolkit; integrates with vLLM, SGLang, MLX"
+    },
+    {
+      "title": "llama.cpp perplexity README (Llama 2 vs Llama 3 quantization comparison)",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md",
+      "type": "docs",
+      "notes": "Authoritative perplexity tables for Q4_K_M, Q5_K_M on Llama 3 8B, Llama 2 7B/13B/70B"
+    },
+    {
+      "title": "Quantization Trade-offs on Apple Silicon (Ahmed, 2026)",
+      "url": "https://exa.ai/library/publication/r7lr2b60zmb",
+      "type": "research",
+      "notes": "MLX vs llama.cpp vs PyTorch MPS on M4 MacBook Air; Llama-3.2-3B, Qwen2.5-3B, Phi-3.5-mini"
+    },
+    {
+      "title": "Efficient On-Device LLM Inference on Apple Silicon (AtomGradient)",
+      "url": "https://atomgradient.github.io/apple-silicon-llm-inference/paper.pdf",
+      "type": "research",
+      "notes": "Q8_0 0.18% PPL, Q6_K Pareto-optimal 0.54% PPL, Q4_K_M 4.07% PPL, Q2_K 267% PPL catastrophic"
+    },
+    {
+      "title": "Production-Grade Local LLM Inference on Apple Silicon (Shrivastava)",
+      "url": "https://www.alphaxiv.org/abs/2511.5502v1",
+      "type": "research",
+      "notes": "MLX 230 tok/s > MLC-LLM 190 > llama.cpp 150 > Ollama 20-40 > PyTorch MPS 7-9 on M2 Ultra"
+    },
+    {
+      "title": "RTX 4090 Qwen 2.5 14B Benchmark (GIGAGPU)",
+      "url": "https://gigagpu.com/rtx-4090-24gb-qwen-14b-benchmark/",
+      "type": "benchmark",
+      "notes": "135 t/s AWQ INT4 b=1, 110 t/s FP8 b=1, 720 agg t/s AWQ b=16 on Qwen 2.5 14B"
+    },
+    {
+      "title": "AWQ INT4 Deep Dive on RTX 4090 (GIGAGPU)",
+      "url": "https://gigagpu.com/rtx-4090-24gb-awq-quantization-guide/",
+      "type": "guide",
+      "notes": "AWQ INT4 with Marlin 1.7-2.4x faster than legacy awq kernel; rule: AWQ if model > 13B"
+    },
+    {
+      "title": "GPTQ vs AWQ vs EXL2 vs llama.cpp perplexity comparison (oobabooga)",
+      "url": "https://oobabooga.github.io/blog/posts/gptq-awq-exl2-llamacpp/",
+      "type": "benchmark",
+      "notes": "EXL2 dominates AWQ/GPTQ on Pareto frontier; llama.cpp Q4_K_M close behind"
+    },
+    {
+      "title": "RTX 4090 24GB tier guide",
+      "url": "https://opensourcesai.com/hardware/rtx-4090-local-llm/",
+      "type": "guide",
+      "notes": "7-8B FP16, 13-14B Q8, 30-32B Q4_K_M tier mapping"
+    },
+    {
+      "title": "Consumer GPU quantization comparison (callsphere.ai)",
+      "url": "https://callsphere.ai/blog/running-llms-consumer-gpus-quantization-gptq-awq-gguf.md",
+      "type": "guide",
+      "notes": "GPTQ vs AWQ vs GGUF memory requirements and quality tradeoffs"
+    },
+    {
+      "title": "Apple MLX and Neural Accelerators in M5",
+      "url": "https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+      "type": "research",
+      "notes": "M5 Neural Accelerators 4x TTFT speedup vs M4 for LLM inference"
+    },
+    {
+      "title": "Llama 4 on Mac guide (codersera)",
+      "url": "https://codersera.com/blog/running-llama-4-on-mac-an-installation-guide/",
+      "type": "guide",
+      "notes": "Q4_K_M default baseline; MLX 20-40% faster than llama.cpp Metal on Scout"
+    },
+    {
+      "title": "vLLM vs SGLang vs llama.cpp vs TGI wiki",
+      "url": "https://wiki.charleschen.ai/ai/processed/wiki/infrastructure/fleet/comparisons/vllm-vs-sglang-vs-llamacpp-vs-tgi",
+      "type": "comparison",
+      "notes": "Quantization format support matrix across engines"
+    },
+    {
+      "title": "LLM Inference Engines comparison (analyticslegends)",
+      "url": "https://analyticslegends.ai/concepts/llm-inference-engines/",
+      "type": "comparison",
+      "notes": "vLLM default; TensorRT-LLM 1.5-2x faster on H100; llama.cpp 10-15 tok/s on MacBook M-series"
+    },
+    {
+      "title": "Towards Data Science: Quantize Llama with GGUF and llama.cpp (Labonne)",
+      "url": "https://towardsdatascience.com/quantize-llama-models-with-ggml-and-llama-cpp-3612dfbcc172/",
+      "type": "tutorial",
+      "notes": "Walkthrough of Q4_K_M/Q5_K_M quantization scheme definitions"
+    },
+    {
+      "title": "GreaterWrong: Comparing Quantized Performance in Llama Models",
+      "url": "https://www.greaterwrong.com/posts/qmPXQbyYA66DuJbht/comparing-quantized-performance-in-llama-models",
+      "type": "analysis",
+      "notes": "Llama 3 8B Q4_K_M 6.3830 PPL vs Q5_K_M 6.2886 PPL vs fp16 6.2331 PPL"
+    },
+    {
+      "title": "Serving framework comparison (deploybase)",
+      "url": "https://deploybase.ai/articles/llm-serving-framework-comparison",
+      "type": "comparison",
+      "notes": "Throughput, latency, quantization format coverage comparison"
+    },
+    {
+      "title": "vLLM benchmark repo (ermolushka)",
+      "url": "https://github.com/ermolushka/vllm-benchmark",
+      "type": "code",
+      "notes": "Llama 8B on RTX 4090: FP16, BitsAndBytes 4-bit, AWQ, GPTQ benchmark"
+    }
+  ],
+  "workflows": {
+    "end_to_end": [
+      {
+        "step": 1,
+        "name": "Select base model",
+        "description": "Pick an open-source model with permissive license (Llama 3.x, Qwen2.5, Mistral, DeepSeek, Phi-4, Gemma 3). Convert to safetensors if needed.",
+        "tools": ["HuggingFace Hub", "huggingface-cli download"],
+        "notes": "Verify the model architecture is supported by your chosen quantizer and runtime."
+      },
+      {
+        "step": 2,
+        "name": "Choose quantization method and format",
+        "description": "Decide between weight-only (AWQ INT4, GPTQ INT4, GGUF Q4_K_M) and weight+activation (FP8, FP4, INT8). AWQ is preferred for GPU serving; GGUF for CPU+GPU hybrid; FP8 for H100/Blackwell/Ada with NVFP4 on Blackwell.",
+        "tools": ["AutoAWQ (deprecated May 2025)", "AutoGPTQ (deprecated Apr 2025)", "GPTQModel (active successor)", "llama-quantize", "vllm-project/llm-compressor", "TensorRT-LLM ModelOpt"],
+        "notes": "Always pair with FP8 KV cache for vLLM deployments."
+      },
+      {
+        "step": 3,
+        "name": "Prepare calibration data",
+        "description": "For GPTQ/AWQ, gather 128-512 representative samples (commonly wikitext-2-raw-v1, C4, or domain-specific data) at ~512 tokens each.",
+        "tools": ["datasets library", "CalibrationDataSelector"],
+        "notes": "Calibration data should match the deployment domain to minimize perplexity regression."
+      },
+      {
+        "step": 4,
+        "name": "Run quantization",
+        "description": "Quantize the FP16/BF16 base model. AWQ: 20-40 min for 14B on RTX 4090. GPTQ: 1-4 hours for 7B. GGUF: minutes. QAT (Gemma-3) requires retraining.",
+        "tools": ["AutoAWQ.quantize()", "GPTQModel.quantize()", "llama-quantize", "mlx_lm.convert"],
+        "notes": "Validate the quantized checkpoint against the original on wikitext-2 perplexity before promoting."
+      },
+      {
+        "step": 5,
+        "name": "Validate quality",
+        "description": "Run perplexity on wikitext-2 (or domain eval set), plus task benchmarks (MMLU, HumanEval, MT-Bench, GSM8K). Confirm ΔPPL within budget.",
+        "tools": ["llama-perplexity", "lm-evaluation-harness", "Internal eval harness"],
+        "notes": "Q4_K_M typically adds 0.3-0.6 PPL vs FP16; AWQ INT4 adds 1.0-1.5 PPL on MMLU."
+      },
+      {
+        "step": 6,
+        "name": "Select serving runtime",
+        "description": "Match runtime to deployment: vLLM (GPU prod), SGLang (structured output, prefix sharing), TensorRT-LLM (NVIDIA max throughput), llama.cpp server (CPU/edge/Apple), MLX (Apple first-class), Ollama (developer ergonomics).",
+        "tools": ["vLLM", "SGLang", "TensorRT-LLM", "llama.cpp", "Ollama", "LM Studio"],
+        "notes": "vLLM 0.6+ supports AWQ-Marlin, FP8, NVFP4; TensorRT-LLM requires per-model engine compilation."
+      },
+      {
+        "step": 7,
+        "name": "Configure serving flags",
+        "description": "Tune KV cache dtype (FP8 halves cache), max-num-seqs (concurrency), gpu-memory-utilization (0.90-0.95), chunked prefill, prefix caching, speculative decoding.",
+        "tools": ["vLLM --kv-cache-dtype fp8 --max-num-seqs 16 --enable-chunked-prefill --enable-prefix-caching"],
+        "notes": "KV cache is often the bottleneck at 8k+ context. FP8 KV cache is essentially free at negligible quality cost."
+      },
+      {
+        "step": 8,
+        "name": "Load test and monitor",
+        "description": "Benchmark TTFT p50/p99, throughput (tok/s), success rate, KV cache hit rate. Calibrate against target SLOs.",
+        "tools": ["vllm bench serve", "sglang bench", "GenAI-Perf", "prometheus metrics"],
+        "notes": "Reasoning/thinking models need different metrics: time-to-first-useful-token, not TTFT."
+      }
+    ],
+    "consumer_gpu_7b": {
+      "target_hardware": "NVIDIA RTX 4090, 24GB VRAM, ~1 TB/s memory bandwidth",
+      "primary_recipe": {
+        "format": "FP16",
+        "vram_required_gb": 14,
+        "rationale": "Full FP16 fits in 24GB with 8-10 GB headroom for KV cache. No quality loss vs training precision. Best for daily driver use.",
+        "serving_command_example": "ollama run qwen3:8b-fp16",
+        "alternative_commands": [
+          "vllm serve Qwen/Qwen3-8B --dtype float16 --max-model-len 32768",
+          "llama.cpp: -m model.gguf -ngl 99 (offload all layers)"
+        ]
+      },
+      "alternative_recipes": [
+        {
+          "format": "GGUF Q4_K_M",
+          "vram_required_gb": 4.4,
+          "use_case": "When you need to leave room for larger context, multiple concurrent models, or hybrid CPU+GPU.",
+          "expected_ppl_delta": "+0.6 PPL vs FP16 on Llama 3 8B (6.383 vs 6.233 wikitext-2)",
+          "throughput_rtx_4090": "~118 tok/s b=1, ~510 agg tok/s b=16 (GIGAGPU Qwen 14B benchmark, similar arch)"
+        },
+        {
+          "format": "GGUF Q5_K_M",
+          "vram_required_gb": 5.3,
+          "use_case": "Better quality than Q4_K_M with only ~1 GB more VRAM. Recommended default per Labonne.",
+          "expected_ppl_delta": "+0.06 PPL vs FP16 on Llama 3 8B (6.289 vs 6.233)",
+          "throughput_rtx_4090": "~105 tok/s b=1, ~480 agg tok/s b=16"
+        },
+        {
+          "format": "AWQ-Marlin INT4 (vLLM)",
+          "vram_required_gb": "~5",
+
+          "use_case": "Production multi-user serving on consumer GPU.",
+          "throughput_rtx_4090": "135 tok/s b=1, 700 tok/s b=16 aggregate (Qwen 2.5 14B benchmark)",
+          "quality_notes": "~1% drop on MMLU vs FP16 (78.6 vs 79.7); ~3% on coding tasks with EXL2 4.0bpw"
+        },
+        {
+          "format": "FP8 E4M3 (vLLM)",
+          "vram_required_gb": "~8",
+
+          "use_case": "When you can fit FP8 (any model under 13B on 24GB) and need minimum quality loss.",
+          "throughput_rtx_4090": "110 tok/s b=1, 720 tok/s b=16 (Qwen 2.5 14B)",
+          "quality_notes": "Negligible drop vs FP16 (within 0.5 PPL)"
+        }
+      ],
+      "recommended_default": "FP16 for 7-8B models on RTX 4090. Use Ollama `ollama pull qwen3:8b-fp16` for instant setup. Drop to Q5_K_M only if you need to host multiple models simultaneously."
+    },
+    "consumer_gpu_13b": {
+      "target_hardware": "NVIDIA RTX 4090, 24GB VRAM",
+      "primary_recipe": {
+        "format": "AWQ-Marlin INT4 with FP8 KV cache",
+        "vram_required_gb": "~10-12",
+
+        "rationale": "AWQ INT4 with the Marlin kernel is 1.7-2.4x faster than the legacy AWQ kernel on Ada (sm_89). Pairing with FP8 KV cache halves the KV budget, allowing 16 concurrent users at 16k context.",
+        "serving_command_example": "python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen2.5-14B-Instruct-AWQ --quantization awq_marlin --kv-cache-dtype fp8 --max-model-len 32768 --max-num-seqs 16 --enable-chunked-prefill --enable-prefix-caching --gpu-memory-utilization 0.92",
+        "throughput_rtx_4090": "135 tok/s decode b=1, 720 tok/s aggregate b=16 (Qwen 2.5 14B; GIGAGPU benchmark)",
+        "expected_ppl_delta": "+1.1 PPL on MMLU (78.6 vs 79.7); ~1.5 PPL on GSM8K (87.9 vs 89.3)"
+      },
+      "alternative_recipes": [
+        {
+          "format": "GGUF Q4_K_M",
+          "vram_required_gb": "~8.5",
+
+          "use_case": "Single-user interactive use, llama.cpp ecosystem, hybrid CPU+GPU.",
+          "expected_ppl_delta": "Similar to AWQ but slightly worse on math/code",
+          "throughput_rtx_4090": "118 tok/s b=1, 510 agg tok/s b=16",
+          "quality_notes": "Q4_K_M loses ~1.7 PPL on MMLU vs FP16 (78.0 vs 79.7 Qwen 14B)"
+        },
+        {
+          "format": "GGUF Q8_0",
+          "vram_required_gb": "~14",
+
+          "use_case": "Maximum quality, near-lossless. Apple Silicon M-series or any 16GB+ GPU.",
+          "expected_ppl_delta": "+0.18% PPL on Qwen3.5-4B (AtomGradient study); effectively lossless on Apple Silicon."
+        },
+        {
+          "format": "EXL2 4.0bpw",
+          "vram_required_gb": "~7.4",
+
+          "use_case": "Single-user highest throughput via ExLlamaV2 kernel.",
+          "throughput_rtx_4090": "148 tok/s b=1 (Qwen 2.5 14B GIGAGPU benchmark — fastest format tested)",
+          "quality_notes": "~3% drop on HumanEval coding (79.8 vs 83.5 FP16) — not for code-heavy workloads"
+        },
+        {
+          "format": "FP8 W8A8 + FP8 KV",
+          "vram_required_gb": "~17",
+
+          "use_case": "When you need the highest quality at 14B and have VRAM headroom.",
+          "expected_ppl_delta": "+0.3 PPL on MMLU (79.4 vs 79.7) — negligible",
+          "caveat": "Tight fit; limits max-num-seqs to ~6 at 16k context"
+        }
+      ],
+      "recommended_default": "AWQ-Marlin INT4 + FP8 KV cache via vLLM. This is the industry consensus choice for 13-14B on 24GB consumer GPUs in 2026, validated by both the GIGAGPU benchmark and llama.cpp community recommendations.",
+      "alternative_for_apple_silicon": "Q4_K_M or Q8_0 via llama.cpp Metal or MLX. MLX is 20-40% faster than llama.cpp Metal on Apple M-series per Codersera benchmarks."
+    },
+    "edge_device": {
+      "mobile": {
+        "platforms": ["iOS (iPhone/iPad)", "Android (Snapdragon, MediaTek)"],
+        "quantization": {
+          "iOS": {
+            "framework": "MLX-LM or llama.cpp iOS",
+            "format": "Q4_K_M or MLX 4-bit",
+            "model_size_limit": "~3B at Q4 for 8GB devices, ~1-3B for older devices",
+            "throughput_examples": "Qwen3-8B-MLX-4bit uses 5.6 GB at 4-bit; Qwen3-1.7B-MLX-bf16 uses 4.4 GB; Apple M5 24GB MacBook fits 14B-MLX-4bit (9.16 GB)",
+            "notes": "MLX is the first-class Apple-native framework. Use mlx-community pre-quantized models from HuggingFace."
+          },
+          "android": {
+            "framework": "llama.cpp Android via NDK build, or MediaPipe LLM",
+            "format": "Q4_K_M, IQ-series for sub-4-bit",
+            "model_size_limit": "1-3B at Q4 for 6-8GB RAM phones; up to 7B on 12GB+ flagship phones",
+            "notes": "Snapdragon Hexagon backend (llama.cpp docs/backend/snapdragon) supports accelerated inference on Adreno GPU + Hexagon NPU. AWQ TinyChat demoed on Jetson Orin at 38 tok/s (2.9x FP16)."
+          }
+        },
+        "key_papers_and_links": [
+          "Apple MLX Neural Accelerators in M5: https://machinelearning.apple.com/research/exploring-llms-mlx-m5",
+          "llama.cpp Snapdragon backend: https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/snapdragon/README.md"
+        ]
+      },
+      "embedded": {
+        "platforms": ["Raspberry Pi 5", "NVIDIA Jetson Orin", "Apple Silicon Mac Mini/MacBook"],
+        "quantization": {
+          "raspberry_pi_5": {
+            "framework": "llama.cpp CPU",
+            "format": "Q4_K_M or IQ-series (Q2_K, Q3_K)",
+            "throughput_examples": "~3-5 tok/s on 1-3B Q4_K_M; Raspberry Pi 5 has 8GB RAM",
+            "notes": "Sub-4-bit IQ quantizations are essential for >3B models. Quality drops significantly below Q4."
+          },
+          "jetson_orin": {
+            "framework": "TinyChat (AWQ) or llama.cpp CUDA",
+            "format": "AWQ INT4 or GGUF Q4_K_M",
+            "throughput_examples": "TinyChat 38 tok/s on Llama-3-8B (AWQ W4A16 vs FP16 2.9x speedup); 6.1 tok/s VILA1.5-13B FP16, 20.6 tok/s AWQ INT4",
+            "vram_options": ["8GB (Orin Nano)", "16GB (Orin NX)", "32GB (Orin AGX 64GB)"]
+          },
+          "apple_silicon_m_series": {
+            "framework": "MLX (preferred) or llama.cpp Metal",
+            "format": "Q4_K_M, Q8_0, Q6_K, MLX 4/6/8-bit mixed",
+            "throughput_examples": "M2 Ultra 192GB: Qwen3.5-35B-A3B (MoE) Q8_0 = 50 tok/s; Qwen3.5-9B Q8_0 = 42 tok/s; Qwen3.5-4B Q4_K_M = 58 tok/s (AtomGradient). MLX ~20-40% faster than llama.cpp Metal on Scout-class models.",
+            "memory_budgets": ["M1/M2 8GB: 1-3B Q4", "M1/M2 Pro 16GB: 7B Q4_K_M", "M1/M2 Max 32GB: 14B Q4_K_M or 7B FP16", "M1/M2 Ultra 64-192GB: 30-70B Q4, MoE 35B+"],
+            "key_findings": "Q8_0 near-lossless (0.18% PPL), Q6_K Pareto-optimal (0.54% PPL, 59% size reduction, 1.68x speedup), Q4_K_M standard for constrained deployment (4.07% PPL, 68% size reduction). Sub-4-bit Q2_K catastrophic (267% PPL increase)."
+          }
+        }
+      },
+      "quantization_recommendations_by_memory_budget": {
+        "4GB": "Q4_K_M 1-3B models (Llama-3.2-1B, Qwen2.5-1.5B)",
+        "8GB": "Q4_K_M 3-7B models (Mistral-7B, Llama-3.1-8B); or Q8_0 3B models",
+        "16GB": "Q5_K_M or Q6_K 7B; Q4_K_M 13B with CPU offload",
+        "24GB": "Q4_K_M 13-14B; AWQ-Marlin INT4 14B; FP8 14B",
+        "32GB+": "Q8_0 13B or FP16 7-13B"
+      }
+    },
+    "mixed_precision": {
+      "concept": "Mixed-precision quantization assigns different bit-widths to different tensors within the same model, typically preserving outlier weights or sensitive layers at higher precision (FP16) while aggressively quantizing the rest to INT4/INT8.",
+      "implementations": [
+        {
+          "name": "AWQ (Activation-aware Weight Quantization)",
+          "approach": "Identifies the ~1% of salient weight channels that have the largest impact on activations and preserves them at higher precision. The remaining 99% are quantized to INT4.",
+          "paper": "Lin et al., MLSys 2024",
+          "code": "https://github.com/mit-han-lab/llm-awq",
+          "format": "INT4 weights with per-group scale (group_size=128) and FP16 zero-points; the salient channels effectively get FP16 representation in the dequantized matrix."
+        },
+        {
+          "name": "GGUF K-quant variants (Q4_K_M, Q5_K_M, Q6_K)",
+          "approach": "Mixed within the same model: attention.wv (value) and feed_forward.w2 (down-proj) tensors use a higher bit quantization (Q6_K), while other tensors use Q4_K or Q5_K. Q4_K_M uses Q6_K for half of attention.wv and feed_forward.w2.",
+          "code": "https://github.com/ggml-org/llama.cpp",
+          "rationale": "Empirically these tensors are more sensitive to quantization; preserving them improves quality with minimal size cost.",
+          "example_7b_q4km_breakdown": "Q4_K_M 4.08 GB vs FP16 13.5 GB (3.3x smaller) with -0.389% PPL on Llama 3 8B"
+        },
+        {
+          "name": "GPTQ with group_size=128 and desc_act (activation reordering)",
+          "approach": "desc_act reorders weights by activation magnitude before quantization, so outlier columns get isolated in their own quantization groups and effectively get higher precision. group_size=128 means every 128 weights share a scale.",
+          "code": "https://github.com/ModelCloud/GPTQModel",
+          "notes": "AutoGPTQ defaults desc_act=False to save 1.7x inference time at cost of slight perplexity regression; GPTQModel recommends desc_act=True for quality."
+        },
+        {
+          "name": "EXL2 (ExLlamaV2)",
+          "approach": "Variable bit-width per tensor via the exl2 format. Allows 4.0-8.0 bpw assignments per layer, optimized via calibration.",
+          "code": "https://github.com/turboderp/exllamav2",
+          "example": "EXL2 4.65 bpw on Llama-2-13b: 4.32136 wikitext PPL — beats GPTQ-4bit-32g-actorder (4.33805) at smaller file size"
+        },
+        {
+          "name": "FP8 mixed-precision (vLLM/TensorRT-LLM)",
+          "approach": "vLLM and TensorRT-LLM support per-layer FP8/FP16 selection. Sensitive layers (embeddings, lm_head, first/last transformer blocks) remain FP16 while middle layers use FP8.",
+          "code": "vLLM --kv-cache-dtype fp8_e4m3 --dtype float16 (default vLLM behavior for FP8 models is mixed-precision with sensitive layers kept at higher precision)"
+        },
+        {
+          "name": "SmoothQuant (smooth activation outliers before quantizing weights)",
+          "approach": "Mathematically equivalent offline transformation that shifts quantization difficulty from activations to weights, enabling W8A8 quantization without per-channel scale.",
+          "paper": "Xiao et al., 2022",
+          "code": "https://github.com/mit-han-lab/smoothquant"
+        }
+      ],
+      "practical_recommendation": "For most users, the mixed-precision is already baked into the format choice (Q4_K_M, AWQ, EXL2). Explicit per-layer mixed-precision requires advanced tooling (vllm-project/llm-compressor, TensorRT-LLM's mixed precision mode, or GPTQModel's `Dynamic` per-module mixed quantization control)."
+    }
+  },
+  "toolchains": {
+    "llama_cpp": {
+      "primary_use_case": "Local CPU/GPU inference, edge deployment, Apple Silicon, developer experimentation",
+      "quantization_formats": ["GGUF (Q2_K through Q8_0, F16, BF16)"],
+      "supported_backends": ["CUDA", "Metal (Apple)", "Vulkan", "HIP (AMD)", "SYCL (Intel)", "OpenCL (Adreno)", "Hexagon (Snapdragon)", "WebGPU", "CPU (AVX/AVX2/AVX512/AMX/NEON)"],
+      "key_features": [
+        "1.5-bit through 8-bit integer quantization",
+        "CPU+GPU hybrid inference (offload partial layers)",
+        "Pure C/C++, zero Python dependency",
+        "OpenAI-compatible HTTP server (llama-server)",
+        "Speculative decoding with draft models",
+        "Cross-device via GGML_RPC (not production-viable; ~79-83% throughput reduction per AtomGradient)"
+      ],
+      "quantization_speed": "Minutes for 7B (no calibration needed)",
+      "inference_speed_4090_14b": "GGUF Q4_K_M 118 tok/s b=1, 510 agg tok/s b=16",
+      "stars": 129800,
+      "license": "MIT",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "best_for": "Single-user local inference, CPU+GPU hybrid, edge/mobile/embedded, Apple Silicon first-class"
+    },
+    "vllm": {
+      "primary_use_case": "Production GPU serving with high concurrency and throughput",
+      "quantization_formats": ["AWQ", "GPTQ", "FP8", "NVFP4", "MXFP4", "MXFP8", "INT8", "INT4", "GGUF", "compressed-tensors", "ModelOpt", "TorchAO", "BitsAndBytes"],
+      "supported_hardware": ["NVIDIA (primary)", "AMD (experimental)", "Intel", "TPU (in dev)", "Apple Silicon (experimental)"],
+      "key_features": [
+        "PagedAttention (UC Berkeley 2023)",
+        "Continuous batching",
+        "Chunked prefill",
+        "Prefix caching",
+        "Speculative decoding (n-gram, suffix, EAGLE, DFlash)",
+        "Multi-LoRA serving",
+        "Disaggregated prefill/decode",
+        "200+ model architectures"
+      ],
+      "quantization_speed": "AWQ-Marlin kernels deliver 1.7-2.4x speedup over legacy AWQ on Ada (GIGAGPU)",
+      "inference_speed_4090_14b": "AWQ-Marlin INT4 135 tok/s b=1, 720 agg tok/s b=16; FP8 110 tok/s b=1, 720 agg tok/s b=16",
+      "stars": 92900,
+      "license": "Apache 2.0",
+      "url": "https://github.com/vllm-project/vllm",
+      "best_for": "Production multi-user serving, OpenAI-compatible API, continuous batching, prefix caching for agent/RAG workloads"
+    },
+    "tensorrt_llm": {
+      "primary_use_case": "Maximum throughput on NVIDIA hardware; first access to new NVIDIA features",
+      "quantization_formats": ["INT4 (SmoothQuant, AWQ)", "INT8 (SmoothQuant)", "FP8 (E4M3, E5M2)", "FP4 (NVFP4 on Blackwell)", "W4A16", "W8A8"],
+      "supported_hardware": ["NVIDIA only (Hopper, Blackwell, Ampere, Ada)"],
+      "key_features": [
+        "Per-model engine compilation (offline build step)",
+        "CUDA Graphs for low-overhead launches",
+        "Aggressive kernel fusion via TensorRT compiler",
+        "In-flight batching",
+        "Speculative decoding (n-gram, draft model)",
+        "Multi-block attention (3x throughput boost on long sequences)",
+        "Disaggregated serving",
+        "Expert parallelism for MoE"
+      ],
+      "quantization_speed": "Requires offline model compilation; 2-4 hours for 70B",
+      "inference_speed_h100_70b": "380 tok/s b=1, 2400 tok/s b=32 (DeployBase benchmark)",
+      "stars": 14700,
+      "license": "Apache 2.0 (recently fully open-sourced)",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "best_for": "Maximum throughput at scale on NVIDIA hardware; deep latency optimization; fixed model on fixed hardware at scale"
+    },
+    "sglang": {
+      "primary_use_case": "High-throughput structured generation, multi-turn agents with shared prompts, JSON-schema-constrained decoding",
+      "quantization_formats": ["FP4", "FP8", "INT4", "AWQ", "GPTQ", "compressed-tensors (limited)"],
+      "supported_hardware": ["NVIDIA (primary)", "AMD", "Intel", "TPU (SGLang-Jax)", "Ascend NPU"],
+      "key_features": [
+        "RadixAttention for automatic prefix sharing across requests",
+        "Native structured output via xgrammar",
+        "Zero-overhead CPU scheduler",
+        "Prefill-decode disaggregation",
+        "Speculative decoding",
+        "Multi-LoRA batching",
+        "Co-design with frontier model training (RL rollout backend)"
+      ],
+      "quantization_speed": "Similar to vLLM (AWQ/GPTQ integration)",
+      "inference_speed_l4_7b": "SGLang FP16 61 tok/s b=1, 829 b=16, 2141 b=64 (inference-bench); SGLang AWQ Marlin 195 b=1, 2325 b=16",
+      "stars": 36600,
+      "license": "Apache 2.0",
+      "url": "https://github.com/sgl-project/sglang",
+      "best_for": "Agent/RAG workloads with shared system prompts (RadixAttention wins); structured JSON output; very large MoE models"
+    },
+    "additional_tools": {
+      "ollama": {
+        "description": "Developer-friendly CLI/desktop wrapper around llama.cpp. Single command to pull and run any GGUF model.",
+        "use_case": "Quick local prototyping, personal use, dev environments",
+        "url": "https://github.com/ollama/ollama"
+      },
+      "lm_studio": {
+        "description": "Desktop GUI for discovering, downloading, and chatting with local LLMs. Built on llama.cpp.",
+        "use_case": "Non-technical users, model exploration"
+      },
+      "mlx_lm": {
+        "description": "Apple's MLX framework for Apple Silicon. Best throughput on M-series.",
+        "use_case": "macOS/iOS first-class quantization and inference",
+        "url": "https://github.com/ml-explore/mlx-lm"
+      },
+      "vllm_project_llm_compressor": {
+        "description": "vLLM's quantization toolkit; successor to AutoAWQ. Supports AWQ, GPTQ, SmoothQuant, mixed-precision.",
+        "use_case": "Production-grade quantization for vLLM",
+        "url": "https://github.com/vllm-project/llm-compressor"
+      },
+      "GPTQModel": {
+        "description": "Active GPTQ/AWQ/ParoQuant/QQQ/FP8/EXL3/GGUF multi-backend toolkit. Successor to AutoGPTQ.",
+        "use_case": "Multi-method quantization with vLLM/SGLang/HF/MLX integration",
+        "url": "https://github.com/ModelCloud/GPTQModel",
+        "stars": 1300
+      }
+    },
+    "comparison_matrix": {
+      "quantization_format_coverage": {
+        "NVFP4 (Blackwell)": {"vllm": true, "sglang": false, "tensorrt_llm": true, "llama_cpp": false},
+        "FP8": {"vllm": true, "sglang": true, "tensorrt_llm": true, "llama_cpp": false},
+        "AWQ": {"vllm": true, "sglang": true, "tensorrt_llm": true, "llama_cpp": false},
+        "GPTQ": {"vllm": true, "sglang": true, "tensorrt_llm": true, "llama_cpp": false},
+        "GGUF": {"vllm": true, "sglang": false, "tensorrt_llm": false, "llama_cpp": true}
+      },
+      "throughput_a100_70b_b32": {
+        "vllm": "2100 tok/s",
+        "sglang": "1800 tok/s",
+        "tensorrt_llm": "2400 tok/s",
+        "llama_cpp": "not designed for datacenter"
+      },
+      "setup_time": {
+        "vllm": "10 minutes",
+        "sglang": "30 minutes",
+        "tensorrt_llm": "2-4 hours (engine compile)",
+        "llama_cpp": "5 minutes"
+      }
+    }
+  },
+  "quality_benchmarks": {
+    "llama_3_8b_wikitext2_perplexity_gguf": {
+      "source": "llama.cpp perplexity README + GreaterWrong analysis",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md",
+      "data": [
+        {"quant": "FP16", "size_gb": 14.97, "perplexity": 6.2331, "delta_pct": 0.0},
+        {"quant": "Q8_0", "size_gb": 7.96, "perplexity": 6.2342, "delta_pct": -0.019},
+        {"quant": "Q6_K", "size_gb": 6.14, "perplexity": 6.2533, "delta_pct": -0.007},
+        {"quant": "Q5_K_M", "size_gb": 5.33, "perplexity": 6.2886, "delta_pct": -0.114},
+        {"quant": "Q5_0", "size_gb": 5.21, "perplexity": 6.3632, "delta_pct": -0.416},
+        {"quant": "Q4_K_M", "size_gb": 4.58, "perplexity": 6.3830, "delta_pct": -0.389},
+        {"quant": "Q4_0", "size_gb": 4.34, "perplexity": 6.7001, "delta_pct": -1.588}
+      ],
+      "q4_vs_q5_deltas": {
+        "Q4_K_M_vs_Q5_K_M_ppl_diff": 0.0944,
+        "Q4_K_M_vs_Q5_K_M_size_savings_gb": 0.75,
+        "recommendation": "Q5_K_M is +0.0944 PPL better than Q4_K_M at cost of +0.75 GB. For 8B models the size savings favor Q5_K_M; for larger models (70B) the savings ratio shrinks (38.54 vs 45.41 GB) and Q5_K_M becomes more attractive."
+      }
+    },
+    "llama_2_70b_wikitext2_perplexity_gguf": {
+      "source": "llama.cpp perplexity README",
+      "data": [
+        {"quant": "fp16", "size_gb": 128.5, "perplexity": 3.4313, "delta_pct": 0.0},
+        {"quant": "Q6_K", "size_gb": 52.7, "perplexity": 3.4367, "delta_pct": 0.16},
+        {"quant": "Q5_K_M", "size_gb": 45.41, "perplexity": 3.4451, "delta_pct": 0.40},
+        {"quant": "Q5_K_S", "size_gb": 44.2, "perplexity": 3.4483, "delta_pct": 0.50},
+        {"quant": "Q4_K_M", "size_gb": 38.54, "perplexity": 3.4725, "delta_pct": 1.20},
+        {"quant": "Q4_K_S", "size_gb": 36.39, "perplexity": 3.4852, "delta_pct": 1.57},
+        {"quant": "Q3_K_L", "size_gb": 33.67, "perplexity": 3.5617, "delta_pct": 3.80},
+        {"quant": "Q3_K_M", "size_gb": 30.83, "perplexity": 3.5932, "delta_pct": 4.72},
+        {"quant": "Q3_K_S", "size_gb": 27.86, "perplexity": 3.7019, "delta_pct": 7.89},
+        {"quant": "Q2_K", "size_gb": 27.27, "perplexity": 3.7339, "delta_pct": 8.82}
+      ]
+    },
+    "qwen_2_5_14b_rtx4090_benchmarks": {
+      "source": "GIGAGPU benchmark, RTX 4090 24GB",
+      "url": "https://gigagpu.com/rtx-4090-24gb-qwen-14b-benchmark/",
+      "throughput_b1_tps": [
+        {"format": "FP16 (overflow at 16k)", "tok_s": 52},
+        {"format": "FP8 E4M3", "tok_s": 110},
+        {"format": "AWQ-Marlin INT4", "tok_s": 135},
+        {"format": "GPTQ-Marlin INT4", "tok_s": 132},
+        {"format": "EXL2 4.0 bpw", "tok_s": 148},
+        {"format": "GGUF Q5_K_M", "tok_s": 105},
+        {"format": "GGUF Q4_K_M", "tok_s": 118}
+      ],
+      "quality_benchmarks": [
+        {"format": "FP16 reference", "mmlu": 79.7, "humaneval": 83.5, "mt_bench": 8.7, "gsm8k": 89.3},
+        {"format": "FP8 E4M3", "mmlu": 79.4, "humaneval": 83.0, "mt_bench": 8.6, "gsm8k": 89.0},
+        {"format": "AWQ-Marlin INT4", "mmlu": 78.6, "humaneval": 81.7, "mt_bench": 8.5, "gsm8k": 87.9},
+        {"format": "GPTQ-Marlin INT4", "mmlu": 78.3, "humaneval": 81.2, "mt_bench": 8.4, "gsm8k": 87.6},
+        {"format": "EXL2 4.0 bpw", "mmlu": 77.4, "humaneval": 79.8, "mt_bench": 8.4, "gsm8k": 86.2},
+        {"format": "GGUF Q5_K_M", "mmlu": 78.9, "humaneval": 82.4, "mt_bench": 8.5, "gsm8k": 88.4},
+        {"format": "GGUF Q4_K_M", "mmlu": 78.0, "humaneval": 80.9, "mt_bench": 8.4, "gsm8k": 87.1}
+      ]
+    },
+    "apple_silicon_qwen_3_5_4b_ppl": {
+      "source": "AtomGradient Apple Silicon study",
+      "url": "https://atomgradient.github.io/apple-silicon-llm-inference/paper.pdf",
+      "data": [
+        {"quant": "Q8_0", "ppl_delta_pct": 0.18, "size_reduction_pct": 30, "speedup": "1.47x"},
+        {"quant": "Q6_K", "ppl_delta_pct": 0.54, "size_reduction_pct": 59, "speedup": "1.68x", "note": "Pareto-optimal"},
+        {"quant": "Q5_K_M", "ppl_delta_pct": "~1.5", "size_reduction_pct": "~65", "note": "Dominated by Q6_K"},
+        {"quant": "Q4_K_M", "ppl_delta_pct": 4.07, "size_reduction_pct": 68, "note": "Standard for constrained"},
+        {"quant": "Q3_K_M", "ppl_delta_pct": 14.57, "size_reduction_pct": "~74", "note": "Rarely worth it"},
+        {"quant": "Q2_K", "ppl_delta_pct": 267, "note": "Catastrophic, unusable"}
+      ]
+    }
+  },
+  "common_pitfalls": {
+    "nan_during_calibration": {
+      "issue": "NaN or Inf values appearing during GPTQ/AWQ calibration, typically due to FP16 overflow with extreme activations or improperly tokenized inputs.",
+      "causes": [
+        "Sequence length too long (>2048 tokens) with certain model architectures",
+        "Calibration samples containing numerical outliers (code, mathematical content)",
+        "Empty or near-empty calibration samples",
+        "Mixed precision issues with bfloat16 vs float16"
+      ],
+      "mitigations": [
+        "Use BF16 instead of FP16 for calibration (better dynamic range)",
+        "Limit calibration sequence length to 512-1024 tokens",
+        "Filter calibration samples to remove those with extreme token distributions",
+        "Use a smaller calibration set (128 samples is often sufficient)",
+        "Enable GPTQModel's safer CUDA dispatch (added in v7.5.0)"
+      ]
+    },
+    "perplexity_spikes_after_quantization": {
+      "issue": "Q4 or lower quantization causes unexpected perplexity spikes, sometimes +50-100% vs FP16 baseline, even on formats that should be near-lossless.",
+      "causes": [
+        "Sub-4-bit IQ2/IQ3 quants on small models (<7B)",
+        "Q2_K or Q3_K on quantized-aware architectures (MoE, hybrid SSM)",
+        "Calibration data distribution mismatch with deployment",
+        "Group size too large (group_size=-1 or 1024) hiding outliers",
+        "Using desc_act=False (faster but worse quality)"
+      ],
+      "mitigations": [
+        "Always validate with wikitext-2 perplexity after quantization; expect ΔPPL < 1.0 for Q4_K_M, < 0.5 for Q5_K_M",
+        "Use group_size=128 (or 64 for AWQ if VRAM allows)",
+        "Use desc_act=True (act reordering) for GPTQ",
+        "For sub-7B models, avoid Q2/Q3 entirely; stay at Q4_K_M minimum",
+        "Mix calibration data: 50% domain (your use case) + 50% wikitext/C4 (broad)"
+      ]
+    },
+    "calibration_data_quality": {
+      "issue": "Poor calibration data produces a quantized model that performs poorly on real tasks even when wikitext-2 perplexity looks acceptable.",
+      "best_practices": [
+        "Use 128-512 samples; more is not always better (overfitting to calibration distribution)",
+        "Pre-tokenize and chunk consistently (e.g., 512-token chunks)",
+        "For chat/instruct models, include instruction-following samples in calibration",
+        "For code models, include code samples",
+        "C4 and wikitext-2-raw-v1 are safe defaults for general LLMs",
+        "Random sampling > sequential to avoid position bias"
+      ],
+      "autoawq_recommendation": "256 in-domain calibration samples, ~512 tokens each"
+    },
+    "format_compatibility_gotchas": [
+      {
+        "issue": "AWQ checkpoint not loading in vLLM",
+        "cause": "Old `awq` kernel vs new `awq_marlin` kernel; user must specify `--quantization awq_marlin` not `awq`",
+        "fix": "Use `--quantization awq_marlin` for 1.7-2.4x speedup on Ada"
+      },
+      {
+        "issue": "GPTQ model loads but produces NaN",
+        "cause": "desc_act=True checkpoint loaded with desc_act=False loader, or vice versa",
+        "fix": "Match the quantize_config when loading"
+      },
+      {
+        "issue": "Q4_K_M GGUF works in llama.cpp but not in vLLM",
+        "cause": "vLLM supports GGUF loading but not all quantization types; some Q4_K_M variants may need conversion",
+        "fix": "Use `--quantization gguf` and verify the GGUF version is compatible"
+      },
+      {
+        "issue": "Quantizing custom fine-tune with NaN outputs",
+        "cause": "LoRA not merged before AWQ quantization",
+        "fix": "Merge LoRA into base weights before quantization; AWQ over a hot-swappable LoRA at runtime only works with vLLM's specific LoRA-aware AWQ path"
+      },
+      {
+        "issue": "Out of memory during quantization",
+        "cause": "70B AWQ calibration requires CPU offloading due to insufficient VRAM",
+        "fix": "Use device_map='auto' for layered CPU/GPU loading; expect 2-3 hours for 70B on 24GB consumer GPU"
+      },
+      {
+        "issue": "SGLang AWQ 8 tok/s at concurrency 1",
+        "cause": "torch 2.5.1 downgrade forced by flashinfer-python causing ~3x throughput penalty",
+        "fix": "Pin a torch version compatible with your SGLang release"
+      }
+    ],
+    "kv_cache_management": [
+      "FP16 KV cache at 16k context consumes ~4 GB for a 14B model; FP8 KV cache halves this",
+      "Long-context quantization requires per-layer or per-request KV cache adjustments",
+      "vLLM chunked prefill (--enable-chunked-prefill) prevents KV cache fragmentation under bursty load"
+    ],
+    "deprecation_warnings": [
+      "AutoGPTQ archived April 2025; use ModelCloud/GPTQModel instead",
+      "AutoAWQ deprecated May 2025; use vllm-project/llm-compressor instead",
+      "Both still work but receive no new model support or bug fixes"
+    ]
+  },
+  "recommendations": {
+    "by_workload": {
+      "production_multi_user_serving_nvidia": {
+        "engine": "vLLM",
+        "format": "AWQ-Marlin INT4 + FP8 KV cache",
+        "reasoning": "Best balance of throughput, model coverage, and ops simplicity. AWQ-Marlin kernel is 1.7-2.4x faster than legacy AWQ on Ada. Continuous batching and prefix caching maximize concurrency."
+      },
+      "production_multi_user_serving_apple_silicon": {
+        "engine": "MLX-LM (Apple Silicon M-series)",
+        "format": "Q4_K_M (Llama.cpp GGUF) or MLX 4-bit (native)",
+        "reasoning": "MLX achieves 230 tok/s on M2 Ultra vs 150 for llama.cpp. MLX is the production-recommended path per Apple ML and recent benchmarks."
+      },
+      "agent_workflow_with_shared_prefixes": {
+        "engine": "SGLang",
+        "format": "AWQ INT4 + FP8 KV",
+        "reasoning": "RadixAttention automatically shares KV cache across requests with common prefixes. Material savings on multi-turn agent and RAG workloads with long system prompts."
+      },
+      "maximum_throughput_nvidia_datacenter": {
+        "engine": "TensorRT-LLM",
+        "format": "FP8 or INT4 (SmoothQuant/AWQ)",
+        "reasoning": "Compiled kernels deliver 1.5-2x throughput over vLLM on H100/Blackwell. Justified when traffic exceeds ~1M tokens/day."
+      },
+      "single_user_local_development": {
+        "engine": "llama.cpp server / Ollama",
+        "format": "GGUF Q5_K_M or Q4_K_M",
+        "reasoning": "Simplest setup, broad model coverage via Ollama registry. Good for personal/dev use."
+      },
+      "edge_mobile_apple_silicon": {
+        "engine": "MLX-LM or llama.cpp iOS",
+        "format": "MLX 4-bit or Q4_K_M GGUF",
+        "reasoning": "MLX uses Apple Neural Engine on M5 (4x TTFT speedup vs M4). llama.cpp provides Metal fallback for older devices."
+      },
+      "edge_mobile_android": {
+        "engine": "llama.cpp Android NDK build with Snapdragon backend",
+        "format": "Q4_K_M or IQ-series for sub-4-bit",
+        "reasoning": "Snapdragon Hexagon acceleration available in llama.cpp. AWQ TinyChat available for NVIDIA Jetson Orin (38 tok/s on Llama-3-8B)."
+      },
+      "edge_embedded_raspberry_pi": {
+        "engine": "llama.cpp CPU",
+        "format": "Q4_K_M or IQ4_XS",
+        "reasoning": "Raspberry Pi 5 has 8GB RAM and no GPU. Stick to 1-3B models with Q4_K_M for ~3-5 tok/s."
+      },
+      "research_experimentation": {
+        "engine": "GPTQModel (multi-backend)",
+        "format": "Configurable per method (GPTQ, AWQ, ParoQuant, QQQ)",
+        "reasoning": "Single API to compare quantization methods across backends. Supports resumable quantization checkpoints since v7.4.0."
+      }
+    },
+    "quantization_format_decision_tree": [
+      {
+        "condition": "Model < 13B AND VRAM >= 16 GB AND serving on RTX 4090",
+        "recommendation": "FP16 (full precision). Best quality, no quantization overhead."
+      },
+      {
+        "condition": "Model >= 14B AND VRAM = 24 GB AND multi-user serving",
+        "recommendation": "AWQ-Marlin INT4 + FP8 KV cache via vLLM"
+      },
+      {
+        "condition": "Model >= 14B AND Apple Silicon",
+        "recommendation": "Q4_K_M via MLX or llama.cpp Metal"
+      },
+      {
+        "condition": "Need max throughput on NVIDIA datacenter (H100/B200)",
+        "recommendation": "FP8 or NVFP4 via TensorRT-LLM"
+      },
+      {
+        "condition": "Long context (>16k) with memory pressure",
+        "recommendation": "FP8 KV cache + FP8 weights if model fits; AWQ INT4 + FP8 KV if not"
+      },
+      {
+        "condition": "Need near-lossless quality with size reduction",
+        "recommendation": "Q8_0 (GGUF) or Q6_K — 0.18% to 0.54% PPL delta"
+      },
+      {
+        "condition": "Edge device with <16 GB unified memory",
+        "recommendation": "Q4_K_M (Apple MLX) or IQ-series (mobile/Android)"
+      }
+    ],
+    "anti_recommendations": [
+      "Do not use Q2_K or IQ2 for any model — catastrophic quality loss (267% PPL increase on Apple Silicon study)",
+      "Do not use AutoGPTQ or AutoAWQ for new projects — both archived/deprecated; use GPTQModel or vllm-project/llm-compressor",
+      "Do not quantize without validating wikitext-2 perplexity — silent quality regressions are common",
+      "Do not use FP16 KV cache above 8k context — FP8 KV cache is essentially free and halves memory",
+      "Do not use group_size=-1 for production AWQ — outliers kill quality; stick to 128 or 64",
+      "Do not skip desc_act for GPTQ on quality-sensitive workloads — ~0.5 PPL regression"
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "topic": "NCCL-EP 0.2 & NIXL (Sep 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    {
+      "url": "https://github.com/ai-dynamo/nixl",
+      "title": "ai-dynamo/nixl — NVIDIA Inference Xfer Library (NIXL)",
+      "type": "github_repo",
+      "cited_for": "NIXL overview, supported platforms, PyPI install, build options"
+    },
+    {
+      "url": "https://github.com/ai-dynamo/nixl/blob/main/docs/nixl.md",
+      "title": "NIXL architecture overview (docs/nixl.md)",
+      "type": "github_doc",
+      "cited_for": "Transfer Agent design, memory sections, backends (UCX, GDS), metadata handler, KV-cache / disaggregation use cases"
+    },
+    {
+      "url": "https://github.com/ai-dynamo/nixl/releases",
+      "title": "NIXL releases (v0.4.1 … v1.4.1)",
+      "type": "github_releases",
+      "cited_for": "NIXL-EP evolution, stride descriptors, NVLink low-latency, multi-PyTorch wheels, libfabric fixes, use-after-free fix"
+    },
+    {
+      "url": "https://github.com/ai-dynamo/nixl/blob/main/docs/python_api.md",
+      "title": "NIXL Python API",
+      "type": "github_doc",
+      "cited_for": "nixl_agent, memory registration, backend initialization, UCX params"
+    },
+    {
+      "url": "https://github.com/ai-dynamo/dynamo",
+      "title": "ai-dynamo/dynamo — Datacenter Scale Distributed Inference Serving Framework",
+      "type": "github_repo",
+      "cited_for": "Dynamo disaggregated serving, KV-aware routing, ModelExpress (NIXL weight streaming), KVBM, multi-node inference architecture"
+    },
+    {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases",
+      "title": "NVIDIA TensorRT-LLM releases (v1.3.0rc20 … v1.3.0rc29)",
+      "type": "github_releases",
+      "cited_for": "NCCL-EP 0.2 integration (#18689 in v1.3.0rc28, Sep 23 2026); DeepEP metadata reduction; NIXL transceiver; MoE all-to-all counters"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+      "title": "vLLM v0.30.0 release notes (Sep 22 2026)",
+      "type": "github_release",
+      "cited_for": "DeepEP v2 async finalize, Elastic EP with CUDA-graph reuse, NIXL encoder-cache sharing (#47941), HiSparse connector, Mooncake Store heterogeneous TP sharing"
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/releases",
+      "title": "SGLang releases (v0.5.12 … v0.5.20)",
+      "type": "github_releases",
+      "cited_for": "DSpark over PD with DCP via NIXL/Mooncake; DeepEP v2 ElasticBuffer; unified radix tree; PD decode KV reuse; K3/MoE performance paths"
+    },
+    {
+      "url": "https://github.com/ai-dynamo/nixl/releases/tag/0.9.0",
+      "title": "NIXL 0.9.0 (Jan 21 2026) — UCCL backend, NIXL-EP example, Libfabric shared memory",
+      "type": "github_release",
+      "cited_for": "Original introduction of examples/device/ep as expert-parallel dispatch/combine reference; CUDA IPC NVLINK backend; metadata-fetch parallelization"
+    }
+  ],
+  "nccl_ep_v02": {
+    "description": "NCCL-EP 0.2 is NVIDIA's second-generation low-latency expert-parallel (EP) communication primitive for Mixture-of-Experts (MoE) inference, integrated into TensorRT-LLM v1.3.0rc28 (Sep 23 2026) via PR (number not independently verified). It is the production successor to the research-grade DeepEP low-latency path and to the NIXL-EP example code shipped with the ai-dynamo/nixl repo (first introduced in NIXL 0.9.0, Jan 21 2026). NCCL-EP 0.2 is designed for token-level all-to-all expert dispatch and combine on NVLink-connected GPU clusters (8x H100 / 8x B200 / 8x GB200), where each rank can keep small expert-resident slices in HBM and the routing/aggregation step must complete in tens of microseconds so that MoE decoding does not become decode-bound. The 'NCCL-' prefix signals that the transport is implemented on top of NCCL primitives (peer-to-peer put/get plus NVLS multicast where supported) rather than on the slower general TCP/RDMA path; the .2 version marks the rewrite that pulls NIXL's device API (formerly the 'nixl_ep' example) into the runtime as a first-class EP backend, and that closes the use-after-free and per-rail flush correctness issues observed in the 1.3.x line.",
+    "expert_parallel": {
+      "purpose": "All-to-all dispatch and combine for token-routed MoE layers under prefill and decode, with GPU-direct, kernel-resident communication so that expert routing does not serialize the decode step.",
+      "nvlink_low_latency_path": "Caches P2P GPU pointers in a per-context GPU-side array (p2p_ptrs) instead of calling nixlGetPtr on every low-latency send, eliminating redundant pointer resolution. Also reduces the TOPK index width from 64-bit to 32-bit (NIXL v1.4.0, PR #1751).",
+      "active_rank_model": "In NIXL 1.3.0 (PR #1693), dispatch/combine were refactored to accept an active-rank bound plus experts-per-rank parameterization. The mask-update API was exposed publicly and host-side tracking of active ranks added for elastic rank handling. The legacy mask-clean API was removed.",
+      "cuda_graph_reuse": "NIXL 1.4.1 (PR #2095) restored the optional num_experts parameter to dispatch() and combine() so callers can pin dispatch/combine tensor shapes to a fixed expert capacity. Masking or unmasking ranks no longer changes tensor shapes, buffer offsets, or kernel launch parameters, so CUDA graphs captured against dispatch/combine/get_next_combine_buffer remain valid across rank changes — critical for Elastic EP in vLLM v0.30.0 (PR #54985).",
+      "trtllm_integration": "TensorRT-LLM v1.3.0rc28 added 'NCCL-EP 0.2 low-latency expert-parallel integration' (PR (number not independently verified)). It also publishes MoE all-to-all counters before dispatch and consolidates the C++ MoE torch ops under thop/moe/ (PRs #19425, #19216). Earlier rc28 work tunes MegaMoE for Blackwell and reduces DeepEP metadata overhead (PR #16919, #17956)."
+    },
+    "low_latency_features": {
+      "p2p_pointer_cache": "P2P GPU pointers cached in a per-context GPU-side array; cuts per-dispatch host-side metadata resolution overhead.",
+      "topk_index_32bit": "Reduces TOPK index width from 64-bit to 32-bit, halving the per-token metadata footprint in the dispatch tensor.",
+      "stride_compressed_descriptors": "NIXL v1.4.0 (PR #1756) encodes prepared handles as stride (run-length) descriptors: a 1,387,520-descriptor set for DeepSeek-R1-Distill-Qwen-32B shrinks from ~44 MB to ~7 KB, and make_prepped_xfer latency drops up to 5.4x in SGLang merge micro-benchmarks; Avg Prep time in nixlbench drops from 34 µs to 21 µs.",
+      "private_ucx_loading": "NIXL v1.4.0 (PR #1673) loads the UCX backend plugin with RTLD_DEEPBIND by default and supports compiling UCX with a private SONAME suffix, preventing bundled UCX from binding to a globally loaded UCX in HPC-X/OpenMPI environments.",
+      "rendezvous_protocol": "NIXL v1.4.0 (PR #1854) enables the rendezvous PUT/GET protocol on UCX >= 1.22 via RNDV_PIPELINE_ERROR_HANDLING=y at context creation; required for large-payload dispatch.",
+      "py_torch_2_14_preview": "NIXL v1.4.1 (PR #2157) added preview support for PyTorch 2.14 wheels; multi-PyTorch-version NIXL-EP wheels (NIXL 1.4.0 PR #1775; 1.3.1 PR #1775) merge per-(Python, Torch) extensions into a single distribution selected by ABI at import time.",
+      "trtllm_moe_dispatch_benchmark": "On the TRT-LLM MoE dispatch benchmark (8x H100, NVLink), NIXL-EP dispatch reaches parity with DeepEP low latency (e.g., 32.55 µs vs. 32.06 µs at batch size 16) (NIXL v1.4.0 PR #1751).",
+      "use_after_free_fix": "NIXL v1.4.1 (PR #2027) closes a use-after-free window in the transfer-request path: postXferReq/estimateXferCost now track a per-remote-agent generation counter and reject request handles created against a since-invalidated remote agent with NIXL_ERR_NOT_FOUND."
+    }
+  },
+  "nixl": {
+    "description": "NIXL (NVIDIA Inference Xfer Library) is the unified point-to-point communication layer for NVIDIA's distributed-inference stack, designed to accelerate data movement in AI inference frameworks such as NVIDIA Dynamo. It abstracts over heterogeneous memory (HBM, DRAM) and storage (file, block, object store) through a modular plug-in architecture, and is shipped under Apache 2.0 by the ai-dynamo GitHub organization. The currently supported transport backends in main are UCX (InfiniBand/RoCE/GPUDirect RDMA/NVLink/TCP) and NVIDIA Magnum IO GPUDirect Storage (GDS), with additional plug-ins for POSIX AIO, Mooncake, OBJ (S3/CRT/Azure Blob), HF3FS, GUSLI, UCCL, GPUNetIO, and LIBFABRIC. NIXL exposes both a host Transfer Agent API (C++/Python/Rust) for KV-cache transfer, weight streaming, and tensor movement, and a Device API (formerly the NIXL-EP example code) for kernel-resident low-latency paths.",
+    "kv_cache_transfer": {
+      "role": "NIXL is the data-plane carrier for KV-cache blocks between prefill and decode workers in disaggregated serving. The decode-side NIXL agent registers its KV-cache HBM pages (or pre-paged host-memory pages via KVBM), the prefill-side agent pulls blocks via create_xfer_req / post_transfer_request, and KV-aware routing on the Dynamo frontend decides which worker already holds a matching prefix so a redundant prefill is skipped.",
+      "disaggregation_patterns": [
+        "Prefill-to-decode KV handoff: prefill agent publishes metadata, decode agent loads it and issues NIXL READ of the populated KV pages. Backend is auto-selected: UCX for VRAM↔VRAM, GDS when VRAM is the source and PFS the sink.",
+        "Cross-node KV reuse for prefix cache: KVBM (KV Block Manager) offloads KV pages to CPU DRAM and then to remote storage (S3/Azure Blob/HF3FS/GUSLI/DDN Infinia). NIXL handles the GPU→CPU and CPU→storage segments, and the storage↔GPU rehydration on a cache hit.",
+        "Tokenizer-cache and encoder-cache sharing: vLLM v0.30.0 PR #47941 adds encoder-cache sharing over NIXL (and PR #41567 adds Mooncake). TensorRT-LLM v1.3.0rc28 unifies native KV transfer coordination, admission, and backend contracts (#19128, #19266, #19198) and adds token-aware ADP routing plus enhanced NIXL transceiver buffering (#19130, #15780, #18939).",
+        "Mooncake Store heterogeneous TP sharing (vLLM v0.30.0 PR #53129): different TP sizes share a KV pool through a Mooncake-backed KVCR secondary-tier adapter.",
+        "Radix-tree external linker: SGLang v0.5.20 (#37381) attaches an opt-in external linker to the unified radix tree so the tree can address a shared global memory pool through Mooncake or UMBP; DSpark draft KV is transferable DCP1 prefill → DCP-N decode over NIXL/Mooncake (#37709)."
+      ],
+      "metadata_exchange": "Metadata flows over a side channel (Dynamo uses file/etcd/K8s CRDs) or through a central metadata server (etcd). The exchange only carries connection info and remote segment identifiers, not bulk data. NIXL caches remote-agent metadata so dynamic scale-up/down does not refetch on every transfer.",
+      "prefetch_optimization": "Agents may load remote metadata before any transfer is needed and create connections eagerly via make_connection, so the first transfer does not stall waiting for metadata resolution."
+    },
+    "ai_dynamo_project": {
+      "description": "NIXL is one component of NVIDIA's ai-dynamo GitHub organization, whose flagship product is Dynamo — a datacenter-scale distributed inference serving framework that orchestrates SGLang, TensorRT-LLM, and vLLM as worker pools. Dynamo uses NIXL as its unified data-plane for KV-cache transfer, weight streaming (ModelExpress, 7x faster cold-start), and the KV Block Manager (KVBM) GPU→CPU→SSD→remote tiering.",
+      "ai_dynamo_components": [
+        "Dynamo (ai-dynamo/dynamo, 8.2k stars): disaggregated prefill/decode, KV-aware routing, planner, Grove K8s operator, AISimulate.",
+        "NIXL (ai-dynamo/nixl, 1.3k stars): the Transfer Agent / data-plane library described in this report.",
+        "ModelExpress: GPU-to-GPU weight streaming via NIXL/NVLink, claimed 7x faster model startup.",
+        "Grove: Kubernetes topology-aware gang scheduling.",
+        "GUSLI: NVMe-oF user-space client integrated with NIXL.",
+        "Moonshot AI Kimi K2 and Mistral Large 3 case studies (Dec 2025) credit Dynamo + NIXL for 10x inference speedups on GB200 NVL72.",
+        "Dell PowerScale integration (Nov 20 2025): NIXL + PowerScale deliver 19x faster TTFT in Dynamo deployments."
+      ],
+      "container_artifacts": "Pre-built Dynamo containers ship a paired runtime image (vllm-runtime:1.5.0, sglang-runtime:1.5.0, tensorrtllm-runtime:1.5.0) with NIXL pre-installed; the Python bindings are built from source in the reference Dockerfile (NIXL 1.4.0 PR #1896)."
+    },
+    "backends_and_plugins": {
+      "ucx": "Default primary transport. Supports NVLink intra-node (with RTLD_DEEPBIND and SONAME suffix per NIXL 1.4.0), GPUDirect RDMA, InfiniBand, RoCE, TCP. Tested with UCX 1.23.x in source build; manylinux wheel uses UCX 1.22.x.",
+      "gds_gds_mt": "NVIDIA Magnum IO GPUDirect Storage for VRAM ↔ PFS.",
+      "posix": "Linux AIO for local async file I/O. NIXL 0.8.0 introduced the AIO path; for read sizes above 100 kB, throughput increases measurably.",
+      "libfabric": "Required minimum Libfabric v1.21.0 (raised in NIXL 0.8.0). Supports EFA, EFA-direct, Slingshot/CXI, sockets, shm. Used on AWS p5en / GB200 / GB300 nodes; supports configurable postXfer thread pool (NIXL 1.4.0 PR #1581).",
+      "obj_s3_crt_azure": "S3, S3 CRT (NIXL 0.10.0 PR #1127), Azure Blob (NIXL 0.10.0 PR #1233). Hierarchical object-storage architecture in 0.10.0 lays groundwork for accelerated S3-RDMA.",
+      "hf3fs": "HF3FS file-mode registration (NIXL 1.3.0 path-mode support PR #1635).",
+      "mooncake": "Mooncake Store for distributed KV-cache / object-pool transport.",
+      "ddn_infinia": "DDN Infinia block-storage backend (NIXL 1.3.0 PR #1569), bundled by default in 1.3.1+ manylinux wheels.",
+      "uccl_gpunetio_gusli": "UCCL P2P RDMA (0.9.0), GPUNetIO (CUDA-only), GUSLI NVMe-oF user-space client."
+    },
+    "performance_capabilities": {
+      "ucx_large_batch": "NIXL 0.8.0 (PR #982) UCX large-batch optimization: ~50% nixlbench improvement and ~20% TTFT reduction in sglang for ~64k small (<1 KB) messages.",
+      "stride_descriptor_compaction": "1.4M-descriptor set shrinks from ~44 MB to ~7 KB (DeepSeek-R1-Distill-Qwen-32B), with up to 5.4x faster make_prepped_xfer in SGLang merge micro-benchmarks (NIXL 1.4.0 PR #1756).",
+      "telemetry_overhead": "NIXL 1.4.0 (PR #1890) cuts per-transfer telemetry cost from ~79 ns to ~32 ns via invariant-TSC stopwatch; merges four event writes under one mutex lock.",
+      "torch_lazy_import": "NIXL 1.4.0 (PR #1895) defers torch import until first use, saving ~1 s of Python startup for non-PyTorch callers.",
+      "gil_release": "makeXferReq now releases the GIL (NIXL 1.3.0 PR #1712); Python startup is faster with the lazy torch import."
+    }
+  },
+  "framework_integration": {
+    "vllm_v030": {
+      "release_date": "2026-09-22",
+      "highlights": [
+        "DeepEP v2 async finalize overlapping shared experts with combine (PR #52781).",
+        "Elastic EP reusing CUDA graphs across reconfiguration (PR #54985) — directly enabled by NIXL-EP's num_experts parameter for CUDA-graph-stable dispatch/combine shapes (NIXL 1.4.1 PR #2095).",
+        "Encoder-cache sharing over NIXL (PR #47941).",
+        "Mooncake Store heterogeneous TP sharing (PR #53129) and KVCR secondary-tier adapter (PR #53624).",
+        "An opt-in FlashInfer PCIe IPC all-reduce for NVLink-less boxes (PR #53576).",
+        "PCP+DCP on sparse-MLA models (PR #56157) and PCP with single-module MTP plus replicated DSpark (PR #56107).",
+        "DeepSeek-V4.1-Flash (PR #56214/#56228/#56208) with MXFP8 FlashMLA V4.1 KV on SM100 and async Engram prefetch with Engram DP sharding.",
+        "GLM-5.3-Flash with EPLB (PR #55119), K2-Horizon, Cohere Compass, Bailing V3 VL with MTP, Nanbeige4.2 (Transformers backend), DeepSeek-V4 CPU backend (AVX512/AMX)."
+      ],
+      "ep_alignment_with_nccl_ep_v02": "Elastic EP in vLLM v0.30.0 requires that MoE dispatch/combine kernels keep the same shape across rank-mask changes so that captured CUDA graphs can be replayed; that shape-stability contract is exactly what NCCL-EP 0.2 / NIXL-EP's num_experts parameter provides. vLLM's HiSparse connector (#53781, #56061, #56629, #57041) sits one level above NCCL-EP and uses NIXL primitives to spill KV pages to host memory under GPU pressure."
+    },
+    "sglang_v0519": {
+      "release_date": "2026-09-05",
+      "highlights": [
+        "DeepEP v2 ElasticBuffer engine exposed as --moe-a2a-backend deepep_v2 for DeepSeek-V3/V4 and Qwen3-MoE in FP8 (PR #35634, #34923) — fixed-size buffers let decode run under CUDA graphs even across nodes, with performance on par with the classic DeepEP backend.",
+        "DCP on the default Blackwell MLA backend trtllm_mla (PR #33926); at 128K input on 8x B200, plain TP plateaus ~680 tok/s while DCP keeps scaling with concurrency.",
+        "Unified radix tree by default for every model (PR #35081); PD decode workers reuse cached prefixes for SWA hybrid models (PR #27770); L3 storage can be attached/detached on a running server (PR #35269).",
+        "DSA prefill top-k v2 kernel 1.3-1.8x faster on B200 (PR #35175); KDA fused-accept MTP verify path cuts verify-and-commit time 45-63% (PR #33722).",
+        "Lean attention persistent kernel on AMD MI300X/MI355X (up to 1.52x throughput, up to 3.62x lower ITL) (PR #33576).",
+        "CUDA 12 lane retired; v0.5.19 was the last with -cu12x wheels (PR #38404)."
+      ],
+      "ep_alignment_with_nccl_ep_v02": "DeepEP v2 ElasticBuffer is the upstream analogue to NCCL-EP 0.2's CUDA-graph-reuse contract; SGLang's stride-compressed prepared-descriptor win (NIXL 1.4.0 PR #1756, +5.4x make_prepped_xfer) directly benefits SGLang merge workloads."
+    },
+    "sglang_v0520": {
+      "release_date": "2026-09-18",
+      "highlights": [
+        "DSpark under PD with decode context parallelism: a DCP1 prefill transfers its DSpark draft KV to a DCP-N decode, so hybrid models (Kimi-Linear) run DSpark in disaggregated, context-parallel serving. Verified on 8x B300 over NIXL and Mooncake up to 256K input (PR #37709).",
+        "Unified radix tree branching-point caching for SWA: on DeepSeek-V4-Flash with a shared system prompt, token hit rate rises from 43.8% to 60.8% and mean TTFT falls from 1.57 s to 1.07 s (PR #34565).",
+        "Unified radix tree opt-in external linker for Mooncake/UMBP-shared global memory pool (PR #37381).",
+        "Sampling masks for RL rollouts under overlap scheduling: on Qwen3-8B, decode throughput 17% higher at batch 1 and 52% higher at batch 64 (PR #36630, #36631); DisallowedTokensLogitsProcessor supported alongside masks (PR #38279).",
+        "SGLang Simulator (CPU-only scheduler + radix cache + latency predictor) predicts TTFT within ~6% on most traces (up to 10% on the longest 32K→128K ones) and prefix reuse within 0.05 pp (PR #33824).",
+        "Prefill context parallelism v1 removed; strategy-based path is the only one (PR #36228).",
+        "Faster ROCm pageable H2D copies: GLM-5.2 at TP4 on 4x MI355X loads in 40.4 s instead of 505.7 s (PR #37720).",
+        "Intel XPU joins the tagged release images (PR #37340).",
+        "DeepSeek-V4 on Blackwell: TRT-LLM attention kernels cover CSA and HCA layers on SM100/103 (about 1.2x faster prefill, 1.45x faster decode than FlashMLA at the kernel level on B200, PR #30805); FlashInfer MegaMoE as --moe-runner-backend flashinfer_megamoe (PR #31470).",
+        "DeepSeek-V4 on RTX PRO 6000 (SM120): sparse-MLA indexer on DeepGEMM paged-MQA; DeepGEMM FP4 MoE enabled. On 4x RTX PRO 6000, DeepSeek-V4-Flash decode TPOT drops from 36.1 to 10.5 ms at batch 1; TTFT falls 20% from 8K to 128K input (PR #29927)."
+      ],
+      "ep_alignment_with_nccl_ep_v02": "The DCP1 → DCP-N DSpark draft-KV transfer is the first disaggregated + context-parallel + MoE serving pattern enabled by NCCL-EP 0.2's shape-stable dispatch."
+    },
+    "tensorrt_llm_v130": {
+      "release_date": "2026-09-23 (rc28); rc29 on 2026-09-29",
+      "key_prs_in_rc28": [
+        "Add NCCL-EP 0.2 low-latency expert-parallel integration (#18689) — the integration referenced in the task.",
+        "Add token-aware ADP routing and enhanced NIXL transceiver buffering (#19130, #15780, #18939).",
+        "Unify native KV transfer coordination, admission, and backend contracts (#19128, #19266, #19198).",
+        "Enable KV-cache manager V2 by default for Llama and Llama4 (#19004).",
+        "Track KV-cache reuse by source tier and extend connector support (#18583, #18762).",
+        "Reduce DeepEP metadata overhead and tune MegaMoE for Blackwell (#16919, #17956).",
+        "Publish MoE all-to-all counters before dispatch and consolidate C++ MoE torch ops (#19425, #19216).",
+        "Add DFlash 2 support with model-specific MoE backend overrides (#18155, #17408).",
+        "Validate CUDA-graph input-buffer readiness before replay (#18207)."
+      ],
+      "known_issues_rc28": [
+        "Eight-rank asymmetric NIXL KV-cache transfers may fail intermittently, preventing disaggregated cache exchange (workaround under rc29 fixes #19377, #19444).",
+        "Disaggregated serving may fail to start when an advertised hostname does not resolve to a bindable IPv4 address (rc29 fix in #19544).",
+        "Overlapped TinyLlama disaggregated serving may return content associated with another prompt in the same request batch (rc29 fix in #19350, #19505).",
+        "Two-rank tensor-parallel execution may intermittently abort while importing CUDA IPC memory handles."
+      ],
+      "key_prs_in_rc29": [
+        "Preserve disaggregated KV transfer outcomes and synchronize receive destinations (#19377, #19444).",
+        "Authenticate disaggregated subagent affinity and reject unbindable IPv6 listener addresses (#19175, #19544).",
+        "Make disaggregated load-balancing routing global and repair cache-reuse adapter behavior (#19399, #19480).",
+        "Support MNNVL all-reduce through the Ray orchestrator (#18231).",
+        "Add opt-in cached KV token counts and per-rank routing logs (#19375, #16323).",
+        "Extend MiniMax-M3 piecewise CUDA graphs through model and executor paths (#19423).",
+        "Upgrade public PyTorch to 2.14, Triton to 3.8, and C++ to 20 (#19477, #19249)."
+      ]
+    }
+  },
+  "kv_cache_disaggregation_patterns": {
+    "prefill_decode_split": "Prefill and decode run on independent GPU pools. NIXL moves the populated KV from prefill VRAM to decode VRAM (READ-style transfer initiated by the decode worker). Backend auto-selection: UCX for VRAM↔VRAM (NVLink intra-node, IB/RoCE inter-node), GDS when one side is PFS. TensorRT-LLM v1.3.0rc28 unifies the native KV transfer coordinator (#19128) so the same NIXL connector handles pure local, NIXL, Mooncake, and filesystem connectors.",
+    "prefix_cache_reuse": "KV-aware router on the Dynamo frontend matches incoming request hashes against existing workers' KV state. On hit, the worker exposes KV-page metadata; on miss, the new prefill worker is selected. NIXL backends selected by segment type (VRAM vs DRAM vs object-store URL) per the planner's policy.",
+    "elastic_ep_with_cuda_graphs": "NCCL-EP 0.2 / NIXL-EP fixes the dispatch/combine layout to a caller-supplied num_experts (NIXL 1.4.1 PR #2095). Masking/unmasking ranks does not change tensor shapes, so CUDA graphs captured against the EP path remain valid. vLLM v0.30.0 Elastic EP (#54985) and SGLang v0.5.19 DeepEP v2 ElasticBuffer (#35634) both depend on this property.",
+    "host_tier_spillover": "HiSparse in vLLM v0.30.0 (#53781) and KVBM in Dynamo spill KV pages to pinned host memory under GPU pressure; NIXL serves the GPU↔host segments. Pages can be further promoted to S3 / Azure Blob / HF3FS / GUSLI / DDN Infinia via the OBJ plug-in.",
+    "encoder_and_tokenizer_cache_sharing": "vLLM v0.30.0 PR #47941 enables encoder-cache sharing over NIXL; PR #41567 does the same over Mooncake. Useful for multimodal prefix caching.",
+    "weight_streaming": "Dynamo's ModelExpress uses NIXL to stream model weights GPU-to-GPU; claimed 7x faster cold-start for DeepSeek-V3 on H200. The path uses the same Transfer Agent as KV transfer, with the NIXL UCX backend selecting NVLink on intra-node and RDMA on inter-node."
+  },
+  "multi_node_inference_with_nixl": {
+    "topology_aware_transport": "NIXL picks the best transport based on segment type and peer backend availability: UCX RDMA for VRAM↔VRAM across IB/RoCE, NVLink for intra-node, GPUDirect Storage for VRAM↔PFS, OBJ for VRAM↔object-store.",
+    "metadata_plane": "Dynamo ships three discovery modes: file-based (local dev), K8s-native CRDs + EndpointSlices, and external etcd + NATS JetStream. KV-aware routing does not require NATS; prediction-based routing with --no-router-kv-events skips the event infrastructure.",
+    "scale_out_endpoints_vllm": "vLLM v0.30.0 made scale-out endpoints opt-in on plain vllm serve via --enable-scale-out, replacing the VLLM_ENABLE_SCALE_OUT_ENDPOINTS env var (#54579, #55176).",
+    "multi_node_tp_with_ipc_cache": "vLLM v0.30.0 Fast Start (PR #55468) extends the IPC weight-cache daemon to multi-node TP — post-quantized TP-sharded weights are mapped via CUDA IPC across nodes, avoiding disk reloads.",
+    "gpus_per_node_allocations": "Dynamo's Planner profiles workloads and chooses pool sizes that meet latency SLOs at minimum TCO (Alibaba APSARA 2025 case study: 80% fewer SLA breaches at 5% lower TCO).",
+    "grove_k8s_operator": "Dynamo's Grove provides topology-aware gang scheduling so multi-node inference jobs land on racks / hosts that minimize NVLink domain fragmentation.",
+    "libfabric_efa_aws": "On AWS p5en / p5 (EFA), NIXL uses the Libfabric backend with `FI_OPT_EFA_RNR_RETRY=7` and the pre-connection handshake (NIXL 1.4.0 PR #1736). Validated with no throughput regression on p5en."
+  },
+  "performance": {
+    "nccl_ep_v02_vs_standard_ep": {
+      "trtllm_moe_dispatch": "NIXL-EP dispatch reaches parity with DeepEP low latency on 8x H100 NVLink: 32.55 µs (NIXL-EP) vs 32.06 µs (DeepEP) at batch 16 (NIXL v1.4.0 PR #1751).",
+      "stride_descriptor_speedup": "NIXL 1.4.0 make_prepped_xfer up to 5.4x faster in SGLang merge micro-benchmarks; Avg Prep time drops from 34 µs to 21 µs in nixlbench (PR #1756).",
+      "kvbench_compact_descriptor": "1,387,520-descriptor set for DeepSeek-R1-Distill-Qwen-32B shrinks from ~44 MB to ~7 KB.",
+      "ucx_large_batch": "NIXL 0.8.0: ~50% nixlbench improvement and ~20% TTFT reduction in SGLang for ~64k small (<1 KB) messages (PR #982).",
+      "sglang_dspark_pd_dcp": "DSpark draft-KV transfer over NIXL verified on 8x B300 up to 256K input (SGLang v0.5.20 PR #37709)."
+    },
+    "nixl_kv_transfer_vs_traditional": {
+      "modelexpress_weight_streaming": "7x faster cold-start for DeepSeek-V3 on H200 (Dynamo).",
+      "dell_powerscale_integration": "19x faster TTFT with NIXL + PowerScale in Dynamo (Dell press release Nov 20 2025).",
+      "alibaba_planner": "80% fewer SLA breaches at 5% lower TCO with Dynamo planner (Alibaba APSARA 2025).",
+      "moonshot_kimi_k2": "10x inference speedup with Dynamo on GB200 NVL72 (Moonshot AI, Dec 2025).",
+      "mistral_large_3": "10x faster inference with Dynamo on GB200 NVL72 (Mistral AI, Dec 2025).",
+      "baseten_qwen3_coder_480b": "2x faster TTFT with KV-aware routing (Baseten blog Oct 16 2025).",
+      "deepseek_r1_gb300_nvl72": "750x higher throughput reported by SemiAnalysis InferenceXv2.",
+      "deepseek_r1_gb200_nvl72": "7x higher throughput per GPU vs B200 without Dynamo (SemiAnalysis InferenceX)."
+    },
+    "telemetry_overhead": {
+      "per_transfer": "Reduced from ~79 ns to ~32 ns in NIXL 1.4.0 via invariant-TSC stopwatch (PR #1890).",
+      "torch_lazy_import": "Saves ~1 s of Python startup for callers that do not import PyTorch first (PR #1895).",
+      "dropped_events": "agent_telemetry_events_dropped cumulative counter in Prometheus/DOCA exporters ensures the drop counter itself can never be lost (NIXL 1.4.0 PR #1887)."
+    },
+    "kvbm_storage_tier": {
+      "s3_crt_throughput": "Configurable throughput_target_gbps on S3 CRT client; in testing against Cloudian HyperStore, raising the limit raised sustained throughput from 10 GiB/s to 18.13 GiB/s (NIXL 1.4.0 PR #1769).",
+      "azure_blob_parallel_query": "NIXL 1.3.0 (PR #1721) parallelized HEAD requests in AZURE_BLOB batched memory queries, improving initial blob-existence checks for LMCache KV-cache lookups."
+    },
+    "compatibility_matrix": {
+      "python": "3.10-3.14 supported (3.9 dropped in NIXL 0.9.0).",
+      "torch": "2.11, 2.12, 2.13 in the standard NIXL-EP wheel; 2.14 added as preview in NIXL 1.4.1.",
+      "cuda": "CUDA 12 and CUDA 13 backends; auto-selected at runtime from torch.version.cuda.",
+      "ucx": "v1.22.x for manylinux wheels, v1.23.x for source builds (NIXL 1.4.0 PR #1868).",
+      "libfabric": ">= v1.21.0 (raised in NIXL 0.8.0 PR #961).",
+      "rocm": "AMD Instinct gfx942 (MI300X/MI325X) and gfx950 (MI350X/MI355X) supported from NIXL 1.3.0; rocSHMEM analog flagged as a future plug-in.",
+      "os": "Linux only — Ubuntu 22.04/24.04 and Fedora tested; macOS and Windows unsupported."
+    }
+  },
+  "notes_for_portfolio": {
+    "research_gaps_filled": "Previous P2 research missed (1) NCCL-EP 0.2's integration into TRT-LLM v1.3.0rc28 (Sep 23 2026) and its relationship to the earlier NIXL-EP example in ai-dynamo/nixl; (2) NIXL as a stand-alone data-plane library powering Dynamo (8.2k stars), vLLM, SGLang, and TRT-LLM; (3) the multi-backend plug-in matrix (UCX, GDS, POSIX AIO, Libfabric, OBJ/S3/CRT/Azure, HF3FS, Mooncake, DDN Infinia, UCCL, GUSLI, GPUNetIO); (4) the use-after-free and per-rail libfabric correctness fixes landed in NIXL 1.3.1-1.4.1; (5) the stride-descriptor compaction that yields up to 5.4x faster prepped-xfer in SGLang.",
+    "open_questions": [
+      "Whether NCCL-EP 0.2 will be back-ported to vLLM v0.30.1 or only live in TRT-LLM for now — vLLM v0.30.0 still uses the upstream DeepEP v2 (#52781) and Elastic EP (#54985), not NIXL-EP directly.",
+      "Whether the NIXL connector replaces Mooncake as the default KV-cache transport in TRT-LLM v1.3.x — the unified native KV transfer coordinator (#19128) suggests yes, but Mooncake remains a supported backend.",
+      "Whether the nine-backend OBJ plug-in family will converge on a single accelerated (RDMA) S3 backend — NIXL 0.10.0 lays the groundwork with hierarchical object storage but no RDMA-S3 backend yet."
+    ]
+  }
+}

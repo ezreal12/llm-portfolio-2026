@@ -1,0 +1,416 @@
+{
+  "topic": "Helicone & Langfuse v4.47.0 (2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/Helicone/helicone",
+    "https://github.com/langfuse/langfuse/releases",
+    "https://github.com/langfuse/langfuse/releases/tag/v4.47.0",
+    "https://pypi.org/project/langfuse/",
+    "https://github.com/comet-ml/opik",
+    "https://docs.helicone.ai/getting-started/integration-method/openllmetry",
+    "https://docs.helicone.ai/llms.txt",
+    "https://docs.helicone.ai/features/advanced-usage/caching",
+    "https://docs.helicone.ai/features/advanced-usage/custom-rate-limits",
+    "https://www.helicone.ai/changelog"
+  ],
+  "helicone": {
+    "github": "https://github.com/Helicone/helicone",
+    "description": "Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23.",
+    "license": "Apache-2.0",
+    "stars": 6200,
+    "forks": 677,
+    "commits": 5488,
+    "overview": {
+      "tagline": "AI Gateway & LLM Observability Platform for AI Engineers",
+      "core_capabilities": [
+        "AI Gateway",
+        "Agent Tracing",
+        "LLM Routing",
+        "Cost & Latency Tracking",
+        "Datasets & Fine-tuning",
+        "Automatic Fallbacks"
+      ],
+      "ai_gateway": "Access 100+ AI models with 1 API key through the OpenAI API with intelligent routing and automatic fallbacks",
+      "integration_effort": "One line of code (change baseURL)",
+      "observability_features": [
+        "Inspect and debug traces & sessions for agents, chatbots, document processing pipelines",
+        "Track metrics: cost, latency, quality",
+        "Export to PostHog in one-line for custom dashboards",
+        "Playground for prompt iteration",
+        "Prompt Management with version control",
+        "Fine-tuning partners: OpenPipe, Autonomi"
+      ],
+      "compliance": "SOC 2 and GDPR compliant",
+      "free_tier": "10k requests/month, no credit card required"
+    },
+    "features": {
+      "logging": {
+        "description": "Request/response logging with full trace context",
+        "methods": [
+          "AI Gateway (proxy-based via baseURL change)",
+          "Async logging via @helicone/async (JS/TS) or helicone-async (Python)",
+          "OpenLLMetry integration for OpenTelemetry-based async logging"
+        ],
+        "data_captured": [
+          "Request and response content",
+          "Latency",
+          "Token usage",
+          "Cost",
+          "Model",
+          "Custom properties (user_id, session_id, etc.)"
+        ],
+        "storage": "ClickHouse for analytics, Supabase for app DB",
+        "url": "https://docs.helicone.ai/getting-started/quick-start"
+      },
+      "caching": {
+        "description": "LLM caching to reduce costs and latency",
+        "url": "https://docs.helicone.ai/features/advanced-usage/caching",
+        "capabilities": [
+          "Exact-match caching of LLM responses",
+          "Semantic caching option",
+          "TTL configuration",
+          "Cache invalidation controls"
+        ],
+        "benefits": [
+          "Reduce redundant LLM calls",
+          "Lower costs on repeated queries",
+          "Faster response times"
+        ]
+      },
+      "rate_limiting": {
+        "description": "Custom rate limits for model provider API calls",
+        "url": "https://docs.helicone.ai/features/advanced-usage/custom-rate-limits",
+        "scope": "Control usage by request count, cost, or custom properties",
+        "use_cases": [
+          "Manage expenses",
+          "Prevent unintended overuse",
+          "Per-user/per-tenant throttling"
+        ]
+      },
+      "evals": {
+        "description": "Evaluation framework integration",
+        "features": [
+          "Eval Scores via REST API",
+          "RAGAS integration for RAG evaluation",
+          "Custom evaluation metrics",
+          "User feedback collection",
+          "Online evaluation rules"
+        ],
+        "urls": [
+          "https://docs.helicone.ai/features/advanced-usage/scores",
+          "https://docs.helicone.ai/guides/cookbooks/helicone-evals-with-ragas"
+        ]
+      },
+      "additional_capabilities": {
+        "prompt_management": "Version prompts, deploy through AI Gateway without code changes",
+        "prompt_caching": "Cache frequently-used context across LLM providers for reduced costs and faster responses",
+        "llm_security": "Prompt injection protection, anomaly detection, data exfiltration prevention",
+        "token_limit_handlers": "Automatically handle requests exceeding context window (truncate, middle-out, fallback)",
+        "datasets": "Curate and export LLM request/response data for fine-tuning, evaluation, and analysis",
+        "alerts": "Notifications when apps hit error thresholds or cost limits",
+        "reports": "Automated weekly summaries of usage, costs, and performance",
+        "sessions": "Group related LLM calls into sessions for multi-turn analysis",
+        "user_metrics": "Track engagement patterns and user behavior"
+      }
+    },
+    "deployment": {
+      "self_host": {
+        "method": "Docker Compose (recommended) or Kubernetes/Helm",
+        "docker_setup": [
+          "git clone https://github.com/Helicone/helicone.git",
+          "cd docker",
+          "cp .env.example .env",
+          "./helicone-compose.sh helicone up"
+        ],
+        "kubernetes": "Helm chart available for Enterprise workloads",
+        "architecture": {
+          "web": "Frontend Platform (NextJS)",
+          "worker": "Proxy Logging (Cloudflare Workers)",
+          "jawn": "Dedicated Server for log collection (Express + Tsoa)",
+          "supabase": "Application Database and Auth",
+          "clickhouse": "Analytics Database",
+          "minio": "Object Storage for logs"
+        },
+        "urls": [
+          "https://docs.helicone.ai/getting-started/self-host/docker",
+          "https://docs.helicone.ai/getting-started/self-host/kubernetes"
+        ]
+      },
+      "cloud": {
+        "url": "https://us.helicone.ai/dashboard",
+        "signup": "https://helicone.ai/signup",
+        "free_tier": "10k requests/month",
+        "enterprise": "Contact enterprise@helicone.ai"
+      }
+    },
+    "integrations": {
+      "inference_providers": [
+        "OpenAI",
+        "Anthropic",
+        "Azure OpenAI",
+        "AWS Bedrock",
+        "Google Gemini API",
+        "Gemini Vertex AI",
+        "Ollama",
+        "Groq",
+        "TogetherAI",
+        "Anyscale",
+        "Hyperbolic",
+        "DeepInfra",
+        "Fireworks AI"
+      ],
+      "frameworks": [
+        "LangChain",
+        "LlamaIndex",
+        "LangGraph",
+        "Vercel AI SDK",
+        "Semantic Kernel",
+        "CrewAI",
+        "ModelFusion",
+        "PostHog",
+        "RAGAS",
+        "Open WebUI",
+        "MetaGPT",
+        "Open Devin",
+        "Mem0 EmbedChain",
+        "Dify"
+      ]
+    }
+  },
+  "langfuse_v447": {
+    "version": "4.47.0",
+    "python_sdk_version": "4.15.6",
+    "release_date": "2026-09-29",
+    "release_url": "https://github.com/langfuse/langfuse/releases/tag/v4.47.0",
+    "commit_sha": "d372101bcaea803374d018d1c0135b7a7c33e86c",
+    "github_stars": 35200,
+    "github_forks": 3900,
+    "license": "MIT",
+    "release_notes": {
+      "features": [
+        "feat(topics): render and measure dedicated trace transcripts (#17925)",
+        "feat(native): prepare JS events and encode batches through NAPI (#17938)",
+        "feat(observability): label experiment query outcomes for SLOs (#17996)",
+        "feat(worker): add the ClickHouse Native write strategy (#17939)",
+        "feat(ai-gateway): set trace environment from langfuse-environment header (#17956)",
+        "feat(ai-gateway): capture full-mode inputs up to 5 MiB and mark omitted inputs (#17960)",
+        "feat(transcript): expose current turn nesting level (#18011)"
+      ],
+      "fixes_and_improvements": [
+        "fix(experiments): hide cost by default and reset column visibility (#17947)",
+        "fix(evals): link decision-model evaluators to their scores by evaluator ID (#17954)",
+        "fix(dashboard): send large query params as multipart body (#17970)",
+        "fix(web): update trace and session header actions (#17765)",
+        "fix(tables): unify mobile search and filters (#17931)",
+        "fix(ingestion): price Anthropic 1-hour cache writes at the 1-hour rate (#17958)",
+        "fix(worker): price OpenAI cache-write tokens (#17957)",
+        "fix(native): restore writer parity coverage and preserve map keys (#17940)",
+        "fix(ingestion): drop mapped Langfuse attributes from AI gateway metadata (#17955)",
+        "fix(ai-gateway): keep control-plane connections to web alive (#17894)",
+        "fix(worker): stop inferring usage for failed and cancelled AI gateway generations (#17959)",
+        "fix(evals): clarify one-off evaluator selection (#17997)",
+        "fix(web): keep badge descenders inside the chip (#17913)",
+        "fix(web): ui tweaks for app main nav (#17993)",
+        "fix(web): sidebar toggle icon at 14px (#18004)",
+        "fix(evals): show full evaluator names in picker (#17999)",
+        "fix(ci): skip unused worker build in browser e2e job (#18012)",
+        "fix(shared): interpolate unicode variables in compileTemplateString (#17662)",
+        "fix(web): silence missing media warnings and align media tags (#18016)"
+      ],
+      "chores": [
+        "refactor: Autofix nested ternary issues (#17780)",
+        "ci: Do not run release reminder workflow on weekends (#17987)",
+        "refactor(web): Migrate model definitions settings table to design system (#17943)",
+        "refactor(web): Move ChartContainer to design-system internals (#17951)",
+        "chore(export): emit export staleness from the integration schedulers (#17995)",
+        "chore(export): remove per-run export freshness lag metric (#18005)",
+        "refactor(web): Migrate gateway models table to design system (#17984)",
+        "chore(deps): bump nodemailer to 10.0.9 (#17994)",
+        "refactor(web): Migrate gateway provider creds table to design system (#17985)",
+        "refactor(web): Make KeyValueFilterBuilder use design system (#17992)",
+        "chore(pricing): confirm no Anthropic/OpenAI/Gemini price drift (#17964)",
+        "chore(clickhouse): tag query outcome metric with target ClickHouse service (#17966)",
+        "chore(worker): extract the ClickHouse JSON write strategy (#17937)",
+        "chore(clickhouse): add CLICKHOUSE_EXTRA_SETTINGS passthrough (#18007)",
+        "chore(web): tag tRPC request spans with project and org id (#17971)"
+      ]
+    },
+    "python_sdk": {
+      "package_name": "langfuse",
+      "current_version": "4.15.6",
+      "pypi_release_date": "2026-09-24",
+      "license": "MIT",
+      "python_compatibility": ">=3.10, <4.0",
+      "sdk_architecture": "OpenTelemetry-based (v4 rewrite, March 2026)",
+      "key_api": "get_client() + start_as_current_observation / @observe decorator",
+      "deprecated_apis": "Legacy v2 client API (trace(), span(), generation(), api.trace.list) is deprecated; do not use for new instrumentation",
+      "pypi_url": "https://pypi.org/project/langfuse/",
+      "installation": "pip install langfuse",
+      "tags": ["langfuse", "llm", "observability", "tracing", "opentelemetry", "evaluation", "llm-as-a-judge", "prompt-management", "datasets", "experiments", "openai", "langchain", "ai-agents", "monitoring"]
+    }
+  },
+  "comparison": {
+    "helicone_vs_langfuse_vs_opik": {
+      "helicone": {
+        "github_stars": 6200,
+        "license": "Apache-2.0",
+        "primary_focus": "AI Gateway + Observability",
+        "deployment": "Self-hosted (Docker/Helm) or Cloud",
+        "key_differentiator": "One-line integration via baseURL change; AI Gateway with 100+ model providers",
+        "self_host": true,
+        "cost_model": "10k req/month free tier"
+      },
+      "langfuse": {
+        "github_stars": 35200,
+        "license": "MIT",
+        "primary_focus": "LLM Observability + Tracing + Evaluation",
+        "deployment": "Self-hosted (Docker) or Cloud",
+        "key_differentiator": "OpenTelemetry-native (v4 rewrite); large ecosystem; strong evaluation/prompt management",
+        "self_host": true,
+        "cost_model": "Free tier + usage-based"
+      },
+      "opik": {
+        "github_stars": 22300,
+        "license": "Apache-2.0",
+        "primary_focus": "LLM Observability + Evaluation + AI Agent Tracing",
+        "deployment": "Self-hosted (Docker Compose/Kubernetes) or Cloud (Comet.com)",
+        "key_differentiator": "Full Apache-2.0 platform self-hostable without commercial license; Opik Agent Optimizer SDK; Opik Guardrails",
+        "self_host": true,
+        "cost_model": "Free tier (cloud or self-hosted)",
+        "scale": "40M+ traces/day"
+      }
+    },
+    "feature_matrix": {
+      "open_source": {
+        "helicone": true,
+        "langfuse": true,
+        "opik": true
+      },
+      "self_hosted": {
+        "helicone": true,
+        "langfuse": true,
+        "opik": true
+      },
+      "agent_tracing": {
+        "helicone": true,
+        "langfuse": true,
+        "opik": true
+      },
+      "llm_as_judge": {
+        "helicone": true,
+        "langfuse": true,
+        "opik": true
+      },
+      "prompt_management": {
+        "helicone": true,
+        "langfuse": true,
+        "opik": true
+      },
+      "framework_agnostic": {
+        "helicone": true,
+        "langfuse": true,
+        "opik": true
+      },
+      "ai_gateway": {
+        "helicone": true,
+        "langfuse": false,
+        "opik": false
+      },
+      "caching": {
+        "helicone": true,
+        "langfuse": false,
+        "opik": false
+      },
+      "rate_limiting": {
+        "helicone": true,
+        "langfuse": false,
+        "opik": false
+      }
+    },
+    "when_to_choose": {
+      "helicone": "When you need an AI Gateway with unified access to 100+ providers and want minimal integration code",
+      "langfuse": "When you need OTel-native observability with strong prompt management and evaluation, or already invested in OpenTelemetry",
+      "opik": "When you want a fully open-source self-hostable platform with agent optimization and guardrails, no commercial license needed"
+    }
+  },
+  "openllmetry_integration": {
+    "description": "Log LLM traces directly to Helicone, bypassing the proxy, with OpenLLMetry",
+    "url": "https://docs.helicone.ai/getting-started/integration-method/openllmetry",
+    "approach": "Asynchronous logging that keeps Helicone out of the app's critical path",
+    "supported_providers": [
+      "OpenAI",
+      "Anthropic",
+      "Azure OpenAI",
+      "Cohere",
+      "AWS Bedrock",
+      "Google AI Platform"
+    ],
+    "node_js_setup": {
+      "install": "npm install @helicone/async",
+      "package": "@helicone/async",
+      "class": "HeliconeAsyncLogger",
+      "init_method": "logger.init()"
+    },
+    "python_setup": {
+      "install": "pip install helicone-async",
+      "package": "helicone-async",
+      "class": "HeliconeAsyncLogger",
+      "init_method": "logger.init()"
+    },
+    "properties": {
+      "description": "Set properties for sessions, user metrics, and more",
+      "node_method": "logger.withProperties({...}, callback)",
+      "python_method": "logger.set_properties({...})",
+      "example_properties": [
+        "Helicone-Session-Id",
+        "Helicone-Session-Path",
+        "Helicone-Session-Name"
+      ]
+    },
+    "disable_logging": {
+      "description": "Completely disable all logging to Helicone in async mode",
+      "python_methods": ["logger.disable_logging()", "logger.enable_logging()"],
+      "node_status": "Coming soon"
+    },
+    "comparison_with_proxy": "Async mode ensures Helicone issues never cause app outages; useful when you want observability without proxy in the request path",
+    "comparison_url": "https://docs.helicone.ai/references/proxy-vs-async"
+  },
+  "integration_with_llm_providers": {
+    "openai": {
+      "helicone": "Proxy via baseURL change OR Python/JS SDK OR OpenLLMetry async",
+      "langfuse": "Native OpenAI integration via @observe decorator or OpenAI wrapper",
+      "url_helicone": "https://docs.helicone.ai/integrations/openai/python"
+    },
+    "anthropic": {
+      "helicone": "Proxy via baseURL OR Python/JS SDK OR OpenLLMetry",
+      "langfuse": "Native Anthropic integration with usage telemetry relay (v4.44.0+)",
+      "url_helicone": "https://docs.helicone.ai/integrations/anthropic/python"
+    },
+    "custom_llms": {
+      "helicone": [
+        "Manual Logger SDK (TypeScript, Python, Go)",
+        "cURL integration for any HTTP endpoint",
+        "Logger SDK for custom tools"
+      ],
+      "langfuse": [
+        "Manual span creation via get_client()",
+        "OpenTelemetry exporter to Langfuse",
+        "Custom observation types"
+      ],
+      "urls_helicone": [
+        "https://docs.helicone.ai/getting-started/integration-method/manual-logger-python",
+        "https://docs.helicone.ai/getting-started/integration-method/manual-logger-typescript"
+      ]
+    }
+  },
+  "key_takeaways": [
+    "Helicone is an AI Gateway-first observability platform with 100+ model provider support via single API key",
+    "Helicone's unique features: AI Gateway routing, prompt caching, custom rate limits, automatic fallbacks",
+    "Langfuse v4.47.0 released 2026-09-29 (verified) with ClickHouse Native write strategy and AI gateway full-mode input capture",
+    "Langfuse Python SDK v4.15.6 verified on PyPI (released 2026-09-24), OTel-native after v4 rewrite in March 2026",
+    "Opik (Comet) offers full Apache-2.0 self-hostable platform with Agent Optimizer and Guardrails",
+    "All three platforms offer OSS self-hosting; only Helicone offers an AI Gateway abstraction",
+    "OpenLLMetry integration is unique to Helicone for async proxy-free logging"
+  ]
+}

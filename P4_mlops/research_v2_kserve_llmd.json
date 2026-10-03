@@ -1,0 +1,317 @@
+{
+  "topic": "KServe v0.21.0 & llm-d v0.10.0 (Sep 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/kserve/kserve/releases/tag/v0.21.0",
+    "https://github.com/kserve/kserve",
+    "https://kserve.github.io/website/",
+    "https://github.com/llm-d/llm-d",
+    "https://github.com/llm-d/llm-d/releases/tag/v0.10.0",
+    "https://llm-d.ai/docs/architecture",
+    "https://www.cncf.io/blog/2026/03/24/welcome-llm-d-to-the-cncf-evolving-kubernetes-into-sota-ai-infrastructure/",
+    "https://github.com/ray-project/kuberay"
+  ],
+  "kserve_v021": {
+    "release_date": "2026-09-25",
+    "tag": "v0.21.0",
+    "cut_from": "main @ d1482554fc4f66dd41aee70e01f5174e24f265bd",
+    "llmisvc_api": {
+      "full_name": "LLMInferenceService",
+      "short_name": "LLMISvc",
+      "group": "serving.kserve.io",
+      "api_versions": [
+        "v1alpha1",
+        "v1alpha2"
+      ],
+      "promotion_status": "GA-in-progress (v1alpha2 current, docs updated from v1alpha1 to v1alpha2 in v0.21.0, PR #5804)",
+      "schema_resources": {
+        "CRD_helm_chart": "helm-chart-kserve-llmisvc-crd-v0.21.0-rc1.tgz",
+        "resources_helm_chart": "helm-chart-kserve-llmisvc-resources-v0.21.0-rc1.tgz"
+      },
+      "purpose": "Kubernetes-native API for serving Large Language Models. Replaces/supplements the older generic InferenceService CRD for LLM-specific workloads by encapsulating model server pods, prefill/decode disaggregation sidecar, scheduler plugin (EPP), and gateway wiring in a single declarative resource.",
+      "key_spec_fields": {
+        "model": "Reference to a served model (URI, OCI artifact, or HF model id)",
+        "replicas": "Workload replica count",
+        "router": {
+          "gateway": "Gateway API reference (HTTPRoute/Gateway)",
+          "route": "HTTPRoute configuration",
+          "scheduler": "EPP/EndpointPickerConfig reference for inference scheduler",
+          "tokensPerRequest": "Used for canary traffic-splitting math"
+        },
+        "workload": {
+          "type": "Deployment | LeaderWorkerSet (LWS) | RawDeployment",
+          "template": "Pod template for model server",
+          "rolloutStrategy": "Rolling-update strategy (added in v0.21.0, PR #5916)",
+          "canaryTrafficPolicy": "Canary split (gated on readiness, PR #5984)"
+        },
+        "prefill": "Optional disaggregated prefill worker spec (drives --kv-transfer-config generation, fixed in v0.21.0 PR #5880)",
+        "decode": "Optional disaggregated decode worker spec",
+        "tokenizer": "Optional sidecar / vLLM render deployment (UDS tokenizer sidecar replaced by vLLM render deployment in v0.21.0 PR #5712; can be skipped, PR #5913)",
+        "scaling": {
+          "scaler": "KEDA | HPA | Direct (direct KEDA scaling added in v0.21.0, PR #5839)"
+        },
+        "annotations": "DRA ResourceClaims (PR #5828), WVA / Well-Verified Adapter annotations (PR #5722)"
+      },
+      "auto_assigned_resources": "v0.21.0 E2E auto-assigns LLMInferenceService CRs and consolidates pytest markers (PR #5837)"
+    },
+    "new_features": [
+      "Replace UDS tokenizer sidecar with vLLM render deployment (PR #5712)",
+      "Migrate WVA from VA CRD to annotation-based discovery (PR #5722)",
+      "Add resourceClaims support for DRA in ServingRuntime (PR #5828)",
+      "Restructure CRD management for independent installation (PR #5843)",
+      "Migrate EndpointPickerConfig apiversion for llmisvc (PR #5774)",
+      "Migrate deprecated --model-server-metrics-* flag to metrics-data-source plugin (PR #5877, #5892, #5930)",
+      "New TLS flag for disagg-sidecar (PR #5875)",
+      "Add direct KEDA scaling for LLMISvc (PR #5839)",
+      "Add rolloutStrategy field for rolling-update control (PR #5916)",
+      "Canary traffic-splitting with readiness gating (PR #5984, #5912, #5896)",
+      "Detect scheduler plugins and latency-producer plugin from template args (PR #5931, #5937)",
+      "Skip v1alpha2 InfPool reconcile when CRD absent (PR #5890)",
+      "Skip pod spec build when tokenizer disabled (PR #5913)",
+      "Re-enqueue group peers when status model names change (PR #5943)",
+      "Validate rendered config templates (PR #5918)",
+      "Detect and strip validation from LLMIServiceConfig CRD (PR #5888)",
+      "Agentic tool-calling guide and samples (PR #5906)",
+      "Fully qualify opt-125m-cpu sample image and bump to v0.23.0 (PR #5970)",
+      "Python 3.13 support (PR #5897)",
+      "Detect scheduler plugins from template args (PR #5931)",
+      "KEDA operator pod label configurable via env var (PR #5842)",
+      "Migrate Agent AWS SDK v1 to v2 (PR #5438)",
+      "Add support for Python 3.13 in PMMLServer (pyjnius 1.7.0, PR #5978)",
+      "Agent crash hardening on model-spec unmarshal failure (PR #5700)",
+      "RawDeployment HTTPRoute canary traffic splitting (PR #5912)"
+    ],
+    "security_and_dependency_updates": [
+      "bump dulwich >= 1.2.5 in kserve-storage (PR #5840)",
+      "bump cryptography >= 48.0.1 (PR #5957)",
+      "bump go-jose/go-jose/v4 to v4.1.4 (GHSA-78h2-9frx-2jm8, PR #5985)",
+      "bump Pillow >= 12.2.0 (CVE-2026-40192, PR #5959)",
+      "bump aiohttp to 3.13.3 (zip-bomb DoS fix, PR #5971)",
+      "update black to 26.3.1 (CVE-2026-32274, PR #5953)",
+      "RBAC: harden controller-manager ClusterRoles (PR #5785)"
+    ],
+    "changelog": {
+      "merged_prs_estimate": "~150 (release page truncated, several categories)",
+      "contributors": "~40 distinct contributors in v0.21.0",
+      "breaking_changes": [
+        "UDS tokenizer sidecar removed in favor of vLLM render deployment (PR #5712) — existing users must update ServingRuntime",
+        "EndpointPickerConfig apiversion migrated for llmisvc (PR #5774)",
+        "--model-server-metrics-* flags deprecated, replaced by metrics-data-source plugin (PR #5877, #5892, #5930)",
+        "Old TLS flag dropped for disagg-sidecar (PR #5875)",
+        "LLMIServiceConfig CRD validation stripped (PR #5888)",
+        "LLMISvc samples migrated v1alpha1 -> v1alpha2 (PR #5804)"
+      ],
+      "fixes_highlights": [
+        "Escape quotes in generated --kv-transfer-config (PR #5880)",
+        "Eliminate data race in API resource discovery cache (PR #5891)",
+        "Fix isvc headless status.address.url incorrect port (PR #5968)",
+        "Gate canary traffic on readiness to prevent transient 503s (PR #5984)",
+        "Stabilize canary lifecycle & traffic e2e tests (PR #5857, #5858, #5859, #5861, #5876, #5884, #5896, #5919)"
+      ]
+    }
+  },
+  "llm_d_v010": {
+    "github": "https://github.com/llm-d/llm-d",
+    "release_tag": "v0.10.0",
+    "release_date": "2026-09-29",
+    "release_manager": "Gregory-Pereira (Red Hat)",
+    "purpose": "High-performance distributed LLM inference serving stack on Kubernetes. Provides production-grade orchestration and optimizations above model servers (vLLM, SGLang, TensorRT-LLM): intelligent routing, advanced KV-cache management, prefill/decode disaggregation, wide expert parallelism, and SLO-aware autoscaling.",
+    "governance": {
+      "foundation": "CNCF Sandbox project",
+      "founded_by": ["Red Hat", "Google Cloud", "IBM Research", "CoreWeave", "NVIDIA"],
+      "supporters": ["AMD", "Cisco", "Hugging Face", "Intel", "Lambda", "Mistral AI", "UC Berkeley", "University of Chicago"],
+      "license": "Apache-2.0",
+      "stars": "~4.7k",
+      "forks": "~800"
+    },
+    "high_level_themes": [
+      "Operational hardening — rollouts, HA, and failure behavior operators can trust",
+      "Production readiness — graduate flagship paths from 'works' to 'default'"
+    ],
+    "inference_scheduler": {
+      "name": "llm-d-router-endpoint-picker (EPP)",
+      "version": "v0.11.0",
+      "image": "ghcr.io/llm-d/llm-d-router-endpoint-picker",
+      "conformance": "Gateway API Inference Extension (GAIE) ext-proc protocol",
+      "responsibilities": [
+        "Score and select model-server pods based on real-time metrics, KV-cache affinity, and configured policies",
+        "Prefix-cache-aware (heuristic and precise) routing",
+        "Load-aware balancing",
+        "Predicted-latency scoring (XGBoost-based consultant sidecar, though llm-d-latency-predictor deprecated in v0.10.0)",
+        "KV-cache transfer orchestration between prefill and decode pods (disaggregated serving)"
+      ],
+      "integrations": [
+        "GAIE CRDs v1.5.0",
+        "Envoy AI Gateway v0.7.0 / Envoy Gateway v1.8.1",
+        "AgentGateway v1.5.0 (formerly kgateway)",
+        "Istio 1.29.4"
+      ]
+    },
+    "kv_cache_disaggregation": {
+      "description": "llm-d provides a multi-tiered ecosystem for KV-cache reuse and global indexing.",
+      "components": [
+        {
+          "name": "Prefix-Cache Aware Routing",
+          "purpose": "Route requests to the pod holding the longest matching prefix in its KV cache, maximizing cache hits"
+        },
+        {
+          "name": "KV-Cache Indexer (precise)",
+          "purpose": "Event-driven global index of cache state across all model-server pods (replaces heuristic-only matching)",
+          "location_in_repo": "llm-d/llm-d-router (was llm-d/llm-d-kv-cache, migrated in v0.10.0)"
+        },
+        {
+          "name": "Tiered Prefix Cache / KV Offloader",
+          "purpose": "Offload KV blocks to CPU memory (LMCache) or SSD to extend effective working-set size for multi-turn conversations",
+          "connector_evolution": "llmd-fs-connector DEPRECATED in v0.10.0; OffloadingConnector upstreamed into vLLM (v0.30.0)"
+        }
+      ],
+      "replication_kv_lease": "PD flow supports KV lease extension (introduced in v0.9, refined through v0.10)",
+      "hierarchical_kv_metrics": "13.9x throughput improvement at 250 concurrent users vs GPU-only (4x H100), per v0.5 benchmark blog"
+    },
+    "v010_component_versions": {
+      "router_endpoint_picker": "v0.11.0",
+      "router_disagg_sidecar": "v0.11.0",
+      "inference_sim": "v0.11.2",
+      "rocm_image": "v0.10.0",
+      "xpu_image": "v0.10.0",
+      "xpu_sglang_image": "v0.10.0",
+      "cpu_image": "v0.10.0",
+      "benchmark": "v0.8.0",
+      "autoscaling_helm": "v0.9.0 (renamed from workload-variant-autoscaler)",
+      "async": "v0.10.0",
+      "batch_gateway": "v0.6.0",
+      "vllm_base": "v0.30.0",
+      "sglang": "v0.5.20",
+      "tensorrt_llm": "1.3.0rc28",
+      "gateway_api_crds": "v1.5.1",
+      "gaie_crds": "v1.5.0",
+      "istio": "1.29.4",
+      "leader_worker_set": "0.11.0",
+      "inference_perf": "v0.7.0"
+    },
+    "v010_upstream_model_server_images": [
+      {"engine": "vLLM", "image": "docker.io/vllm/vllm-openai", "tag": "v0.30.0"},
+      {"engine": "vLLM Omni", "image": "docker.io/vllm/vllm-omni", "tag": "v0.28.0"},
+      {"engine": "vLLM TPU", "image": "docker.io/vllm/vllm-tpu", "tag": "v0.29.0"},
+      {"engine": "vLLM XPU", "image": "docker.io/vllm/vllm-openai-xpu", "tag": "v0.30.0"},
+      {"engine": "vLLM ROCm", "image": "docker.io/vllm/vllm-openai-rocm", "tag": "v0.30.0"},
+      {"engine": "vLLM ROCm Omni", "image": "docker.io/vllm/vllm-omni-rocm", "tag": "v0.28.0"},
+      {"engine": "vLLM CPU", "image": "docker.io/vllm/vllm-openai-cpu", "tag": "v0.30.0"},
+      {"engine": "SGLang", "image": "docker.io/lmsysorg/sglang", "tag": "v0.5.20"},
+      {"engine": "TensorRT-LLM", "image": "nvcr.io/nvidia/tensorrt-llm/release", "tag": "1.3.0rc28"}
+    ],
+    "deprecations_and_migrations_in_v010": [
+      "ghcr.io/llm-d/llm-d-cuda DEPRECATED -> docker.io/vllm/vllm-openai",
+      "ghcr.io/llm-d/llm-d-aws DEPRECATED -> public.ecr.aws/deep-learning-containers/vllm",
+      "llmd-fs-connector DEPRECATED; absorbed into vLLM as OffloadingConnector",
+      "llm-d-latency-predictor DEPRECATED (findings to be archived)",
+      "llm-d/llm-d-kv-cache migrated -> llm-d/llm-d-router",
+      "llm-d/llm-d-workload-variant-autoscaler renamed -> llm-d/llm-d-autoscaling"
+    ],
+    "supply_chain_changes_in_v010": [
+      "Moved dev builds to quay.io (unsigned, courtesy CI images)",
+      "Production images stay on ghcr.io and are cosign-signed for provenance",
+      "Image names unified (e.g. quay.io/llm-d/llm-d-cuda for dev vs ghcr.io/llm-d/llm-d-cuda for prod)"
+    ],
+    "performance_highlights_cumulative": [
+      "3x higher output throughput, 2x faster TTFT with prefix-cache-aware routing vs round-robin (Llama 3.1 70B on 4x AMD MI300X, Tesla / Red Hat)",
+      "40% reduction in TTFT and ITL with predicted-latency scheduling vs heuristics (NVIDIA GPUs, Google)",
+      "Up to 70% higher tokens/sec with prefill/decode disaggregation vs standard vLLM (GPT-OSS on NVIDIA B200 p6-b200, AWS)",
+      "10-30% throughput improvement with disaggregated serving (GPT-OSS-120B and Llama 3.3 70B on AMD MI300X, Oracle)",
+      "50k tokens/sec cluster throughput with Wide Expert-Parallelism on 16x16 NVIDIA B200 (~3.1k tok/s per GPU)",
+      "13.9x throughput improvement with hierarchical KV offloading at 250 concurrent users (4x NVIDIA H100)"
+    ]
+  },
+  "comparison_with_kuberay": {
+    "kuberay_summary": "KubeRay is the Kubernetes operator for Ray (RayCluster, RayJob, RayService CRDs). It manages Ray clusters on Kubernetes; users run LLM workloads by deploying a Ray Serve application inside the cluster.",
+    "kserve_llmisvc_summary": "KServe's LLMISvc is purpose-built for LLM serving with native support for prefill/decode disaggregation, scheduler plugins (EPP), and inference-aware routing.",
+    "axes": [
+      {
+        "axis": "API surface",
+        "kserve_llmisvc": "Single LLMInferenceService CRD; model, scheduler, routing, and scaling co-declared",
+        "kuberay": "RayCluster/RayJob/RayService CRDs + user-managed Ray Serve Python code"
+      },
+      {
+        "axis": "Routing intelligence",
+        "kserve_llmisvc": "Built-in support for llm-d-router / EPP (prefix-cache, predicted-latency)",
+        "kuberay": "Generic Ray Serve proxy; LLM-aware routing requires custom Ray Serve deployment logic"
+      },
+      {
+        "axis": "Disaggregation",
+        "kserve_llmisvc": "Native prefill/decode workers with kv-transfer-config generation (v0.21.0 fixes quotes)",
+        "kuberay": "Achievable via separate actors/serve deployments but no first-class PD topology"
+      },
+      {
+        "axis": "Autoscaling",
+        "kserve_llmisvc": "Direct KEDA / HPA / WVA integration, SLO-aware signals from EPP",
+        "kuberay": "RayCluster autoscaler + Ray Serve autoscaler; metrics exported via Ray dashboard"
+      },
+      {
+        "axis": "Workload fit",
+        "kserve_llmisvc": "Inference-first: chat, code-completion, agentic tool calling, multimodal, batch",
+        "kuberay": "General-purpose: training, RL, fine-tuning, hyperparameter search, batch + online inference"
+      },
+      {
+        "axis": "Gateway",
+        "kserve_llmisvc": "Gateway API + GAIE for inference extension; canary traffic with readiness gating",
+        "kuberay": "Ray Service Ingress; typically paired with a separate gateway (e.g. Envoy, Istio)"
+      },
+      {
+        "axis": "Ecosystem",
+        "kserve_llmisvc": "v0.21.0 integrates vLLM-render tokenizer, supports DRA ResourceClaims, TLS profile integration",
+        "kuberay": "Strong general Ray ecosystem (actors, datasets, RLlib, Tune)"
+      }
+    ],
+    "recommendation": "Choose LLMISvc + llm-d for inference-only production LLM serving where routing intelligence, prefix-cache reuse, and prefill/decode disaggregation matter. Choose KubeRay when workloads span training, RL, fine-tuning, or when heterogeneous multi-model Ray pipelines are needed."
+  },
+  "framework_integration": {
+    "vllm": {
+      "image_primary": "docker.io/vllm/vllm-openai v0.30.0 (per llm-d v0.10.0)",
+      "image_variants": ["vllm-omni v0.28.0", "vllm-tpu v0.29.0", "vllm-openai-xpu v0.30.0", "vllm-openai-rocm v0.30.0", "vllm-openai-cpu v0.30.0"],
+      "role_in_kserve": "Default model server for LLMISvc; LLMISvc generates its pod spec from a ServingRuntime referencing a vLLM image (e.g. KServe sample uses vllm-openai v0.23.0 image)",
+      "role_in_llm_d": "Most-tested and recommended engine across all hardware accelerators in llm-d well-lit paths",
+      "version_used_by_kserve_sample_opt_125m_cpu": "v0.23.0 (PR #5970)",
+      "key_features_used": [
+        "vLLM disagg prefill/decode via --kv-transfer-config (generated by LLMISvc reconciler)",
+        "vLLM render tokenizer (replaced UDS tokenizer sidecar in KServe v0.21.0 PR #5712)",
+        "OffloadingConnector (upstreamed from llmd-fs-connector, tiered prefix cache)"
+      ]
+    },
+    "sglang": {
+      "image": "docker.io/lmsysorg/sglang v0.5.20",
+      "role_in_llm_d": "Second-class-supported engine; tiered prefix cache, multimodal optimized-baseline, XPU WideEP guide backend",
+      "llm_d_image_for_xpu": "ghcr.io/llm-d/llm-d-xpu-sglang v0.10.0",
+      "kserve_compatibility": "Usable via custom ServingRuntime in KServe; not first-class in v0.21.0 docs but supported"
+    },
+    "tensorrt_llm": {
+      "image": "nvcr.io/nvidia/tensorrt-llm/release 1.3.0rc28",
+      "role_in_llm_d": "Tested in v0.10.0; one of three engines in the v0.9 release matrix",
+      "kserve_compatibility": "Usable via NVIDIA's NeMo / Triton ServingRuntime; KServe LLMISvc is engine-agnostic"
+    },
+    "kubernetes_operator_patterns": {
+      "controller_architecture": "KServe controller-manager reconciles InferenceService and LLMInferenceService CRDs; llm-d components run as separate deployments (router, disagg-sidecar, inference-sim, EPP) managed by Helm charts",
+      "crd_management": "v0.21.0 PR #5843 restructures CRD management for independent installation; ships separate Helm charts (kserve-crd, kserve-llmisvc-crd, kserve-localmodel-crd, kserve-resources)",
+      "gateway_integration": "Gateway API + Gateway API Inference Extension (GAIE); AgentGateway v1.5.0 (formerly kgateway), Envoy Gateway v1.8.1, Envoy AI Gateway v0.7.0",
+      "autoscaling": "Direct KEDA scaling (PR #5839) added in v0.21.0; HPA also supported; WVA (now llm-d-autoscaling) for SLO-aware globally-optimized placement",
+      "storage_integration": "OCI model delivery paths with measured startup benchmarks added (PR #5852); S3-init job hardened (PR #5846); Cluster TLS security profile integration (PR #5791)",
+      "leader_worker_set": "kubernetes-sigs/lws 0.11.0 used for disaggregated serving topology (prefill + decode workers under a single LWS)",
+      "observability": "Grafana dashboards for flow control (PR #1629); per-guide troubleshooting docs (PR #2129); coordinator role for fleet-wide visibility (PR #2119)",
+      "resource_management": "DRA ResourceClaims support in ServingRuntime (PR #5828) for hardware-aware scheduling; KEDA via ScaledObject CRD",
+      "rbac_and_security": "Hardened controller-manager ClusterRoles (PR #5785); dependency upgrades for cryptography, Pillow, aiohttp, black, go-jose",
+      "deployment_patterns": [
+        "Serverless mode (Knative)",
+        "RawDeployment mode (with HTTPRoute canary splitting added in v0.21.0 PR #5912)",
+        "LeaderWorkerSet (LWS) mode for multi-GPU/multi-host",
+        "Disaggregated Set for prefill+decode (via llm-d, integrated into LLMISvc)"
+      ]
+    },
+    "integrations_summary": [
+      "KServe v0.21.0 LLMISvc is the primary Kubernetes-native declarative API for LLM serving",
+      "llm-d v0.10.0 is the recommended disaggregation/router stack that LLMISvc consumes via the EPP and disagg-sidecar",
+      "vLLM v0.30.0 is the canonical engine; SGLang v0.5.20 and TensorRT-LLM 1.3.0rc28 are first-class alternatives",
+      "Gateway API + GAIE is the unified ingress layer; multiple gateway implementations (Istio, Envoy, AgentGateway) supported",
+      "KEDA / WVA drive scale-out; DRA ResourceClaims model hardware accelerators"
+    ]
+  }
+}

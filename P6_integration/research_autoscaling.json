@@ -1,0 +1,641 @@
+{
+  "topic": "LLM Auto-Scaling and Load Balancing 2026",
+  "research_date": "2026-09-29",
+  "scope": "Production-grade auto-scaling, load balancing, and cost optimization for LLM inference serving systems on Kubernetes, with focus on GPU workloads, streaming endpoints, and multi-region patterns.",
+  "sources": [
+    {
+      "id": "keda_scalers",
+      "title": "KEDA Scalers (v2.21)",
+      "url": "https://keda.sh/docs/2.21/scalers/",
+      "publisher": "KEDA Project (CNCF)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "KEDA exposes 60+ event-source scalers (Kafka, RabbitMQ, Prometheus, Redis, AWS SQS, Azure Event Hubs, GCP Pub/Sub, Metrics API, External Push) and a Metrics API server that feeds custom values to HPA. UseCachedMetrics reduces scaler load by serving HPA polls from a per-polling-interval cache."
+    },
+    {
+      "id": "keda_scaling_deployments",
+      "title": "Scaling Deployments, StatefulSets & Custom Resources",
+      "url": "https://keda.sh/docs/2.21/concepts/scaling-deployments/",
+      "publisher": "KEDA Project",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Defines 0->1 (activation, controlled by IsActive and activationThreshold) vs 1->N (scaling, controlled by threshold to HPA) phases; supports scalingModifiers expr formulas, per-trigger fallback, pause-scale-in/out annotations, and HPA ownership transfer."
+    },
+    {
+      "id": "karpenter_getting_started",
+      "title": "Karpenter Getting Started",
+      "url": "https://karpenter.sh/docs/getting-started/",
+      "publisher": "Karpenter (kubernetes-sigs)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Karpenter provisions right-sized nodes (including GPUs via taints and nodeSelector requirements) in under a minute by directly calling EC2 Fleet; supports spot, on-demand, and reserved capacity types."
+    },
+    {
+      "id": "karpenter_nodepools",
+      "title": "Karpenter NodePools",
+      "url": "https://karpenter.sh/docs/concepts/nodepools/",
+      "publisher": "Karpenter",
+      "date_accessed": "2026-09-29",
+      "key_finding": "NodePool template supports instance requirements (category, family, generation, hypervisor), taints, startupTaints, expireAfter, terminationGracePeriod, limits (cpu/memory/GPU/nodes), weight, disruption.consolidationPolicy (WhenEmpty / Balanced / WhenEmptyOrUnderutilized) and consolidation budgets."
+    },
+    {
+      "id": "karpenter_disruption",
+      "title": "Karpenter Disruption (consolidation, drift, expiration, interruption)",
+      "url": "https://karpenter.sh/docs/concepts/disruption/",
+      "publisher": "Karpenter",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Consolidation policies WhenEmpty (most conservative), Balanced (savings vs. disruption scoring), WhenEmptyOrUnderutilized (lowest cost). Spot-to-spot consolidation uses price-capacity-optimized and requires min 15 instance-type flexibility for single-node replacement. Spot interruptions give 2-minute notice; Karpenter drains and pre-spins replacements."
+    },
+    {
+      "id": "karpenter_migrate_cas",
+      "title": "Migrating from Cluster Autoscaler to Karpenter",
+      "url": "https://karpenter.sh/docs/getting-started/migrating-from-cas/",
+      "publisher": "Karpenter (AWS provider)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Migration path requires removing CAS-managed node groups, tagging subnets/SGs with karpenter.sh/discovery, deploying Karpenter via Helm chart (v1.14.1), and creating NodePool + EC2NodeClass with capacity-type requirements including spot."
+    },
+    {
+      "id": "eks_autoscaling",
+      "title": "EKS Scale cluster compute with Karpenter and Cluster Autoscaler",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html",
+      "publisher": "AWS",
+      "date_accessed": "2026-09-29",
+      "key_finding": "AWS documents three options: EKS Auto Mode (built on Karpenter), self-managed Karpenter, and Cluster Autoscaler. EKS Auto Mode automatically creates, consolidates, and deletes nodes when pods cannot fit."
+    },
+    {
+      "id": "k8s_hpa",
+      "title": "Kubernetes Horizontal Pod Autoscaling",
+      "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+      "publisher": "Kubernetes",
+      "date_accessed": "2026-09-29",
+      "key_finding": "HPA v2 supports custom and external metrics via the Metrics API, behavior fields (scaleUp/scaleDown stabilization windows, policies), and per-resource scaling. KEDA's metrics server plugs into HPA's external metrics pipeline."
+    },
+    {
+      "id": "vpa_readme",
+      "title": "Vertical Pod Autoscaler (kubernetes/autoscaler)",
+      "url": "https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/README.md",
+      "publisher": "Kubernetes SIG Autoscaling",
+      "date_accessed": "2026-09-29",
+      "key_finding": "VPA has three components (recommender, updater, admission-controller). Known limitation: incompatible with HPA on CPU/memory for the same metric and incompatible with pod-level resources (work in progress via AEP-7571)."
+    },
+    {
+      "id": "envoy_http_connection_mgmt",
+      "title": "Envoy HTTP connection management",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/http/http_connection_management",
+      "publisher": "Envoy Project",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Envoy's HTTP connection manager supports HTTP/1.1, HTTP/2, HTTP/3, and WebSockets. Long-lived streams (SSE, WebSocket) are supported natively; retry policies and host predicates are configurable. Streaming responses preserve streams across upgrade/keepalive."
+    },
+    {
+      "id": "nginx_http_lb",
+      "title": "NGINX HTTP Load Balancing",
+      "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/",
+      "publisher": "F5 / NGINX",
+      "date_accessed": "2026-09-29",
+      "key_finding": "NGINX supports Round Robin, Least Connections, IP Hash, Generic Hash (with consistent/ketama), Least Time, and Random (Plus) load-balancing algorithms. Slow-start (Plus), session persistence via sticky cookie/route/learn, and HTTP/2 upstream support are production-grade for LLM endpoints."
+    },
+    {
+      "id": "aws_spot",
+      "title": "Amazon EC2 Spot Instances",
+      "url": "https://aws.amazon.com/ec2/spot/",
+      "publisher": "AWS",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Spot provides up to 90% savings vs on-demand; average historical interruption rate <5% across all Regions/instance types. Best practice: maximize diversity across instance types and AZs using attribute-based instance type selection (ABS) and Spot Placement Score."
+    },
+    {
+      "id": "aws_multiregion",
+      "title": "AWS Multi-Region Fundamentals",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-multi-region-fundamentals/welcome.html",
+      "publisher": "AWS Prescriptive Guidance",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Multi-region deployments enable active-active, active-passive, and hybrid patterns for resilience and data sovereignty; route via Amazon Route 53 latency/geoproximity policies and AWS Global Accelerator."
+    }
+  ],
+  "keda": {
+    "summary": "KEDA (Kubernetes Event-Driven Autoscaling) extends HPA with event-source-aware scaling, scale-to-zero, and 60+ scalers. For LLM serving it is best used to scale auxiliary workers (pre/post-processing, embeddings, batch jobs) by queue depth (Kafka, RabbitMQ, Redis Streams, NATS, SQS) and to drive LLM serving replica count via custom Prometheus metrics (queue depth, time-to-first-token p95, KV-cache utilization).",
+    "architecture": {
+      "components": [
+        "KEDA Operator (controller per ScaledObject)",
+        "KEDA Metrics Server (custom-metrics.k8s.io) plugged into HPA external metrics API",
+        "ScaledObject CRD (1->N phase) and ScaledJob CRD (job-style scaling)",
+        "Admission Webhooks (HPA ownership transfer, validation)"
+      ],
+      "data_flow": "Event source -> KEDA scaler queries source -> metrics server exposes to HPA -> HPA drives Deployment replicas. 0->1 activation uses IsActive + activationThreshold; 1->N scaling uses threshold fed to HPA."
+    },
+    "relevant_scalers_for_llm": [
+      "prometheus (primary — read vLLM/TGI/queue metrics, request latency, KV-cache usage, time-to-first-token)",
+      "metrics-api (custom HTTP endpoints)",
+      "external / external-push (push custom scale decisions)",
+      "kafka, rabbitmq-queue, redis-streams, redis-lists, nats-jetstream, gcp-pub-sub, aws-sqs, aws-kinesis (queue-backlog driven scaling)",
+      "cron (predictive/prewarm — schedule minimum replica floor)",
+      "kubernetes-workload (mirror traffic from another pod)"
+    ],
+    "key_features": [
+      "Scale to/from zero with cooldownPeriod and pollingInterval",
+      "scalingModifiers formula language (expr): e.g. (kv_cache_used + pending_requests)/2",
+      "Per-trigger fallback with nil-coalescing operator `??`",
+      "useCachedMetrics reduces backend load (cannot be used for cpu/memory/cron scalers)",
+      "Pause annotations: autoscaling.keda.sh/paused, paused-replicas, paused-scale-in, paused-scale-out",
+      "force-activation annotation overrides IsActive",
+      "ScalingModifiers behavior with activationTarget separate from target"
+    ],
+    "advanced_formula_example": "formula: 'kv_cache_pct > 80 ? pending_requests/2 : pending_requests'; target: '10'; activationTarget: '1'",
+    "production_caveats": [
+      "Avoid mixing KEDA-driven HPA with a CPU/memory HPA on the same Deployment (HPA ownership transfer required)",
+      "Do not use useCachedMetrics for sub-second latency-sensitive metrics",
+      "Long-running inference replicas should use lifecycle preStop hook + terminationGracePeriodSeconds to avoid SIGTERM during token generation",
+      "Watch HPA stabilization window: default scaleDown stabilization can be 5 minutes, too slow for bursty LLM traffic — tighten via behavior field"
+    ],
+    "use_case_for_llm_inference": "Recommended pattern: KEDA Prometheus scaler reading vLLM/TGI metrics `vllm:num_requests_waiting`, `vllm:gpu_cache_usage_perc`, `tgi:queue_size`, `tgi:mean_time_per_output_token`, combined in a scalingModifiers formula. Auxiliary components (embedding workers, postprocessors, evaluation jobs) use queue-based scalers (Kafka/RabbitMQ)."
+  },
+  "karpenter": {
+    "summary": "Karpenter is the modern replacement for Cluster Autoscaler for GPU LLM workloads. It watches unschedulable pods and launches right-sized EC2 instances directly via EC2 Fleet in <60 seconds, bypassing the ASG-managed node-group model.",
+    "vs_cluster_autoscaler": [
+      {
+        "aspect": "Provisioning latency",
+        "cluster_autoscaler": "3-5 min (ASG scale-up, instance bootstrap)",
+        "karpenter": "<60s (direct EC2 Fleet + parallel instance type selection)"
+      },
+      {
+        "aspect": "Node diversity",
+        "cluster_autoscaler": "Pinned to pre-defined ASG/launch template instance types",
+        "karpenter": "Dynamic selection across all compatible instance types within NodePool requirements"
+      },
+      {
+        "aspect": "Bin-packing efficiency",
+        "cluster_autoscaler": "Poor — often over-provisions because ASG granularity",
+        "karpenter": "Excellent — consolidation picks cheapest instance that fits pod requirements"
+      },
+      {
+        "aspect": "GPU support",
+        "cluster_autoscaler": "Manual — separate ASG per GPU family",
+        "karpenter": "Native — taints + requirements + instance-category filters for GPU (p4d, p5, g5, etc.)"
+      },
+      {
+        "aspect": "Consolidation",
+        "cluster_autoscaler": "Scale-down only (delete empty nodes)",
+        "karpenter": "Consolidation (delete empty, multi-node merge, single-node replace with cheaper instance)"
+      },
+      {
+        "aspect": "Drift",
+        "cluster_autoscaler": "Manual rolling replacement",
+        "karpenter": "Automatic drift detection for NodePool/EC2NodeClass changes"
+      },
+      {
+        "aspect": "Spot handling",
+        "cluster_autoscaler": "Spot-to-spot via mixed instances policy",
+        "karpenter": "Spot-to-spot consolidation with price-capacity-optimized strategy + min-15-instance-type flexibility heuristic"
+      }
+    ],
+    "node_pool_template_for_llm": {
+      "apiVersion": "karpenter.sh/v1",
+      "kind": "NodePool",
+      "spec_template": {
+        "nodeClassRef": "EC2NodeClass/gpu",
+        "requirements": [
+          "karpenter.k8s.aws/instance-category In [p, g]",
+          "karpenter.k8s.aws/instance-generation Gte 4",
+          "karpenter.sh/capacity-type In [spot, on-demand]",
+          "karpenter.k8s.aws/instance-hypervisor In [nitro]",
+          "kubernetes.io/arch In [amd64]",
+          "topology.kubernetes.io/zone In [us-west-2a, us-west-2b, us-west-2c]"
+        ],
+        "taints": [
+          {"key": "nvidia.com/gpu", "value": "present", "effect": "NoSchedule"}
+        ]
+      },
+      "limits": {
+        "cpu": "2000",
+        "memory": "8000Gi",
+        "nvidia.com/gpu": "32"
+      },
+      "disruption": {
+        "consolidationPolicy": "Balanced",
+        "consolidateAfter": "2m",
+        "budgets": [
+          {"nodes": "10%", "reasons": ["Underutilized", "Empty"]},
+          {"schedule": "0 9 * * mon-fri", "duration": "8h", "nodes": "0"}
+        ]
+      }
+    },
+    "consolidation_policies": {
+      "WhenEmpty": "Only delete empty nodes; no pod disruption. Most conservative.",
+      "Balanced": "Score savings vs disruption; skip actions where disruption cost > savings. Default for prod.",
+      "WhenEmptyOrUnderutilized": "Lowest possible cost; accepts churn."
+    },
+    "spot_best_practices_for_llm": [
+      "Always set karpenter.sh/capacity-type: spot in NodePool requirements",
+      "Use minValues on instance-category (>=2), instance-family (>=5), instance-type (>=10) for resilience to capacity shocks",
+      "Enable SpotToSpotConsolidation feature flag and price-capacity-optimized allocation strategy",
+      "Subscribe to interruption SQS queue (Karpenter Interruption Handler) — Karpenter drains on 2-min Spot interruption warning and pre-spins replacement",
+      "Keep one on-demand fallback capacity pool (separate NodePool with capacity-type=reserved or on-demand) for critical workloads"
+    ],
+    "interruption_handling": {
+      "events": ["Spot Interruption Warnings (2-min notice)", "Scheduled Maintenance", "Instance Status Check Failures", "Rebalance Recommendations (via NTH)"],
+      "behavior": "Karpenter cordons, drains, and terminates on interruption warning; in parallel provisions replacement node from same NodePool."
+    }
+  },
+  "hpa_custom": {
+    "summary": "HPA v2 with custom/external metrics is the canonical autoscaler for LLM serving. For vLLM/TGI, the best signals are request-queue depth, time-to-first-token (TTFT) p95, KV-cache utilization, and requests-in-flight (batch size).",
+    "api_version": "autoscaling/v2 (HPA v2 supports both ContainerResource and External metrics via custom.metrics.k8s.io and external.metrics.k8s.io)",
+    "recommended_metrics_for_llm": [
+      {
+        "metric": "vllm:num_requests_waiting",
+        "type": "External",
+        "source": "Prometheus Adapter or KEDA Prometheus scaler",
+        "rationale": "Direct proxy for unfulfilled demand; ideal scaling signal — when >0, need more replicas"
+      },
+      {
+        "metric": "vllm:gpu_cache_usage_perc",
+        "type": "External",
+        "source": "vLLM Prometheus exporter",
+        "rationale": "KV-cache pressure indicates headroom; >90% means new requests will preempt"
+      },
+      {
+        "metric": "tgi:queue_size / tgi:mean_time_per_output_token",
+        "type": "External",
+        "source": "TGI Prometheus metrics",
+        "rationale": "Queue depth + decode latency catch throughput saturation"
+      },
+      {
+        "metric": "vllm:time_to_first_token_seconds (p95)",
+        "type": "External",
+        "source": "Histogram from vLLM",
+        "rationale": "User-perceived latency SLO signal — scale on p95 latency SLO breach"
+      },
+      {
+        "metric": "DCGM_FI_DEV_GPU_UTIL / DCGM_FI_DEV_GPU_MEM_COPY_UTIL",
+        "type": "External",
+        "source": "NVIDIA DCGM exporter",
+        "rationale": "Lower-fidelity fallback; GPU util alone is misleading because of batching"
+      }
+    ],
+    "behavior_field_for_bursty_llm": {
+      "scaleUp": {
+        "stabilizationWindowSeconds": 0,
+        "policies": [
+          {"type": "Percent", "value": 100, "periodSeconds": 30},
+          {"type": "Pods", "value": 4, "periodSeconds": 30}
+        ],
+        "selectPolicy": "Max"
+      },
+      "scaleDown": {
+        "stabilizationWindowSeconds": 300,
+        "policies": [{"type": "Percent", "value": 10, "periodSeconds": 60}]
+      },
+      "rationale": "LLM traffic can burst in seconds but replicas cost minutes to spin up — aggressive scale-up, conservative scale-down. 5-min scale-down stabilization prevents flapping during traffic dips."
+    },
+    "formula_pattern": "desiredReplicas = ceil(currentReplicas * currentMetricValue / targetMetricValue); for latency SLOs, set targetMetricValue to the SLO threshold.",
+    "fallback_chain": "HPA supports only one metric source per metric type in a single HPA; use multiple HPAs (with HPA ownership transfer via KEDA) or compose with KEDA scalingModifiers for multi-metric decisioning."
+  },
+  "vpa": {
+    "summary": "VPA is generally NOT recommended for the LLM inference process because LLM serving models have well-known, fixed GPU memory footprints determined by model weights + KV-cache size, not by observed CPU/memory usage patterns. VPA may evict pods (via updater mode) which interrupts in-flight token generation.",
+    "when_vpa_helps_for_llm": [
+      "Sidecar / auxiliary services (logging agents, metrics exporters, prompt-template renderers) where memory leak detection matters",
+      "Pre/post-processing workers (tokenizers, output validators, embedding re-rankers)",
+      "In-process tuning where right-sizing GPU memory request to model+KvCache headroom prevents OOM at high concurrency"
+    ],
+    "update_modes": {
+      "Off": "Recommender only — generates recommendations without applying",
+      "Initial": "Applies recommendations only at pod creation",
+      "Auto": "Evicts pods to apply changes — disruptive for LLM serving (interrupts streaming responses)",
+      "Recreate": "Same as Auto"
+    },
+    "recommended_for_llm_inference": "Off mode (recommendation-only) used offline to tune resource.requests on the Deployment spec based on observed steady-state usage. Do NOT use Auto mode for the LLM serving pod.",
+    "known_limitations": [
+      "Not compatible with pod-level resources (work in progress via AEP-7571)",
+      "Updater evicts pods — incompatible with HPA on CPU/memory for same metric",
+      "Restart on update breaks streaming LLM responses mid-generation"
+    ],
+    "alternatives_for_llm_memory_tuning": [
+      "Manual resource tuning with model-aware formulas: memory.request = weights_size + (kv_cache_size_per_token * max_seq_len * max_batch_size) + framework_overhead",
+      "vLLM's --gpu-memory-utilization flag (0.0-1.0) controls KV-cache vs weights memory split",
+      "Dynamic Resource Allocation (DRA) for shared GPU allocation across pods (Kubernetes 1.33+)"
+    ]
+  },
+  "load_balancing": {
+    "summary": "LLM streaming endpoints (SSE over HTTP/1.1 or chunked HTTP, WebSocket) require long-lived connection support, request hedging for tail latency, and content-based session affinity to keep a multi-turn conversation on the same replica (KV-cache locality). Standard round-robin works but loses KV-cache locality, increasing TTFT.",
+    "streaming_specific_challenges": [
+      "Connections can last minutes (long completions) — balancer must hold them open without idling out workers",
+      "Workers must not be SIGTERM-killed mid-stream — requires graceful drain coordination with KEDA/HPA scale-down",
+      "SSL termination should preserve client affinity (PROXY protocol or sticky cookies)",
+      "Health checks must validate streaming health (active `/health` including KV-cache available)"
+    ],
+    "envoy": {
+      "strengths": [
+        "Native HTTP/1.1 chunked, HTTP/2, HTTP/3, WebSocket, gRPC streaming",
+        "External processing filter for token-aware routing decisions",
+        "Subset load balancing and ring hash for KV-cache-affinity routing",
+        "Retry policy with PreviousHostsPredicate and PreviousPrioritiesConfig",
+        "Active/passive health checks with outlier detection ejection",
+        "WASM filter support for LLM-specific routing (model ID, prompt size, routing header)"
+      ],
+      "config_for_llm": "Use ring_hash or consistent_hash on x-session-id header for session affinity; slow_start via load_balancing_policy; outlier_detection for unhealthy-replica ejection; request_mirror for shadow traffic.",
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/http/http"
+    },
+    "nginx_plus": {
+      "strengths": [
+        "Round Robin, Least Connections, Least Time, Generic Hash (consistent/ketama)",
+        "slow_start (Plus) for warm ramp of new replicas — protects cold-cache pods",
+        "sticky cookie / sticky route / sticky learn for session persistence",
+        "max_conns + queue (Plus) for connection-aware scheduling",
+        "Active health checks with HTTP probes"
+      ],
+      "config_for_llm": "least_conn or least_time=header for even load distribution; hash $http_x_session_id consistent for KV-cache locality; slow_start=60s for newly-joined replicas; active health checks hitting /health endpoint.",
+      "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/"
+    },
+    "haproxy": {
+      "strengths": [
+        "Mature layer-4 and layer-7 with very high connection throughput",
+        "stick-table for session affinity",
+        "Dynamic server-template for backend pool updates",
+        "Lower memory footprint than Envoy for simple round-robin L7"
+      ],
+      "caveats": "Less LLM-specific configuration in the wild; HTTP/2 streaming works but WebSocket via stick-table needs custom Lua."
+    },
+    "recommended_topology_for_llm_streaming": "Public internet -> Global Accelerator / Anycast IP -> Envoy edge (TLS termination, rate limiting, request validation) -> Internal L7 Envoy (ring-hash on session-id, outlier detection) -> vLLM/TGI pods. Use dedicated ingress controller (Envoy Gateway or NGINX Gateway Fabric) for Kubernetes-native traffic management.",
+    "request_hedging": "For tail-latency-sensitive workloads, Envoy's request_hedging policy sends a duplicate after a latency hedge (e.g., p95 TTFT) to a different replica. Avoid for stateful multi-turn LLM (KV-cache would be duplicated on both replicas); useful for stateless batch inference."
+  },
+  "multi_region": {
+    "summary": "Multi-region LLM deployment patterns serve three goals: latency reduction (regional inference), availability (region failure failover), and data-residency compliance (regional model/prompt storage). For LLM serving, GPU capacity is the limiting factor — regions with sparse GPU supply (smaller markets) need careful capacity planning.",
+    "patterns": [
+      {
+        "name": "Active-Active",
+        "description": "Each region serves its own users; Route 53 latency/geoproximity routes by client location. Used by hyperscalers and Anthropic-class providers.",
+        "pros": "Lowest latency, region-level redundancy",
+        "cons": "Need 2x capacity minimum; weight synchronization for fine-tuned adapters is complex; KV-cache state is regional (cold TTFT when session crosses regions)"
+      },
+      {
+        "name": "Active-Passive",
+        "description": "Primary region handles all traffic; secondary warm-standby with pre-provisioned capacity.",
+        "pros": "Lower steady-state cost; clearer data residency",
+        "cons": "Failover RTO measured in minutes (cold-start GPU nodes); cross-region replication lag for model weights"
+      },
+      {
+        "name": "Hybrid (per-region model, global routing)",
+        "description": "Smaller models in edge regions, large models in hub region; routing logic in gateway.",
+        "pros": "Cost-efficient: small models on cheaper GPU per region, big model in 1-2 hubs",
+        "cons": "Complex request-routing; user experience varies by model"
+      }
+    ],
+    "routing_layer": {
+      "global_traffic_management": "AWS Route 53 latency/geoproximity policy, Cloudflare Magic Transit, AWS Global Accelerator, Azure Traffic Manager",
+      "edge_proxy": "Envoy Edge or AWS CloudFront for TLS termination + caching",
+      "in_cluster_l7": "Envoy Gateway / Istio for inter-service",
+      "model_aware_routing": "Custom header (X-Model, X-Tier) routes to specific NodePool; KV-cache affinity via session-id hash"
+    },
+    "data_residency": [
+      "EU customers -> eu-west-1 / eu-central-1 clusters only",
+      "Customer-managed keys (KMS) per region",
+      "Prompt logs and completions stored in regional S3 with cross-region replication OFF",
+      "Model weights typically global (S3 cross-region replicated) — fine-tuned adapters may be regional"
+    ],
+    "failover_considerations": [
+      "Spot interruption 2-min notice (Karpenter handles within region)",
+      "Region AZ failure: pods rescheduled within region via KEDA/HPA",
+      "Region failure: DNS failover (Route 53 health-check based), expect 30-90s RTO for DNS propagation",
+      "Cold TTFT on failover region — pre-warm with min replicas != 0 for failover"
+    ],
+    "cost_note": "Multi-region GPU capacity adds 20-40% premium due to reserved capacity and idle warm-pool costs. For most LLM serving, single-region with multi-AZ is sufficient; multi-region is justified only for compliance or >99.95% SLA."
+  },
+  "spot_instances": {
+    "summary": "Spot is the primary cost lever for LLM inference: 60-90% discount vs on-demand. LLM workloads are excellent spot fits because inference is stateless (no in-pod state besides KV-cache which is recoverable from prompt) and can checkpoint/replay on interruption.",
+    "interruption_rate": "<5% average across all regions/instance types (AWS, last 30 days); varies by instance family. GPU instances (p4d, p5, g5) historically have higher interruption rates (5-15%) due to demand spikes from ML training.",
+    "spot_for_llm_patterns": [
+      {
+        "pattern": "Pure spot",
+        "suitability": "Stateless batch inference, embedding generation, evaluation jobs",
+        "risk_mitigation": "Checkpoint progress; retry on interruption; HPA + KEDA scale to N+1 redundancy"
+      },
+      {
+        "pattern": "Spot with on-demand fallback",
+        "suitability": "Production real-time inference with SLA",
+        "risk_mitigation": "Separate NodePools (spot + on-demand); HPA prefers spot, overflows to on-demand"
+      },
+      {
+        "pattern": "Spot with reserved/ODCR base + spot burst",
+        "suitability": "Baseline always-on, burst on demand",
+        "risk_mitigation": "Reserved Instances or On-Demand Capacity Reservations for baseline N replicas; Karpenter/CAS handles burst with spot"
+      },
+      {
+        "pattern": "Spot with capacity blocks (ML-specific)",
+        "suitability": "Predictable burst windows (e.g., daily morning peak)",
+        "risk_mitigation": "AWS Capacity Blocks for ML reserve GPU capacity for specific time window; combine with Karpenter for elastic burst"
+      }
+    ],
+    "karpenter_spot_features": [
+      "price-capacity-optimized allocation strategy (balances lowest price with lowest interruption risk)",
+      "Spot-to-spot consolidation (SpotToSpotConsolidation feature flag)",
+      "Min-15-instance-type flexibility heuristic for single-node consolidation",
+      "Interruption Handler via SQS + EventBridge — 2-min Spot Interruption Warning triggers drain+replace",
+      "NodePool requirement: karpenter.sh/capacity-type: spot"
+    ],
+    "drain_grace_period": "Set terminationGracePeriodSeconds in pod spec to 90-120s for LLM inference — long enough to drain in-flight streams gracefully (send [DONE] event, close connection) but short enough to finish before next spot reclaim."
+  },
+  "predictive_scaling": {
+    "summary": "Predictive scaling for LLM uses time-series forecasting on traffic patterns to pre-provision GPU capacity minutes-to-hours ahead of expected load. Critical because GPU cold-start is 5-15 minutes (image pull, model load, KV-cache warmup) vs reactive HPA which takes 1-3 minutes to react.",
+    "llm_traffic_patterns_to_forecast": [
+      "Diurnal: business-hours spikes vs night trough (chatbots)",
+      "Day-of-week: weekday business vs weekend consumer",
+      "Event-driven: scheduled batch jobs (cron-based report generation), product launches, news-driven surges",
+      "Long-running batch: nightly fine-tuning jobs that consume all GPU capacity",
+      "Burst-viral: unpredictable viral moments (chatbot going viral)"
+    ],
+    "tools": [
+      {
+        "name": "KEDA Cron Scaler",
+        "purpose": "Schedule-driven minimum replica floor (e.g., min 10 from 9-17 weekdays)",
+        "url": "https://keda.sh/docs/2.21/scalers/cron/"
+      },
+      {
+        "name": "KEDA + External Scaler + Predictkube",
+        "purpose": "Predictive autoscaling via PredictKube ML model that forecasts metric values",
+        "url": "https://keda.sh/docs/2.21/scalers/predictkube/"
+      },
+      {
+        "name": "Custom Prometheus + Prophet/LSTM model",
+        "purpose": "Internal: scrape 30-day traffic, run Prophet forecast, write forecast to Prometheus, KEDA reads forecast metric"
+      },
+      {
+        "name": "AWS Predictive Scaling (ECS)",
+        "purpose": "Built-in for ECS, not directly for EKS, but pattern can be adapted via Karpenter pre-warming"
+      }
+    ],
+    "techniques": [
+      "Pre-warming: KEDA Cron scaler sets min replicas to N during predicted peak window, HPA scales above N for bursts",
+      "Forecast-driven HPA target: a 'forecast_load' Prometheus metric replaces raw 'current_load' so HPA scales for predicted load",
+      "Composite KEDA formula: 0.7 * forecast_metric + 0.3 * live_metric balances prediction with reality",
+      "Event-driven pre-provisioning: webhook triggers Karpenter to pre-spin N GPU nodes before known event"
+    ],
+    "caveats": [
+      "Forecasts degrade during regime changes (viral moments, news events)",
+      "Always combine with reactive HPA — predictive alone leaves no headroom for surprises",
+      "Cost of false positives: pre-warmed GPU nodes cost money even if traffic doesn't materialize",
+      "Forecast accuracy should be measured (MAPE); retrain weekly"
+    ]
+  },
+  "cold_start": {
+    "summary": "GPU cold-start for LLM serving is 5-15 minutes: image pull (~1-3 min for 10-20GB image), framework init (CUDA, NCCL), model weight load from S3 or local NVMe (~1-5 min for 70B model on H100), and KV-cache warmup. First request after cold start has TTFT 5-50x higher than steady-state.",
+    "cold_start_breakdown_for_70b_model_on_h100": {
+      "image_pull": "1-3 min (docker pull from ECR, depends on bandwidth and image size)",
+      "framework_init": "30-60s (CUDA context, NCCL, vLLM engine setup)",
+      "model_weight_load_from_s3": "2-5 min (140GB at ~500 MB/s cross-AZ, or ~50 GB/s local NVMe)",
+      "kv_cache_warmup": "0-30s (initial dummy requests to populate KV-cache)",
+      "first_request_ttft_penalty": "5-50x steady-state TTFT (kernel compilation, CUDA graph capture on first forward pass)"
+    },
+    "mitigation_strategies": [
+      {
+        "strategy": "Pre-warmed minimum replicas (KEDA Cron / Predictive)",
+        "implementation": "minReplicas != 0 in HPA, or KEDA cron scaler scheduling min replicas > 0 during peak windows",
+        "tradeoff": "Cost of always-on capacity"
+      },
+      {
+        "strategy": "Model weight caching on local NVMe",
+        "implementation": "Bake model weights into AMI/image; or use Karpenter user-data to pre-download to /opt/models",
+        "tradeoff": "AMI size increases; model versioning requires new AMI"
+      },
+      {
+        "strategy": "Lazy weight load with streaming",
+        "implementation": "vLLM/TGI can stream weights from S3 in parallel with first request; reduces effective cold start by overlapping",
+        "tradeoff": "First request latency still elevated"
+      },
+      {
+        "strategy": "Snapshot/restore with CRIU (checkpoint restore)",
+        "implementation": "Checkpoint initialized vLLM process; restore on new pod (experimental)",
+        "tradeoff": "Framework support is limited; vLLM/TGI experimental"
+      },
+      {
+        "strategy": "Pod standby with sleep mode",
+        "implementation": "Keep pods in Running state with empty model; load on first request with pre-fetch",
+        "tradeoff": "Always-on resources but avoids 5-15 min cold start"
+      },
+      {
+        "strategy": "Tainted warm pool",
+        "implementation": "Pre-spun tainted nodes (e.g., dedicated pre-warm pool); pods tolerate taint only when ready to serve",
+        "tradeoff": "Pre-warm pool capacity is reserved"
+      },
+      {
+        "strategy": "Overprovisioning with low-priority pause pods",
+        "implementation": "Pause pods hold capacity; HPA evicts pause pods when real pods needed; pause pods resume models quickly",
+        "tradeoff": "Pause pods may still take 30-60s to become ready"
+      }
+    ],
+    "framework_specific_features": [
+      "vLLM: --enforce-eager (disable CUDA graphs, faster startup, slower steady-state)",
+      "vLLM: --max-model-len controls KV-cache allocation (faster init if smaller)",
+      "TGI: --max-batch-prefill-tokens for tunable first-token tradeoffs",
+      "TGI: pre-built compiled kernels (NVCC ahead-of-time) reduce first-pass JIT"
+    ],
+    "image_optimization": [
+      "Squashfs or DOCKER_SQUASH to flatten image layers",
+      "Multi-stage builds to remove build tooling",
+      "Store model weights on containerd snapshotter / blob store rather than image layers for fast attach",
+      "Use ECR pull-through cache + cross-region replication to reduce pull latency"
+    ]
+  },
+  "cost_optimization": {
+    "summary": "LLM serving cost is dominated by GPU ($2-30/hr per H100, $1-10/hr per A100). Cost optimization is a layered strategy across instance choice, utilization, scaling, and request-level optimization.",
+    "primary_cost_drivers": [
+      "GPU instance hours (60-85% of LLM serving bill)",
+      "S3 storage + cross-AZ data transfer for model weights (~5-15%)",
+      "Inter-AZ network transfer for inference (~5-10%)",
+      "EKS control plane + node overhead (~5%)"
+    ],
+    "patterns_by_layer": [
+      {
+        "layer": "Instance selection",
+        "techniques": [
+          "Right-size GPU to model: 7B fits on A10 (24GB) or L4; 70B fits on A100 (80GB) or H100 (80GB); MoE models require less VRAM per active param",
+          "Use AMD MI300X for 30-50% cost advantage on memory-bound inference (192GB HBM3 vs H100 80GB)",
+          "Use ARM-based Graviton instances for CPU-side preprocessing workers",
+          "Mix instance types in same NodePool via requirements for Karpenter's price-optimized selection"
+        ]
+      },
+      {
+        "layer": "Capacity utilization",
+        "techniques": [
+          "Continuous batching (vLLM/TGI): 5-30x throughput vs naive batching",
+          "PagedAttention (vLLM): reduces KV-cache fragmentation, enables larger effective batch sizes",
+          "Speculative decoding (Medusa, EAGLE): 2-3x decode throughput on supported models",
+          "Multi-LoRA serving: share base model across many adapters (vLLM --enable-lora)",
+          "Prefix caching: cache common system prompts to avoid recompute (vLLM --enable-prefix-caching)",
+          "Quantization: INT8/AWQ/GPTQ reduces VRAM by 2-4x, enables smaller GPU"
+        ]
+      },
+      {
+        "layer": "Autoscaling",
+        "techniques": [
+          "Karpenter consolidation (Balanced policy) to remove underutilized nodes",
+          "KEDA scale-to-zero for off-peak windows (when SLA permits)",
+          "Spot for 60-90% discount on elastic burst capacity",
+          "Reserved Instances or Savings Plans for baseline always-on capacity (40-60% discount vs on-demand)",
+          "On-Demand Capacity Reservations for known peak windows"
+        ]
+      },
+      {
+        "layer": "Request-level",
+        "techniques": [
+          "Prompt caching at edge (CloudFront/Varnish) for identical queries — saves 100% of inference cost on cache hit",
+          "Rate limiting per user/tenant to prevent abuse",
+          "Token-budget enforcement (max_tokens, max_total_tokens)",
+          "Model tiering: cheap model for trivial queries (routing), expensive model for complex queries",
+          "Batch API / async inference for non-real-time workloads (50% discount at many providers)"
+        ]
+      },
+      {
+        "layer": "Multi-region",
+        "techniques": [
+          "Edge inference in smaller regions + hub inference in larger regions",
+          "Inter-region weight cache replication (S3 CRR) to avoid re-pulling",
+          "Geoproximity routing via Route 53 to reduce WAN transfer cost"
+        ]
+      }
+    ],
+    "reserved_capacity_strategy": [
+      {
+        "tier": "Baseline (always-on)",
+        "use": "Compute Savings Plans or Standard Reserved Instances for N replicas needed 24/7",
+        "savings": "40-60% vs on-demand"
+      },
+      {
+        "tier": "Predictable peak",
+        "use": "EC2 Capacity Blocks for ML (specific time window) or On-Demand Capacity Reservations",
+        "savings": "20-40% vs on-demand"
+      },
+      {
+        "tier": "Burst",
+        "use": "Spot (with Karpenter interruption handling)",
+        "savings": "60-90% vs on-demand"
+      }
+    ],
+    "observability_for_cost": [
+      "GPU utilization per replica (DCGM metrics)",
+      "Cost per 1k tokens served",
+      "Idle replica count over time (alert when >20% of fleet idle for >30min)",
+      "Cost attribution by tenant/model/region",
+      "Token throughput per GPU-hour (efficiency KPI)"
+    ],
+    "common_pitfalls": [
+      "Over-requesting VPA without primary reasons, leaves idle memory (cost: 10-30% waste)",
+      "Not consolidating underutilized GPU nodes (cuts compute/IO by 30-50%)",
+      "Eager scale-down loses KV-cache state (lines of code wasted)",
+      "Single-region cost assumption with multi-region cloud failover needed (70% true latency risk)"
+    ]
+  },
+  "recommended_architecture_summary": {
+    "in_cluster": {
+      "horizontal_pod_autoscaler": "HPA v2 with custom Prometheus metrics (queue depth, KV-cache utilization, TTFT p95); behavior field with aggressive scale-up, conservative scale-down",
+      "keda": "KEDA Prometheus scaler feeding HPA via Metrics API; Cron scaler for scheduled min replicas; useCachedMetrics enabled to reduce load",
+      "karpenter": "Karpenter for node provisioning with consolidationPolicy=Balanced; spot-first NodePool + on-demand fallback NodePool; minValues diversity",
+      "vpa": "VPA in Off (recommendation) mode only for auxiliary services; NOT for LLM serving pods"
+    },
+    "load_balancing": "Envoy edge + Envoy L7 with ring-hash on session-id for KV-cache locality; outlier detection; PROXY protocol for client IP preservation; streaming-aware health checks",
+    "cost_strategy": "60% spot burst + 30% on-demand baseline + 10% reserved capacity; KEDA cron for off-peak scale-to-zero; continuous batching + speculative decoding for utilization",
+    "multi_region": "Single region with multi-AZ for most workloads; multi-region only for compliance or >99.95% SLA",
+    "cold_start": "Pre-warm via KEDA Cron + model weight baking into Karpenter user-data; lazy weight streaming; overprovisioning pause pods for peaks"
+  },
+  "key_open_questions_2026": [
+    "DRA (Dynamic Resource Allocation) GPU sharing maturity for multi-tenant LLM serving",
+    "AMD MI300X economics vs H100 for LLM inference (memory-bound regime)",
+    "Serverless LLM platforms (Modal, Replicate, RunPod) vs self-managed Karpenter — total cost of ownership comparison",
+    "vLLM v1 architecture (in-progress 2026) impact on cold-start and throughput",
+    "LLM-specific routing: model-tier routing, KV-cache-affinity scoring, semantic deduplication"
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "topic": "LLM Quantization Techniques 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2601.14277",
+      "title": "A Unified Empirical Comparison of GGUF Quantization Formats (Llama-3.1-8B-Instruct evaluation)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Empirical perplexity, downstream benchmark and footprint measurements for 13 GGUF configurations derived from a single Llama-3.1-8B-Instruct checkpoint; 5-bit configurations preserve FP16 accuracy while cutting size substantially, 3-bit shows the largest quality hit."
+    },
+    {
+      "url": "https://huggingface.co/skills/blob/main/skills/huggingface-local-models/references/quantization.md",
+      "title": "Hugging Face Skills — Local Models Quantization Reference",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Side-by-side perplexity/size/tokens-per-sec table for FP16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_K_S, Q3_K_M, Q2_K; Q4_K_M is the recommended community default at +1.68% PPL over FP16."
+    },
+    {
+      "url": "https://tonisagrista.com/blog/2026/quantization/",
+      "title": "GGUF Quantization Guide (2026)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Comprehensive 2026 GGUF format table covering legacy Q4_0/Q5_0/Q8_0, modern K-quants Q2_K through Q6_K, and I-quants with effective bits/weight and perplexity delta numbers."
+    },
+    {
+      "url": "https://marovi.ai/GGUF_Quantization_Types",
+      "title": "Marovi AI — GGUF Quantization Types",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Decision-making guide on K-quants vs I-quants; explains that the 'Q4' in Q4_K_M is nominal and effective bits/weight is ~4.8 because of block scale metadata."
+    },
+    {
+      "url": "https://cloudzy.com/blog/local-llm-memory-quantization-math/",
+      "title": "GGUF, GPTQ, AWQ, EXL2: How LLM Quantization Formats Actually Use Memory",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Effective bits-per-weight measurements for 8B Llama-3.1 across GGUF levels plus hardware/runtime compatibility matrix between GGUF, GPTQ, AWQ, and EXL2."
+    },
+    {
+      "url": "https://hivebook.wiki/wiki/gguf-llama-cpp-model-format-and-quant-types",
+      "title": "Hivebook — GGUF, llama.cpp Model Format and Quant Types",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Re-derived GGML/GGUF type list at build b10881 (2026-09-09), including newer shipping types MXFP4, NVFP4, TQ1_0, TQ2_0, Q1_0, Q2_0 (Q2_0 landed 2026-07-07 in PR #24448)."
+    },
+    {
+      "url": "https://hanlab.mit.edu/projects/awq",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM (MIT Han Lab project page)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "AWQ origin paper (Lin et al., MLSys 2024 Best Paper). Protects ~1% salient weight channels by activation-aware per-channel scaling; achieves >3x speedup over HF FP16; adopted by NVIDIA TensorRT-LLM, AMD, Google Vertex AI, Amazon Sagemaker, Intel Neural Compressor, FastChat, vLLM, HF TGI, LMDeploy."
+    },
+    {
+      "url": "https://github.com/mit-han-lab/llm-awq",
+      "title": "AWQ GitHub Repository (llm-awq)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "2025/04 support added for DeepSeek-R1-Distilled models; 2025/02 BF16 precision support added. 4-bit weight, 16-bit activation (W4A16) is the dominant configuration; TinyChat 2.0 delivers 1.5-1.7x faster prefill than previous version on edge devices."
+    },
+    {
+      "url": "https://arxiv.org/abs/2306.00978",
+      "title": "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration (paper)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Original AWQ paper. Per-channel scaling math derivation; salient channel identification from activation magnitude; 3.2-3.3x measured speedups over HF FP16 on desktop and mobile GPUs."
+    },
+    {
+      "url": "https://packet.ai/blog/awq-vs-gptq-vs-fp8",
+      "title": "AWQ vs GPTQ vs FP8 Compared (2026)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "AWQ: activation-magnitude-based channel scaling, faster quantization; GPTQ: Hessian-guided column-by-column error compensation, often slightly higher accuracy in benchmarks. AutoAWQ deprecated; AutoGPTQ archived 2025-04; current tools are llm-compressor and GPTQModel."
+    },
+    {
+      "url": "https://hivebook.wiki/wiki/awq-activation-aware-weight-quantization-for-llms",
+      "title": "Hivebook — AWQ Liveness Audit",
+      "date_accessed": "2026-09-29",
+      "key_finding": "AutoAWQ archived read-only 2025-05-11 with final release 0.2.9; HF TGI archived read-only 2026-03-21; new AWQ quantization should target llm-compressor (llmcompressor 0.13.0, 2026-08-11); AWQ format and kernels remain first-class in vLLM 0.29.0 and SGLang."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v235/tseng24a.html",
+      "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks (ICML 2024)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Weight-only PTQ method achieving SOTA at <=4 bits per weight via (1) randomized Hadamard transform, (2) E8 lattice codebooks, (3) fine-tuning. 2-bit QuIP# reaches 176 tok/s on 2-7B vs 81 tok/s for AQLM 2-bit."
+    },
+    {
+      "url": "https://github.com/Cornell-RelaxML/quip-sharp",
+      "title": "QuIP# GitHub (Cornell-RelaxML/quip-sharp)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Repository notes the project's 'latest method QTIP uses trellis quantization to achieve even higher quality quantized models'; codebase is no longer under active development. 2/3/4-bit QuIP# checkpoints for Llama 1/2, Mistral, OpenHermes are published."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v267/sun25l.html",
+      "title": "FlatQuant: Flatness Matters for LLM Quantization (ICML 2025)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Learns per-layer affine transformations via Kronecker decomposition; <1% accuracy drop for W4A4 on LLaMA-3-70B, surpasses SpinQuant by 7.5%; 2.3x prefill and 1.7x decoding speedup vs FP16."
+    },
+    {
+      "url": "https://github.com/brain-lab-research/HARP",
+      "title": "HARP: Hadamard-Preconditioned Adaptive Rotations for Extreme LLM Quantization (EMNLP 2026)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Replaces fixed randomized Hadamard transform in QuIP# with a learnable structured orthogonal processor trained only on calibration; improves perplexity at every bit-width and model size (e.g., Llama-2-7B at 2 bits: W2 PPL 8.22 -> 7.25, C4 10.86 -> 9.51)."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2602.06694",
+      "title": "NanoQuant: Sub-1-bit Post-Training Quantization for LLMs (Samsung Labs)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Compresses Llama-2-70B 24x (137.95 GB to 5.75 GB) in 13 hours on a single H100, enabling 70B inference on a consumer 8 GB GPU at up to 20.11 tok/s; uses Hessian-aware ADMM for low-rank binary factorization."
+    },
+    {
+      "url": "https://aclanthology.org/2026.acl-long.1767.pdf",
+      "title": "Theory-optimal Quantization Based on Flatness (BDQ, ACL 2026)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Bidirectional Diagonal Quantization (BDQ) with recursive cross-entropy loss outperforms FlatQuant on W4A4KV4 / W3A3KV3 / W2A4KV16 settings; e.g., LLaMA3-70B under W2A4KV16 reduced C4 PPL from 19.64% to 16.39%."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v202/xiao23c/xiao23c.pdf",
+      "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Migrates quantization difficulty from activations to weights via per-channel scaling; INT8 weights and INT8 activations (W8A8) preserving OPT-175B accuracy with 1.51x speedup and 1.96x memory savings on PyTorch; integrates into FasterTransformer with up to 1.56x speedup."
+    },
+    {
+      "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+      "title": "bitsandbytes Foundation GitHub Repository",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Provides LLM.int8() 8-bit inference, QLoRA 4-bit training/inference, and 8-bit optimizers. Hardware support in 2026 covers NVIDIA (SM60+), AMD CDNA + RDNA, Intel XPU, Intel Gaudi, Apple Silicon MPS, and CPU (Linux/Windows/macOS)."
+    },
+    {
+      "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/0.50.0",
+      "title": "bitsandbytes 0.50.0 Release Notes",
+      "date_accessed": "2026-09-29",
+      "key_finding": "New fused 4-bit GEMM kernels for CUDA and ROCm deliver up to 4x faster 4-bit inference at batch sizes 2-64 across Turing through Blackwell; ROCm moved out of preview to stable; MPS backend now supports all 4-bit and LLM.int8() configurations on macOS 26+."
+    },
+    {
+      "url": "https://pypi.org/project/zeroquant/",
+      "title": "ZeroQuant PyPI package",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Wrapper around bitsandbytes/quanto/torchao/mlx-lm released 2026-04-02 (v0.1.0, alpha). The underlying ZeroQuant PTQ method (Yao et al. 2022) has largely been superseded by SmoothQuant for >=100B models and by AWQ/GPTQ for 4-bit weight-only."
+    },
+    {
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "title": "GPT-QModel (ModelCloud/GPTQModel) GitHub Repository",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Active GPTQ/AWQ/ParoQuant/QQQ/GGUF/FP8/EXL3 quantization platform. v7.5.0 released 2026-09-15 with device-aware kernel selection; v7.4.0 added resumable quantization checkpoints; supports Marlin, Machete, ExLlamaV3, BitBLAS backends. Drop-in replacement for the archived AutoGPTQ."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/en/quantization/overview",
+      "title": "Hugging Face Transformers Quantization Overview",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Master matrix of 21+ quantization backends natively supported by transformers, including AQLM, AutoRound, AWQ, bitsandbytes, compressed-tensors, FP-Quant, GGUF, GPT-QModel, NVFP4, SmoothQuant, torchao, Quark, SINQ, FBGEMM_FP8, HQQ, FINEGRAINED_FP8 and others."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/en/quantization/awq",
+      "title": "Hugging Face Transformers AWQ Documentation",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Config schema for AWQ checkpoints: quant_method='awq', zero_point=true, group_size=128, bits=4, version='gemm'. ExLlamaV2 backend enabled via AwqConfig(version='exllama'); fused modules benchmark shows up to ~106 tok/s decode vs 38 tok/s unfused on Mistral-7B-OpenOrca-AWQ."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/en/quantization/gptq",
+      "title": "Hugging Face Transformers GPTQ Documentation",
+      "date_accessed": "2026-09-29",
+      "key_finding": "AutoGPTQ no longer supported in Transformers; GPT-QModel (gptqmodel package) is the active backend. Asymmetric quantization can lower quantization error vs symmetric; Marlin backend available for A100 (Ampere) 4-bit inference."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/en/quantization/torchao",
+      "title": "Hugging Face Transformers torchao Documentation",
+      "date_accessed": "2026-09-29",
+      "key_finding": "torchAOConfig exposes Float8DynamicActivationFloat8WeightConfig for H100, Int8DynamicActivationInt8WeightConfig for A100, Int4WeightOnlyConfig for CPU. torchao >= 0.15 required; string-based API removed in favor of AOBaseConfig objects."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/en/quantization/bitsandbytes",
+      "title": "Hugging Face Transformers BitsAndBytes Documentation",
+      "date_accessed": "2026-09-29",
+      "key_finding": "BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4') for QLoRA; nested quantization saves an additional 0.4 bits/parameter; supported on NVIDIA CUDA 11.8-13.0, Intel XPU, Intel Gaudi, CPU."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/en/quantization/fp_quant",
+      "title": "Hugging Face Transformers FP-Quant Documentation",
+      "date_accessed": "2026-09-29",
+      "key_finding": "FP-Quant from IST-DASLab targets MXFP4 and NVFP4 microscaling formats for Blackwell-generation Nvidia GPUs via the QuTLASS kernel library. NVFP4 provides better quality at slightly higher memory; FPQuantConfig(forward_dtype='mxfp4') to switch."
+    },
+    {
+      "url": "https://github.com/pytorch/ao",
+      "title": "PyTorch AO (TorchAO) GitHub Repository",
+      "date_accessed": "2026-09-29",
+      "key_finding": "TorchAO ships int4 weight-only (1.89x faster inference on Llama-3-8B, 58% less memory), float8 dynamic quantization (1.5-1.6x speedup on gemma-3-27b-it), QAT (recovers 96% of quantized accuracy drop on Llama-3-8B), float8 training (1.43-1.51x faster pre-training of Llama-3.1-70B/405B), MXFP8 MoE training (1.45x on Llama4 Scout)."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases",
+      "title": "llama.cpp Releases (ggml-org/llama.cpp)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Active development cycle; build b11249 released 2026-09-29 with CUDA 12.8/13.4, ROCm 10.0, Vulkan, SYCL, OpenVINO 2026.4, Snapdragon (CPU + Adreno + Hexagon NPU), macOS Apple Silicon and Windows arm64 builds."
+    },
+    {
+      "url": "https://quantized.uk/formats/gguf/",
+      "title": "quantized.uk GGUF Format Guide",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Index of 81 models at Q4_K_M, with median 2.9% perplexity loss vs FP16; Llama-3.1-8B Q4_K_M = 4.6 GB weights + 0.5 GB KV cache at 4K context = 5.6 GB total; smallest viable consumer GPU is RTX 5060 Ti 8G."
+    },
+    {
+      "url": "https://inventivehq.com/blog/gguf-quantization-quality-benchmark",
+      "title": "Inventive HQ — GGUF Quality Benchmark on Qwen2.5-Coder-7B-Instruct (RTX 5060 Ti, Blackwell)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Output-similarity vs Q8_0: Q6_K 79.7%, Q5_K_M 68.9%, Q4_K_M 56.6%, Q3_K_M 40.9%, Q2_K 21.5%; speed range Q2_K 91.2 tok/s to Q8_0 49.6 tok/s; cliff confirmed between Q4 and Q3."
+    },
+    {
+      "url": "https://mbrenndoerfer.com/writing/awq-activation-aware-weight-quantization-llm",
+      "title": "AWQ: Protecting Salient Weights for Efficient LLM Inference (2026)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "AWQ quantization typically 2-4x faster than GPTQ on the same hardware (7B model in 30-60 min for GPTQ vs ~half for AWQ); reaches 1.5-3x throughput over FP16; per-channel scaling formula with hyperparameter alpha in [0,1] (paper suggests 0.25-0.75)."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+      "title": "llama.cpp quantize README (referenced via Hivebook audit)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Effective bits-per-weight and Llama-3.1-8B file sizes for the canonical K-quant and legacy types, used by the Hivebook decay audit to override earlier estimates."
+    }
+  ],
+  "findings": {
+    "gguf_levels": {
+      "summary": "GGUF (GPT-Generated Unified Format) is the single-file container used by llama.cpp. Quantization types are tensor-level; the effective bits/weight of 'Q4_K_M' is ~4.89 (not exactly 4) because K-quants store per-block scales/minimum values alongside the quantized integers.",
+      "legacy_block_quants": {
+        "Q4_0": {"approx_bpw": 4.5, "size_8b_gb": 3.5, "ppl_delta_vs_f16": "+0.2499", "notes": "Legacy symmetric 32-value block; superseded by Q4_K_M; near-lossless math but high PPL hit."},
+        "Q4_1": {"approx_bpw": 5.0, "size_8b_gb": 3.9, "ppl_delta_vs_f16": "+0.1846", "notes": "Legacy asymmetric (scale+min); obsolete."},
+        "Q5_0": {"approx_bpw": 5.5, "size_8b_gb": 4.3, "ppl_delta_vs_f16": "+0.0796", "notes": "Legacy 5-bit symmetric; balanced but outdated."},
+        "Q5_1": {"approx_bpw": 6.0, "size_8b_gb": 4.7, "ppl_delta_vs_f16": "+0.0415", "notes": "Legacy 5-bit asymmetric; superseded by Q5_K_M."},
+        "Q8_0": {"approx_bpw": 8.5, "size_8b_gb": 7.95, "ppl_delta_vs_f16": "+0.0026 to +0.0004", "notes": "Effectively lossless; quality reference; still shipped by most repos."}
+      },
+      "k_quant_family": {
+        "Q2_K": {"approx_bpw": 2.63, "size_8b_gb": 2.95, "ppl_delta_vs_f16": "+3.5199 (Llama-3-8B quantize.cpp); ~+0.87 (7B guides)", "notes": "Extreme compression; quality loss often 48-50% vs FP16; last-resort only."},
+        "Q3_K_S": {"approx_bpw": 3.44, "size_8b_gb": 3.4, "ppl_delta_vs_f16": "+22% on Llama-3.1-8B-Instruct", "notes": "Smallest 3-bit K-quant; large quality drop on reasoning tasks."},
+        "Q3_K_M": {"approx_bpw": 3.95, "size_8b_gb": 3.74, "ppl_delta_vs_f16": "+0.6569 (Llama-3-8B quantize.cpp); ~+8.7% on Llama-3.1-8B-Instruct", "notes": "Balanced 3-bit; safer choice than Q3_K_S."},
+        "Q3_K_L": {"approx_bpw": 4.30, "size_8b_gb": 4.0, "ppl_delta_vs_f16": "+6.7% on Llama-3.1-8B-Instruct", "notes": "Quality-oriented 3-bit."},
+        "Q4_K_S": {"approx_bpw": 4.67, "size_8b_gb": 4.36, "ppl_delta_vs_f16": "+0.2689 (Llama-3-8B)", "notes": "Smaller 4-bit K-quant; ~2.6% PPL hit on wikitext."},
+        "Q4_K_M": {"approx_bpw": 4.89, "size_8b_gb": 4.58, "ppl_delta_vs_f16": "+0.1754 (Llama-3-8B); ~+1.7% on Llama-3.1-8B-Instruct; median +2.9% across 79 models", "notes": "Community sweet spot; recommended default."},
+        "Q5_K_S": {"approx_bpw": 4.9, "size_8b_gb": 4.33, "ppl_delta_vs_f16": "+0.0353", "notes": "Smaller 5-bit K-quant."},
+        "Q5_K_M": {"approx_bpw": 5.70, "size_8b_gb": 5.33, "ppl_delta_vs_f16": "+0.0569 (Llama-3-8B); ~+1.1% on Llama-3.1-8B-Instruct", "notes": "Quality-leaning 5-bit; strong balance of size vs fidelity."},
+        "Q5_K_L": {"approx_bpw": 5.3, "size_8b_gb": 4.6, "ppl_delta_vs_f16": "+0.010", "notes": "High-quality 5-bit; supersedes Q5_1."},
+        "Q6_K": {"approx_bpw": 6.56, "size_8b_gb": 6.14, "ppl_delta_vs_f16": "+0.0217 (Llama-3-8B); ~+0.4% on Llama-3.1-8B-Instruct", "notes": "Almost lossless; first 'safe' option above the K-quant band."}
+      },
+      "full_precision": {
+        "F16": {"approx_bpw": 16.0, "size_8b_gb": 14.96, "ppl_delta_vs_f16": "baseline", "notes": "Reference; required for KV-cache arithmetic context."},
+        "F32": {"approx_bpw": 32.0, "size_8b_gb": 29.92, "ppl_delta_vs_f16": "n/a", "notes": "Rare; only used as input to quantization, not for inference."}
+      },
+      "new_2026_types": {
+        "Q1_0": {"approx_bpw": 1.125, "notes": "128-value block, new in 2026 (referenced in Hivebook audit at b10881)."},
+        "Q2_0": {"approx_bpw": 2.25, "notes": "64-value block; landed in PR #24448 on 2026-07-07; not yet in gguf 0.19.0 PyPI release (2026-05-06)."},
+        "TQ1_0 / TQ2_0": {"notes": "Trellis-coded quantization variants; native support added in GPT-QModel and llama.cpp."},
+        "MXFP4": {"approx_bpw": 4.25, "ppl_delta_vs_f16": "0.0% median over 2 models (quantized at release)", "notes": "Microscaling FP4; native support in llama.cpp (post-gguf 0.19.0) and GPT-QModel."},
+        "NVFP4": {"notes": "Blackwell microscaling FP4; native dequantization in GPT-QModel."}
+      },
+      "i_quant_intro": "I-quants (IQ1_*, IQ2_*, IQ3_*, IQ4_XS, IQ4_NL) use lattice-style codebooks plus an importance matrix from a calibration corpus. They outperform K-quants at the same size primarily at 3 bits and below; above ~4 bits the quality gap narrows and K-quants are simpler/faster."
+    },
+    "awq": {
+      "origin": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration, Lin et al., MLSys 2024 (Best Paper Award). Paper at arXiv:2306.00978.",
+      "mechanism": "Identifies ~1% of salient weight channels via activation magnitude (not weight magnitude) on a small calibration set. Applies a per-channel scale s to protect salient channels from quantization error; inverse scale is absorbed into the preceding layer. Keeps the model at uniform INT4 (no mixed-precision hardware inefficiency). No backpropagation, no reconstruction.",
+      "speed_of_quantization": "AWQ is ~2-4x faster than GPTQ at quantization time (e.g., 7B AWQ ~15-30 min vs 30-60 min for GPTQ on the same hardware) because it skips per-layer Hessian computation and uses only a per-layer grid search over the exponent alpha in [0,1].",
+      "inference_speedup": "3.2-3.3x measured over HuggingFace FP16 on desktop and mobile GPUs. TinyChat 2.0 (2024-10) is 1.5-1.7x faster than TinyChat 1.0. AWQ + TinyChat reaches 38 tok/s on NVIDIA Jetson Orin for Llama-2-7B-class models.",
+      "default_config": {
+        "bits": 4,
+        "group_size": 128,
+        "zero_point": true,
+        "version": "gemm",
+        "alternative_version": "exllama (ExLlamaV2 kernels) or marlin (A100+)"
+      },
+      "format_lifecycle": "AWQ format and kernels remain first-class in vLLM 0.29.0 and SGLang. AutoAWQ (casper-hansen/AutoAWQ) was archived read-only on 2025-05-11 with final release 0.2.9; its README and __init__ explicitly mark the package as deprecated (last tested config: Torch 2.6.0 + Transformers 4.51.3). New AWQ quantization should target llm-compressor (llmcompressor 0.13.0, 2026-08-11) using AWQModifier paired with QuantizationModifier(scheme='W4A16_ASYM'). HF TGI was archived 2026-03-21.",
+      "supported_models_2026": "Llama-1/2/3/4, Qwen-2.5 (7B/72B), DeepSeek-R1-Distill (1.5B/7B/8B), VILA-1.5 (3B/8B/13B/40B), NVILA (3B/8B), OPT, CodeLlama, StarCoder, Vicuna-v1.1, LLaVA-v0. BF16 precision added 2025-02.",
+      "vllm_flag": "--quantization awq (or auto_awq alias) at vLLM 0.29.0; auto-detected from checkpoint config.json.",
+      "vllm_hardware_support_v0_29": "CUDA GPUs; Intel GPU and x86 CPU (vLLM CPU guide explicitly says 'vLLM CPU supports quantizations: AWQ (x86, s390x)'); AMD GPU support is mixed (doc/code disagreement in vLLM at the same tag)."
+    },
+    "gptq": {
+      "origin": "GPTQ: Accurate Post-training Compression for Generative Pretrained Transformers, Frantar et al., arXiv:2210.17323 (ICLR 2023).",
+      "mechanism": "Quantizes one column at a time within each weight matrix and uses the Hessian of the layer's reconstruction error (computed from calibration data) to compensate the remaining unquantized columns. Targets INT4 (also INT3/INT8 supported). Restored to FP16 on the fly during inference via fused dequant+GEMM kernels.",
+      "accuracy_vs_awq": "GPTQ often slightly edges out AWQ on raw accuracy in published benchmarks because the Hessian-based compensation is mathematically optimal within its class; AWQ generalizes better out-of-distribution because it doesn't overfit the calibration set.",
+      "tooling_lifecycle": "AutoGPTQ archived 2025-04. Active replacement is GPT-QModel (ModelCloud/GPTQModel, gptqmodel PyPI package), which supports asymmetric quantization (potentially lower error than symmetric), broader model coverage (Qwen2-VL, Ovis1.6-VL), Marlin kernels for A100, and Marlin/Machete/ExLlamaV3/BitBLAS backends. Recent releases: v7.5.0 on 2026-09-15 added K2 Horizon and Qwen-Drive support; v7.4.0 on 2026-09-07 added resumable quantization checkpoints and native GGUF loading.",
+      "hf_transformers_status": "AutoGPTQ is no longer supported in Transformers; GPT-QModel is the official backend. Install: pip install gptqmodel --no-build-isolation. Config schema quant_method='gptq'.",
+      "marin_kernel": "Marlin is a 4-bit-only CUDA GPTQ kernel optimized for NVIDIA A100 (Ampere). Loading, dequantization, and execution are highly parallelized. Enabled via GPTQConfig(bits=4, backend='marlin'). GPT-QModel 7.3.4 added the 'Swordfish' Blackwell kernel for further acceleration on B200.",
+      "supported_bits": "2/3/4/8 bit (GPT-QModel), with native MLX quantization on Apple Silicon for 4-bit GPTQ and AWQ targets.",
+      "vllm_flag": "--quantization gptq; SGLang accepts FORMAT.GPTQ, FORMAT.GPTQ_V2, or FORMAT.MARLIN."
+    },
+    "smoothquant": {
+      "origin": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models, Xiao et al., ICML 2023.",
+      "mechanism": "Offline mathematically equivalent per-channel scaling transformation that migrates quantization difficulty from activations (where outliers cause large error) to weights (where they are easier to absorb). Three efficiency levels O1 (per-tensor act / per-token dynamic), O2 (per-tensor dynamic), O3 (per-tensor static). Compatible with INT8 weights and INT8 activations (W8A8).",
+      "key_benchmark_2023_2026_relevance": "SmoothQuant preserved accuracy on OPT-175B, BLOOM-176B, GLM-130B, and MT-NLG 530B at INT8; 1.51x speedup and 1.96x memory saving on PyTorch; 1.56x speedup in FasterTransformer; first to enable serving 530B model on a single 8-GPU node.",
+      "deployment_status_2026": "SmoothQuant is largely superseded as a research artifact but the design pattern (offline scaling) lives on inside SmoothQuant-O-family implementations integrated into NVIDIA TensorRT-LLM, FasterTransformer, Intel Neural Compressor, and vLLM. It is most commonly used as the activation-quantization strategy combined with weight-only INT4/AWQ rather than as a standalone end-to-end recipe, because pure INT8 is now overshadowed by FP8 native execution on Hopper/Blackwell GPUs.",
+      "smoothquant_o_extensions": "SmoothQuant's offline scaling is also the foundation for W8A8 INT8 paths in torchao (Int8DynamicActivationInt8WeightConfig) and for vLLM SmoothQuant support."
+    },
+    "zeroquant": {
+      "origin": "ZeroQuant: Efficient and Affordable Post-Training Quantization for Large Transformers, Yao et al., 2022.",
+      "mechanism": "Layer-by-layer PTQ with group-wise weight quantization and per-token dynamic activation quantization; uses a learned post-LayerNorm scale and a tailored CUDA kernel.",
+      "limitations": "ZeroQuant's original paper validated up to GPT-J-6B (6B) and failed to maintain accuracy on OPT-175B, where SmoothQuant (which addresses the same activation outlier problem with offline scaling) succeeded. By 2026 the method is rarely used standalone; its name now mostly appears as the PyPI wrapper zeroquant v0.1.0 (2026-04-02) which is a meta-package around bitsandbytes/quanto/torchao/mlx-lm."
+    },
+    "bitsandbytes": {
+      "overview": "bitsandbytes-foundation/bitsandbytes is the foundational 4-bit and 8-bit quantization library for PyTorch training and inference.",
+      "features": {
+        "LLM.int8()": "Vector-wise (per-column) 8-bit quantization with mixed INT8/FP16 decomposition to preserve outlier accuracy. Halves memory vs FP16.",
+        "QLoRA_4bit": "NF4 (normal-float 4-bit) storage with double-quant option; enables finetuning 13B on a single 16 GB GPU with sequence length 1024. NF4 is the recommended 4-bit type for training; FP4 is an alternative.",
+        "8bit_optimizers": "Block-wise quantization of optimizer state to 8 bits; maintains FP32 training performance."
+      },
+      "version_0_50_0_highlights": "Released as a major 2026 release with new fused 4-bit dequant+GEMM kernels (CUDA + ROCm) giving up to 4x speedup at batch sizes 2-64 across Turing to Blackwell. ROCm moved from preview to stable; ROCm 7.2/7.14 builds, RDNA2/3/3.5/4 coverage added. Apple Silicon MPS path now supports all 4-bit and LLM.int8() configurations on macOS 26+ (requires torch>=2.9). CPU blockwise quantize/dequant is 1.1x-20x faster depending on op/dtype/hardware. Windows on ARM64 added with NEON-optimized kernels.",
+      "hardware_support_2026": "NVIDIA CUDA 11.8-13.0 (SM60+ minimum, SM75+ recommended); AMD CDNA gfx908/90a/942/950/1250 and RDNA gfx103X/110X/115X/120X; Intel XPU (Data Center Max Series, Arc A/B-Series); Intel Gaudi2/Gaudi3; CPU (x86-64 with AVX2/AVX-512, aarch64); Apple Silicon MPS (M1+).",
+      "hf_transformers_integration": "BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16, bnb_4bit_use_double_quant=True) for QLoRA; BitsAndBytesConfig(load_in_8bit=True) for inference. 8-bit CPU offload via llm_int8_enable_fp32_cpu_offload=True. Outlier threshold default 6, settable via llm_int8_threshold."
+    },
+    "int4_vs_int8_vs_fp8_vs_bf16": {
+      "BF16": {
+        "format": "Brain Floating Point 16 bits (1 sign, 8 exponent, 7 mantissa). Wider exponent range than FP16.",
+        "use_when": "Default for modern LLM training and inference. No quality degradation vs FP32 in most cases. Supported on Ampere+ (A100, RTX 30/40/50), Apple Silicon, modern CPUs.",
+        "memory_relative_to_FP32": "0.5x"
+      },
+      "FP8": {
+        "formats": "E4M3 (more precision, used for weights/activations) and E5M2 (more dynamic range, used for gradients). Both 8-bit floating-point.",
+        "hardware_native": "NVIDIA Hopper (H100/H200) and Blackwell (B200/GB200/Blackwell-consumer); also emerging on Intel Gaudi and select accelerators. RTX 5090/5060 Ti consumer Blackwell GPUs also support FP8.",
+        "use_when": "Primary serving format on H100/H200/B200. Throughput is approximately 2x BF16 on H100 (Transformer Engine) and up to 1.5-1.6x speedup in practice on gemma-3-27b-it per torchao README. No separate quantization pass needed - framework + hardware handle it.",
+        "memory_relative_to_FP32": "0.25x",
+        "quantization_options_2026": "TorchAO Float8DynamicActivationFloat8WeightConfig (server); MXFP8 for MoE training (~1.45x on Llama4 Scout, ~1.25x on DeepSeekV3 671B per Oct 2025 torchao blog); NVFP4 (Blackwell, via FP-Quant with QuTLASS); MXFP4 (Blackwell)."
+      },
+      "INT8": {
+        "use_when": "Production deployment on Ampere and older Nvidia GPUs that lack native FP8. SmoothQuant W8A8 preserves accuracy at near-FP16 levels. bitsandbytes LLM.int8() handles activation outliers with mixed-precision decomposition.",
+        "memory_relative_to_FP32": "0.25x",
+        "examples_2026": "bitsandbytes 0.50.0 ships 4x faster 4-bit GEMM with INT4 (not INT8, but related); Torchao Int8DynamicActivationInt8WeightConfig for A100; INT8 weight-only with bitsandbytes."
+      },
+      "INT4": {
+        "use_when": "Maximum memory reduction. AWQ/GPTQ/QuIP#/FlatQuant produce INT4 weight-only models with activations kept in BF16/FP16. Throughput is roughly 2-4x BF16 due to memory-bandwidth-bound inference; tokens/s scales with memory bandwidth, not arithmetic.",
+        "memory_relative_to_FP32": "0.125x",
+        "notes": "Below 4 bits (3-bit and lower) quality degradation accelerates sharply - the 'quantization cliff'. Below 3 bits becomes a 'qualitatively different model' rather than a slightly compressed one."
+      },
+      "decision_table": [
+        {"hardware": "Hopper (H100/H200) or Blackwell (B200) data center", "recommended": "BF16 weights with FP8 weights+activations (MXFP8/NVFP4 where applicable); use torchao Float8DynamicActivationFloat8WeightConfig"},
+        {"hardware": "Ampere (A100, RTX 30 series)", "recommended": "AWQ-INT4 or GPTQ-INT4 for max memory savings; SmoothQuant W8A8 INT8 for balance; torchao Int8DynamicActivationInt8WeightConfig"},
+        {"hardware": "Blackwell consumer (RTX 5090/5060 Ti)", "recommended": "FP8 dynamic quantization (MXFP4/NVFP4 also supported via FP-Quant + QuTLASS); GGUF Q4_K_M via llama.cpp for local inference"},
+        {"hardware": "Apple Silicon (M1+)", "recommended": "GGUF Q4_K_M via llama.cpp; MLX 4-bit; bitsandbytes MPS path for 4-bit/LLM.int8() on macOS 26+"},
+        {"hardware": "CPU only (x86, aarch64)", "recommended": "GGUF Q4_K_M via llama.cpp (best portability and tokens/sec); AWQ via vLLM CPU (x86, s390x); bitsandbytes Q4_0 CPU kernel"},
+        {"hardware": "ROCm (AMD CDNA/RDNA)", "recommended": "GPTQ/AWQ via vLLM or SGLang; bitsandbytes 0.50.0 (now stable on ROCm); torchao FP8 on CDNA"}
+      ]
+    },
+    "hybrid_methods": {
+      "awq_plus_gptq": "No first-class 'AWQ+GPTQ hybrid' algorithm exists in the literature. What practitioners call 'hybrid' typically refers to (1) GPT-QModel unified platform that quantizes AWQ/GPTQ/ParoQuant/QQQ/GGUF/FP8/EXL3 through a shared lifecycle and is the canonical 'unified' path, or (2) recipes that combine SmoothQuant-style offline activation scaling with AWQ/GPTQ weight quantization, or (3) rotating-then-quantizing pipelines (QuaRot, SpinQuant) that improve AWQ/GPTQ base accuracy.",
+      "smoothquant_plus_awq": "SmoothQuant's offline per-channel scaling is sometimes applied before AWQ/GPTQ to migrate activation outliers; recipes combining them are common in production vLLM deployments for 4-bit weight + 8-bit activation (W4A8) or 4-bit weight + 16-bit activation (W4A16).",
+      "torchao_dynamic_per_module": "TorchAO supports per-module mixed quantization via FqnToConfig - e.g., default Int4WeightOnlyConfig for linears, Float8DynamicActivationFloat8WeightConfig for self-attention Q/K/V projections on Hopper, IntxWeightOnlyConfig for embeddings. This is the canonical 2026 'hybrid' - the same model uses different formats per layer.",
+      "quarot_and_spinquant": "QuaRot (Ashkboos et al., NeurIPS 2025) and SpinQuant (Liu et al., 2024) insert random or learned Hadamard rotations into the model to suppress outliers, then quantize. QuaRot enables 4-bit inference in rotated LLMs with W4A4. SpinQuant learns the rotations.",
+      "flatquant_harp_bdq_pipeline": "2025-2026 academic frontier: FlatQuant learns affine transformations; HARP replaces fixed RHT with learned structured orthogonal processors compatible with QuIP# backends; BDQ (ACL 2026) further refines with bidirectional diagonal scaling. All three target sub-4-bit and W4A4 accuracy parity with FP16."
+    },
+    "new_techniques_2025_2026": {
+      "QuIP_and_QuIPsharp": {
+        "year": "QuIP (NeurIPS 2023), QuIP# (ICML 2024)",
+        "status": "QuIP# is the most cited weight-only 2-4 bit PTQ method for research; uses randomized Hadamard transform + E8 lattice codebooks + fine-tuning. Achieves 176 tok/s on Llama-2-7B at 2-bit vs 81 tok/s for AQLM 2-bit.",
+        "github_activity": "quip-sharp repository is 'no longer under active development'; the latest method is QTIP (trellis-coded quantization).",
+        "deployments": "Pre-quantized 2/3/4-bit checkpoints for Llama 1/2, Mistral 7B, OpenHermes 2.5 available at relaxml/Llama-2-70b-E8P-2Bit and similar."
+      },
+      "FlatQuant": {
+        "year": "ICML 2025 (arXiv:2410.09426)",
+        "key_numbers": "Less than 1% accuracy drop for W4A4 on LLaMA-3-70B; surpasses SpinQuant by 7.5%; up to 2.3x prefill and 1.7x decoding speedup over FP16.",
+        "mechanism": "Learns per-layer affine transformations via Kronecker decomposition; calibrates in hours; fuses all operations into a single kernel."
+      },
+      "HARP": {
+        "year": "EMNLP 2026",
+        "key_numbers": "Llama-2-7B at 2 bits: W2 PPL improves from 8.22 (QuIP# fixed RHT) to 7.25; C4 PPL 10.86 -> 9.51. Improvements hold at every bit-width and model size (7B/13B/70B).",
+        "mechanism": "Replaces QuIP#'s fixed randomized Hadamard transform with a learnable structured orthogonal processor; Hessian-block-diagonal regularizer; Hessian/second-moment stats reusable across RHT and HARP runs."
+      },
+      "BDQ": {
+        "year": "ACL 2026",
+        "key_numbers": "LLaMA-3-70B under W2A4KV16: C4 PPL reduced from 19.64% to 16.39% vs prior SOTA (FlatQuant). LLaMA-3-8B W4A4KV4 performance comparable to FP16. LLaMA-3-8B under W2A4KV16 average 3.37% above prior methods.",
+        "mechanism": "Bidirectional Diagonal Quantization with Recursive Cross Entropy loss; multiple learnable transformation pairs across LLM blocks globally."
+      },
+      "NanoQuant": {
+        "year": "2026",
+        "key_numbers": "24x compression of Llama-2-70B (137.95 GB to 5.75 GB) in 13 hours on a single H100; up to 20.11 tok/s on a consumer 8 GB GPU.",
+        "mechanism": "Post-training quantization to binary and sub-1-bit via low-rank binary factorization + Hessian-aware ADMM initialization + hierarchical reconstruction pipeline + global activation calibration."
+      },
+      "FP_Quant": {
+        "year": "2025-2026 (arXiv:2509.23202)",
+        "vendor": "IST-DASLab",
+        "key_features": "Targets Blackwell MXFP4 and NVFP4 microscaling formats. NVFP4 is higher quality than MXFP4 at a small memory cost. Runtime via QuTLASS kernel library. Pseudoquantization mode for users without a Blackwell GPU. FPQuantConfig(forward_dtype='mxfp4') selects MXFP4."
+      },
+      "MXFP8_for_MoE_training": {
+        "vendor": "TorchAO + TorchTitan",
+        "year": "Sept-Oct 2025",
+        "key_numbers": "1.28x speedup on Crusoe B200 cluster; ~1.45x MoE layer speedup on Llama4 Scout; ~1.25x on DeepSeekV3 671B; comparable numerics to BF16."
+      },
+      "Swordfish_kernel": {
+        "vendor": "GPT-QModel",
+        "year": "2026-08-19 (v7.3.4)",
+        "key_features": "Blackwell-native GPTQ/AWQ kernel; planar GPTQ checkpoint formats; native MPS quantization on Apple Silicon."
+      }
+    },
+    "llama_cpp_ecosystem": {
+      "current_state_2026": "llama.cpp (ggml-org/llama.cpp) is the dominant open-source local inference engine; ~130k stars. Build b11249 released 2026-09-29 (commit cadence is multiple releases per day). Forked from ggerganov/llama.cpp to ggml-org/llama.cpp in late 2025.",
+      "quant_types_2026": "In addition to legacy Q4_0/Q4_1/Q5_0/Q5_1/Q8_0 and the K-quant family Q2_K..Q6_K, llama.cpp now ships MXFP4, NVFP4, TQ1_0, TQ2_0, Q1_0 (1.125 bpw, 128-value blocks), and Q2_0 (2.25 bpw, 64-value blocks, landed 2026-07-07 in PR #24448). Importance-matrix (imatrix) calibration is the standard way to drive I-quants and to inform the K-quant _S/_M/_L suffix quality choice.",
+      "platforms_2026": "macOS Apple Silicon (arm64), macOS Intel, iOS XCFramework; Linux x64/arm64/s390x; Windows x64/arm64; Android arm64; Snapdragon (CPU + Adreno GPU + Hexagon NPU); Vulkan, CUDA 12/13 (12.8 and 13.4 in b11249), ROCm 10.0, OpenVINO 2026.4, SYCL FP32/FP16. Latest CI moved to oneAPI 2026.1 toolkit (2026-09-29), measured 3.1x prompt-processing speedup on Arc B570 (1331 vs 434 t/s).",
+      "gguf_spec": "GGUF spec version 3, default alignment 32. The gguf 0.19.0 PyPI package was published 2026-05-06; readers pinning that wheel get a type enum that predates Q2_0/Q1_0.",
+      "performance_best_2026_GPU": "On Blackwell consumer (RTX 5060 Ti 16 GB) with CUDA backend, Q4_K_M delivers ~79 tok/s, Q5_K_M ~70 tok/s, Q6_K ~59 tok/s, Q8_0 ~50 tok/s for Qwen2.5-Coder-7B-Instruct. Q2_K hits 91 tok/s but at ~22% output similarity to Q8_0.",
+      "official_recommendation": "Q4_K_M for general use; Q5_K_M when fidelity matters more than size; Q6_K when ~1 GB more memory is acceptable; Q8_0 when maximum accuracy is needed; Q3_K_M and below only as last resort and after task-specific benchmarking. I-quants are the better choice at the 3-bit and below end of the spectrum.",
+      "kvcache_quantization": "llama.cpp supports Q8_0 and Q4_0 KV-cache quantization (separate from weight quantization), roughly halving KV-cache memory - often the better trade than dropping another bit of weight precision."
+    },
+    "huggingface_transformers_quantization": {
+      "supported_methods_2026": "21+ quantization backends natively supported (per the official overview at huggingface.co/docs/transformers/en/quantization/overview): AQLM, AutoRound, AWQ, bitsandbytes, compressed-tensors, EETQ, Four Over Six (4/6), FP-Quant, GGUF/GGML, GPT-QModel, HIGGS, HQQ, Metal, NVFP4, optimum-quanto, SINQ, FBGEMM_FP8, torchao, VPTQ, FINEGRAINED_FP8, SpQR, Quark.",
+      "status_of_key_backends": {
+        "AWQ": "Active. AutoAWQ (casper-hansen) is archived read-only since 2025-05-11. llm-awq (mit-han-lab) and llm-compressor are the maintained alternatives. AutoAWQ downgrades Transformers to 4.47.1.",
+        "GPTQ": "AutoGPTQ archived 2025-04. GPT-QModel is the canonical backend (gptqmodel PyPI package). Configurable via GPTQConfig(bits=4, dataset='c4', backend='marlin').",
+        "bitsandbytes": "Active; BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16) for QLoRA. 0.50.0 (2026) brought 4x faster 4-bit GEMM.",
+        "torchao": "Active; TorchAoConfig with AOBaseConfig objects (string-based API removed in >= 0.15). Float8 for H100, Int8 for A100, Int4 CPU.",
+        "FP_Quant": "New in 2025-2026; FPQuantConfig(forward_dtype='mxfp4' or 'nvfp4') for Blackwell GPUs via QuTLASS.",
+        "GGUF": "Native Metal (MPS) path now supported for Qwen3.5 architecture (others fall back to dequantization). llama.cpp kernels fetched from the Hub and run matmuls on packed blocks; ggml-attn attention kernel also from the Hub.",
+        "compressed_tensors": "From neuralmagic; 1/8-bit support; PEFT fine-tuning compatible.",
+        "NVFP4": "On-the-fly quantization; requires Blackwell GPU; uses Hub Kernels.",
+        "Quark": "AMD's quantization toolkit; 2/4/6/8/9/16-bit support.",
+        "SINQ": "Huawei-CSL; 2/3/4/6/8-bit support."
+      },
+      "hf_transformers_gguf_native_support": "Transformers now supports loading GGUF directly via AutoModelForCausalLM.from_pretrained(model_id, gguf_file='Qwen3.5-4B-Q4_K_M.gguf'). On Metal (MPS), the GGUF packed weights stay packed and llama.cpp kernels fetched from the Hub run the matmuls. Qwen3.5 is the first architecture with full Metal support; other architectures use the legacy loader that dequantizes at load time."
+    }
+  },
+  "recommendations": {
+    "best_for_local_inference": [
+      "Default: GGUF Q4_K_M via llama.cpp - the best balance of size, quality, and speed on consumer hardware (CPU/GPU/Apple Silicon). Cite: cloudzy.com, huggingface.co/skills, hivebook.wiki.",
+      "If quality matters more than size: GGUF Q5_K_M or Q6_K.",
+      "If memory is tight (e.g., 8 GB VRAM + 7B model): GGUF Q4_K_S or IQ4_XS.",
+      "If even Q4 won't fit: GGUF IQ3_XS or Q3_K_M, but only after task-specific benchmarking - quality degradation accelerates below 4 bits.",
+      "On Apple Silicon (macOS 26+): GGUF via llama.cpp for general use; MLX 4-bit for MLX-LM workflows; bitsandbytes MPS for 4-bit/LLM.int8() experimentation.",
+      "On RTX 5090/5060 Ti (Blackwell consumer): FP8 dynamic quantization via TorchAO; or MXFP4/NVFP4 via FP-Quant + QuTLASS."
+    ],
+    "best_for_production": [
+      "On Hopper (H100/H200) or Blackwell (B200): BF16 with FP8 dynamic quantization (torchao Float8DynamicActivationFloat8WeightConfig), or MXFP8 for MoE training/inference. ~2x throughput over BF16, no separate quantization pass required (framework + Transformer Engine handle it).",
+      "On Ampere (A100, RTX 30 series): AWQ-INT4 via vLLM (--quantization awq) or GPT-QModel with Marlin kernel for best tokens/sec. Native INT8 SmoothQuant (W8A8) is a viable mid-point when activation quantization is required.",
+      "For cross-platform server serving with broadest hardware coverage: AWQ-INT4 (vLLM 0.29.0, SGLang) is the most-deployed production format; if the model lacks an AWQ checkpoint, fall back to GPT-QModel with Marlin.",
+      "For sub-4-bit frontier (research/experimental): FlatQuant for W4A4 with <1% PPL drop on LLaMA-3-70B; HARP for 2-bit extensions of QuIP#; BDQ for the current SOTA W4A4KV4 and W2A4KV16.",
+      "On Apple Silicon: GPT-QModel with MLX native quantization (GPTQ/MLX) for 4-bit checkpoints loadable with mlx_lm.load.",
+      "On ROCm (AMD): bitsandbytes 0.50.0 (now stable), or AWQ/GPTQ via vLLM ROCm builds."
+    ],
+    "recommended_quantization_pipeline": "For a new model in 2026 with no published quantized checkpoint: (1) Check HF Hub for an existing AWQ or GPT-QModel checkpoint for the model - if present, use it directly with vLLM (--quantization awq or gptq). (2) If no checkpoint exists and you have Ampere+, quantize with GPT-QModel (asymmetric, bits=4, group_size=128, dataset=c4 or similar) and serve via vLLM with the Marlin kernel. (3) For edge / CPU / Apple Silicon, convert to GGUF Q4_K_M with llama-quantize (with an importance matrix from a calibration corpus for I-quants at 3-bit and below). (4) For Hopper/Blackwell serving, prefer FP8 dynamic quantization via torchao Float8DynamicActivationFloat8WeightConfig rather than INT4 - the throughput gain and quality preservation are both larger. (5) For 4-bit weight + 8-bit activation (W4A8) with both halves customized, use torchao FqnToConfig to assign per-layer recipes. (6) For sub-4-bit research targets, evaluate FlatQuant (<1% PPL drop on LLaMA-3-70B W4A4) before considering HARP or BDQ, which require deeper infrastructure. Always verify quality with the actual target task - perplexity alone systematically understates damage to code and multi-step reasoning."
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "topic": "LLM Serving Observability 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://prometheus.io/docs/practices/instrumentation/",
+      "title": "Prometheus Instrumentation Best Practices",
+      "publisher": "Prometheus Authors / Linux Foundation",
+      "year": 2026,
+      "note": "Canonical guidance for instrumenting online-serving systems (counters, histograms, labels)."
+    },
+    {
+      "url": "https://github.com/NVIDIA/dcgm-exporter",
+      "title": "NVIDIA DCGM Exporter (GitHub)",
+      "publisher": "NVIDIA",
+      "year": 2026,
+      "note": "Official exporter source, install/configuration docs, Helm chart, Grafana dashboard."
+    },
+    {
+      "url": "https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html",
+      "title": "DCGM Exporter Metrics Reference",
+      "publisher": "NVIDIA",
+      "year": 2026,
+      "note": "Authoritative list of shipped default/optional metrics, exporter-owned DCGM_EXP_* families, and labels."
+    },
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md",
+      "title": "OpenTelemetry GenAI Semantic Conventions - Metrics",
+      "publisher": "OpenTelemetry",
+      "year": 2026,
+      "note": "Stable metric names (gen_ai.client.operation.duration, time_to_first_chunk, server.time_to_first_token, etc.), units, bucket boundaries."
+    },
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md",
+      "title": "OpenTelemetry GenAI Semantic Conventions - Spans",
+      "publisher": "OpenTelemetry",
+      "year": 2026,
+      "note": "Span conventions for inference/embeddings/retrievals/execute_tool, required attributes (gen_ai.operation.name, provider.name, request.model, usage.input_tokens, usage.output_tokens, etc.)."
+    },
+    {
+      "url": "https://github.com/traceloop/openllmetry",
+      "title": "OpenLLMetry - Open-source LLM observability on OpenTelemetry",
+      "publisher": "Traceloop",
+      "year": 2026,
+      "note": "Reference implementation of OTel LLM instrumentation; list of supported providers, frameworks, vector DBs, and 20+ observability backends."
+    },
+    {
+      "url": "https://mlflow.org/docs/latest/llms/index.html",
+      "title": "MLflow LLMs Documentation",
+      "publisher": "MLflow / Linux Foundation",
+      "year": 2026,
+      "note": "Tracking, evaluation, prompt registry, and model registry for LLMs."
+    },
+    {
+      "url": "https://docs.wandb.ai/guides/track",
+      "title": "Weights & Biases - Experiments Overview",
+      "publisher": "Weights & Biases",
+      "year": 2026,
+      "note": "Run/config/log/artifact workflow for experiment tracking; integrations with major ML frameworks."
+    },
+    {
+      "url": "https://docs.wandb.ai/guides/models",
+      "title": "Weights & Biases Models (System of Record)",
+      "publisher": "Weights & Biases",
+      "year": 2026,
+      "note": "Model registry, sweeps, automation/CI/CD architecture."
+    },
+    {
+      "url": "https://arizeai-433a7140.mintlify.site/",
+      "title": "Arize Phoenix - AI Observability and Evaluation",
+      "publisher": "Arize AI",
+      "year": 2026,
+      "note": "OTel-based tracing, datasets & experiments, prompt management, LLM-as-judge evaluators."
+    },
+    {
+      "url": "https://docs.evidentlyai.com/introduction",
+      "title": "Evidently AI - Overview",
+      "publisher": "Evidently AI",
+      "year": 2026,
+      "note": "100+ metrics, drift detection (20+ tests), text/LLM output evaluation, synthetic data, prompt optimization."
+    },
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+      "title": "OpenTelemetry GenAI Semantic Conventions Repository",
+      "publisher": "OpenTelemetry",
+      "year": 2026,
+      "note": "Living spec for GenAI spans/metrics/events, MCP, and provider conventions."
+    },
+    {
+      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+      "title": "Moved: Generative AI semantic conventions (entry page)",
+      "publisher": "OpenTelemetry",
+      "year": 2026,
+      "note": "Pointer to semantic-conventions-genai repo and section index."
+    }
+  ],
+  "prometheus_grafana": {
+    "summary": "Prometheus is the de-facto pull-based metrics backend for LLM serving. Use Histograms (recommended for latency), Counters (rate via rate()), and Gauges (snapshots); apply labels for model/version/tenant rather than procedurally generated metric names.",
+    "scrape_targets": [
+      "vLLM / TGI / SGLang / Triton / LMDeploy / Ollama / OpenLLM HTTP endpoints (most expose /metrics in Prometheus text format)",
+      "NVIDIA DCGM exporter on each GPU host",
+      "Node exporter for host CPU/RAM/disk/network",
+      "OpenTelemetry Collector (with prometheus exporter) for app-level GenAI spans converted to metrics",
+      "cAdvisor / kubelet for pod/container resource metrics"
+    ],
+    "recommended_dashboards_2026": [
+      "GPU dashboard from NVIDIA/dcgm-exporter (Grafana ID 12239)",
+      "vLLM serving dashboard (community / Grafana dashboards)",
+      "OpenInference / OpenLLMetry dashboards for OTel GenAI metrics",
+      "Node exporter full dashboard (Grafana ID 1860)"
+    ],
+    "alerting_patterns": [
+      "Latency: histogram_quantile(0.99, sum(rate(request_duration_seconds_bucket[5m])) by (le, model)) > SLO",
+      "Error rate: sum(rate(gen_ai_client_error_total[5m])) / sum(rate(gen_ai_client_request_count[5m])) > 0.01",
+      "Saturation: DCGM_FI_DEV_GPU_UTIL > 0.95 for 10m",
+      "Saturation: DCGM_FI_DEV_FB_USED / DCGM_FI_DEV_FB_USED+DCGM_FI_DEV_FB_FREE > 0.9"
+    ],
+    "best_practices_citations": [
+      "Instrument every library/sub-system (Prometheus, Instrumentation guide)",
+      "Be consistent on whether you count queries when they start vs. end (Prometheus)",
+      "Avoid cardinality > 10 per metric; keep label sets bounded (Prometheus)",
+      "Use histograms with explicit bucket boundaries for SLOs (Prometheus / OTel GenAI metrics spec)"
+    ]
+  },
+  "dcgm": {
+    "summary": "NVIDIA DCGM Exporter exposes DCGM fields (GPU telemetry, profiling, health, topology) in Prometheus text format. Ships with an opinionated default CSV plus a commented optional list; you can extend via custom CSV, YAML, or Helm values.",
+    "shipped_default_metrics": [
+      "DCGM_FI_DEV_SM_CLOCK, DCGM_FI_DEV_MEM_CLOCK",
+      "DCGM_FI_DEV_GPU_TEMP, DCGM_FI_DEV_MEMORY_TEMP",
+      "DCGM_FI_DEV_POWER_USAGE, DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION",
+      "DCGM_FI_PROF_PCIE_TX_BYTES, DCGM_FI_PROF_PCIE_RX_BYTES",
+      "DCGM_FI_DEV_PCIE_REPLAY_COUNTER",
+      "DCGM_FI_DEV_GPU_UTIL, DCGM_FI_DEV_MEM_COPY_UTIL, DCGM_FI_DEV_ENC_UTIL, DCGM_FI_DEV_DEC_UTIL",
+      "DCGM_FI_DEV_XID_ERRORS",
+      "DCGM_FI_DEV_FB_FREE / _USED / _RESERVED (framebuffer)",
+      "DCGM_FI_DEV_NVLINK_BANDWIDTH_TOTAL",
+      "DCGM_FI_DEV_VGPU_LICENSE_STATUS",
+      "DCGM_FI_DEV_UNCORRECTABLE_REMAPPED_ROWS, DCGM_FI_DEV_CORRECTABLE_REMAPPED_ROWS",
+      "DCGM_FI_DRIVER_VERSION (label)",
+      "DCGM_FI_PROF_GR_ENGINE_ACTIVE, DCGM_FI_PROF_PIPE_TENSOR_ACTIVE, DCGM_FI_PROF_DRAM_ACTIVE"
+    ],
+    "shipped_optional_metrics": [
+      "Violation counters: power/thermal/sync_boost/board_limit/low_util/reliability",
+      "ECC SBE/DBE volume and aggregate, retired pages (SBE/DBE/pending)",
+      "NVLink CRC flit/data errors, replay/recovery errors, throughput L0",
+      "Version labels: NVML, brand, serial, Inforom OEM/ECC/power/image, VBIOS",
+      "Profiling pipeline util: SM/FP64/FP32/FP16 cycles-active ratios, MMA/DMMA/HMMA/IMMA/DFMA cycles"
+    ],
+    "exporter_owned_metrics": [
+      "DCGM_EXP_CLOCK_EVENTS_COUNT / _TOTAL (counts and totals for clock-event reasons: gpu_idle, hw_slowdown, sw_thermal, hw_thermal, hw_power_brake, display_clocks, etc.)",
+      "DCGM_EXP_XID_ERRORS_COUNT / _TOTAL (NVIDIA Xid error counts/totals grouped by xid)",
+      "DCGM_EXP_GPU_HEALTH_STATUS (values 0=PASS, 10=WARN, 20=FAIL with labels health_watch, health_error_code, health_error_severity, health_error_category)",
+      "DCGM_EXP_P2P_STATUS (peer_gpu/link_status matrix for NVLink P2P)"
+    ],
+    "labels": {
+      "entity": ["gpu", "UUID/ uuid", "pci_bus_id", "device", "modelName", "hostname (optional)", "GPU_I_PROFILE/GPU_I_ID for MIG"],
+      "kubernetes": ["pod", "namespace", "container", "pod_uid", "pod_label_*", "dra_*"],
+      "exporter_owned": ["window_size_in_ms + (xid|clock_event)", "health_watch / health_error_*", "peer_gpu + link_status"]
+    },
+    "use_in_llm_serving": [
+      "Capacity & autoscaling: GPU_UTIL, MEM_COPY_UTIL, FB_USED for HPA/KEDA scaling signals",
+      "Cost: POWER_USAGE * time -> kWh; TOTAL_ENERGY_CONSUMPTION as cumulative Joules",
+      "Reliability: XID_ERRORS, retired pages, ECC errors -> page retired / node drain alerts",
+      "Multi-GPU: NVLink bandwidth total, P2P status for tensor-parallel health"
+    ],
+    "key_warnings": [
+      "Run DCGM Exporter paired with the matching DCGM version (mismatches are untested)",
+      "Profiling fields are sampled; concurrent metric group limits apply per GPU",
+      "Selecting a field does not guarantee runtime emission; depends on hardware, driver, and permissions"
+    ]
+  },
+  "opentelemetry": {
+    "summary": "OpenTelemetry GenAI semantic conventions (status: Development, 2026) standardize spans and metrics for LLM applications. Spec has migrated to the open-telemetry/semantic-conventions-genai repo and is now adopted by OpenLLMetry, Arize Phoenix (OpenInference), and OTel SDKs.",
+    "client_metrics": [
+      {"name": "gen_ai.client.operation.duration", "type": "histogram", "unit": "s", "explicit_buckets": [0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]},
+      {"name": "gen_ai.client.operation.time_to_first_chunk", "type": "histogram", "unit": "s", "purpose": "client-side TTFT equivalent"},
+      {"name": "gen_ai.client.operation.time_per_output_chunk", "type": "histogram", "unit": "s", "purpose": "ITL / TPOT equivalent"}
+    ],
+    "server_metrics": [
+      {"name": "gen_ai.server.request.duration", "type": "histogram", "unit": "s"},
+      {"name": "gen_ai.server.time_to_first_token", "type": "histogram", "unit": "s"},
+      {"name": "gen_ai.server.time_per_output_token", "type": "histogram", "unit": "s"}
+    ],
+    "token_metrics": [
+      {"name": "gen_ai.client.inference.usage.input_tokens (counter)"},
+      {"name": "gen_ai.client.inference.usage.output_tokens (counter)"},
+      {"name": "gen_ai.usage.input_tokens, output_tokens (recommended attributes on inference span)"},
+      {"name": "gen_ai.usage.cache_read.input_tokens, cache_write.input_tokens (recommended attributes)"},
+      {"name": "gen_ai.usage.reasoning.output_tokens (recommended when applicable)"}
+    ],
+    "workflow_metrics": [
+      {"name": "gen_ai.invoke_workflow.duration"},
+      {"name": "gen_ai.invoke_agent.duration"},
+      {"name": "gen_ai.invoke_agent.inference_calls"},
+      {"name": "gen_ai.invoke_agent.tool_calls"},
+      {"name": "gen_ai.execute_tool.duration"}
+    ],
+    "span_conventions": {
+      "inference_span": {
+        "kind": "CLIENT (or INTERNAL when model runs in same process)",
+        "name_format": "{gen_ai.operation.name} {gen_ai.request.model}",
+        "required_attributes": ["gen_ai.operation.name", "gen_ai.provider.name"],
+        "key_recommended_attributes": [
+          "gen_ai.request.model", "gen_ai.response.model",
+          "gen_ai.request.stream", "gen_ai.request.temperature",
+          "gen_ai.request.top_p", "gen_ai.request.top_k",
+          "gen_ai.request.max_tokens", "gen_ai.request.choice.count",
+          "gen_ai.request.stop_sequences",
+          "gen_ai.request.frequency_penalty", "gen_ai.request.presence_penalty",
+          "gen_ai.request.seed", "gen_ai.request.reasoning.level",
+          "gen_ai.response.finish_reasons", "gen_ai.response.id",
+          "gen_ai.response.model", "gen_ai.response.time_to_first_chunk",
+          "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens",
+          "gen_ai.conversation.id", "gen_ai.conversation.compacted",
+          "gen_ai.output.type", "gen_ai.prompt.name", "gen_ai.prompt.version",
+          "error.type (Conditionally Required on error)"
+        ]
+      },
+      "span_kinds": ["inference", "embeddings", "retrievals", "fetch_response", "memory", "execute_tool"],
+      "provider_names_well_known": [
+        "openai", "anthropic", "aws.bedrock", "azure.ai.openai", "azure.ai.inference",
+        "cohere", "deepseek", "gcp.gemini", "gcp.gen_ai", "gcp.vertex_ai",
+        "groq", "ibm.watsonx.ai", "mistral_ai", "moonshot_ai", "perplexity", "x_ai"
+      ]
+    },
+    "implementations": [
+      {"project": "OpenLLMetry (Traceloop)", "supported_providers": ["OpenAI", "Anthropic", "AWS Bedrock", "Cohere", "Gemini", "Groq", "HuggingFace", "IBM watsonx", "Mistral", "Ollama", "Replicate", "SageMaker", "Together", "Vertex AI", "WRITER", "Aleph Alpha"], "supported_frameworks": ["LangChain", "LangGraph", "LlamaIndex", "CrewAI", "Haystack", "LiteLLM", "OpenAI Agents", "Agno", "AWS Strands", "MCP"], "supported_backends": ["Datadog", "Honeycomb", "Grafana", "New Relic", "Splunk", "Sentry", "Dynatrace", "HyperDX", "Laminar", "Braintrust", "OpenTelemetry Collector", "Axiom", "Azure App Insights", "Google Cloud", "SigNoz", "Oracle Cloud", "Tencent Cloud", "IBM Instana", "Service Now Cloud Observability", "KloudMate", "Highlight", "Dash0", "Scorecard"]},
+      {"project": "OpenInference (Arize)", "supports": ["OpenTelemetry-based spans for LLM/agent/retrieval/tool spans; native in Phoenix and LangChain/LlamaIndex/DSPy/Mastra/Vercel AI SDK"]}
+    ]
+  },
+  "mlflow": {
+    "summary": "MLflow (Linux Foundation, Apache 2.0) provides LLM-aware tracking, evaluation, prompt registry, and a unified Model Registry. In 2026, MLflow Tracking distinguishes traditional ML runs from LLM traces via flavor-specific APIs; MLflow LLM Evaluate supports built-in and LLM-judge metrics.",
+    "core_components_for_llm": [
+      "MLflow Tracking: log prompts, parameters, metrics, artifacts, and tags for each LLM run",
+      "MLflow Models: standardized packaging format for LLMs (flavors include langchain, openai, transformers, sentence_transformers, etc.)",
+      "MLflow Model Registry: versioned, stage-promotable (Staging/Production/Archived) model artifacts with lineage",
+      "MLflow LLM Evaluate: built-in metrics (e.g. toxicity, answer_relevance, answer_correctness, faithfulness) plus LLM-as-judge and custom metric plugins",
+      "MLflow Prompt Registry / Prompt Engineering UI: version, compare, and deploy prompt templates",
+      "MLflow Deployments (formerly MLflow Serving): standardized 'gateway' for hosted LLM endpoints with traffic routing",
+      "MLflow Tracing: span capture for GenAI apps, integrates with OTel"
+    ],
+    "experiment_tracking_workflow": [
+      "Start a run (mlflow.start_run), log params via mlflow.log_params, log metrics via mlflow.log_metric",
+      "Log LLM inputs/outputs as artifacts or as a logged table (mlflow.log_table / mlflow.log_input)",
+      "Use mlflow.evaluate() with an LLM judge to compute quality metrics",
+      "Register a model: mlflow.register_model() or log model registry URI for promotion",
+      "Link runs to traces via mlflow.tracing or OTel exporter to MLflow Tracking Server"
+    ],
+    "registry_and_deployment": [
+      "Stage transitions trigger webhooks and CI/CD actions",
+      "Aliases (e.g. 'champion', 'challenger') replace legacy stages in 2026 conventions",
+      "Model serving via MLflow Deployments server or SageMaker/Databricks/KServe integration"
+    ],
+    "integrations_2026": [
+      "LangChain / LlamaIndex autologging",
+      "OpenAI / Anthropic SDK autologging via mlflow.openai.autolog() / mlflow.anthropic.autolog()",
+      "MLflow Tracing backend connectors for OTel-compatible backends"
+    ]
+  },
+  "wandb": {
+    "summary": "Weights & Biases (W&B) is a managed ML platform organized around Experiments (run-scoped tracking), Artifacts (datasets/models lineage), Sweeps (HPO), Registry (centralized model hub), and Automations (CI/CD). In 2026, W&B continues to consolidate 'W&B Models' as the practitioner-facing system of record while expanding into LLM eval and agent tracing.",
+    "core_capabilities_2026": [
+      "Experiments: wandb.init, wandb.config (hyperparameters), wandb.log (metrics over time), run.summary, artifact logging",
+      "Workspaces: customizable visual dashboards for comparing runs across metrics, hyperparams, system stats, and console output",
+      "Sweeps: Bayesian / grid / random HPO with early termination",
+      "Artifacts: content-addressed file/object store with full lineage; tracks inputs/outputs of every run",
+      "Registry: enterprise model hub with linked artifacts, access control, and CI/CD handoff (Stage aliases + Slack/Jenkins/webhook automations)",
+      "Automations: trigger downstream workflows on Artifact or Run state changes",
+      "Launch: queue jobs onto compute targets (k8s, agents) from W&B UI"
+    ],
+    "llm_specific_2026": [
+      "W&B Weave (separately integrated) provides trace/eval for LLM apps; pairs with Experiments via wandb.init for unified run context",
+      "Tables: log prompts, completions, and evaluation columns for row-level inspection",
+      "Media panels for multimodal evaluation (images, audio, video, embeddings via PCA projection)"
+    ],
+    "deployment_model": [
+      "W&B SaaS (Multi-tenant cloud, isolated-tenant option)",
+      "W&B Dedicated Cloud (single-tenant VPC on AWS/GCP/Azure)",
+      "Self-managed W&B Server (Docker / Kubernetes)"
+    ]
+  },
+  "custom_metrics": {
+    "ttft": {
+      "name": "Time To First Token (TTFT)",
+      "definition": "End-to-end latency from request submission to arrival of the first token of the response (or first SSE chunk in streaming).",
+      "open_telemetry_mapping": [
+        "gen_ai.client.operation.time_to_first_chunk (histogram, seconds) -- client-side",
+        "gen_ai.server.time_to_first_token (histogram, seconds) -- server-side",
+        "gen_ai.response.time_to_first_chunk (attribute on inference span)"
+      ],
+      "bucket_advisory": [0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92],
+      "best_practices": [
+        "Capture TTFT separately from total latency because streaming responses mask perceived latency",
+        "Include prefill tokens as a label/covariate (TTFT is dominated by prefill + scheduling latency)",
+        "For chat: include gen_ai.request.stream=true attribute when streaming"
+      ]
+    },
+    "itl": {
+      "name": "Inter-Token Latency (ITL) / Time Per Output Token (TPOT)",
+      "definition": "Average time between consecutive output tokens during streaming decode.",
+      "open_telemetry_mapping": [
+        "gen_ai.client.operation.time_per_output_chunk (histogram, seconds) -- client-side",
+        "gen_ai.server.time_per_output_token (histogram, seconds) -- server-side"
+      ],
+      "best_practices": [
+        "Track as histogram (not mean) because TPOT often exhibits heavy tail under batched serving",
+        "Covariate by batch size / concurrency / prefill tokens"
+      ]
+    },
+    "throughput": {
+      "name": "Tokens-per-second (TPS) / Requests-per-second (RPS)",
+      "definition": "Aggregate output tokens per second per replica and request completion rate.",
+      "open_telemetry_mapping": [
+        "rate(gen_ai.usage.output_tokens_total) per model replica",
+        "rate(http_server_requests_total{model=...}) for RPS"
+      ],
+      "best_practices": [
+        "Always pair with utilization (DCGM GPU_UTIL) to expose headroom",
+        "Measure separately for prompt tokens (prefill) and completion tokens (decode) -- prefill and decode have different bottlenecks"
+      ]
+    },
+    "latency_percentiles": {
+      "name": "Latency percentiles (p50 / p90 / p95 / p99)",
+      "definition": "Histogram quantiles over request duration. Use Prometheus histogram_quantile() over rate()-aggregated buckets, or native histograms for higher accuracy.",
+      "open_telemetry_mapping": [
+        "gen_ai.client.operation.duration (histogram, s) -- explicit bucket boundaries",
+        "gen_ai.server.request.duration (histogram, s)"
+      ],
+      "best_practices": [
+        "Use at least 13 buckets spanning 10ms to 80s (matches OTel GenAI advisory)",
+        "Track both client-observed and server-observed latency to isolate network/app vs. inference time",
+        "For accurate tail latency in 2026, prefer Prometheus Native Histograms (OpenMetrics 2.0)"
+      ]
+    },
+    "other_metrics_recommended_2026": [
+      "Queueing time: time request spends waiting before prefill (vLLM/scheduler metrics)",
+      "KV-cache utilization: KV cache hit rate, KV cache used %, prefix-cache hits",
+      "Batch size distribution: number of concurrent requests in a decode batch",
+      "Preemption / recomputation rate: indicates memory pressure",
+      "Decode context length distribution: drives p99 / memory pressure"
+    ]
+  },
+  "drift_detection": {
+    "summary": "LLM drift comes in two flavors: input/data drift (changes in distribution of user prompts, retrieved context, or upstream data) and model/concept drift (degradation of output quality independent of inputs). In 2026, the standard stack is statistical drift tests over embeddings/prompt features plus LLM-judge and reference-based quality regression.",
+    "data_drift": {
+      "tools": ["Evidently AI (DataDriftPreset, 20+ drift tests/distance metrics)", "WhyLabs whylogs", "Alibi Detect", "Arize Phoenix embeddings drift UMAP/PCA clusters"],
+      "techniques": [
+        "Population Stability Index (PSI), KL divergence, Wasserstein distance on numeric features (token counts, latency, prompt length)",
+        "Embedding drift: cosine/JS divergence between embeddings of rolling window vs. reference window (use OpenAI/embeddings or sentence-transformers)",
+        "Categorical drift on categorical prompt fields (language, intent, topic) via chi-square or TVD",
+        "Topic / cluster drift: BERTopic, UMAP + HDBSCAN on embedding streams"
+      ],
+      "labels_to_track": ["prompt length", "language", "user segment", "intent label", "retrieved context hash", "embedding vector (down-projected)"]
+    },
+    "model_drift": {
+      "definition": "Degradation of output quality, format, or safety over time, independent of input distribution shifts. Causes include upstream model version changes, prompt-template drift, retrieval-corpus updates, and concept drift in user expectations.",
+      "techniques": [
+        "Reference-based regression: compare new outputs to a golden set of prompts/expected outputs (exact match, BLEU, ROUGE, semantic similarity)",
+        "LLM-as-judge scoring on a sliding window of sampled traffic (e.g., 1-5 rubric scores for relevance, faithfulness, harm)",
+        "Task-specific online metrics (task success rate, click-through, deflection rate, escalation rate) -- where the application has a closed loop",
+        "Format / schema conformance: JSON-schema validation, regex asserts on output structure",
+        "Toxicity / PII regression via classifiers (Detoxify, Guardrails AI, Azure AI Content Safety)",
+        "Embedding-based regression: drift of output embedding distribution vs. reference"
+      ],
+      "tools": [
+        "Evidently AI: built-in TextEvals, DeclineLLMEval, SemanticSimilarity, custom LLMEval judge templates; pass/fail Tests for CI",
+        "Arize Phoenix: LLM evaluators + Dataset evaluator pattern with tool-call structured outputs",
+        "DeepEval: G-Eval, Summarization, Faithfulness, Hallucination, Bias, Toxicity metrics",
+        "Ragas: RAG-specific metrics (faithfulness, answer relevancy, context precision/recall)",
+        "Cleanlab: trust scores for LLM outputs"
+      ],
+      "alerting_patterns": [
+        "Drifted column count > threshold via Evidently DriftedColumnsCount",
+        "Rolling p95 of LLM-judge relevance score below baseline",
+        "Decline rate spikes vs. trailing 7-day baseline",
+        "Toxicity/PII classifier positive rate exceeds baseline + N sigma"
+      ]
+    },
+    "operational_patterns_2026": [
+      "Continuous evals on a stratified sample of production traces (1-5%)",
+      "Reference set versioning in MLflow/Registry; regression tests in CI before model promotion",
+      "Shadow/canary deployment with parallel eval scores before traffic shift"
+    ]
+  },
+  "ab_testing": {
+    "summary": "A/B testing for LLMs routes production traffic across model or prompt variants and measures outcome metrics against statistical guardrails. Frameworks span from full experimentation platforms (Statsig, Eppo, GrowthBook, Optimizely) down to lightweight LLM-aware harnesses (Phoenix Experiments, MLflow shadow mode, Helicone).",
+    "experiment_components": [
+      "Assignment layer: deterministic hashing of user/session ID to variant; sticky sessions",
+      "Routing layer: gateway that splits traffic (LiteLLM Proxy, OpenLLM Router, vLLM + custom router, KServe, or service mesh)",
+      "Metrics layer: per-variant aggregation of quality, cost, latency, and business outcomes",
+      "Analysis layer: statistical test (sequential t-test, mSPRT, Bayesian posterior) with sample-size / power planning"
+    ],
+    "frameworks_2026": [
+      {"name": "Arize Phoenix Datasets & Experiments", "fit": "Compare prompt/model versions on the same input dataset, with attached dataset evaluators; suitable for offline and small online A/B"},
+      {"name": "MLflow shadow mode + Model Registry aliases", "fit": "champion/challenger alias swap with run-on-traffic shadow"},
+      {"name": "LiteLLM Proxy + A/B router", "fit": "model-routing, fallbacks, virtual keys, per-tenant cost tracking"},
+      {"name": "Helicone", "fit": "LLM-native proxy with caching, rate limiting, per-request logging, and prompt experiment tracking"},
+      {"name": "LangSmith (LangChain)", "fit": "versioned prompt hubs, experiment tracing, online A/B with feedback loops"},
+      {"name": "Eppo / Statsig / GrowthBook", "fit": "general-purpose feature-flag and experiment platform, integrates with LLM serving layer"},
+      {"name": "OpenLLM / vLLM multi-model serving", "fit": "co-locate multiple models on shared GPUs; route by tenant or experiment"}
+    ],
+    "guardrails": [
+      "Pre-registered primary KPI, secondary KPIs, guardrail metrics (cost ceiling, latency ceiling, refusal-rate ceiling)",
+      "Statistical method that handles peeking (sequential tests, always-valid inference)",
+      "Minimum runtime / sample size before reaching a conclusion",
+      "Predefined 'kill switch' if guardrail metric breaches"
+    ],
+    "llm_specific_considerations": [
+      "Non-determinism: use temperature/seed control to bound variance; report confidence intervals",
+      "Cost-weighted metrics: cost per successful task, not raw token spend",
+      "Long-tail prompt distribution: stratify A/B by prompt type / language / user cohort",
+      "Online evaluation (LLM-judge or human-in-the-loop) often required because some KPIs are only available after generation"
+    ]
+  },
+  "cost_tracking": {
+    "summary": "Cost tracking for LLM serving in 2026 splits into token/API cost (per-million-token rates), GPU-hours cost (cloud or on-prem), and effective cost-per-task (combining both). Standard approach: attribute every prompt/completion pair by model and tenant in OTel/Metering, join with pricing tables, and surface via Grafana + W&B/MLflow dashboards.",
+    "token_cost": {
+      "components": [
+        "Input token cost (per model, may vary by cached vs uncached)",
+        "Output token cost (typically higher than input)",
+        "Cached/reasoning/audio/image token cost where applicable"
+      ],
+      "otel_attributes": [
+        "gen_ai.usage.input_tokens",
+        "gen_ai.usage.output_tokens",
+        "gen_ai.usage.cache_read.input_tokens",
+        "gen_ai.usage.cache_write.input_tokens",
+        "gen_ai.usage.reasoning.output_tokens",
+        "gen_ai.usage.audio.input_tokens / .output_tokens",
+        "gen_ai.usage.image.input_tokens / .output_tokens",
+        "gen_ai.request.model, gen_ai.provider.name"
+      ],
+      "billing_dimensions": ["model", "region", "tenant", "feature", "api_key"]
+    },
+    "gpu_hours": {
+      "sources": [
+        "Cloud billing APIs (AWS/GCP/Azure cost-and-usage reports, itemized by SKU/instance type)",
+        "Self-hosted: DCGM exporter POWER_USAGE * time -> kWh * $ / kWh"
+      ],
+      "derivation": [
+        "TDP-based: instance_count * TDP * hours -> kWh",
+        "Metered: integrate DCGM_FI_DEV_POWER_USAGE over time per GPU UUID, then attribute to workload via pod/namespace labels",
+        "Join with pod-level request counts to compute $/1k tokens"
+      ],
+      "otel_metrics_for_attribution": [
+        "DCGM_FI_DEV_GPU_UTIL (utilization -> discount for sharing)",
+        "DCGM_FI_DEV_FB_USED (memory footprint -> cost-of-capacity)",
+        "DCGM_EXP_GPU_HEALTH_STATUS (health -> SLA risk)"
+      ]
+    },
+    "tools_2026": [
+      "LiteLLM Proxy: built-in cost tracking, virtual keys, budgets, per-tenant reporting",
+      "Portkey: observability + cost + reliability for LLM APIs",
+      "Helicone: cost dashboard with request-level granularity",
+      "OpenAI Usage API / Anthropic / Google Cloud billing exports for direct API cost",
+      "CloudZero / Vantage / Cloudability for GPU cost aggregation",
+      "Internal: Prometheus + Grafana panels driven by OpenLLMetry + DCGM; nightly jobs join to billing export"
+    ],
+    "best_practices": [
+      "Emit token usage attributes on every span -- not just summaries",
+      "Price table versioning: pin pricing to a snapshot date to avoid retrospective restatement",
+      "Track cost-per-successful-task, not raw cost, to align engineering and product incentives",
+      "Set per-tenant hard budgets and soft warnings via LiteLLM/Portkey or in-house metering",
+      "Use DCGM energy counters for carbon/ESG reporting in addition to $ cost",
+      "Sweep wasteful patterns: redundant context, oversized system prompts, uncached prefixes"
+    ],
+    "common_kpis": [
+      "$ / 1K tokens",
+      "$ / 1K successful tasks",
+      "GPU-hours / 1K requests",
+      "kWh / 1K tokens",
+      "Cost variance vs. forecast (weekly, monthly)"
+    ]
+  }
+}

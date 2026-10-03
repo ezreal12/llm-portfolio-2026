@@ -1,0 +1,468 @@
+{
+  "topic": "llm-compressor v0.14.0 (Sep 2026) Latest Features",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "researcher": "2026 LLM portfolio research worker",
+  "context": "Previous portfolio research (P1_quantization) cited llm-compressor v0.13.0 (Aug 11 2026) but missed v0.14.0 (Sep 22 2026). This v2 re-research captures the substantial Triton-GPTQ, REAP DDP, NVFP4 MSE expansion, and Kimi-K3/GLM-5.3/Qwen3.8 work that landed in v0.14.0.",
+
+  "sources": [
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/releases",
+      "title": "vllm-project/llm-compressor Releases",
+      "use": "Authoritative release notes for v0.13.0 and v0.14.0"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/0.14.0",
+      "title": "LLM-Compressor v0.14.0 Release Notes",
+      "use": "Primary source for v0.14.0 features, PR references, dates, contributors"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/0.13.0",
+      "title": "LLM-Compressor v0.13.0 Release Notes",
+      "use": "v0.13.0 baseline (REAP, Humming arbitrary bit-width, observer fusion, AutoRound sub-bit)"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor",
+      "title": "vllm-project/llm-compressor README (main)",
+      "use": "Current supported algorithms, schemes, model highlights, REAP + NVFP4 production checkpoints"
+    },
+    {
+      "url": "https://docs.vllm.ai/projects/llm-compressor/en/latest/",
+      "title": "LLM Compressor official documentation (latest)",
+      "use": "Docs 'New in this release' section summarizing v0.14.0 highlights and supported algorithms"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/issues/2919",
+      "title": "Q3 Roadmap issue",
+      "use": "Maintainer Q3 2026 roadmap tracking (dsikka, opened Jul 13 2026) — input for v0.15+ outlook"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/pull/3128",
+      "title": "GPTQ Performance Improvements (Triton GPTQ kernel + layer batching)",
+      "use": "Source PR for the 15x / 30x MoE GPTQ speedup"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/pull/3045",
+      "title": "REAP DDP support",
+      "use": "Source PR for REAP distributed (DDP) runs"
+    },
+    {
+      "url": "https://github.com/vllm-project/llm-compressor/pull/2950",
+      "title": "Expanded MSE / iMatrix grid search (fouroversix superset)",
+      "use": "Source PR for NVFP4 MSE / iMatrix observer expansion"
+    },
+    {
+      "url": "https://arxiv.org/abs/2512.02010",
+      "title": "Four Over Six (fouroversix) — referenced paper for NVFP4 expansion strategy",
+      "use": "Underlying research cited for the NVFP4 expanded MSE observer"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.13999",
+      "title": "REAP the Experts: Why Pruning Prevails for One-Shot MoE Compression",
+      "use": "Underlying paper for REAP expert pruning"
+    },
+    {
+      "url": "https://huggingface.co/RedHatAI",
+      "title": "Red Hat AI org on Hugging Face",
+      "use": "Destination of production-quantized checkpoints referenced in v0.14.0 (Kimi-K3, GLM-5.3, Qwen3.8, Muse-Glimmer, Qwen3.8-2.4T-A95B REAP+NVFP4)"
+    }
+  ],
+
+  "v014_release": {
+    "tag": "0.14.0",
+    "release_date": "2026-09-22",
+    "released_by": "@dsikka",
+    "commit": "6e4b96e467c243cb988e87c0fe97b4d51359f983",
+    "previous_release": {
+      "tag": "0.13.0",
+      "release_date": "2026-08-11",
+      "commit": "de46bfd53513aa87571a8b056a06aeaa5da1c69c"
+    },
+    "dependency_changes": {
+      "compressed-tensors": "bumped to 0.19.0 (#3213)",
+      "accelerate_minimum": "raised to >=1.15.0 for full-disk offloading (#3176)",
+      "transformers": "supported version range updated (#3122)",
+      "python_compat": "Python 3.14 compatibility fixes for Recipe.dict() and dataset split help text (#2778, #2871, #3140)"
+    },
+    "repo_stats_at_release": {
+      "stars": 3800,
+      "forks": 674,
+      "contributors_v014": 36
+    }
+  },
+
+  "v014_features": {
+    "triton_gptq": {
+      "summary": "GPTQ modifier received its largest performance upgrade since launch, centered on a new Triton-based quantization kernel and layer-shape batching.",
+      "headline_speedup": "~15x end-to-end vs previous implementation on dense models (e.g., Llama-3-8B)",
+      "moe_speedup": "~30x end-to-end on MoE workloads where many layers share the same shape (e.g., Qwen3-30B-A3B)",
+      "per_batch_throughput": "~1.67x higher per batch when batching same-shape layers",
+      "support": "Activation-order (act-order) calibration supported",
+      "removals": "Hessian offloading removed; hessian loop invariants hoisted out of per-column quantization loop (#3097)",
+      "eager_path_remaining": "Independently sped up by ~1.5-2x",
+      "rtn_fallback": "End-of-run summary now reports modules that fell back to RTN (#3098)",
+      "a100_fp8_fix": "GPTQ FP8 handling fixed via supported Triton FP8 cast (#3181)",
+      "source_pr": "https://github.com/vllm-project/llm-compressor/pull/3128",
+      "aux_prs": ["#3097 (hessian loop hoisting)", "#3098 (RTN fallback summary)", "#3181 (A100 FP8 cast)"],
+      "impact_for_users": "Makes calibration-time GPTQ on dense 8B and 70B models roughly an order of magnitude faster; unlocks practical GPTQ + DDP on MoE checkpoints that previously timed out."
+    },
+    "mse_observer_triton_kernel": {
+      "summary": "New Triton kernel for MSE / iMatrix scale grid search, matching the eager path at bitwise parity under full evaluation.",
+      "speedup": "~10x faster grid search",
+      "triton_error_buffer": "Buffered per-qparam patience; defaults to 100% for FP4 and 30% otherwise, enabling approximate congruence between eager and Triton patience behavior",
+      "tiling": "Adaptive 512-value tiling",
+      "format_coverage": "INT, FP4, FP8, FP16/BF16 (with E8M0 scales)",
+      "source_pr": "https://github.com/vllm-project/llm-compressor/pull/2991"
+    },
+    "reap_pruning": {
+      "summary": "REAP (Router-weighted Expert Activation Pruning) gains distributed (DDP) execution and an optional e-score correction bias.",
+      "ddp_support": {
+        "behaviour": "Saliency statistics reduced across ranks, computed on rank 0, then broadcast back to workers",
+        "source_pr": "https://github.com/vllm-project/llm-compressor/pull/3045"
+      },
+      "e_score_correction": {
+        "summary": "Optional e-score correction bias added",
+        "source_pr": "https://github.com/vllm-project/llm-compressor/pull/3101"
+      },
+      "new_example": "HY3 REAP example added",
+      "background_paper": "REAP the Experts: Why Pruning Prevails for One-Shot MoE Compression (arxiv 2510.13999)",
+      "production_combinations_v014": [
+        "RedHatAI/Qwen3.8-2.4T-A95B-NVFP4-REAP-25",
+        "RedHatAI/Qwen3.8-2.4T-A95B-NVFP4-REAP-50"
+      ]
+    },
+    "nvfp4_mse": {
+      "summary": "MSE and iMatrix observers gained a grid-search expansion factor that makes their search space a strict superset of the fouroversix (Four Over Six) FP4 scaling strategy.",
+      "fouroversix_background": "Four Over Six (arxiv 2512.02010) chooses between full absmax and absmax * 1.5 for FP4 blocks; the v0.14.0 expansion is a strict superset.",
+      "new_observer_names": ["nvfp4_expanded_mse", "nvfp4_expanded_imatrix"],
+      "quality_vs_gptq": "On internal perplexity benchmarks, the expanded MSE observer outperforms GPTQ for NVFP4 on average.",
+      "validation_change": "MovingAverageMSEObserver now validates expand >= 1.0 (#3095)",
+      "observer_resolution_move": "Quantization-argument resolution and observer defaulting moved out of compressed-tensors and into llm-compressor (#3091)",
+      "source_prs": [
+        "https://github.com/vllm-project/llm-compressor/pull/2950",
+        "https://github.com/vllm-project/llm-compressor/pull/3076"
+      ],
+      "model_free_ptq_nvfp4_use": "The expanded observer is used by Model-Free PTQ for NVFP4 on Kimi-K3, GLM-5.3, Qwen3.8-27B, Qwen3.8-2.4T-A95B, Hy3 and Muse-Glimmer."
+    },
+    "new_model_support": {
+      "kimi_k3": {
+        "summary": "Added native KimiK3ForConditionalGeneration model definition; upfront model decompression; quantization examples shipped.",
+        "format_support": ["NVFP4", "per-block FP8"],
+        "checkpoints_released": [
+          "RedHatAI/Kimi-K3-NVFP4",
+          "RedHatAI/Kimi-K3-FP8-BLOCK"
+        ],
+        "source_prs": ["#2994", "#3184"]
+      },
+      "glm_5_3": {
+        "summary": "GLM 5.3 and GLM 5.3 Flash added; examples shipped for MXFP4 (model-free PTQ) and NVFP4 (MoE).",
+        "checkpoints_released": [
+          "RedHatAI/GLM-5.3-MXFP4 (linear ops in transformer blocks to FP4; MoE router, embeddings, DSA indexer, output head kept at original precision)",
+          "RedHatAI/GLM-5.3-NVFP4 (same precision policy as MXFP4)",
+          "RedHatAI/GLM-5.3-Flash-NVFP4 (expert layers to NVFP4, MTP layers to per-block FP8)"
+        ],
+        "source_prs": ["#3164 (model support)", "#3163 (MXFP4 example)", "#3048 (GLM-5.2 MXFP4 example extended)"]
+      },
+      "qwen3_8": {
+        "summary": "Qwen3.8 family examples added; AWQ/SmoothQuant mappings updated; Qwen3.8-MTP support updated.",
+        "checkpoints_released": [
+          "RedHatAI/Qwen3.8-Flash-Next-NVFP4",
+          "RedHatAI/Qwen3.8-27B-INT4",
+          "RedHatAI/Qwen3.8-27B-NVFP4",
+          "RedHatAI/Qwen3.8-27B-MXFP4",
+          "RedHatAI/Qwen3.8-2.4T-A95B-NVFP4",
+          "RedHatAI/Qwen3.8-2.4T-A95B-NVFP4-FP8",
+          "RedHatAI/Qwen3.8-2.4T-A95B-NVFP4-REAP-25",
+          "RedHatAI/Qwen3.8-2.4T-A95B-NVFP4-REAP-50"
+        ],
+        "source_prs": ["#3043", "#3041", "#3033 (MTP for Qwen3.8)"]
+      },
+      "other_models_added": {
+        "Muse Glimmer": "AWQ mappings (#3124); FP8-block / NVFP4 / INT4 checkpoints released",
+        "Cohere2MoE": "AWQ + SmoothQuant support (#2938)",
+        "DeepSeekV2": "AWQ support (#2938)",
+        "Nanbeige": "AWQ/SmoothQuant mappings (#3073)",
+        "Glm4MoeLite": "AWQ/SmoothQuant mappings (#3072)",
+        "OlmoForCausalLM v1/v2": "AWQ/SmoothQuant using Exaone4-style mapping (#2802)"
+      }
+    },
+    "moe_machinery": {
+      "summary": "Broader, more flexible MoE loading and repacking utilities shipped.",
+      "patch_moe_mappings": "Override 2D load mappings per checkpoint via a load context (#3080)",
+      "repack_moe": "Restore native fused 3D expert modules after linearization so save_pretrained() writes HF-native keys (#3017)",
+      "nemotron_h_fast_load": "Fast-loading support and 2D conversion mappings for Nemotron 3 Ultra (#3173)",
+      "gpt_oss_expert_linearization": "Expert linearization for GPT-OSS MoE (#3100)",
+      "perf": "Experts are no longer onloaded when checking FusedExpertsProtocol (#3039)",
+      "cleanup": "GraniteMoeLinearExperts removed (#2885)"
+    },
+    "model_free_ptq": {
+      "summary": "Model-Free PTQ refactored into a single ModelFreePtqConverter entry point with a memory-aware GPU scheduler.",
+      "scheduler": "Replaced static round-robin GPU assignment with a capacity-first, memory-aware scheduler that queries available GPU memory before each job and tracks reservations (#2976)",
+      "fallback": "Insufficient capacity now triggers explicit fallback instead of silently dropping work",
+      "mixed_precision": "Mixed-precision quantization support (#3053)",
+      "kv_cache_quant": "KV-cache quantization support added",
+      "unified_api": "Consolidated under ModelFreePtqConverter (#2935)",
+      "memory_estimation": "Profiler-based memory estimates (#3158)"
+    },
+    "new_examples": {
+      "MR-GPTQ": "QuIP + GPTQ + NVFP4A16 combined pipeline (#2751)",
+      "FP8 Attention + AutoRound": "Qwen3 dense and MoE (#3092)",
+      "Mixed W2A16 / W4A16 MoE": "Mixed-precision MoE recipes (#2940)",
+      "GLM-5.2 MXFP4 x MXFP8": "Mixed microscale FP4/FP8 (#3048)",
+      "DeepSeek V4 MXFP4-MXFP8": "DeepSeek V4 mixed microscale (#2897)",
+      "GLM-5.3 MXFP4": "Model-free PTQ MXFP4 for GLM-5.3 (#3163)",
+      "Llama 3.3 70B MXFP8 + FP8 Attention": "Mixed microscale + attention (#3160)",
+      "Qwen3 MoE": "Qwen3 MoE recipe (#2946)",
+      "Hy3 NVFP4+FP8": "Hybrid precision for Hy3",
+      "Kimi-K3 NVFP4 / FP8-BLOCK": "examples/quantizing_moe/kimi_k3_example.py",
+      "Qwen3.8 REAP + NVFP4": "examples/reap_expert_pruning/qwen38_example.py",
+      "agent_skills": "Shared quantization skill for AWQ/SmoothQuant/GPTQ/QuantizationModifier; FP8/NVFP4 skill updates; prebaked-dataset selection (#2971)"
+    },
+    "autoreadout_perf": "AutoRound VRAM: calibration inputs can be offloaded to CPU for large N (#3055); AutoRound memory: prevented input_capture_hook from accumulating GPU memory during optimization (#3024)",
+    "tracing_perf": "O(1) node-membership lookups in subgraph tracing (#2992, #2999)",
+    "datasets_and_misc": {
+      "perfectblend": "Prebaked perfectblend dataset and ultrachat alias added (#3060)",
+      "flickr30k": "Prebaked flickr30k dataset (#3062)",
+      "pad_to_max_length_default": "Changed default for pad_to_max_length (#3180)",
+      "resave_config": "Preserve original model configuration on save (#3147)",
+      "sequential_onloading": "Now supports frozen dataclasses (#2016)",
+      "type_hints": "Modernized across logger, datasets, observers (#2960)"
+    }
+  },
+
+  "performance_improvements": {
+    "gptq": {
+      "kernel": "Triton GPTQ kernel",
+      "speedup_dense_end_to_end": "~15x on Llama-3-8B (docs statement); up to ~15x in release notes",
+      "speedup_moe_end_to_end": "~30x on MoE workloads with many shared-shape layers (e.g., Qwen3-30B-A3B)",
+      "per_batch_speedup": "~1.67x when batching same-shape layers",
+      "eager_path_additional_speedup": "1.5-2x"
+    },
+    "mse_observer_grid_search": {
+      "kernel": "Triton MSE / iMatrix scale grid search",
+      "speedup": "~10x vs eager grid search",
+      "bitwise_parity": "Yes, under full evaluation"
+    },
+    "subgraph_tracing": {
+      "speedup": "O(1) node-membership lookups (was previously O(n))"
+    },
+    "autoreadout": {
+      "vram": "CPU offload for large-N calibration inputs",
+      "memory_leak": "input_capture_hook no longer accumulates GPU memory during optimization"
+    },
+    "moe": {
+      "speedup": "Experts no longer onloaded for FusedExpertsProtocol probe",
+      "fast_load": "nemotron_h / Nemotron 3 Ultra fast-loading path added"
+    },
+    "real_world_quantization_throughput": "GLM-5.2 NVFP4+FP8 produced in under 2 hours via DDP + disk offloading, with >70% size reduction while maintaining GPQA accuracy recovery (per model highlights)"
+  },
+
+  "v013_to_v014_migration": {
+    "summary": "v0.14.0 is largely backward-compatible at the recipe and oneshot() API level. Most user-facing changes are additive (new observers, new model support, faster kernels). A small number of removals and renames require attention.",
+    "breaking_changes": [
+      {
+        "change": "Removed deprecated GPTQ Group/Dynamic Activation Ordering",
+        "pr": "#3038"
+      },
+      {
+        "change": "Removed GraniteMoeLinearExperts",
+        "pr": "#2885"
+      },
+      {
+        "change": "TensorProfiler import moved from llm-compressor to compressed-tensors",
+        "pr": "#3203"
+      },
+      {
+        "change": "exec_jobs_dynamic ported to compressed-tensors",
+        "pr": "#3075"
+      }
+    ],
+    "dependency_upgrades": [
+      "compressed-tensors >= 0.19.0 (from v0.13.0 baseline)",
+      "accelerate >= 1.15.0 (raised minimum for full-disk offloading)",
+      "transformers: supported version range updated"
+    ],
+    "renames_and_unifications": [
+      "Model-free PTQ consolidated under ModelFreePtqConverter (single entry point)",
+      "Quantization-argument resolution and observer defaulting moved into llm-compressor from compressed-tensors",
+      "New observer classes: nvfp4_expanded_mse, nvfp4_expanded_imatrix (fouroversix superset)"
+    ],
+    "behavior_changes": [
+      "pad_to_max_length default changed (#3180)",
+      "resave_config preserves original model configuration on save (#3147)",
+      "RTN fallback reported at end of GPTQ run",
+      "Hessian offloading removed from GPTQ path",
+      "REAP supports DDP — existing single-GPU REAP recipes continue to work but now scale across ranks"
+    ],
+    "new_capabilities_to_adopt": [
+      "Switch NVFP4 calibration from GPTQ to nvfp4_expanded_mse for accuracy gain (avgs better than GPTQ on internal PPL)",
+      "Switch MoE GPTQ to benefit from layer batching and Triton kernel",
+      "Add REAP DDP for pruning large MoEs (Qwen3.8-2.4T-A95B pattern)",
+      "Use KimiK3ForConditionalGeneration / GLM 5.3 / Qwen3.8 examples as templates for new architectures",
+      "Use ModelFreePtqConverter for hybrid precision on models without canonical HF definitions"
+    ],
+    "bug_fixes_to_pick_up": [
+      "GPTQ FP8 on A100 (#3181)",
+      "Distributed hang from weight_global_scale writeback (#3185)",
+      "Qwen2.5-VL AWQ mapping for vision towers (#3169)",
+      "collect_env crash on Apple Silicon/MPS (#3068)",
+      "polynomial_decay pruning scheduler for even exponents (#3096)",
+      "Python 3.14 Recipe.dict() and dataset split help text (#2871, #3140)"
+    ],
+    "migration_effort": "Low for most users. Recipes remain valid; the only mandatory change for code that imports TensorProfiler or uses GraniteMoeLinearExperts. New observers and Triton GPTQ are opt-in."
+  },
+
+  "github_releases": [
+    {
+      "tag": "v0.14.0",
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/0.14.0",
+      "name": "LLM-Compressor v0.14.0",
+      "published_at": "2026-09-22T18:59Z",
+      "is_latest": true,
+      "highlights": [
+        "Triton GPTQ kernel ~15x end-to-end, ~30x on MoE",
+        "Triton MSE / iMatrix grid search kernel ~10x faster",
+        "REAP DDP + optional e-score correction bias",
+        "nvfp4_expanded_mse / nvfp4_expanded_imatrix observers (fouroversix superset)",
+        "Model-Free PTQ unified under ModelFreePtqConverter with memory-aware scheduler",
+        "MoE: patch_moe_mappings(), repack_moe(), nemotron_h fast-load, GPT-OSS linearization",
+        "New model support: Kimi-K3, GLM 5.3 / 5.3 Flash, Qwen3.8 family, Cohere2MoE, DeepSeekV2, Nanbeige, Glm4MoeLite, Olmo v1/v2, Muse-Glimmer"
+      ]
+    },
+    {
+      "tag": "v0.13.0",
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/0.13.0",
+      "name": "LLM-Compressor v0.13.0",
+      "published_at": "2026-08-11T21:08Z",
+      "is_latest": false,
+      "highlights": [
+        "REAP expert pruning (arxiv 2510.13999)",
+        "Arbitrary bit-width quantization (Humming: dense packing for 3/5/6/7-bit; 16 new WxAy presets)",
+        "Observer fusion + deletion (memory-leak fix, AWQ/GPTQ friendly)",
+        "Expanded MoE linearization (Transformers v5.13.0+ support)",
+        "Intel XPU compatibility (torch.cuda -> torch.accelerator migration)",
+        "AutoRound sub-bit quantization (W2A16 attention / W4A16 MLP mixed precision)",
+        "Pre-quantized model oneshot() support (experimental)"
+      ]
+    },
+    {
+      "tag": "v0.12.0.1",
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/v0.12.0.1",
+      "name": "v0.12.0.1",
+      "is_latest": false,
+      "highlights": ["Patch release on top of v0.12.0 line"]
+    },
+    {
+      "tag": "v0.12.0",
+      "url": "https://github.com/vllm-project/llm-compressor/releases/tag/v0.12.0",
+      "name": "v0.12.0",
+      "is_latest": false,
+      "highlights": ["Prior minor release line"]
+    }
+  ],
+
+  "roadmap_v015_plus": {
+    "source": "Q3 Roadmap issue #2919 + open issue queue as of 2026-09-29",
+    "q3_2026_priorities_in_flight": [
+      {
+        "issue": "#3236 sequential_targets_per_subgraph='auto'",
+        "scope": "Tracing ergonomics — automatic per-subgraph target inference"
+      },
+      {
+        "issue": "#3183 programmatic 3D MoE repacking",
+        "scope": "Public API for repack_moe() — likely promoted from helper to first-class API in v0.15"
+      },
+      {
+        "issue": "#3161 Replace nested-tensor logic with pytree",
+        "scope": "Refactor — modernizes weight/activation handling; foundation for additional kernel work"
+      },
+      {
+        "issue": "#3154 Layerwise error reporting",
+        "scope": "Adds per-layer quantization-error reporting, builds on RTN fallback summary from v0.14"
+      },
+      {
+        "issue": "#3137 Example tests for compress_xxx.py scripts in compressed-tensors",
+        "scope": "Test-coverage expansion across the llm-compressor / compressed-tensors boundary"
+      },
+      {
+        "issue": "#3136 Buffer writes in disable_offloading context",
+        "scope": "Reduce disk-offload overhead; pairs with accelerate >=1.15.0 bump"
+      },
+      {
+        "issue": "#3135 Overlap compression with sequential onload/offload",
+        "scope": "Compute / I/O overlap on big-model PTQ — expected to compound with Triton GPTQ speedup"
+      },
+      {
+        "issue": "#3134 Overlap MoE linearization with sequential onload/offload",
+        "scope": "Same overlap idea applied to MoE expert linearization"
+      },
+      {
+        "issue": "#3133 Group disk reads by safetensors file",
+        "scope": "Reduce file/mapping overhead on disk-offload loads"
+      },
+      {
+        "issue": "#3132 Streaming subgraph prefetching",
+        "scope": "Overlap disk I/O with computation"
+      }
+    ],
+    "known_post_v014_bug": {
+      "issue": "#3237",
+      "summary": "Attention quantization saves uninitialized q_scale since 0.14.0 (hooked attention bypassed during calibration)",
+      "reported_by": "@surajsharan",
+      "reported_at": "2026-09-28",
+      "expected_fix": "v0.14.1 patch or v0.15.0 — high priority because it affects attention quantization correctness"
+    },
+    "anticipated_themes_for_v015": [
+      "Compute / I/O overlap across the full big-model quantization pipeline (issues #3132-#3136)",
+      "Programmatic 3D MoE repacking as a stable public API (#3183)",
+      "Pytree-based activation / weight handling (#3161) — likely prerequisite for further kernel work",
+      "Layerwise quantization-error reporting (#3154)",
+      "Attention-quantization q_scale fix (#3237)",
+      "Continued new-model coverage (expect more Qwen3.x, GLM-5.x, MoE families given the v0.14.0 cadence)",
+      "Further NVFP4 quality improvements building on the fouroversix superset observers"
+    ],
+    "release_cadence_observation": "v0.13.0 (Aug 11) -> v0.14.0 (Sep 22) = ~6 weeks between minors. A v0.14.1 patch for #3237 is plausible before the next minor; v0.15.0 candidate work is already tracked via #3132-#3136 and #3161."
+  },
+
+  "integration_with_inference_backends": {
+    "vllm": {
+      "status": "Primary target inference backend",
+      "evidence": [
+        "Project tagline: 'State-of-the-art LLM compression, built for production inference with vLLM'",
+        "Quick Tour example loads Qwen/Qwen3-30B-A3B-FP8-BLOCK with vllm.LLM(...)",
+        "v0.13.0 Humming WxAy presets are 'supported in vLLM as of vllm#46390'"
+      ],
+      "format": "compressed-tensors (native vLLM format)"
+    },
+    "sglang": {
+      "status": "Indirect via compressed-tensors format",
+      "evidence": [
+        "compressed-tensors is a vLLM-native format; SGLang has added compressed-tensors model support upstream"
+      ],
+      "note": "Not explicitly listed as a primary integration in v0.14.0 release notes; expected via shared compressed-tensors support rather than dedicated llm-compressor hooks."
+    },
+    "tensorrt_llm": {
+      "status": "Not a first-class integration in v0.14.0 release notes",
+      "evidence": [
+        "TensorRT-LLM has its own native int4/int8/FP8 quantization tooling (TensorRT Model Optimizer / ammo). llm-compressor checkpoints target vLLM/compressed-tensors; TRT-LLM conversion is generally via separate converters, not part of llm-compressor scope."
+      ],
+      "recommended_path_for_tensorrt_llm": "Use llm-compressor to produce a compressed-tensors checkpoint and then convert via upstream TRT-LLM conversion tools; or use NVFP4/NVFP8 targets that align with Blackwell TRT-LLM kernels."
+    },
+    "huggingface": {
+      "status": "Native (load / save / push_to_hub)",
+      "evidence": [
+        "All Red Hat AI v0.14.0 production checkpoints are on https://huggingface.co/RedHatAI",
+        "llm-compressor uses AutoModelFor* + tokenizer and writes HF-compatible checkpoints"
+      ]
+    }
+  },
+
+  "key_takeaways_for_portfolio": [
+    "v0.14.0 is a performance + quality release, not just a feature drop. The Triton GPTQ kernel (~15x dense, ~30x MoE) materially changes the cost of running GPTQ-based 4-bit quantization on MoE production checkpoints.",
+    "The fouroversix-superset NVFP4 MSE/iMatrix observers shift the recommended calibration strategy for NVFP4 away from GPTQ and toward the new expanded observers — quality story for NVFP4 in v0.14.0 is now 'expanded MSE outperforms GPTQ on internal PPL'.",
+    "REAP is no longer single-GPU-only. Combined with MoE machinery (patch_moe_mappings, repack_moe, nemotron_h fast-load, GPT-OSS linearization), the v0.14.0 MoE stack is the most production-ready to date — and the Red Hat AI Qwen3.8-2.4T-A95B REAP-25/50 + NVFP4 checkpoints are the canonical demonstration.",
+    "New model coverage moved to GLM-5.3, Kimi-K3 and Qwen3.8 family — these are now first-class quantization targets with shipping recipes and RedHatAI-published quantized checkpoints.",
+    "v0.15 is shaping up around compute / I/O overlap, pytree refactor, programmatic 3D MoE repacking, layerwise error reporting and the attention q_scale regression (#3237). Expect a v0.14.1 patch to land first.",
+    "Backend integration reality: v0.14.0 is best understood as a vLLM-native release. SGLang works indirectly via compressed-tensors. TensorRT-LLM is not a primary integration in v0.14.0; TRT-LLM users should plan separate conversion from compressed-tensors checkpoints or use TRT-LLM-native tooling."
+  ]
+}

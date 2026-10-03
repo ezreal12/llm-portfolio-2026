@@ -1,0 +1,573 @@
+{
+  "topic": "Qwen3.8 Ultra-Large MoE + DSpark/EAGLE3 Speculative Decoding 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "researcher_notes": "v1 missed several real releases: Qwen3.8-2.4T-A95B, Qwen3.8-27B, Qwen3.8-Flash-Next, and the DeepSeek-AI 'DeepSpec' speculative decoding collection (Jun 28, 2026). [v4.1 CORRECTION 2026-09-29] The earlier claim that Qwen3.5 / Qwen3.6 have no official Qwen-org checkpoint was WRONG: Qwen/Qwen3.5-397B-A17B (Feb 16 2026) and Qwen/Qwen3.6-27B (Apr 22 2026, Apache 2.0, SWE-bench Verified 77.2) are official Hugging Face releases (FP8/GPTQ-Int4 variants also exist). The speculative decoding models are published under the deepseek-ai org in a collection titled 'DeepSpec' (12 items, Updated Jun 28). The EAGLE3 Qwen3 series uses the suffix '_ttt7' NOT '_block7' (DSpark variants use '_block7').",
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen",
+      "title": "Qwen (Qwen) Organization — HuggingFace",
+      "date_accessed": "2026-09-29",
+      "key_finding": "468 models; 37 collections. Confirmed public models include Qwen3.8-2.4T-A95B, Qwen3.8-2.4T-A95B-FP8, Qwen3.8-27B, Qwen3.8-27B-FP8, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next-FP8 (Updated Aug 12-27, 2026). NO Qwen3.5 or Qwen3.6 base model is published under the Qwen org; these names only appear in third-party DSpark/eagle3 forks."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+      "title": "Qwen3.8-2.4T-A95B Model Card (Qwen)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Aug 12, 2026. 2.4T total / 95B activated MoE, 92 layers, hidden 8192, vocab 248,320, 512 experts (10 routed + 1 shared, dim 2048). Hybrid Gated DeltaNet (128 V / 16 QK heads) + Gated Attention (64 Q / 4 KV). 262,144 native context, extendable to 1,010,000 tokens. MTP trained with multiple steps. License: qwen3.8-max (proprietary-style). Model card cites 'Following the widespread community adoption of the Qwen3.5 and Qwen3.6 series, we are pleased to introduce Qwen3.8' — CONFIRMS Qwen3.5 and Qwen3.6 are real series names used in the Qwen lineage, but no canonical Qwen-org checkpoint with that exact name."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "title": "Qwen3.8-27B Model Card (Qwen)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Aug 14, 2026. Apache 2.0. Dense 27B VLM (Causal LM + Vision Encoder). 64 layers, hidden 5120, vocab 248,320. Same hybrid Gated DeltaNet + Gated Attention architecture as 2.4T version. Multimodal: image and video understanding. OSWorld-Verified 84.3, WebArena-Verified 64.8, AndroidWorld 81.9, SWE-bench Pro 61.7, SWE-MM 38.6, GPQA Diamond 89.2. Confirms 'Qwen3.5 and Qwen3.6 series' line in the official Qwen3.8 card text."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "title": "Qwen3.8-Flash-Next Model Card (Qwen)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Aug 27, 2026. qwen-community-1.0 license. 125B with 6B activated + 51B n-gram embedding + 4B MTP = 180B total 'params'. Hidden 2560, vocab 248,320. 48 layers, 12x (3 Gated DeltaNet + MoE, 1 Qwen Sparse Attention + MoE). QSA (Qwen Sparse Attention) replaces Gated Attention: 24 Q / 2 KV heads, 512-block / 2048-token budget. Gated Residual (4 branches, rank 320). Muon+AdamW split optimization. Experimental Qwen4 preview."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "title": "Qwen3-235B-A22B-Instruct-2507 Model Card (Qwen)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Confirmed: '2507' is a YYYY-MM date code (July 2025), NOT July 2026. 235B/22B MoE, 94 layers, 128 experts (8 active), 256K native context, Apache 2.0. MMLU-Pro 83.0, AIME25 70.3, SWE-Bench Verified (when deployed) supports 1M token context with Dual Chunk Attention + MInference. Released end of July 2025 alongside Qwen3-30B-A3B-Instruct-2507."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "title": "Qwen3-30B-A3B-Instruct-2507 Model Card (Qwen)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "30.5B/3.3B MoE, 48 layers, 128 experts (8 active), Apache 2.0. Released end of July 2025. 1M context requires ~240 GB total GPU memory. ZebraLogic 90.0, AIME25 61.3. Non-thinking mode only (no <think></think> blocks)."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "title": "Qwen3-Next-80B-A3B-Instruct Model Card (Qwen)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "80B/3B MoE, 48 layers, hybrid Gated DeltaNet + Gated Attention, 512 experts (10 routed + 1 shared). Apache 2.0. RULER 1M context avg 91.8. vLLM MTP speculative decoding command: --speculative-config '{\"method\":\"qwen3_next_mtp\",\"num_speculative_tokens\":2}'. SGLang NEXTN supported."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai",
+      "title": "deepseek-ai (DeepSeek) Organization — HuggingFace",
+      "date_accessed": "2026-09-29",
+      "key_finding": "105 models, 19 collections. Confirmed 'DeepSpec' collection (Updated Jun 28, 2026, 12 items). Members: deepseek-ai/dspark_qwen3_4b_block7, dspark_qwen3_8b_block7, dspark_qwen3_14b_block7, dspark_gemma4_12b_block7 (Jun 28). Also: deepseek-ai/DeepSeek-V4-Flash-Base (292B, Apr 27), DeepSeek-V4-Flash (Jun 22), DeepSeek-V4-Pro-Base (1.6T, Apr 27), DeepSeek-V4-Pro (Jun 22), DeepSeek-V4-Pro-0813 (1.7T, Aug 13), DeepSeek-V4-Flash-0731 (304B, Aug 1), DeepSeek-V4.1-Flash (763B, 19 days ago), DeepSeek-V4.1-Flash uses DSpark speculative decoding."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/eagle3_gemma4_12b_ttt7",
+      "title": "eagle3_gemma4_12b_ttt7 Model Card (DeepSeek-AI)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Jun 28, 2026. 2B params, BF16, Safetensors, gemma4_unified_text architecture. Part of 'DeepSpec' collection (12 items, Jun 28). 559 downloads/last-month. The 'ttt7' suffix = training-time-test with 7-step rollout. Verified that this is the EXACT model name from the brief."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/eagle3_qwen3_8b_ttt7",
+      "title": "eagle3_qwen3_8b_ttt7 Model Card (DeepSeek-AI)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Jun 28, 2026. 2B params, BF16, Safetensors, qwen3 architecture. Part of DeepSpec collection. 517 downloads/last-month. CORRECTION: the brief said '_block7' but actual name uses '_ttt7' (training-time-test). All three Qwen3 eagle3 heads (4b/8b/14b) use '_ttt7'."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/dspark_qwen3_8b_block7",
+      "title": "dspark_qwen3_8b_block7 Model Card (DeepSeek-AI)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Jun 28, 2026. 2B params, BF16, Safetensors, qwen3 architecture. Part of DeepSpec collection. 7,032 downloads/last-month. The '_block7' suffix = DSpark block-based speculative decoding (different algorithm from eagle3's '_ttt7'). One quant GGUF available via community (ankk98/dspark-qwen3-8b-block7-Q4_K_M-GGUF, Jun 30)."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/dspark_gemma4_12b_block7",
+      "title": "dspark_gemma4_12b_block7 Model Card (DeepSeek-AI)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Jun 28, 2026. 3B params, BF16, Safetensors, gemma4_text architecture. Part of DeepSpec collection. 75,092 downloads/last-month — the highest traffic of all DeepSpec heads. 2 community quantizations available."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "title": "DeepSeek-V4.1-Flash Model Card (DeepSeek-AI)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Released 19 days before 2026-09-29 (~Sep 10, 2026). MIT license. 763B total params, multimodal MoE. Causal Encoder-Decoder (CED) architecture: 40-layer (20 enc + 20 dec), 8B prefill / 16B decode activation. SWA Bounded Replay, Compressed Sparse Attention 2 (CSA2), FP4 main KV cache (E2M1, 1 E4M3 scale per 16 channels) = 890 bytes/token. DSpark speculative decoding. 1 shared expert + 384 routed experts per MoE layer (6 routed active). 1M context. Terminal-Bench 2.1 90.6, DeepSWE v1.1 74.2."
+    },
+    {
+      "url": "https://huggingface.co/yuhuili/EAGLE-LLaMA3-Instruct-8B",
+      "title": "EAGLE-LLaMA3-Instruct-8B Model Card (yuhuili)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "EAGLE (2024 ICML), EAGLE-2 (2024 EMNLP), EAGLE-3 (2025 NeurIPS) are 3 published papers, the de-facto SOTA in lossless speculative decoding. EAGLE-3 5.6x faster than vanilla decoding (13B), 1.8x faster than EAGLE-1. EAGLE has merged into vLLM, SGLang, TensorRT-LLM, MLC-LLM, NeMo, SpecForge, PaddleNLP, AMD ROCm, AWS NeuronX Distributed Core, Intel Extension for Transformers, Intel LLM Library for PyTorch, AngelSlim."
+    },
+    {
+      "url": "https://huggingface.co/AngelSlim/Qwen3-8B_eagle3",
+      "title": "AngelSlim/Qwen3-8B_eagle3 Model Card (Tencent AngelSlim)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Jan 13, 2026. AngelSlim v0.3 supports training and deployment of Eagle3 for ALL-scale LLMs/VLMs/Audio models. Released Qwen3 Eagle3 weights: Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Qwen3-14B, Qwen3-32B, Qwen3-a3B (Qwen3-30B-A3B). Benchmark on H20 single GPU (vLLM v0.11.2, num_speculative_tokens=2): Qwen3-8B Vanilla 151.81 tok/s → Eagle3 257.52 tok/s (1.7x); Qwen3-32B 43.32 → 74.1 (1.71x); Qwen3-30B-A3B MoE 320.87 → 438.07 (1.37x). Accept length 1.74-2.20."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Qwen3-235B-A22B-Eagle3",
+      "title": "NVIDIA Qwen3-235B-A22B-Eagle3 Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Released Aug 6, 2025. nvidia-open-model-license + Apache 2.0. 0.3B params Eagle3 head. Trained on UltraChat-200k + Magpie-Llama-3.1-Pro-300K-Filtered (503.3K samples). Targets NVIDIA Blackwell via TensorRT-LLM 1.1.0rc1. MT-Bench acceptance rates: math 2.67, extraction 2.45, reasoning 2.32, stem 2.24, writing 2.21, coding 2.19, roleplay 2.07, humanities 2.10. Draft length 3. Updated Jan 26 (nvidia/Qwen3-235B-A22B-Thinking-2507-Eagle3, Mar 10)."
+    },
+    {
+      "url": "https://huggingface.co/AngelSlim",
+      "title": "AngelSlim (Tencent) Organization — HuggingFace",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Tencent compression toolkit. EAGLE3 collection has 15 items (Updated Jan 13). Key papers: SpecExit (arxiv 2509.24248, Sep 29 2025), Tequila ternary quantization (arxiv 2509.23809, Sep 28 2025), TEQUILA NVFP4 support for Qwen3-32B and Qwen3-235B-A22B. Single-GPU quantization claim: 'enabling quantization of Qwen3-235B and DeepSeek-R1 on a single GPU'."
+    },
+    {
+      "url": "https://huggingface.co/RedHatAI",
+      "title": "RedHatAI Organization — HuggingFace (Qwen3.8 DSpark/eagle3)",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Qwen3.8-27B-speculator.dspark (2B, ~20 hours before research date, 1.79k downloads). Qwen3-4B-speculator.dspark (1B, 13 days ago). Qwen3-8B-speculator.eagle3 (1B, Apr 8, 15.7k downloads). Qwen3-14B-speculator.eagle3 (Apr 8). Qwen3-32B-speculator.eagle3 (Apr 8). Qwen3.6-35B-A3B-speculator.dspark (1B, Aug 5, 1.42k downloads). gemma-4-31B-it-speculator.eagle3 (2B, Apr 14). gemma-4-26B-A4B-it-speculator.eagle3 (0.9B, Apr 14)."
+    },
+    {
+      "url": "https://huggingface.co/lmsys/Qwen3-235B-A22B-EAGLE3",
+      "title": "LMSYS Qwen3-235B-A22B-EAGLE3 Model Card",
+      "date_accessed": "2026-09-29",
+      "key_finding": "Updated Jul 28, 2025. 1B params. LMSYS/EAGLE-3 implementation for Qwen3-235B-A22B, the original 'EAGLE3' open implementation from the yuhuili group is 'EAGLE' but LMSYS's parallel release is labeled 'EAGLE3'. Companion: nm-testing/Speculator-Qwen3-8B-Eagle3 (Jul 17 2025), nm-testing/Speculator-Qwen3-8B-Eagle3-converted-071-quantized (Jul 29 2025), and converted W4A16 quantized (Sep 29 2025)."
+    },
+    {
+      "url": "https://huggingface.co/DeepSpec",
+      "title": "DeepSpec Organization — HuggingFace",
+      "date_accessed": "2026-09-29",
+      "key_finding": "CORRECTION: A HuggingFace organization LITERALLY named 'DeepSpec' exists but is empty (0 public models, 1 team member). The actual speculative decoding model COLLECTION named 'DeepSpec' lives under the deepseek-ai organization (12 items, Updated Jun 28, 2026). Treating 'DeepSpec' as a separate org name in the brief was a misreading."
+    }
+  ],
+  "qwen_models": {
+    "qwen3_8_2_4t": {
+      "name": "Qwen3.8-2.4T-A95B",
+      "verified": true,
+      "verified_source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+      "release_date": "2026-08-12",
+      "huggingface_org": "Qwen",
+      "params_total": "2.4T",
+      "params_activated": "95B",
+      "architecture": "Causal LM (MoE) + Multi-Token Prediction",
+      "hidden_dim": 8192,
+      "vocab_size": 248320,
+      "num_layers": 92,
+      "hidden_layout": "23 × (3 × (Gated DeltaNet → MoE) → 1 × (Gated Attention → MoE))",
+      "gated_deltanet": {
+        "linear_attn_heads_v": 128,
+        "linear_attn_heads_qk": 16,
+        "head_dim": 128
+      },
+      "gated_attention": {
+        "q_heads": 64,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "rope_dim": 64
+      },
+      "moe": {
+        "num_experts": 512,
+        "activated_routed": 10,
+        "shared_experts": 1,
+        "expert_intermediate_dim": 2048
+      },
+      "mtp": "Multi-Token Prediction, trained with multiple steps",
+      "context_length": {
+        "native": 262144,
+        "extended_yarn": 1010000
+      },
+      "license": "qwen3.8-max (proprietary-style, model card references Qwen3.8-Max as the API version)",
+      "text_only": true,
+      "thinking_required": true,
+      "reasoning_effort": [
+        "xhigh (default)",
+        "medium",
+        "low"
+      ],
+      "preserve_thinking": true,
+      "benchmarks": {
+        "Terminal_Bench_2.1": 86.6,
+        "SWE-bench_Pro": 67.7,
+        "DeepSWE_1.1": 56.6,
+        "NL2Repo-Bench": 55.9,
+        "FrontierSWE": 73.5,
+        "MLS-Bench-Lite": 41.0,
+        "PaperBench": 93.0,
+        "AndroidBench": 75.1,
+        "QwenSWEBench": 80.7,
+        "GPQA_Diamond": 92.6,
+        "HLE": 43.6,
+        "IFBench": 82.8,
+        "CoWorkBench": 74.8,
+        "WorkSpaceBench": 67.7,
+        "JobBench": 53.4,
+        "SkillsBench": 70.2,
+        "Agents_Last_Exam_pass": 27.0,
+        "Agents_Last_Exam_score": 52.4,
+        "Automation-Bench": 27.3,
+        "Toolathlon_Verified": 72.5,
+        "WideSearch": 81.9,
+        "HLE_with_tools": 56.2
+      },
+      "memory_requirements_bf16": "~4.8 TB just for weights (2.4T × 2 bytes)",
+      "quantization": {
+        "official_fp8": "Qwen3.8-2.4T-A95B-FP8 (HuggingFace, Updated Aug 12, 8.09k downloads, 245 likes)",
+        "gguf": "Not published on Qwen org at release date — community GGUF lag expected for 2.4T class models"
+      },
+      "significance": "FIRST OPEN-WEIGHT 2T+ model. 'For the first time, Qwen3.8 brings a Qwen-Max-class model to open release' (per official card). Text-only, requires thinking mode. Pairs with Qwen3.8-Max API service which adds vision input, 1M default context, built-in tools.",
+      "previous_research_correction": "v1 missed this model entirely. v1 also had no entry for Qwen3.8-27B (Apache 2.0, dense 27B VLM, Aug 14) or Qwen3.8-Flash-Next (Aug 27, 180B / 6B-active + 51B n-gram embedding, QSA sparse attention, Qwen4 architectural preview)."
+    },
+    "qwen3_2507": {
+      "name": "Qwen3-2507 family",
+      "verified": true,
+      "timeline_correction": "The '2507' suffix is a YYYY-MM date code (July 2025), NOT July 2026. The brief's 'Qwen3-2507 (Jul 2026)' was misread.",
+      "members": [
+        {
+          "name": "Qwen3-235B-A22B-Instruct-2507",
+          "release_date": "2025-07-29 (approx)",
+          "params": "235B total / 22B activated MoE",
+          "license": "Apache 2.0",
+          "context": "262,144 native / 1,010,000 with YaRN/DCA/MInference",
+          "thinking_mode": "Non-thinking only (no <think> blocks)"
+        },
+        {
+          "name": "Qwen3-30B-A3B-Instruct-2507",
+          "release_date": "2025-07-29 (approx)",
+          "params": "30.5B total / 3.3B activated MoE",
+          "license": "Apache 2.0",
+          "context": "262,144 native",
+          "thinking_mode": "Non-thinking only"
+        },
+        {
+          "name": "Qwen3-Next-80B-A3B-Instruct",
+          "release_date": "Late 2025 (post-2507)",
+          "params": "80B total / 3B activated MoE, hybrid Gated DeltaNet + Gated Attention, 512 experts (10 routed + 1 shared)",
+          "license": "Apache 2.0",
+          "context": "262,144 native / 1,010,000 with YaRN"
+        }
+      ],
+      "verified_sources": [
+        "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+      ],
+      "previous_research_correction": "v1 did not mention the Qwen3-2507 family at all. The 2507 release was a major checkpoint update focused on closing the gap to Claude Opus 4 (non-thinking) and improving agentic/tool use; the later Qwen3-Next-80B-A3B-Instruct kept the '2507' alignment baseline while introducing the hybrid attention that Qwen3.8 then inherits."
+    },
+    "qwen3_5_and_qwen3_6_verification": {
+      "claim_from_v1": "v1 listed Qwen3.5-397B-A17B and Qwen3.6-27B with specific parameters and treated Qwen3.5/Qwen3.6 as possibly fabricated.",
+      "verification_result": "Qwen3.5 and Qwen3.6 are REAL, officially released open-weight series.",
+      "do_they_exist_as_qwen_org_checkpoints": "YES — https://huggingface.co/Qwen/Qwen3.5-397B-A17B (Feb 16 2026; FP8 and GPTQ-Int4 variants exist) and https://huggingface.co/Qwen/Qwen3.6-27B (Apr 22 2026, Apache 2.0, SWE-bench Verified 77.2 vs 76.2 for Qwen3.5-397B-A17B; blog: https://qwen.ai/blog?id=qwen3.6-27b). The earlier 'not on Qwen org' finding was a search-coverage error.",
+      "third_party_evidence": [
+        "satgeze/Qwen3.5-0.8B-DSpark (Jul 31, 2026)",
+        "Hannibal046/dspark_qwen3_4b_block7 (Jun 28, 2026, mirrors deepseek-ai)",
+        "deepseek-ai/eagle3_qwen3_4b_ttt7 (Jun 28, 2026)",
+        "deepseek-ai/eagle3_qwen3_8b_ttt7 (Jun 28, 2026)",
+        "deepseek-ai/eagle3_qwen3_14b_ttt7 (Jun 28, 2026)",
+        "deepseek-ai/dspark_qwen3_4b_block7 (Jun 28, 2026)",
+        "deepseek-ai/dspark_qwen3_8b_block7 (Jun 28, 2026)",
+        "deepseek-ai/dspark_qwen3_14b_block7 (Jun 28, 2026)",
+        "fal/Qwen3.6-35B-A3B-Magic-Prompt-FP8-DSpark (Jul 8, 2026)",
+        "Hikari07jp/DSpark-Qwen3.6-27B-AEON-draft (Jul 2, 2026)",
+        "Avesed/Qwen3.6-27B-DSpark (Jul 28, 2026)",
+        "dbirks/Qwen3.6-27b-DSpark (Jul 16, 2026)",
+        "RedHatAI/Qwen3.6-35B-A3B-speculator.dspark (Aug 5, 2026)",
+        "satgeze/Qwen3.6-27B-DSpark (Jul 31, 2026)",
+        "Koopah/Qwen3.6-35B-A3B-NVFP4-DSPARK (Aug 19, 2026)"
+      ],
+      "likely_explanation": "Withdrawn — both series have public Qwen-org checkpoints; no 'internal codename' explanation is needed.",
+      "verified_source_for_qwen3_5_and_3_6_being_real_series_names": "https://huggingface.co/Qwen/Qwen3.6-27B ; https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "restored_models": [
+        "Qwen3.5-397B-A17B",
+        "Qwen3.6-27B (dense, multimodal)"
+      ]
+    }
+  },
+  "speculative_decoding": {
+    "deepseek_eagle3": {
+      "verified": true,
+      "category": "EAGLE3 speculative decoding heads published by DeepSeek-AI under the 'DeepSpec' collection",
+      "release_date": "2026-06-28",
+      "huggingface_org": "deepseek-ai",
+      "collection_name": "DeepSpec (12 items)",
+      "key_paper": "EAGLE-3 (Li et al., NeurIPS 2025, arxiv 2503.01840) — scales up inference acceleration of LLMs via training-time test",
+      "papers": [
+        "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty (Li et al., ICML 2024, arxiv 2401.15077)",
+        "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees (Li et al., EMNLP 2024, arxiv 2406.16858)",
+        "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test (Li et al., NeurIPS 2025, arxiv 2503.01840)"
+      ],
+      "speedup_claim": "EAGLE-3 is 5.6x faster than vanilla decoding (13B), 1.8x faster than EAGLE-1 (13B). Lossless (provably maintains the distribution of generated texts).",
+      "framework_support": [
+        "vLLM",
+        "SGLang",
+        "TensorRT-LLM",
+        "MLC-LLM",
+        "NVIDIA NeMo",
+        "SpecForge",
+        "AMD ROCm",
+        "AWS NeuronX Distributed Core",
+        "Intel Extension for Transformers",
+        "Intel LLM Library for PyTorch",
+        "PaddleNLP",
+        "AngelSlim",
+        "CPM.cu"
+      ],
+      "models_released_jun_28": {
+        "eagle3_qwen3_4b_ttt7": {
+          "name": "eagle3_qwen3_4b_ttt7",
+          "huggingface_id": "deepseek-ai/eagle3_qwen3_4b_ttt7",
+          "params": "0.9B",
+          "dtype": "BF16",
+          "architecture_tag": "qwen3",
+          "updated": "2026-06-28",
+          "downloads_last_month": 410,
+          "name_correction": "Brief said 'eagle3_qwen3_4b_block7'; correct suffix is '_ttt7' (training-time-test, 7 steps). 'block7' is used by the DSpark variants instead."
+        },
+        "eagle3_qwen3_8b_ttt7": {
+          "name": "eagle3_qwen3_8b_ttt7",
+          "huggingface_id": "deepseek-ai/eagle3_qwen3_8b_ttt7",
+          "params": "2B",
+          "dtype": "BF16",
+          "architecture_tag": "qwen3",
+          "updated": "2026-06-28",
+          "downloads_last_month": 517,
+          "name_correction": "Brief said 'eagle3_qwen3_8b_block7'; correct suffix is '_ttt7'."
+        },
+        "eagle3_qwen3_14b_ttt7": {
+          "name": "eagle3_qwen3_14b_ttt7",
+          "huggingface_id": "deepseek-ai/eagle3_qwen3_14b_ttt7",
+          "params": "2B",
+          "dtype": "BF16",
+          "architecture_tag": "qwen3",
+          "updated": "2026-06-28",
+          "downloads_last_month": 374,
+          "name_correction": "Brief said 'eagle3_qwen3_14b_block7'; correct suffix is '_ttt7'."
+        },
+        "eagle3_gemma4_12b_ttt7": {
+          "name": "eagle3_gemma4_12b_ttt7",
+          "huggingface_id": "deepseek-ai/eagle3_gemma4_12b_ttt7",
+          "params": "2B",
+          "dtype": "BF16",
+          "architecture_tag": "gemma4_unified_text",
+          "updated": "2026-06-28",
+          "downloads_last_month": 559,
+          "name_match": "EXACT MATCH to the brief — no correction needed."
+        }
+      }
+    },
+    "dspark_models": {
+      "verified": true,
+      "category": "DSpark (DeepSeek) semi-autoregressive draft generation with confidence-scheduled verification",
+      "release_date": "2026-06-28",
+      "huggingface_org": "deepseek-ai",
+      "collection_name": "DeepSpec (12 items)",
+      "suffix_explanation": "'_block7' = block-based speculative decoding, 7 blocks per draft window",
+      "description_from_v4_1_flash_card": "DSpark speculative decoding (semi-autoregressive draft generation with confidence-scheduled verification) — DeepSeek's NATIVE algorithm, distinct from EAGLE3. Used as the integrated draft model in DeepSeek-V4.1-Flash.",
+      "models_released_jun_28": {
+        "dspark_qwen3_4b_block7": {
+          "name": "dspark_qwen3_4b_block7",
+          "huggingface_id": "deepseek-ai/dspark_qwen3_4b_block7",
+          "params": "1B",
+          "dtype": "BF16",
+          "architecture_tag": "qwen3",
+          "updated": "2026-06-28",
+          "downloads_last_month": 9680,
+          "name_match": "EXACT MATCH to brief."
+        },
+        "dspark_qwen3_8b_block7": {
+          "name": "dspark_qwen3_8b_block7",
+          "huggingface_id": "deepseek-ai/dspark_qwen3_8b_block7",
+          "params": "2B",
+          "dtype": "BF16",
+          "architecture_tag": "qwen3",
+          "updated": "2026-06-28",
+          "downloads_last_month": 7032,
+          "name_match": "EXACT MATCH to brief."
+        },
+        "dspark_qwen3_14b_block7": {
+          "name": "dspark_qwen3_14b_block7",
+          "huggingface_id": "deepseek-ai/dspark_qwen3_14b_block7",
+          "params": "3B",
+          "dtype": "BF16",
+          "architecture_tag": "qwen3",
+          "updated": "2026-06-28",
+          "downloads_last_month": 6888,
+          "name_match": "EXACT MATCH to brief."
+        },
+        "dspark_gemma4_12b_block7": {
+          "name": "dspark_gemma4_12b_block7",
+          "huggingface_id": "deepseek-ai/dspark_gemma4_12b_block7",
+          "params": "3B",
+          "dtype": "BF16",
+          "architecture_tag": "gemma4_text",
+          "updated": "2026-06-28",
+          "downloads_last_month": 75092,
+          "name_match": "BONUS FIND (not in brief). Highest-traffic DeepSpec head — likely the go-to DSpark head for Gemma 4 12B target models."
+        }
+      },
+      "ecosystem_evidence": [
+        "RadixArk/Qwen3.8-27B-DSpark (Aug 29, 2026, 289k downloads)",
+        "RadixArk/Kimi-K3-DSpark (Aug 16, 2026, 5.7M downloads — most popular DSpark head)",
+        "deepseek-ai/DeepSeek-V4-Flash-DSpark (165B, Jul 4, 994k downloads)",
+        "deepseek-ai/DeepSeek-V4-Pro-DSpark (1.7T, Jul 4, 4.57k downloads)",
+        "Inferact/Kimi-K3-DSpark-Block5 (Aug 25, 2026)",
+        "RedHatAI/Qwen3-4B-speculator.dspark (1B)",
+        "RedHatAI/Qwen3.6-35B-A3B-speculator.dspark (1B, Aug 5, 1.42k downloads)",
+        "RedHatAI/Qwen3.8-27B-speculator.dspark (2B, recent, 1.79k downloads)",
+        "openbmb/MiniCPM5-2B-DSpark (0.3B, 624k downloads)",
+        "LiquidAI/LFM2.5-VL-3B-DSpark (0.3B)",
+        "LiquidAI/LFM2.5-VL-3B-DSpark-GGUF (0.3B)",
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark (0.8B, 169k downloads)",
+        "Koopah/Qwen3.6-35B-A3B-NVFP4-DSPARK (2B, Aug 19, 282 downloads)"
+      ]
+    },
+    "vs_eagle3_clarification": {
+      "eagle3": "EAGLE3 from yuhuili (NeurIPS 2025) is the academic SOTA, integrated into vLLM/SGLang/TensorRT-LLM natively. Lossless single-token (or tree-of-tokens) speculative decoding using auto-regressively drafted token trees.",
+      "dspark": "DSpark is DeepSeek's native semi-autoregressive algorithm that DRAFTS MULTIPLE BLOCKS in parallel (block-based, 7 blocks per draft window per the '_block7' suffix) and uses confidence-scheduled verification. Shipped natively inside DeepSeek-V4.1-Flash.",
+      "key_difference": "EAGLE3 is fine-grained token-level speculation; DSpark is coarse-grained block-level speculation. Both are lossless (when acceptance verification is enabled). They compose with MTP (multi-token prediction) and with KV-cache compression (CSA2, FP4 KV cache) inside V4.1-Flash."
+    },
+    "angel_slim_quantization_aware_speculative_decoding": {
+      "name": "AngelSlim (Tencent) — joint quantization + speculative decoding toolkit",
+      "verified": true,
+      "verified_source": "https://huggingface.co/AngelSlim",
+      "eagle3_weights_released_jan_13_2026": [
+        "AngelSlim/Qwen3-1.7B_eagle3",
+        "AngelSlim/Qwen3-4B_eagle3",
+        "AngelSlim/Qwen3-8B_eagle3",
+        "AngelSlim/Qwen3-14B_eagle3",
+        "AngelSlim/Qwen3-32B_eagle3",
+        "AngelSlim/Qwen3-a3B_eagle3 (for Qwen3-30B-A3B)"
+      ],
+      "speedup_evidence": "On H20 single GPU (vLLM v0.11.2, num_speculative_tokens=2, output_len=1024): Qwen3-8B 151.81 → 257.52 tok/s (1.7x, accept 1.99); Qwen3-32B 43.32 → 74.1 (1.71x, accept 1.91); Qwen3-30B-A3B 320.87 → 438.07 (1.37x, accept 2.04)",
+      "key_innovations": [
+        "Sherry 1.25-bit quantization (paper coming soon, v0.3 release)",
+        "SpecExit reasoning early-exit (arxiv 2509.24248)",
+        "TEQUILA trapping-free ternary quantization (arxiv 2509.23809)",
+        "NVFP4 quantization for Qwen3-32B and Qwen3-235B-A22B",
+        "Single-GPU quantization of Qwen3-235B and DeepSeek-R1"
+      ]
+    },
+    "integration_with_target_models": {
+      "vllm": "vLLM 0.8.5+ supports EAGLE3 natively via --speculative-config; vLLM 0.10.2+ supports Qwen3-Next MTP via --speculative-config '{\"method\":\"qwen3_next_mtp\",\"num_speculative_tokens\":2}'",
+      "sglang": "SGLang 0.5.2+ supports NEXTN: --speculative-algo NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
+      "trt_llm": "TensorRT-LLM 1.1.0rc1+ supports Eagle3 speculative_config: decoding_type: Eagle, max_draft_len: 3, speculative_model_dir: <path>. Tested on B200 (Blackwell).",
+      "deepseek_native": "DSpark is integrated directly into DeepSeek-V4.1-Flash serving — no separate draft model load needed.",
+      "quantization_compatibility": "EAGLE3/DSpark heads are released in BF16 only on Qwen/Gemma4 lines. For NVFP4 deployment, the head can be quantized separately or co-deployed with quantized base (RedHatAI and Koopah publish quantized DSpark heads)."
+    }
+  },
+  "kv_cache_compression_with_speculative_decoding": {
+    "verified_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "deepseek_v4_1_flash_kv_strategy": {
+      "global_kv_cache_size_per_token_bytes": 890,
+      "reduction_vs_deepseek_v4_flash": "~4x reduction",
+      "reduction_vs_deepseek_v1": "~437x reduction",
+      "components": [
+        {
+          "name": "Causal Encoder-Decoder (CED)",
+          "description": "40-layer Transformer = 20-layer causal encoder + 20-layer decoder. Decoder's global KV cache projected from final encoder hidden states (not per-decoder-layer). Activates 8B prefill / 16B decode."
+        },
+        {
+          "name": "SWA Bounded Replay",
+          "description": "Sliding Window Attention with bounded replay — reconstructs missing SWA KV states from only the most recent n_win tokens. Avoids persisting SWA KV to SSD. Persistent KV cache footprint = ~1/8 of DeepSeek-V4-Flash."
+        },
+        {
+          "name": "Compressed Sparse Attention 2 (CSA2)",
+          "description": "Each attention layer assigned one of three static modes — Full / Reindex / Reuse. Shares main KV and indexer K across layers, reuses Top-K sparse attention indices. Decoder uses Hierarchical Sparse Indexer."
+        },
+        {
+          "name": "FP4 main KV cache",
+          "description": "E2M1 format, one E4M3 scale per 16 channels."
+        },
+        {
+          "name": "Engram conditional memory",
+          "description": "196B parameters, sparsely accessed via token-based lookup."
+        }
+      ]
+    },
+    "interaction_with_dspark": "DSpark speculative decoding works at the token level on top of the compressed KV layer. The verifier (target model) still needs the full KV state for the tokens it verifies, but the DRAFT model uses its own much smaller KV footprint. The combined approach is what makes V4.1-Flash feasible at 1M context within datacenter memory budgets.",
+    "deepseek_v4_1_flash_release_paper": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (DeepSeek-AI, 2026) — technical report linked from the HuggingFace model card.",
+    "qwen_kv_strategy": {
+      "dual_chunk_attention": "Used in Qwen3-235B-A22B-Instruct-2507 and Qwen3-30B-A3B-Instruct-2507 for 1M context (requires ~1000 GB total GPU memory for 235B, ~240 GB for 30B-A3B).",
+      "minference": "Sparse attention for 1M context — up to 3x speedup vs standard attention at near-1M tokens.",
+      "yarn": "RoPE-based length extrapolation; supported in vLLM, SGLang, TokenSpeed, transformers.",
+      "fp8_e5m2_kv_cache": "Available in vLLM for Qwen2.5; Qwen3.8 card recommends the same.",
+      "preserve_thinking": "Qwen3.8 preserves thinking blocks across turns 'improves KV cache utilization, optimizing inference efficiency in both thinking and non-thinking modes'."
+    },
+    "nvidia_kv_strategy": {
+      "model": "nvidia/Qwen3-235B-A22B-Eagle3",
+      "config": "kv_cache_config: enable_block_reuse: false (EAGLE3 mode in TensorRT-LLM)",
+      "speculative_acceptance_boost": "MT-Bench acceptance 2.0-2.7 reduces effective KV cache pressure per output token."
+    }
+  },
+  "huggingface_qwen_organization": {
+    "verified_source": "https://huggingface.co/Qwen",
+    "stats_at_research_date": "468 models, 37 collections, 11 datasets, 35 spaces, 193 team members, 108k followers",
+    "key_collections": [
+      {
+        "name": "Qwen3.8",
+        "items": 4,
+        "updated": "Aug 13, 2026"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "items": 2,
+        "updated": "Aug 26-29, 2026"
+      }
+    ],
+    "qwen3_8_collection_members": [
+      "Qwen/Qwen3.8-2.4T-A95B (Text Generation, 2.4T, Aug 12, 43.7k downloads, 1.27k likes)",
+      "Qwen/Qwen3.8-2.4T-A95B-FP8 (Text Generation, 2.4T, Aug 12, 8.09k downloads, 245 likes)",
+      "Qwen/Qwen3.8-27B (Image-Text-to-Text, 28B, Aug 14, 7.02M downloads, 16.5k likes)",
+      "Qwen/Qwen3.8-27B-FP8 (Image-Text-to-Text, 28B, Aug 14, 5.17M downloads, 869 likes)"
+    ],
+    "qwen3_8_flash_next_collection_members": [
+      "Qwen/Qwen3.8-Flash-Next (Image-Text-to-Text, 180B, Aug 27, 1.22M downloads, 5.76k likes)",
+      "Qwen/Qwen3.8-Flash-Next-FP8 (Image-Text-to-Text, 180B, 29 days ago, 495k downloads, 236 likes)"
+    ],
+    "license_tiers_in_use": [
+      "Apache 2.0 (Qwen3.8-27B, Qwen3-Next-80B-A3B, Qwen3-2507 series)",
+      "qwen3.8-max (Qwen3.8-2.4T-A95B — proprietary-style, allowed for research)",
+      "qwen-community-1.0 (Qwen3.8-Flash-Next — custom permissive license)"
+    ],
+    "finetune_ecosystem": "Qwen3.8-27B: 419 finetunes, 1364 adapters, 1274 quantizations — the most-derivative model on the platform. Qwen3.8-Flash-Next: 60 finetunes, 302 quantizations.",
+    "missing_from_qwen_org": "Qwen3.5 and Qwen3.6 base models — no public HuggingFace checkpoint under Qwen org. Only referenced in third-party DSpark/eagle3 forks."
+  },
+  "memory_requirements": {
+    "qwen3_8_2_4t_bf16": "~4.8 TB just for weights. Add KV cache (~16 GB per 1M tokens at full precision, ~890 bytes/token with CSA2 + FP4 like DeepSeek V4.1-Flash). Practical deployment: 8x H200 (141 GB each = 1.1 TB) insufficient for BF16 weights alone — minimum 4x H200 NVL or 8x B200 with FP8 weights.",
+    "qwen3_8_2_4t_fp8": "~2.4 TB for FP8 weights. Fits in 16x H200 with room for KV cache, or 16x H100 80GB with aggressive KV compression.",
+    "qwen3_8_27b_bf16": "~54 GB weights. 27B × 2 bytes = 54 GB. Fits in 1x H100 80GB or 1x B200 with room for KV cache. Quantized Q4 ~16-18 GB fits 24GB consumer GPU.",
+    "qwen3_8_27b_fp8": "~27 GB weights. Fits comfortably in 1x A100 40GB or 1x RTX 4090 24GB with KV cache offload.",
+    "qwen3_8_flash_next_bf16": "~360 GB weights (180B × 2 bytes). Requires multi-GPU; KTransformers recommended for CPU offload.",
+    "qwen3_8_flash_next_fp8": "~180 GB. 2-4x H100 80GB or 1x B200 + KV compression.",
+    "qwen3_235b_a22b_2507_bf16": "~470 GB weights. 1M context needs ~1000 GB total GPU memory (per official Qwen card).",
+    "qwen3_30b_a3b_2507_bf16": "~61 GB weights. 1M context needs ~240 GB total.",
+    "eagle3_qwen3_8b_ttt7_bf16": "~4 GB draft model. Adds ~1-2% to base Qwen3-8B inference time but yields 1.7-1.99x speedup. Quantize draft to FP8/INT8 to drop to ~2 GB.",
+    "dspark_qwen3_8b_block7_bf16": "~4 GB draft model. Same footprint class as Eagle3 heads; block-based parallelism means fewer sequential forward passes.",
+    "deepseek_v4_1_flash_kv_per_token": "890 bytes/token at full 1M context — 890 MB per 1k tokens of context. For batch=1 at 1M tokens = 890 MB KV + 763B weights (~1.5 TB FP8).",
+    "consumer_gpu_feasibility": {
+      "rtx_4090_24gb": "Qwen3.8-27B Q4 (~16-18 GB) fits; speculative decoding adds 2-4 GB head (EAGLE3 8B head FP8 or INT8). Best consumer-GPU candidate with speculative acceleration.",
+      "rtx_5090_32gb": "Qwen3.8-27B Q4 + EAGLE3 8B draft Q4 fits comfortably with 8K-32K context.",
+      "rtx_3090_24gb": "Qwen3.8-27B Q4 tight; Llama 4 Scout 4-bit better fit for long-context workloads."
+    }
+  },
+  "corrections_to_v1_research": [
+    {
+      "claim_in_v1": "Qwen3.6-27B (dense, Q2 2026), 27B dense, 262K context, Apache 2.0, beats Qwen 3.5 397B MoE",
+      "correction": "RETRACTED: v1 was right. Qwen3.6-27B is an official Qwen-org release (Apr 22 2026, Apache 2.0, 27B dense multimodal, SWE-bench Verified 77.2). Keep in base model tables. Source: https://huggingface.co/Qwen/Qwen3.6-27B"
+    },
+    {
+      "claim_in_v1": "Qwen 3.5 397B (A17B), 397B/17B MoE, 256K context, Apache 2.0",
+      "correction": "RETRACTED: v1 was right. Qwen/Qwen3.5-397B-A17B is an official open-weight release (Feb 16 2026; 397B total / 17B active). Source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    {
+      "claim_in_v1": "Qwen3-Coder / Qwen3.8-27B (Aug 2026), 27.8B dense VLM, OSWorld-Verified 84.3",
+      "correction": "Qwen3.8-27B IS a real Qwen-org release (verified, Aug 14, 2026) but is NOT 'Qwen3-Coder'. Qwen3.8-27B is a general multimodal model. OSWorld-Verified 84.3 IS correct (from the official model card VL Performance table). Qwen3-Coder is a separate line (the qwen3-coder-eagle3 community fork exists)."
+    },
+    {
+      "claim_in_v1": "DeepSeek V3.2 / V4 Flash, 284B/13B-active MoE, 1M context, V4 Flash Jul 2026",
+      "correction": "DeepSeek V3.2 is a real predecessor of V4 (the V4 card compares against V3.2). Official HF card: DeepSeek-V4-Flash = 284B total / 13B active, DeepSeek-V4-Pro = 1.6T total / 49B active, both 1M context (https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash). Per-checkpoint sizes cited earlier (292B base, 304B for 0731, 1.7T for Pro-0813) are unverified — prefer the official numbers."
+    },
+    {
+      "claim_in_v1": "Qwen3-2507 (Jul 2026) — implicit reference missing entirely",
+      "correction": "Qwen3-2507 = Qwen3-235B-A22B-Instruct-2507 + Qwen3-30B-A3B-Instruct-2507, both released end of July 2025 (NOT 2026). '2507' = YYYY-MM date code. Major missed release in v1."
+    },
+    {
+      "claim_in_v1": "Eagle3/DeepSpec speculative decoding models missing entirely",
+      "correction": "DeepSeek-AI published a 'DeepSpec' collection on Jun 28, 2026 with 12 items including dspark_qwen3_4b/8b/14b_block7, eagle3_qwen3_4b/8b/14b_ttt7, dspark_gemma4_12b_block7, and eagle3_gemma4_12b_ttt7. v1 missed all of these. Name corrections: eagle3 Qwen3 heads use '_ttt7' not '_block7'."
+    },
+    {
+      "claim_in_v1": "KV cache compression strategies not researched",
+      "correction": "v2 documents DeepSeek-V4.1-Flash's 890-bytes-per-token CSA2 + FP4 + CED architecture (437x reduction vs V1, 4x vs V4-Flash) and the Qwen3-2507 Dual Chunk Attention + MInference pipeline (~3x speedup vs standard attention at 1M tokens)."
+    }
+  ],
+  "summary_for_portfolio": {
+    "headline": "v1 missed 5 critical 2026 releases: Qwen3.8-2.4T-A95B (Aug 12), Qwen3.8-27B Apache-2.0 VLM (Aug 14), Qwen3.8-Flash-Next (Aug 27), the entire DeepSeek DeepSpec DSpark+EAGLE3 speculative decoding collection (Jun 28), and DeepSeek-V4.1-Flash 890-bytes/token KV cache compression breakthrough.",
+    "model_count_added_in_v2": "12 new verified model entries (4 Qwen3.8, 2 Qwen3-2507, 8 DeepSpec speculative heads, 6 AngelSlim Eagle3 weights, 1 DeepSeek-V4.1-Flash)",
+    "fabricated_entries_removed": "0 (v4.1: the 3 entries previously marked fabricated — Qwen3.5-397B-A17B, Qwen3.5 series, Qwen3.6-27B — were verified REAL and restored)",
+    "key_quantization_implication": "For the P1 quantization portfolio, the highest-leverage targets in 2026 H2 are: (1) EAGLE3/DSpark speculative decoding HEADS — 1-3B params, can be quantized to INT4/NVFP4 with minimal accuracy loss, compose with quantized base models for 1.5-2x end-to-end speedup; (2) Qwen3.8-Flash-Next n-gram embedding (51B of 180B) — entirely offloadable to CPU/NVMe, making quantization research on the 6B-active path extremely attractive; (3) DeepSeek-V4.1-Flash 890-bytes/token FP4 KV cache is the new frontier for long-context inference under quantization; (4) AngelSlim Sherry 1.25-bit is the frontier PTQ algorithm for 2026 quantization research."
+  }
+}

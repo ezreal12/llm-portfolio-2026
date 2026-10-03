@@ -1,0 +1,632 @@
+{
+  "topic": "MLOps CI/CD Pipelines 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "GitHub Actions Documentation",
+      "url": "https://docs.github.com/en/actions",
+      "type": "official_docs"
+    },
+    {
+      "title": "GitLab CI/CD Getting Started",
+      "url": "https://docs.gitlab.com/ee/ci/",
+      "type": "official_docs"
+    },
+    {
+      "title": "DVC Documentation",
+      "url": "https://dvc.org/doc",
+      "type": "official_docs"
+    },
+    {
+      "title": "DVC Get Started",
+      "url": "https://dvc.org/doc/start",
+      "type": "official_docs"
+    },
+    {
+      "title": "MLflow Model Registry",
+      "url": "https://mlflow.org/docs/latest/ml/model-registry/",
+      "type": "official_docs"
+    },
+    {
+      "title": "MLflow Serving",
+      "url": "https://mlflow.org/docs/latest/ml/deployment/",
+      "type": "official_docs"
+    },
+    {
+      "title": "Dagger Introduction",
+      "url": "https://docs.dagger.io/",
+      "type": "official_docs"
+    },
+    {
+      "title": "Pulumi Documentation",
+      "url": "https://www.pulumi.com/docs/",
+      "type": "official_docs"
+    },
+    {
+      "title": "Terraform Introduction",
+      "url": "https://developer.hashicorp.com/terraform/intro",
+      "type": "official_docs"
+    },
+    {
+      "title": "Continuous Delivery for Machine Learning (Martin Fowler)",
+      "url": "https://martinfowler.com/articles/cd4ml.html",
+      "type": "industry_article"
+    },
+    {
+      "title": "Canary Release (Martin Fowler)",
+      "url": "https://martinfowler.com/bliki/CanaryRelease.html",
+      "type": "industry_article"
+    },
+    {
+      "title": "MLOps.org End-to-End ML Workflow",
+      "url": "https://ml-ops.org/content/end-to-end-ml-workflow",
+      "type": "industry_reference"
+    }
+  ],
+  "github_actions": {
+    "summary": "GitHub Actions is the de facto CI/CD platform for ML/LLM projects on GitHub in 2026, with first-class support for matrix builds, OIDC-based cloud auth, GPU runners, model artifact attestations, and GitHub-hosted larger runners tailored for ML workloads.",
+    "key_features_2026": [
+      "GitHub-hosted runners with GPU support (Linux + larger runners) for LLM training/inference workloads",
+      "Larger Runners (organization-level) with custom images and runner groups for elastic ML compute",
+      "OpenID Connect (OIDC) short-lived tokens to AWS, Azure, GCP, HashiCorp Vault, JFrog, Octopus, PyPI",
+      "Artifact attestations achieving SLSA v1.0 Build Level 3 for provenance of model artifacts",
+      "Kubernetes admission controllers that enforce artifact attestations before model deployment",
+      "Reusable workflows with OIDC for standardized, security-hardened ML deployment steps",
+      "Matrix strategies for hyperparameter sweeps across GPU types (A100/H100/MI300X)",
+      "Custom deployment protection rules (GitHub Apps) for ML governance gates (bias, fairness, drift)",
+      "Self-hosted Actions Runner Controller (ARC) on Kubernetes for elastic, GPU-backed runner scale sets",
+      "WireGuard overlay for private-network runners connecting to on-prem training clusters"
+    ],
+    "ml_pipeline_typical_stages": [
+      "data-validation: validate schema/quality of datasets using Great Expectations or Pandera",
+      "feature-engineering: deterministic feature pipelines tracked via DVC",
+      "train: spin up GPU runner, log params/metrics/artifacts to MLflow or W&B",
+      "evaluate: run eval suite against golden dataset; threshold tests gate promotion",
+      "register: register model version in MLflow Model Registry on threshold pass",
+      "package: build OCI image embedding signed model + signature (MLflow pyfunc)",
+      "deploy-canary: push to staging via OIDC to cloud, run shadow traffic",
+      "deploy-prod: promote to production with environment approval rules",
+      "monitor: trigger downstream retraining on drift alerts"
+    ],
+    "gpu_runner_recipes": [
+      "Use 'runs-on: linux-gpu-runner' or self-hosted runner labels for H100/A100 jobs",
+      "Use 'actions/cache' for pip/conda caches and HuggingFace model caches",
+      "Use 'container:' job directive to pin CUDA + driver-compatible base image",
+      "Combine matrix strategy with model architectures (e.g., llama-3.1-8b vs 70b)"
+    ],
+    "artifact_attestation_for_models": [
+      "Use 'actions/attest-build-provenance' to attest model image provenance (SLSA L3)",
+      "Use 'actions/attest-sbom' to attest software bill of materials for model dependencies",
+      "Use Kubernetes admission controller to enforce attestation policy before model pull"
+    ],
+    "advantages": [
+      "Tight integration with GitHub repos (PR-triggered training, model promotion)",
+      "Free minutes for public repos; metered for private",
+      "Massive Marketplace of reusable actions (MLflow, DVC, Weights & Biases, Optuna)",
+      "First-class OIDC eliminates static cloud credentials in model deployment workflows"
+    ],
+    "limitations": [
+      "GPU minutes are expensive on hosted runners at scale; many orgs use self-hosted ARC",
+      "No native experiment tracking — must integrate with MLflow/W&B/Neptune",
+      "Workflow file drift across many repos; reusable workflows and templates help but adoption is uneven"
+    ],
+    "best_practices": [
+      "Pin third-party actions by SHA, not tag, for supply-chain security",
+      "Use environments + required reviewers for production model promotion",
+      "Use concurrency groups to cancel superseded training runs on new commit",
+      "Use OIDC + short-lived cloud credentials instead of long-lived secrets"
+    ]
+  },
+  "gitlab_ci": {
+    "summary": "GitLab CI/CD in 2026 provides a unified DevSecOps platform with first-class MLOps features: built-in model registry, model experiments, evaluation, and deployment integrated into the same pipeline as application CI/CD.",
+    "key_features_2026": [
+      "MLflow integration via CI/CD components and CI variables for tracking experiments",
+      "GitLab Model Registry (GA in 17.x) — store, version, and deploy ML models with lineagerration",
+      "GitLab Duo (AI) for pipeline authoring, code review, and security remediation",
+      "CI/CD Components (catalog) — reusable, versioned ML pipeline building blocks",
+      "CI/CD inputs ($[[ inputs.X ]]) — typed parameters for parameterized ML pipelines",
+      "Matrix CI/CD expressions ($[[ matrix.X ]]) for hyperparameter/architecture sweeps",
+      "Protected + masked CI/CD variables for cloud and registry credentials",
+      "GitLab-managed runners (Linux/Windows/macOS) with optional GPU runners",
+      "Auto DevOps templates can be augmented for ML projects (training + serving)",
+      "Built-in container registry with OCI image signing via Cosign"
+    ],
+    "ml_pipeline_pattern": [
+      "data stage: validate datasets with Great Expectations; cache via DVC remote",
+      "train stage: matrix job across (model_arch, hyperparams) on GPU runner",
+      "evaluate stage: trigger Model Registry evaluation; gate promotion on metrics",
+      "package stage: build container with model artifact; sign with Cosign",
+      "deploy stage: deploy via GitLab Agent for Kubernetes (KAAS)",
+      "monitor stage: optional downstream trigger for retraining"
+    ],
+    "ci_cd_components_for_ml": [
+      "Component to spin up ephemeral MLflow tracking server in pipeline",
+      "Component to run model evaluation against golden dataset",
+      "Component to register model version via Model Registry API",
+      "Component to deploy to Kubernetes via GitLab Agent",
+      "Component to trigger downstream retraining on drift"
+    ],
+    "model_registry_workflow": [
+      "Create or import model in GitLab Model Registry",
+      "Associate MLflow run with the model version",
+      "Set version metadata: framework, params, metrics, dataset version (DVC ref)",
+      "Promote model through environments (dev → staging → production) with approval rules",
+      "Trigger downstream pipeline on production deployment"
+    ],
+    "advantages": [
+      "Single platform for code, data, model, CI/CD — fewer integrations",
+      "Built-in MR-based model reviews with required approvers",
+      "Strong audit/compliance (SOC2, FedRAMP) appealing to regulated ML",
+      "Auto DevOps and CI/CD components reduce boilerplate for common ML patterns"
+    ],
+    "limitations": [
+      "GitLab-hosted GPU runners less mature than GitHub/AWS alternatives",
+      "Model Registry features vary by tier (Free/Premium/Ultimate)",
+      "Smaller ecosystem of community ML actions compared to GitHub Marketplace"
+    ],
+    "best_practices": [
+      "Use CI/CD components instead of copy-pasted YAML across repos",
+      "Use CI/CD inputs for parameterized pipelines (config, dataset version, model name)",
+      "Use 'needs:' for DAG-style ML pipelines to parallelize independent stages",
+      "Use 'rules:' with file-changed conditions to skip retraining on code-only changes"
+    ]
+  },
+  "dvc": {
+    "summary": "DVC (Data Version Control) is the open-source standard for Git-based data and model versioning in 2026. It provides reproducible pipelines, experiment tracking, a model registry, and large-file storage abstraction.",
+    "key_features_2026": [
+      "Git-based data and model versioning with content-addressable cache",
+      "DVC pipelines (dvc.yaml) — declarative DAG with stage-level dependency/output tracking",
+      "Run cache: skip stages when inputs (code, data, deps) are unchanged",
+      "Cloud versioning via lakeFS integration for petabyte-scale data",
+      "DVCLive lightweight experiment logger (works with HF Transformers, PyTorch, Keras, etc.)",
+      "Model Registry with stage transitions (dev/staging/prod) and GitOps-style model promotion",
+      "Data Registry pattern: turn any Git repo into a versioned dataset registry via 'dvc get/import'",
+      "Integrations: SageMaker, Databricks, HuggingFace, Evidently (drift), MLflow",
+      "Supports remote storage: S3, GCS, Azure Blob, Aliyun OSS, SSH, HDFS, WebDAV, HTTP, GDrive"
+    ],
+    "core_concepts": [
+      ".dvc file: small YAML placeholder committed to Git, points to data/model hash in cache",
+      "dvc remote: where the actual bytes live (S3/GCS/etc.)",
+      "dvc push/pull: sync large files between local cache and remote",
+      "dvc repro: reproduce the pipeline based on current state",
+      "dvc exp: lightweight experiment branching on top of pipeline",
+      "dvc dag: visualize the pipeline DAG"
+    ],
+    "typical_workflow": [
+      "dvc init → initialize project",
+      "dvc add data/train.csv → track dataset, get .dvc pointer file",
+      "git add data/train.csv.dvc; git commit -m 'Add dataset v1'",
+      "dvc remote add -d myremote s3://bucket/dvcstore",
+      "dvc push → upload data to remote",
+      "Build pipeline in dvc.yaml with stages: preprocess → features → train → eval",
+      "dvc repro → run pipeline, skip cached stages automatically",
+      "dvc exp run → launch experiment variant in isolated workspace",
+      "dvc exp show → compare experiments in tabular UI",
+      "git tag best-model-v1 → tie model to Git commit (model registry pattern)"
+    ],
+    "dvc_vs_dvclive_vs_mlflow": [
+      "DVC: file-based versioning + reproducible pipelines (best for raw data/model artifacts)",
+      "DVCLive: lightweight logger inside training scripts (best for metrics/params/plots)",
+      "MLflow: experiment tracking + Model Registry (best for collaboration + UI)",
+      "Common pattern: use all three together (DVC for data, MLflow for experiments, DVC for model registry)"
+    ],
+    "advantages": [
+      "No proprietary backend; works with any Git host",
+      "Handles 100GB+ files efficiently via content-addressable cache",
+      "Lightweight CLI that fits into existing Git workflow",
+      "Open source (Iterative / lakeFS) with active community"
+    ],
+    "limitations": [
+      "For petabyte-scale data lakes, sister project lakeFS is preferred",
+      "Pipeline DAG is static; needs explicit 'dvc repro' trigger",
+      "Less rich UI than MLflow for experiment comparison"
+    ],
+    "best_practices": [
+      "Commit .dvc files to Git, never the data itself",
+      "Use 'dvc remote add' with object-store credentials via env vars or IAM roles",
+      "Pin dependency hashes in dvc.yaml to ensure pipeline reproducibility",
+      "Use 'dvc exp' for ephemeral experiments, not long-lived branches",
+      "Integrate with CI: 'dvc pull' on runner to materialize data before training"
+    ]
+  },
+  "mlflow_registry": {
+    "summary": "MLflow Model Registry is the central model lifecycle hub in 2026 — a unified store with versioning, aliasing (champion/challenger), lineage, tags, annotations, and CI/CD hooks for production-grade ML deployments.",
+    "key_features_2026": [
+      "Registered Models with versions, aliases, tags, and Markdown descriptions",
+      "Model Aliases (@champion, @challenger) for mutable deployment pointers",
+      "Lineage: every version links back to the run, code, data, and params that produced it",
+      "Tags for governance (validation_status: approved, task: question-answering)",
+      "Annotations (Markdown) for model cards, methodology, intended use",
+      "Unity Catalog integration on Databricks for RBAC, governance, cross-workspace reuse",
+      "MLflow 3 introduces create_external_model() and improved LLM/genAI support",
+      "mlflow.evaluate() for built-in model evaluation against golden datasets",
+      "PyFunc / Model Signature / Model Input Example standardized packaging",
+      "Supported deployment targets: local, SageMaker, Azure ML, Modal, Kubernetes (community plugins)"
+    ],
+    "core_concepts": [
+      "MLflow Model: packaged artifact with dependencies + signature + metadata",
+      "Registered Model: named entity that owns versions",
+      "Model Version: immutable numbered iteration of a registered model",
+      "Model Alias: mutable named reference (e.g., @champion) bound to a version",
+      "Model URI: 'models:/<name>/<version>' or 'models:/<name>@<alias>'",
+      "Tags: key-value labels for filtering, governance, deployment state"
+    ],
+    "registration_patterns": [
+      "Option 1: pass registered_model_name='my_llm' to mlflow.<flavor>.log_model()",
+      "Option 2: mlflow.register_model(model_uri='runs:/.../model', name='my_llm')",
+      "Option 3 (MLflow 3): mlflow.create_external_model() for externally hosted weights",
+      "Register via UI from a run page; promote via stage transitions or alias reassignment"
+    ],
+    "deployment_pattern": [
+      "mlflow models build-docker → build OCI image serving the model",
+      "mlflow models serve → local FastAPI inference server",
+      "mlflow deployments → custom deployment targets via plugin",
+      "mlflow sagemaker deploy → push to SageMaker endpoint",
+      "mlflow-modal-deploy → push to Modal serverless GPU",
+      "azureml-mlflow → push to Azure ML managed endpoints"
+    ],
+    "cicd_integration": [
+      "CI: training job logs model to MLflow, registers version, triggers evaluation",
+      "Evaluation job runs mlflow.evaluate(); on threshold pass, sets validation_status=approved tag",
+      "Promotion job reassigns @champion alias to new version (atomic swap)",
+      "CD: production deployment reads from 'models:/my_llm@champion' (no version pin)",
+      "Rollback: reassign @champion back to previous version (instant)"
+    ],
+    "advantages": [
+      "Vendor-neutral — runs on OSS MLflow or Databricks Unity Catalog",
+      "Rich UI for model comparison and governance",
+      "Strong LLM/genAI support (LLM-as-judge metrics, prompt versioning)",
+      "Active open-source community + commercial backing (Databricks/Linux Foundation)"
+    ],
+    "limitations": [
+      "OSS MLflow lacks RBAC; need managed backend (Databricks) for enterprise governance",
+      "Model Registry doesn't store large raw data — pair with DVC or feature store",
+      "Plugin ecosystem for deployment targets is uneven; some require community plugins"
+    ],
+    "best_practices": [
+      "Always set model signature and input example when logging",
+      "Use aliases (@champion/@challenger) not version numbers for deployment pointers",
+      "Tag every version with validation_status, task, dataset_version",
+      "Treat @champion as immutable in CI; redeploy by reassigning alias",
+      "Include MLmodel YAML in the artifact for full reproducibility"
+    ]
+  },
+  "iac": {
+    "summary": "Infrastructure-as-Code (IaC) for ML in 2026 unifies training/serving/feature-store/registry infrastructure under declarative manifests — enabling reproducible environments, cost control, and GitOps for ML platforms.",
+    "tools_covered": [
+      "Dagger",
+      "Pulumi",
+      "Terraform"
+    ],
+    "dagger": {
+      "summary": "Dagger is a portable CI/CD engine (Docker-style) that lets ML teams write pipelines as code in their favorite language (Go/TS/Python) and run them identically locally, in CI, and in the cloud.",
+      "key_features_2026": [
+        "SDK in Go, TypeScript, Python — same pipeline runs locally + in GitHub Actions + in GitLab CI",
+        "Containerized DAG execution with automatic layer caching",
+        "Functions-as-steps: any container operation becomes a callable function",
+        "Multi-container environments (e.g., postgres + redis + MLflow) spun up just-in-time",
+        "Cloud Checks for managed pipeline execution",
+        "Traced end-to-end with native OpenTelemetry support",
+        "Decouples pipeline logic from CI environment — write once, run anywhere"
+      ],
+      "ml_use_cases": [
+        "Reproducible LLM training pipeline (data pull + preprocess + train + eval)",
+        "Model packaging job that builds OCI image with model + signature",
+        "End-to-end evaluation pipeline that spins up a vLLM server in a sidecar",
+        "Cross-CI portability: same Dagger module runs in GH Actions, GitLab, Jenkins, local"
+      ],
+      "advantages": [
+        "Eliminates 'works on my machine' between data science and ML platform teams",
+        "Real programming language constructs (loops, conditionals, modules) vs YAML",
+        "Native caching cuts pipeline minutes substantially for iterative ML",
+        "No vendor lock-in to a CI provider"
+      ],
+      "limitations": [
+        "Newer than YAML-based CI; smaller community example corpus",
+        "Dagger 1.0 still in beta as of 2026",
+        "Container-aware; assumes OCI/Docker available on runner"
+      ]
+    },
+    "pulumi": {
+      "summary": "Pulumi is an IaC platform where ML infrastructure is defined in general-purpose languages (TypeScript, Python, Go, .NET, Java, YAML) with strong state management, secrets, and policy-as-code.",
+      "key_features_2026": [
+        "Multi-language SDKs for defining ML infra (TS/Python/Go most popular)",
+        "Pulumi ESC (Environments, Secrets, Configuration) for centralized secrets",
+        "Pulumi Neo + bring-your-own-agent for AI-assisted infrastructure authoring",
+        "Native Kubernetes provider (Pulumi K8s Operator) for ML serving stacks",
+        "Pulumi Deployments: cloud-hosted pipeline + drift detection",
+        "Drift detection for ML platform components (KServe, MLflow, Ray clusters)",
+        "Cross-cloud: AWS Sagemaker, Azure ML, GCP Vertex AI, Databricks",
+        "Policy-as-Code (CrossGuard) for compliance (e.g., no public S3 buckets with model data)"
+      ],
+      "ml_use_cases": [
+        "Provision SageMaker/Vertex training jobs declaratively",
+        "Manage Kubernetes serving clusters with autoscaling + GPU node pools",
+        "Stand up feature store (Feast) + model registry (MLflow) + observability stack",
+        "Manage model artifact storage + lifecycle policies across cloud + on-prem"
+      ],
+      "advantages": [
+        "Real programming language: loops, types, abstractions, tests",
+        "Strong secret management with ESC integration",
+        "Excellent Kubernetes support via dynamic provider",
+        "Good for hybrid/multi-cloud ML platforms"
+      ],
+      "limitations": [
+        "State backend lock-in unless self-hosted",
+        "Smaller community than Terraform for ML-specific patterns",
+        "License change in 2024+ requires attention for some commercial use"
+      ]
+    },
+    "terraform": {
+      "summary": "Terraform remains the most widely-adopted IaC tool in 2026, with thousands of providers including first-class support for AWS Sagemaker, Azure ML, GCP Vertex AI, Databricks, Kubernetes, Helm, and Snowflake.",
+      "key_features_2026": [
+        "Write/Plan/Apply workflow with declarative HCL configuration",
+        "Thousands of providers (AWS, Azure, GCP, K8s, Helm, Databricks, Snowflake, etc.)",
+        "Modules for reusable ML platform components",
+        "Remote state with locking; HCP Terraform for team workflows + private module registry",
+        "Policy-as-Code (Sentinel, OPA) for compliance gates on ML infra",
+        "Terraform MCP Server for AI-agent-driven infra authoring",
+        "State file = single source of truth for deployed ML platform"
+      ],
+      "ml_use_cases": [
+        "Provision GPU node pools on EKS/AKS/GKE for LLM training/serving",
+        "Manage S3/GCS model artifact buckets with lifecycle policies",
+        "Stand up MLflow tracking server on EC2/Cloud Run/Container Apps",
+        "Manage networking, IAM, secrets for end-to-end ML platform",
+        "Terraform Migrate for moving existing CloudFormation/Pulumi to Terraform"
+      ],
+      "advantages": [
+        "Largest ecosystem; battle-tested at hyperscaler scale",
+        "HCP Terraform adds RBAC, SSO, cost estimation, drift detection",
+        "Module registry has many ML-specific community modules",
+        "Mature policy-as-code (Sentinel/OPA) integration"
+      ],
+      "limitations": [
+        "HCL is a DSL; less ergonomic than general-purpose languages for complex logic",
+        "State management requires care (remote backend, locking)",
+        "Plan/Apply loop can be slow for large ML platform deployments"
+      ]
+    },
+    "comparison_summary": "In 2026, the typical MLOps IaC stack combines: (a) Terraform/Pulumi for cloud-resource provisioning, (b) Dagger for CI pipeline logic, and (c) Argo CD/Flux for GitOps-style sync of cluster manifests. Terraform wins on ecosystem breadth, Pulumi on developer ergonomics, Dagger on pipeline portability."
+  },
+  "continuous_training": {
+    "summary": "Continuous Training (CT) extends CI/CD to ML — automatically retraining models on new data, drift signals, or scheduled cadences. In 2026 it is a first-class practice for LLM applications where data, prompts, and foundation models all evolve.",
+    "triggers": [
+      "Scheduled (cron) — nightly/weekly batch retraining on new labeled data",
+      "Data-event — new dataset version lands in feature store / lakeFS",
+      "Drift-event — Evidently / WhyLabs / Arize detects data or prediction drift above threshold",
+      "Performance-event — production metrics (AUC, NDCG, revenue/click) drop below SLA",
+      "Manual — researcher triggers via workflow_dispatch / pipeline UI",
+      "Code-event — feature engineering code or training script changes"
+    ],
+    "ct_pipeline_architecture": [
+      "1. Trigger layer: scheduler (cron) + event source (Kafka/S3 event / drift alert)",
+      "2. Data validation: schema, distribution, label quality checks (Great Expectations)",
+      "3. Feature pipeline: deterministic, versioned (DVC/Feast)",
+      "5. Training: GPU runner, log to MLflow, version datasets via DVC",
+      "6. Evaluation: golden test set + LLM-as-judge (for LLMs) + fairness slices",
+      "7. Conditional promotion: if metrics > champion, register & tag candidate",
+      "8. Canary deploy: route 5% traffic to challenger, monitor",
+      "9. Promote or rollback: reassign @champion alias in MLflow or rollback deployment"
+    ],
+    "tools_2026": [
+      "Airflow / Prefect / Dagster — orchestration of the CT DAG",
+      "Feast — online + offline feature store with point-in-time correctness",
+      "MLflow Tracking + Model Registry — experiment logging and versioned models",
+      "DVC — data + pipeline versioning",
+      "Evidently / WhyLabs / Arize Phoenix — drift detection triggers",
+      "Kubeflow Pipelines / Metaflow / Flyte — ML-native DAG orchestrators",
+      "GitHub Actions / GitLab CI / Dagger — CI glue"
+    ],
+    "llm_specific_considerations": [
+      "Continuous fine-tuning on new instruction data (LoRA/QLoRA for cost)",
+      "Continuous prompt evaluation against golden prompt-response set",
+      "RAG corpus refresh: rebuild embeddings when source corpus changes",
+      "Foundation model upgrades: re-evaluate when upstream model (e.g., Llama, Claude) releases new version",
+      "Cost-aware CT: trigger only on data-drift threshold to avoid runaway GPU spend"
+    ],
+    "ct_vs_traditional_cicd": [
+      "CT adds a third axis of change: data (not just code)",
+      "Retraining is more expensive than rebuilding; GPU minutes matter",
+      "Promotion requires statistical evidence, not just passing tests",
+      "Rollback is reassigning @champion, not redeploying a Docker image"
+    ],
+    "best_practices": [
+      "Trigger retraining only when delta-data exceeds threshold (avoid wasteful retrains)",
+      "Maintain a 'golden set' that is never in training data; freeze it for evaluation",
+      "Use shadow/champion-challenger patterns to validate new models on live traffic",
+      "Version everything: code (git), data (DVC), features (Feast), model (MLflow), prompts",
+      "Capture training cost and energy; gate promotions on cost-per-improvement"
+    ]
+  },
+  "evaluation_cicd": {
+    "summary": "Model evaluation in CI/CD is the quality gate that decides whether a candidate model is promoted to staging or production. In 2026 it spans accuracy, fairness, latency, cost, and LLM-specific metrics (LLM-as-judge, hallucination, toxicity).",
+    "evaluation_layers": [
+      "Data validation: schema, distributions, missingness, label quality (Great Expectations / Pandera)",
+      "Offline metrics: accuracy, AUC, NDCG, F1, BLEU, ROUGE on golden test set",
+      "Fairness / bias: per-slice metrics across sensitive attributes (gender, region, language)",
+      "Robustness: adversarial examples, distribution shift simulation",
+      "Calibration: reliability diagrams, expected calibration error (ECE)",
+      "Performance: p50/p95/p99 inference latency, throughput under load",
+      "Cost: $/1k inferences, $/training run, GPU-hours",
+      "LLM-specific: LLM-as-judge scores, hallucination rate (RAGAS/DeepEval), toxicity, prompt-injection resistance"
+    ],
+    "ci_cd_quality_gates": [
+      "Pull-request gate: lightweight smoke eval on small dataset (must pass before merge)",
+      "Post-train gate: full eval on golden test set (must pass before staging)",
+      "Pre-prod gate: shadow traffic eval + fairness check + manual approval",
+      "Continuous eval: live traffic sampled and scored; alert on regression"
+    ],
+    "threshold_tests": [
+      "Hard thresholds: e.g., 'accuracy must be > 0.92' (fail CI otherwise)",
+      "Ratcheting: 'new model must beat champion by ≥0.5% on accepted instances'",
+      "Multi-objective: Pareto-front check across (accuracy, latency, cost)",
+      "Statistical significance: paired bootstrap test before promotion",
+      "Canary SLO: error rate must stay < 1% during canary window"
+    ],
+    "llm_evaluation_tools_2026": [
+      "RAGAS — RAG pipeline metrics (faithfulness, answer relevance, context precision)",
+      "DeepEval — LLM unit testing framework (toxicity, bias, hallucination)",
+      "MLflow LLM Evaluate — built-in metrics for LLMs and agents",
+      "Braintrust / LangSmith / Phoenix (Arize) — trace-based eval for agents",
+      "Promptfoo — prompt regression testing in CI",
+      "TruLens — feedback functions for retrieval + generation quality"
+    ],
+    "ci_pipeline_pattern": [
+      "1. After model registration: trigger eval job in CI",
+      "2. Spin up ephemeral inference server (Docker compose or k8s job)",
+      "3. Run golden-set predictions; compute metrics",
+      "4. Run fairness-slice eval; compute per-slice metrics",
+      "5. Run LLM-as-judge on sample of outputs (if LLM)",
+      "6. Compare to champion metrics; apply threshold/ratchet",
+      "7. Write metrics to MLflow run; tag model validation_status: approved|rejected",
+      "8. Pass/fail gates downstream promotion"
+    ],
+    "best_practices": [
+      "Freeze the golden test set; never let training data leak into it",
+      "Run eval in CI on every PR; full eval post-train, smoke eval pre-merge",
+      "Track metrics over time in a dashboard (Grafana/MLflow UI)",
+      "Combine automated metrics with human eval for subjective tasks (LLM quality)",
+      "Pin eval model versions (LLM judge, embedding model) to avoid evaluation drift"
+    ]
+  },
+  "deployment_strategies": {
+    "summary": "Deployment strategies for ML/LLM models in 2026 extend classical progressive-delivery patterns (canary, blue/green, shadow) with model-aware techniques (champion/challenger, multi-armed bandits, shadow evaluation, automated rollback on drift).",
+    "canary_deployment": {
+      "description": "Route a small fraction (1–10%) of live traffic to a new model version while the rest stays on the current model. Gradually ramp up if health/error metrics stay within SLO; rollback by re-routing.",
+      "phases": [
+        "Deploy new model version to a subset of replicas (no traffic yet)",
+        "Route 1–5% of users to the new version (random or geo/segment-based)",
+        "Monitor error rate, latency, business KPI for minutes-to-hours",
+        "Ramp to 25% → 50% → 100% on green metrics",
+        "Rollback = reroute 100% traffic back to previous version (seconds)"
+      ],
+      "ml_specific_considerations": [
+        "Canary on inference metrics, not just HTTP 5xx — track prediction distribution shift",
+        "Separate routing key from application routing key (model_version vs canary_id)",
+        "Use shadow mode first: send same traffic to new model, log predictions, don't serve"
+      ],
+      "tools_2026": [
+        "Argo Rollouts — Kubernetes-native progressive delivery with metric-based automation",
+        "Flagger — canary automation on Kubernetes with Prometheus metric analysis",
+        "Seldon Core — model-aware canary routing for ML serving",
+        "KServe — InferenceService with canary traffic splitting",
+        "Istio / Linkerd — service-mesh-level traffic split (model-agnostic)",
+        "AWS SageMaker Deployment Guardrails — built-in canary/shadow",
+        "Vertex AI Model Deployment — traffic split for A/B testing"
+      ]
+    },
+    "ab_testing": {
+      "description": "Compare two or more model variants on live traffic with statistical rigor. Unlike canary (where goal is risk reduction), A/B tests seek statistical evidence that variant B is better on a target KPI.",
+      "design": [
+        "Define primary KPI (conversion, revenue, engagement, etc.) and guardrail metrics",
+        "Randomize users into A and B with consistent assignment (sticky bucketing)",
+        "Pre-register hypothesis + required sample size (power analysis)",
+        "Run for days/weeks until statistical significance reached",
+        "Decision: ship B, ship A, or run follow-up test"
+      ],
+      "ml_specific_considerations": [
+        "A/B test inference quality, not just business KPI",
+        "Avoid 'peeking' — pre-commit to sample size and duration",
+        "Watch for novelty effects (users explore new behavior briefly)",
+        "Beware of interference: A and B share infra (cache, queues)",
+        "Canary + A/B are not the same: don't conflate capacity test with hypothesis test"
+      ],
+      "tools_2026": [
+        "Eppo / Statsig / Optimizely — feature-flag + experiment platform with stats engine",
+        "GrowthBook — open-source A/B testing platform",
+        "Seldon Core analytics + Seldon Alibi — model A/B with explainability",
+        "Databricks / MLflow Model Serving — built-in traffic split for model variants",
+        "AWS SageMaker Production Variants — A/B traffic split on endpoints"
+      ]
+    },
+    "champion_challenger": {
+      "description": "Champion is the current production model; challenger is a candidate. Both receive live traffic; the challenger gets a small slice (or all traffic in shadow). The challenger is promoted when it statistically beats champion on KPIs.",
+      "patterns": [
+        "Traffic split: 95% champion / 5% challenger (canary-style)",
+        "Shadow: 100% champion serves traffic; challenger also receives same inputs and logs outputs but responses are not returned",
+        "Multi-armed bandit: dynamically shift traffic toward whichever model is winning"
+      ]
+    },
+    "multi_armed_bandits": {
+      "description": "Adaptive routing that shifts traffic toward the best-performing variant in real time. Useful when exploration cost is high and you want fast convergence to the best model.",
+      "tools": [
+        "Azure Personalizer (RL-based)",
+        "Seldon Core bandits routers",
+        "Vowpal Wabbit contextual bandits"
+      ]
+    },
+    "rollback_strategies": {
+      "summary": "Rollback for ML deployments must handle three layers: the model weights, the application/service, and the data/features. A complete rollback plan covers all three.",
+      "rollback_axes": [
+        "Model rollback: reassign @champion alias in MLflow back to previous version (seconds)",
+        "Application rollback: redeploy previous container image via Argo Rollouts / kubectl rollout undo",
+        "Feature rollback: pin to previous feature set in feature store; rebuild model with old features",
+        "Data rollback: pin DVC/git ref to previous dataset version; retrain if necessary",
+        "Configuration rollback: revert serving config (batch size, model parallelism) via IaC",
+        "Database rollback: revert schema migration (e.g., forward-only with ParallelChange pattern)"
+      ],
+      "patterns": [
+        "Immutable artifacts: every model version is a unique OCI image; rollback = redeploy old image",
+        "GitOps model: revert Git commit; Argo CD/Flux reconciles back to previous state",
+        "Blue/Green: keep old version running alongside new; rollback = switch router back",
+        "ParallelChange: schema changes are forward-compatible across both model versions",
+        "Champion alias swap: instant atomic rollback in MLflow Model Registry"
+      ],
+      "automated_rollback_triggers": [
+        "Error rate SLO breach (5xx, prediction error, timeout)",
+        "Latency SLO breach (p99 > threshold)",
+        "Prediction distribution shift (KL divergence > threshold vs baseline)",
+        "Business KPI regression (revenue, conversion) detected by experiment platform",
+        "Manual kill-switch via feature flag"
+      ],
+      "tools": [
+        "Argo Rollouts — analysis-based automated rollback",
+        "Flagger — metric-based rollback",
+        "Spinnaker — pipeline-based rollback across cloud + on-prem",
+        "Datadog / New Relic — trigger rollback from SLO breach alert",
+        "Keptn — automated SLO-driven rollback for ML services"
+      ]
+    },
+    "cost_optimization": {
+      "summary": "Cost optimization for ML/LLM pipelines in 2026 spans GPU compute, storage, inference serving, and CI minutes. Typical savings come from spot/preemptible GPUs, autoscaling, model distillation, quantization, caching, and pipeline-level cost gates.",
+      "categories": [
+        "Training cost: GPU-hours, dataset storage, experiment iteration cost",
+        "Serving cost: GPU replicas, autoscaling behavior, request batching, KV-cache size",
+        "Storage cost: model artifact lifecycle, dataset deduplication, cold-tier storage",
+        "CI/CD cost: runner minutes, build cache hit rate, ephemeral env cleanup",
+        "Data egress cost: cross-cloud model loading, feature store replication"
+      ],
+      "strategies": [
+        "Spot / preemptible GPU instances for training (60–90% cost reduction)",
+        "LoRA / QLoRA fine-tuning instead of full-parameter (10–100× cheaper)",
+        "Model quantization (INT8/INT4) and distillation for cheaper inference",
+        "Autoscaling (HPA, KEDA) with scale-to-zero for low-traffic endpoints",
+        "Request batching and KV-cache reuse for LLM inference (vLLM, TGI)",
+        "Intelligent caching of common LLM prompts (semantic cache, Redis)",
+        "DVC content-addressable dedup of datasets across versions",
+        "Lifecycle policies: move old model artifacts to cold storage after N days",
+        "Spot runners for CI (GitHub Actions larger runners, self-hosted ARC on spot nodes)",
+        "Pipeline gating: abort retraining run if estimated cost > improvement ROI"
+      ],
+      "tools_2026": [
+        "Karpenter — just-in-time, cost-optimized Kubernetes node provisioning",
+        "Spot.io / Cast AI — spot instance orchestration with ML-aware bin-packing",
+        "Inferentia / TPU / L40S — cost-optimized accelerators for inference",
+        "vLLM / TGI / SGLang — high-throughput LLM serving with continuous batching",
+        "Modal / Replicate / RunPod — serverless GPU with pay-per-second billing",
+        "Weights & Biases Reports / Neptune / Comet — track cost per experiment",
+        "Cloud cost dashboards: AWS Cost Explorer, GCP Billing, Azure Cost Management",
+        "Kubecost / OpenCost — Kubernetes-native cost allocation per namespace/workload"
+      ],
+      "best_practices": [
+        "Tag every GPU workload with team/project for cost attribution",
+        "Set cost budgets per experiment/pipeline with alerting",
+        "Prefer spot for fault-tolerant training (use checkpointing)",
+        "Profile inference latency vs throughput — pick the cheapest SLO-meeting config",
+        "Quantize + distill before serving in production",
+        "Use scale-to-zero for dev/staging endpoints; reserved capacity for prod"
+      ]
+    }
+  }
+}

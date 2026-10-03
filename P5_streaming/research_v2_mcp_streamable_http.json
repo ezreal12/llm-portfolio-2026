@@ -1,0 +1,285 @@
+{
+  "topic": "Model Context Protocol (MCP) Streamable HTTP 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://modelcontextprotocol.io/",
+    "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+    "https://modelcontextprotocol.io/specification/2025-06-18/basic",
+    "https://github.com/modelcontextprotocol",
+    "https://github.com/modelcontextprotocol/python-sdk",
+    "https://github.com/modelcontextprotocol/typescript-sdk",
+    "https://cursor.com/docs/context/mcp",
+    "https://docs.cline.bot/mcp/configuring-mcp-servers",
+    "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+    "https://github.com/modelcontextprotocol/servers",
+    "https://py.sdk.modelcontextprotocol.io/",
+    "https://ts.sdk.modelcontextprotocol.io/v2/"
+  ],
+  "mcp_overview": {
+    "name": "Model Context Protocol (MCP)",
+    "description": "Open-source standard for connecting AI applications (LLM hosts/clients) to external systems (data sources, tools, workflows). Often described as a 'USB-C port for AI applications' because it provides a single standardized interface that any MCP-aware client can use to talk to any MCP-aware server.",
+    "maintainer": "Model Context Protocol project, hosted by The Linux Foundation (as of 2026).",
+    "message_encoding": "JSON-RPC 2.0 over UTF-8. All MCP messages are valid JSON-RPC requests, notifications, or responses.",
+    "core_capabilities": {
+      "server_features": [
+        "Resources — structured/streamable data sources the LLM can read",
+        "Tools — typed functions the model can call",
+        "Prompts — reusable templated messages/workflows"
+      ],
+      "client_features": [
+        "Sampling — server-initiated LLM completions back through the host",
+        "Roots — URI/filesystem boundaries the server can ask about",
+        "Elicitation — server-initiated requests for extra information from the user"
+      ],
+      "extensions": [
+        "MCP Apps — interactive UI views returned by MCP tools",
+        "Skills — discoverable skill packages via MCP primitives"
+      ]
+    },
+    "ecosystem_clients": [
+      "Claude (Anthropic)",
+      "ChatGPT (OpenAI)",
+      "Cursor",
+      "Claude Code",
+      "Visual Studio Code (GitHub Copilot)",
+      "Cline",
+      "MCPJam",
+      "Windsurf"
+    ],
+    "registry": "https://github.com/mcp — official MCP Registry listing community/curated servers.",
+    "github_org": "https://github.com/modelcontextprotocol — 51k followers, 42 public repos including spec, 11+ official SDKs, the servers index, and the MCP Inspector.",
+    "position_in_2026": "MCP is the dominant 2026 standard for tool/resource integration between LLM apps and external systems. Major model providers (Anthropic, OpenAI) and IDE vendors (Microsoft, Cursor) ship native MCP support, and the official servers index has 90k+ stars on GitHub."
+  },
+  "transports": {
+    "stdio_legacy": {
+      "status": "Retained as a standard transport but increasingly treated as the 'local-only' option. The spec still says clients SHOULD support stdio whenever possible; the modelcontextprotocol.io landing page notes that stdio works well for local tools and integrations while Streamable HTTP is the recommended transport for remote/shared deployments.",
+      "model": "Client launches the MCP server as a child process and exchanges JSON-RPC messages with it over the operating system's standard streams.",
+      "rules": [
+        "Client launches the MCP server as a subprocess.",
+        "Server reads JSON-RPC messages from stdin and writes messages to stdout.",
+        "Messages are individual JSON-RPC requests, notifications, or responses — delimited by newlines and MUST NOT contain embedded newlines.",
+        "Server MAY write UTF-8 strings to stderr for logging; client MAY capture, forward, or ignore these logs.",
+        "Server MUST NOT write anything to stdout that is not a valid MCP message.",
+        "Client MUST NOT write anything to the server's stdin that is not a valid MCP message.",
+        "When the client is done, it closes stdin and terminates the subprocess."
+      ],
+      "lifecycle": "Process = session. No HTTP, no auth headers, no Origin validation needed. Authentication, when used, is supplied via environment variables rather than the transport.",
+      "strengths": [
+        "Lowest latency (no HTTP overhead).",
+        "Trivial local auth via env vars and OS user permissions.",
+        "No DNS-rebinding or cross-origin exposure.",
+        "Works behind corporate proxies without additional configuration."
+      ],
+      "weaknesses": [
+        "Single-client only — every consumer must spawn its own server process.",
+        "Not deployable to the cloud without wrapping (e.g., a per-request subprocess pool).",
+        "No native streaming beyond newline-delimited JSON; no SSE, no Last-Event-ID resumability."
+      ],
+      "use_in_2026": "Default choice for local developer tooling (Claude Desktop, Cursor, Cline, VS Code Copilot) and CI/scripted agent loops."
+    },
+    "streamable_http": {
+      "status": "Current standard remote transport, introduced in protocol revision 2025-03-26 and finalized in 2025-06-18. Supersedes the deprecated HTTP+SSE transport from 2024-11-05.",
+      "model": "Server is a standalone HTTP process that handles multiple clients over a single MCP endpoint URL. Clients send JSON-RPC messages as HTTP POST bodies; the server may respond inline with application/json or open a text/event-stream (SSE) stream for multiple server-to-client messages.",
+      "endpoint": "A single HTTP path (the 'MCP endpoint', e.g. https://example.com/mcp) that supports both POST and GET.",
+      "content_negotiation": "Client POSTs MUST carry Accept: application/json, text/event-stream. Client GETs MUST Accept text/event-stream.",
+      "request_handling": [
+        "POST of a JSON-RPC notification or response → server replies with HTTP 202 Accepted (no body) or an HTTP 4xx/5xx with optional JSON-RPC error response (no id).",
+        "POST of a JSON-RPC request → server replies with Content-Type: application/json (single JSON object) OR Content-Type: text/event-stream (an SSE stream of related messages culminating in the response)."
+      ],
+      "server_initiated_streaming": [
+        "Client MAY issue a GET to the same MCP endpoint to open a long-lived SSE stream from server to client, used for unsolicited notifications/requests.",
+        "Server MUST NOT broadcast the same JSON-RPC message across multiple open streams.",
+        "Client MAY hold multiple SSE streams concurrently."
+      ],
+      "resumability": "Servers MAY attach a globally-unique-per-stream SSE `id` field. Clients can reconnect with Last-Event-ID to resume from the last received event and replay missed messages on that specific stream.",
+      "session_management": [
+        "Server MAY assign a session by returning an Mcp-Session-Id header (cryptographically secure, printable ASCII 0x21–0x7E) on the InitializeResult response.",
+        "Clients MUST echo Mcp-Session-Id on all subsequent requests for that session.",
+        "Servers requiring a session MUST return HTTP 400 for non-init requests without a session id.",
+        "Server MAY terminate the session; client MUST restart initialization on HTTP 404.",
+        "Client SHOULD send HTTP DELETE to the MCP endpoint to explicitly close a session."
+      ],
+      "protocol_version_header": "Client MUST send MCP-Protocol-Version: <version> (e.g. 2025-06-18) on all requests after initialization. Servers SHOULD assume 2025-03-26 when missing for backwards compatibility, and MUST respond 400 Bad Request for unsupported versions.",
+      "security_warnings": [
+        "Servers MUST validate the Origin header on all incoming connections (DNS-rebinding protection).",
+        "Local servers SHOULD bind to 127.0.0.1, not 0.0.0.0.",
+        "Servers SHOULD implement authentication for all connections (paired with the MCP Authorization framework)."
+      ],
+      "backwards_compatibility": "Servers can keep the old GET (SSE) and POST endpoints of the 2024-11-05 transport alongside the new MCP endpoint. Clients probe by attempting POST with Accept: application/json, text/event-stream — if it 4xx's, they fall back to GET expecting the legacy `endpoint` SSE event."
+    }
+  },
+  "spec_2025_06_18": {
+    "version": "2025-06-18",
+    "status": "Current stable specification baseline for the 2025 MCP protocol. A subsequent revision (2026-07-28) is referenced by the Python and TypeScript SDK READMEs; the 2025-06-18 spec remains the documented 'classic' revision widely deployed.",
+    "transports_doc": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+    "authorization_doc": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization — defines the OAuth 2.1-based authorization framework for HTTP transports (stdio SHOULD NOT use it; clients retrieve credentials from environment instead).",
+    "key_changes_vs_2024_11_05": [
+      "Replaces HTTP+SSE transport with Streamable HTTP (single endpoint, POST + optional GET, optional SSE).",
+      "Adds session-id lifecycle via Mcp-Session-Id header.",
+      "Adds resumability/redelivery via SSE event ids + Last-Event-ID.",
+      "Adds MCP-Protocol-Version header for explicit version negotiation.",
+      "Adds the MCP Authorization framework (OAuth 2.1) for HTTP-based transports.",
+      "Tightens security guidance: mandatory Origin validation, recommended localhost binding, mandatory auth."
+    ],
+    "schema_source": "TypeScript schema at github.com/modelcontextprotocol/specification/blob/main/schema/2025-06-18/schema.ts is the source of truth; JSON Schema is auto-generated for tooling.",
+    "_meta_reserved_namespace": "Key names of the form <prefix>/<name> are reserved; any prefix ending in modelcontextprotocol or mcp (e.g. modelcontextprotocol.io/, mcp.dev/, api.modelcontextprotocol.org/) is reserved for MCP-level metadata."
+  },
+  "streaming_use_cases": {
+    "why_streaming_matters_for_llms": "LLM responses are produced token-by-token over seconds-to-minutes. Streaming cuts time-to-first-token, enables cancel-on-disconnect, and lets the model surface partial reasoning/progress to the user. MCP's Streamable HTTP makes this natural by allowing the server to push multiple JSON-RPC messages (notifications about progress, intermediate tool calls, sampling responses) on an open SSE stream before terminating with the final JSON-RPC response.",
+    "patterns": [
+      {
+        "name": "Long-running tool execution with progress notifications",
+        "description": "Tool that takes minutes (e.g. cloning a repo, training a small model). Server returns HTTP 200 + text/event-stream, sends notifications/progress (MCP progress notifications, arbitrary server-to-client JSON-RPC notifications) as work proceeds, then a final response containing the tool result.",
+        "benefit": "User sees live progress in the host UI; can cancel via CancelledNotification without server needing to disambiguate 'client went away' from 'work finished'."
+      },
+      {
+        "name": "Server-initiated LLM sampling (sampling/createMessage)",
+        "description": "Server needs an LLM completion mid-tool-execution (e.g. summarising intermediate output). Server opens an SSE stream and sends a sampling request JSON-RPC message; the host's LLM provider streams back chunks as JSON-RPC notifications on the same stream; the final JSON-RPC response carries the completed message.",
+        "benefit": "Servers can compose LLM calls without embedding model credentials; user-approved sampling budgets apply."
+      },
+      {
+        "name": "Push notifications from background jobs",
+        "description": "Long-lived background job (CI run, code review) completes after the original request/response cycle ended. Client keeps a GET-initiated SSE stream open; server pushes notifications/requests on it when the job completes.",
+        "benefit": "Eliminates polling; clients receive results the moment they are available."
+      },
+      {
+        "name": "Streaming resource updates",
+        "description": "Resources whose contents change over time (logs tail, live sensor readings, stock ticks). Server notifies subscribed clients via SSE and clients re-read the resource.",
+        "benefit": "MCP hosts can present 'live' data sources without bespoke WebSocket code."
+      },
+      {
+        "name": "Resumable bulk export",
+        "description": "Large dataset export where the network connection may drop mid-stream. Server tags each SSE event with a stream-unique id; client reconnects with Last-Event-ID and the server replays missed events on that stream.",
+        "benefit": "No silent data loss over flaky networks; resumes are per-stream so they don't accidentally duplicate other concurrent streams."
+      }
+    ]
+  },
+  "client_integrations": {
+    "claude_desktop": {
+      "support": "Claude Desktop is the canonical MCP host. It has shipped MCP support since 2024 and tracks every new MCP spec revision.",
+      "config_location": "Local JSON config (commonly claude_desktop_config.json on macOS/Linux/Windows) listing MCP servers.",
+      "transports_supported": [
+        "stdio — server runs as a child process on the user's machine.",
+        "Streamable HTTP — connect to a remote MCP server URL (https://...)."
+      ],
+      "capabilities_used": "Tools, Resources, Prompts, Sampling, Roots. Claude Desktop also drives the MCP Authorization flow (OAuth) for remote servers that require it.",
+      "streaming_behavior": "When a remote server returns text/event-stream on a POST, Claude Desktop renders incremental tool output, progress notifications, and sampling deltas live in the chat UI; on disconnect it relies on the server's resumability (Last-Event-ID) to recover transparently.",
+      "doc_reference": "https://claude.com/docs/connectors/building (Anthropic's Claude connectors / MCP building guide)."
+    },
+    "cursor": {
+      "support": "First-class. Cursor documents three MCP transports and ships native UI for browsing, installing, enabling/disabling servers.",
+      "transports_supported": [
+        "stdio (local, Cursor manages the subprocess, single-user)",
+        "SSE (legacy HTTP+SSE)",
+        "Streamable HTTP (recommended for remote/multi-user)"
+      ],
+      "config_locations": [
+        "Project: .cursor/mcp.json",
+        "Global: ~/.cursor/mcp.json",
+        "UI: Customize page (one-click install from Cursor Marketplace)"
+      ],
+      "config_shape_examples": [
+        "stdio: { mcpServers: { name: { command: 'npx', args: [...], env: {...} } } }",
+        "Remote (Streamable HTTP): { mcpServers: { name: { url: 'http://localhost:3000/mcp', headers: {...} } } }",
+        "Static OAuth: mcpServers[name].auth = { CLIENT_ID, CLIENT_SECRET, scopes }"
+      ],
+      "advanced": [
+        "OAuth redirect URLs: https://www.cursor.com/agents/mcp/oauth/callback (web/agents) and http://localhost:8787/callback (desktop).",
+        "Config interpolation: ${env:NAME}, ${userHome}, ${workspaceFolder}, ${workspaceFolderBasename}, ${pathSeparator}, ${/}.",
+        "Enterprise MCP Allowlist — admins approve command patterns, URL patterns, and per-tool allowlists from Team Settings.",
+        "Per-server network mode: Allow all / Allowlist / Deny all / No sandbox.",
+        "MCP Apps extension — interactive UI returned by MCP tools (progressive enhancement; works as plain MCP if the host can't render apps)."
+      ],
+      "doc_reference": "https://cursor.com/docs/context/mcp"
+    },
+    "cline": {
+      "support": "First-class MCP support across the VS Code extension and Cline CLI.",
+      "transports_supported": [
+        "stdio (local command + args)",
+        "Streamable HTTP (recommended for remote)",
+        "SSE (legacy)"
+      ],
+      "config_locations": [
+        "VS Code extension: MCP Servers panel → Configure tab → Configure MCP Servers (opens settings JSON).",
+        "CLI: ~/.cline/mcp.json",
+        "Remote Servers tab: enter Server Name, Server URL, choose Transport Type (Streamable HTTP recommended, or SSE Legacy)."
+      ],
+      "config_shape": [
+        "stdio: { mcpServers: { name: { command: 'node', args: ['/path/to/server.js'], env: {...}, disabled: false, autoApprove: [] } } }",
+        "streamableHttp: { mcpServers: { name: { type: 'streamableHttp', url: 'https://example.com/mcp', headers: {...}, disabled: false, autoApprove: [] } } }",
+        "sse (legacy): { mcpServers: { name: { type: 'sse', url: '...', ... } } }"
+      ],
+      "cli_wizard": "cline mcp — list/add/edit/enable/disable/delete servers interactively. Non-interactive: cline config mcp / cline config mcp --json.",
+      "auto_approve": "Per-server autoApprove list — restrict which tool names the host may call without manual approval.",
+      "doc_reference": "https://docs.cline.bot/mcp/configuring-mcp-servers"
+    }
+  },
+  "python_sdk": {
+    "package": "mcp on PyPI (pip install 'mcp[cli]')",
+    "repo": "https://github.com/modelcontextprotocol/python-sdk",
+    "docs": "https://py.sdk.modelcontextprotocol.io/",
+    "license": "MIT",
+    "popularity_2026": "24.4k stars, 4.0k forks on GitHub.",
+    "python_version": "Python 3.10+.",
+    "install": "uv add 'mcp[cli]'   # or   pip install 'mcp[cli]'",
+    "current_line": "v2 — implements the 2026-07-28 MCP spec and every earlier revision. v1.x still receives critical/security fixes on the v1.x branch and is installable via 'mcp>=1.28,<2'.",
+    "key_apis": {
+      "server_class": "from mcp.server import MCPServer (v2) — register tools with @mcp.tool() and resources with @mcp.resource('scheme://{param}'). Type hints become the JSON Schema; the docstring becomes the tool description.",
+      "client_class": "from mcp import Client — call_tool(), structured_content, etc. Accepts a URL (Streamable HTTP), a stdio command, or any custom transport.",
+      "transports": "Stdio, Streamable HTTP, SSE all supported out of the box.",
+      "cli": "mcp dev server.py (opens MCP Inspector), mcp run server.py --transport streamable-http, mcp install <host>."
+    },
+    "minimal_server_example_shape": "MCPServer('Demo') + @mcp.tool() def add(a:int,b:int)->int + @mcp.resource('greeting://{name}') def greeting(name:str)->str",
+    "streaming_notes": "v2 Streamable HTTP transport handles session ids, Mcp-Session-Id echoing, Last-Event-ID resumption, and origin validation according to the 2025-06-18 / 2026-07-28 specs.",
+    "v1_to_v2_migration": "Covered at https://py.sdk.modelcontextprotocol.io/migration/ — major rework to support the latest spec and to fix long-standing architectural issues."
+  },
+  "typescript_sdk": {
+    "packages": {
+      "core": [
+        "@modelcontextprotocol/server — build MCP servers",
+        "@modelcontextprotocol/client — build MCP clients"
+      ],
+      "middleware_optional": [
+        "@modelcontextprotocol/node — Node.js http Streamable HTTP adapter (IncomingMessage/ServerResponse)",
+        "@modelcontextprotocol/express — Express integration with Host header validation",
+        "@modelcontextprotocol/fastify — Fastify integration with Host header validation",
+        "@modelcontextprotocol/hono — Hono integration with JSON body parsing + Host header validation"
+      ]
+    },
+    "repo": "https://github.com/modelcontextprotocol/typescript-sdk",
+    "docs": "https://ts.sdk.modelcontextprotocol.io/ (v1) and https://ts.sdk.modelcontextprotocol.io/v2/ (v2)",
+    "license": "Apache 2.0 for new contributions; existing code under MIT.",
+    "popularity_2026": "13.5k stars, 2.2k forks on GitHub.",
+    "runtimes": "Node.js, Bun, and Deno.",
+    "install": "npm install @modelcontextprotocol/server  # and/or  @modelcontextprotocol/client",
+    "current_line": "v2 — implements the 2026-07-28 MCP spec. v1.x continues to receive bug fixes and security updates for at least 6 months after v2 release.",
+    "schema_layer": "Tool/prompt schemas use Standard Schema — bring Zod v4, Valibot, ArkType, or any compatible library.",
+    "minimal_server_example_shape": "import { McpServer } from '@modelcontextprotocol/server'; import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'; server.registerTool('greet', { description, inputSchema: z.object({ name: z.string() }) }, async ({ name }) => ({ content: [{ type: 'text', text: `Hello, ${name}!` }] })); await server.connect(new StdioServerTransport());",
+    "streaming_notes": "Streamable HTTP transport included; v2 also ships first-class OAuth helpers for HTTP transports.",
+    "contribution_status_2026": "While v2 settles after the 2026-07-28 spec release, the maintainers are limiting new-contributor pull requests to 1 and prioritising issues as feedback."
+  },
+  "server_side_patterns": {
+    "single_endpoint_dual_method": "Implement one route (e.g. POST and GET on /mcp) and dispatch on req.method. POST handles requests/notifications/responses from the client; GET opens the server-to-client SSE stream. Always validate Origin and (for POST of a request) advertise both application/json and text/event-stream support.",
+    "inline_response_vs_sse_stream": "If the tool call is short and produces a single result, return Content-Type: application/json with the JSON-RPC response as the body. If the tool emits progress or may run for seconds, return Content-Type: text/event-stream and stream multiple JSON-RPC messages (notifications, sampling requests) before terminating the stream with the final JSON-RPC response.",
+    "progress_and_cancellation": "For long tools, send progress notifications (notifications/progress) on the same SSE stream and increment progress + token counts. On client disconnect do NOT treat that as cancellation; instead, honour CancelledNotification sent over POST. Optionally mark the SSE stream resumable so reconnects can pick up where they left off.",
+    "session_lifecycle": "Generate a cryptographically secure session id on InitializeRequest and return it on the InitializeResult response as Mcp-Session-Id. Echo the header on every subsequent response. Reject requests without it (HTTP 400) unless they're a fresh initialization. On explicit client DELETE, tear down the session state and any open SSE streams.",
+    "resumability": "Assign per-stream SSE event ids (globally unique within the session). On reconnect with Last-Event-ID, replay only the events that would have been sent on that specific stream after that id; do not replay events that would have been on a different stream.",
+    "auth_for_streamable_http": "Wire the MCP Authorization framework (OAuth 2.1) for non-local servers — bearer tokens in Authorization header, OAuth discovery via /.well-known/oauth-authorization-server, Dynamic Client Registration where supported. Never rely on Origin alone for security; pair with proper authentication.",
+    "security_baseline": [
+      "Validate Origin on every connection (DNS-rebinding defense).",
+      "Bind to 127.0.0.1 for local servers; 0.0.0.0 only behind an authenticating reverse proxy.",
+      "Always send MCP-Protocol-Version on POSTs (and accept it on GETs).",
+      "Reject unknown protocol versions with HTTP 400.",
+      "Use HTTPS in production; HSTS recommended.",
+      "Treat stderr from stdio servers as untrusted logs, not protocol data."
+    ],
+    "operational_patterns": [
+      "Containerize stdio servers and run them via a supervisor that owns the subprocess lifecycle.",
+      "Front Streamable HTTP servers with an HTTP-aware gateway that can rate-limit per session id.",
+      "Emit metrics: open SSE streams, bytes per stream, events-per-second, Last-Event-ID resume rate, Mcp-Session-Id churn.",
+      "Persist SSE event ids (e.g. in Redis with TTL) to support resumability without unbounded memory.",
+      "Use the MCP Inspector (https://github.com/modelcontextprotocol/inspector — 11k stars in 2026) as the canonical visual debugger during development."
+    ]
+  }
+}

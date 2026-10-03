@@ -1,0 +1,281 @@
+{
+  "topic": "LangSmith & Langfuse 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://docs.smith.langchain.com/observability",
+      "title": "LangSmith Observability Documentation",
+      "publisher": "LangChain",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://docs.smith.langchain.com/evaluation",
+      "title": "LangSmith Evaluation Concepts",
+      "publisher": "LangChain",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://www.langchain.com/pricing",
+      "title": "LangSmith Plans and Pricing (2026)",
+      "publisher": "LangChain",
+      "type": "pricing_page"
+    },
+    {
+      "url": "https://langfuse.com/docs",
+      "title": "Langfuse Overview Documentation",
+      "publisher": "Langfuse",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://langfuse.com/pricing",
+      "title": "Langfuse Cloud Pricing",
+      "publisher": "Langfuse",
+      "type": "pricing_page"
+    },
+    {
+      "url": "https://langfuse.com/self-hosting",
+      "title": "Self-host Langfuse",
+      "publisher": "Langfuse",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+      "title": "Langfuse LLM-as-a-Judge",
+      "publisher": "Langfuse",
+      "type": "official_docs"
+    },
+    {
+      "url": "https://langfuse.com/integrations/frameworks/ragas",
+      "title": "Run Ragas evaluations on Langfuse experiments and traces",
+      "publisher": "Langfuse",
+      "type": "integration_docs"
+    },
+    {
+      "url": "https://github.com/langfuse/langfuse/releases",
+      "title": "Langfuse GitHub Releases (v4.x line, current v4.47.0 released 2026-09-29)",
+      "publisher": "Langfuse (GitHub)",
+      "type": "release_notes"
+    }
+  ],
+  "langsmith": {
+    "vendor": "LangChain",
+    "product_name": "LangSmith Observability & Evaluation",
+    "latest_version_2026": "Platform continues to ship continuously; Pricing/Compute Units (LCU/LSU) structure rolled out 2026 (Developer/Plus/Enterprise tiers). 'Tuned Evaluators' feature in public beta on Plus/Cloud Enterprise as of 2026.",
+    "deployment_model": "Managed Cloud, Self-Hosted, and Hybrid (SaaS control plane + self-hosted data plane). Plus/Enterprise tiers offer Hybrid; Enterprise supports fully Self-Hosted in customer VPC.",
+    "tracing_features": {
+      "input_output_capture": "Full inputs, outputs, and intermediate steps captured per run. Supports multi-turn conversation threads, agent graph visualization, and Sessions/Turns/Details views.",
+      "latency": "Per-run latency metrics with timeline views; aggregation across threads/projects for monitoring dashboards.",
+      "token_usage": "Per-call token counts (prompt/completion/total) and USD cost attribution by model; cost rollups by user/project.",
+      "retention": "Two retention tiers: Base traces (14 days, volume-priced) and Extended traces (400 days, higher per-trace price) so traces with associated feedback can be kept longer.",
+      "integrations": "First-class support for OpenAI, Anthropic, CrewAI, Vercel AI SDK, Pydantic AI, LangChain/LangGraph, plus OpenTelemetry-compatible exporters."
+    },
+    "evaluation_features": {
+      "offline_eval": "Run experiments over a curated Dataset (Examples with inputs + optional reference outputs). Multiple Experiments can be compared side-by-side. Datasets are versioned; Splits (train/val/test or category-based) and per-example metadata supported. Integrates with pytest and Vitest/Jest for CI.",
+      "online_eval": "Real-time evaluators attached to tracing projects; rules filter which Runs/Threads are scored. 'Tuned Evaluators' (managed) charge per successful run; per-project sampling and spend limits apply.",
+      "dataset_management": "Datasets UI + SDK (Python/JS). Examples carry inputs, reference outputs (optional), and metadata. Datasets are auto-versioned on example changes; tagged versions target stable CI baselines.",
+      "evaluator_techniques": "Human (annotation queues: single-run and pairwise), Code (deterministic heuristics), LLM-as-judge (reference-free or reference-based; few-shot prompting recommended), Decision model (typed questions with probability/choice/score answers), Pairwise comparison."
+    },
+    "llm_as_judge": {
+      "support": "Yes - first-class support including reference-based judges with few-shot examples.",
+      "tooling": "Playground, Evaluators page, and SDK; few-shot prompts improve alignment. Tuned Evaluators (managed hosted judges) available in beta on Plus/Cloud Enterprise.",
+      "alignment": "Compares judge scores vs human annotations via dashboards."
+    },
+    "custom_evaluators": "Workspace-level Python/TypeScript evaluators that can be attached to multiple tracing projects and datasets. Per-attachment configuration (sampling rate, filters, spend limits).",
+    "human_in_the_loop": "Annotation queues (single-run with rubrics/assertions; pairwise for A/B), inline annotation, multi-reviewer configuration, export annotated runs directly to Datasets.",
+    "production_dashboards": {
+      "available": "Yes - Insights/Dashboards to track quality, latency, cost across projects with alerting on anomalies.",
+      "engine": "LangSmith Engine (beta/GA in 2026) autonomously clusters trace patterns into recurring issues, diagnoses root causes, and proposes prompt/code fixes, then creates offline+online evals to prevent regression.",
+      "automations": "Rules + Webhooks to trigger downstream workflows on new runs."
+    },
+    "cost_analysis": {
+      "model": "Two-meter pricing: LangChain Compute Units (LCU, $1.50 each) for compute/tokens and LangChain Storage Units (LSU, $1.00 each) for traces/storage. Plus Engine/Fleet/Sandboxes/Deployment metered in LCU; runtime/DB sizes documented per Small/Medium/Large deployment.",
+      "developer_plan": "$0/seat + pay-as-you-go; 5k base traces/mo included; 1 seat; community support.",
+      "plus_plan": "$39/seat/mo + pay-as-you-go; 10k base traces/mo included; unlimited seats; 1 free Serverless Small; Engine, Deployment, Fleet, Sandbox access.",
+      "enterprise_plan": "Custom; Hybrid or Self-Hosted; AWS PrivateLink, custom rate limits, SLA, named support engineer; Tuned Evaluators and ABAC."
+    },
+    "data_privacy": "LangSmith states it does not train on customer traces; data stays within the customer's organization; SOC2/ISO reports and BAA on Enterprise."
+  },
+  "langfuse": {
+    "vendor": "Langfuse (open-source core, commercial Cloud + Enterprise)",
+    "product_name": "Langfuse (open-source LLM engineering platform)",
+    "latest_version_2026": "v4.47.0 released 2026-09-29 (GitHub releases). The v4 line introduced an events-first, observations-level data model; major prior v3.x line still maintained.",
+    "license": "Open source (MIT-style license for core). Some advanced features (Instance Management API, UI customization, SSO enforcement) require an Enterprise license key.",
+    "deployment_model": "Langfuse Cloud (US/EU/Japan/HIPAA regions) or fully self-hosted OSS or Enterprise. Self-host via Docker Compose (dev/single VM) or Helm/Kubernetes on AWS/Azure/GCP/Render/Railway.",
+    "architecture_self_hosted": "Two containers (langfuse/langfuse web + langfuse/worker) backed by PostgreSQL (transactional), ClickHouse (OLAP for traces/observations/scores), Redis/Valkey (queue + cache), and S3/Blob storage (raw events + multi-modal). Optional LLM gateway connection for playground/eval execution.",
+    "scale_claims": "Same codebase powers Cloud and self-host; processes 90B+ observations/month; 21 of Fortune 50 customers; 38M+ Docker pulls.",
+    "tracing_features": {
+      "input_output_capture": "Traces are collections of observations (spans, events, generations). Captures LLM and non-LLM calls (retrieval, embedding, tool, API). Multi-turn sessions, per-user `userId` tracking, agent graph visualization.",
+      "latency": "Per-observation latency + timeline view; aggregated latency metrics in dashboards and alerts.",
+      "token_usage": "Token and cost tracking per model (also for cached inputs, e.g., OpenAI/Anthropic 1-hour cache writes priced correctly). Cost attribution by user/session/tag.",
+      "transport": "OpenTelemetry-native ingestion (Java, Go, custom stacks), native Python/JS SDKs, 100+ framework integrations, plus LiteLLM gateway proxy.",
+      "multimodal": "Multi-modal traces (text, images, audio, video, arbitrary files) uploaded to S3/Blob storage directly from the SDK; references stored in ClickHouse.",
+      "reliability": "Queued ingestion (S3-first persistence, then ClickHouse) so transient DB outages don't drop data; background migrations reduce upgrade downtime."
+    },
+    "evaluation_features": {
+      "offline_eval": "Experiments run via UI or SDK against Datasets (test cases with inputs + optional expected outputs). `run_experiment` in Python SDK v4 supports async evaluator functions; side-by-side comparison across runs.",
+      "online_eval": "Observation-level LLM-as-a-Judge evaluators triggered by rules (filters + sampling rate). Trace-level evaluators are deprecated in v4; cutover is 2026-11-16 on Cloud; `events_only` mode on self-host disables trace-level scoring.",
+      "dataset_management": "Datasets API + UI; dataset items can be loaded from local lists as well as Langfuse-hosted datasets. Optional JSON Schema fields per item. Dataset run items routing optimized via read replicas.",
+      "evaluator_techniques": "LLM-as-a-Judge (with Numeric / Categorical / Boolean score types and rubric prompts), Code evaluators (deterministic, configurable via env), External evaluation pipelines (write scores via SDK/API), Jev (decision-model) evaluators, Human annotation (annotation queues: 1 on Hobby, 3 on Core, unlimited on Pro+)."
+    },
+    "llm_as_judge": {
+      "support": "Yes - deeply integrated. Observers write a templated judge prompt with `{{variables}}` mapped to observation fields (input, output, metadata, tool_calls). Supports numeric, categorical, boolean, and multi-select categorical scores.",
+      "model_routing": "Per-project 'project default model' plus per-evaluator override via LLM Connections (BYO OpenAI/Anthropic/Bedrock/Vertex/etc.). Structured-output validated on save.",
+      "execution": "Runs in Langfuse Worker (not in your app); debug traces emitted under environment `langfuse-llm-as-a-judge`. Concurrency tuned with `LANGFUSE_EVAL_EXECUTION_WORKER_CONCURRENCY` (default 5). Multi-modal supported if model accepts attachments.",
+      "cost": "~$0.01-0.10 per assessment typical; sampling and observation-level targeting recommended for cost control."
+    },
+    "custom_evaluators": {
+      "code_evaluators": "Authored in UI; deterministic checks (regex, schema, exact match). Run in a separate worker queue and sandbox.",
+      "external_pipelines": "Any evaluator can POST scores to /api/public/scores via Python/JS SDK.",
+      "decision_model_judge": "First-class 'decision model' evaluator (Jev) for typed verdicts at lower cost than free-form LLM-as-judge."
+    },
+    "production_dashboards": {
+      "analytics_dashboards": "Plot quality, cost, latency by score, model, prompt version, user/session, tag.",
+      "custom_dashboards": "Yes - custom dashboards (available on all plans, with rate limits scaling by tier).",
+      "alerts": "Slack, GitHub Actions, Webhooks on metric thresholds (2 on Hobby -> 20 on Core -> 50 on Pro -> 100 on Enterprise).",
+      "score_analytics": "Human-vs-AI confusion matrix and Cohen's Kappa agreement metrics between judge scores and human annotations."
+    },
+    "cost_analysis": {
+      "model": "Billable units = any tracing data point (traces, observations, scores). First 100k included in paid plans; graduated usage $8/$7/$6.50/$6 per 100k units across tiers 100k-1M / 1M-10M / 10M-50M / 50M+.",
+      "hobby": "$0 - 50k units/mo, 30-day data retention, 1k req/min ingestion, 2 alerts, 1 annotation queue, 2 users.",
+      "core": "$29/mo + usage - 100k included; 90-day retention; 4k req/min; 20 alerts; 3 queues; unlimited users.",
+      "pro": "$199/mo + usage - 100k included; 3-year retention; 20k req/min; 50 alerts; unlimited queues; SOC2/ISO27001 + HIPAA + BAA. Optional Teams add-on $300/mo for SSO/RBAC/Slack.",
+      "enterprise": "$2,499/mo + usage - 100k included; 100 alerts; SCIM; audit logs; AWS PrivateLink; SLA; named CSM; yearly commitments via AWS Marketplace or invoice.",
+      "self_host_pricing": "OSS is free; Enterprise license unlocks SSO enforcement, Instance Management API, Organization Creators, UI customization, instance management.",
+      "data_regions": "US, EU, Japan, HIPAA-compliant US region.",
+      "sample_costs": "1M units/mo on Core ≈ $101/mo; 5M on Pro ≈ $551/mo; 25M on Pro+Teams ≈ $2,176/mo; 100M on Enterprise ≈ $8,801/mo."
+    },
+    "integrations": {
+      "frameworks": "LangChain, LlamaIndex, OpenAI SDK, Haystack, LiteLLM gateway (100+ framework wrappers).",
+      "analytics": "PostHog, Mixpanel, blob-storage (S3-compatible) scheduled exports (Pro+).",
+      "evaluation": "Ragas (faithfulness, answer relevancy, context precision), DeepEval, custom pipelines via public API.",
+      "mcp": "MCP server, CLI, and Langfuse Agent Skill for coding agents to query data and run management operations."
+    }
+  },
+  "comparison": {
+    "positioning": "LangSmith is commercial SaaS tightly integrated with the LangChain/LangGraph ecosystem (now expanding with the broader LangChain platform: LangSmith Deployment, Engine, Fleet, Sandboxes, LLM Gateway). Langfuse is open-source-first with an OSS-equal Cloud; built on OpenTelemetry and vendor-neutral, used across many stacks.",
+    "open_source": "Langfuse: yes (MIT/OSS core). LangSmith: closed-source SaaS/hybrid; only paid plans.",
+    "self_host": "Langfuse: free self-host (OSS) and Enterprise self-host with license. LangSmith: Self-Hosted and Hybrid only on Enterprise (custom pricing).",
+    "otel_native": "Langfuse: yes, native OTel ingestion. LangSmith: offers OTel-compatible exporters but is not OTel-native.",
+    "data_model_2026": "Langfuse v4 introduced an events-first, observation-level data model; trace-level evaluators deprecated (Cloud cutover 2026-11-16). LangSmith retains run + thread model with dataset + experiment concepts on top.",
+    "evaluator_programmability": "Both: Python/JS SDK + UI; Langfuse additionally runs managed judges inside its worker (less code to maintain); LangSmith ships 'Tuned Evaluators' managed judges (public beta) and the autonomous 'Engine'.",
+    "dataset_versioning": "Both: Datasets with version history; LangSmith emphasizes Splits + metadata; Langfuse emphasizes dataset runs plus score analytics including human-vs-AI agreement.",
+    "cost_comparison": "Langfuse claims (per its own pricing comparison sheet) to be cheaper than LangSmith, Braintrust, Arize/Phoenix, and Datadog on representative workloads. LangSmith uses two-meter (LCU+LSU) pricing tied to LangChain compute/storage units, which can be more expensive at scale but is bundled with the rest of the LangChain agent platform.",
+    "best_for": {
+      "langsmith": "Teams already invested in the LangChain platform (LangGraph, LangChain, LangSmith Deployment/Engine/Fleet). Buyers wanting one vendor for tracing + agent runtime + deploy + Fleet + Sandbox + LLM Gateway.",
+      "langfuse": "Cost-sensitive teams, OSS-first organizations, multi-stack environments (non-LangChain), OTel-compatible instrumentation, on-prem/sovereign-cloud requirements, regulated industries needing self-host."
+    }
+  },
+  "llm_as_judge": {
+    "shared_capabilities": [
+      "Rubric-driven prompts with variable mapping to observation/trace fields",
+      "Reference-free and reference-based variants",
+      "Few-shot prompting to improve judge alignment",
+      "Numeric, categorical, and boolean score outputs",
+      "Run on production traffic with sampling or on offline experiments",
+      "Calibrate against human-annotated examples and visualize agreement"
+    ],
+    "langsmith_judge_details": "LLM-as-judge is one of four evaluator techniques (Human, Code, LLM-as-judge, Decision model, Pairwise). Few-shot examples inside the grader prompt improve alignment. Tuned Evaluators (managed hosted) charge per successful evaluation run; available in public beta on Plus and Cloud Enterprise in US.",
+    "langfuse_judge_details": "Observation-level LLM-as-Judge is the recommended online evaluator target; trace-level evaluators are deprecated in v4. Judge prompts support multi-message System/User/Assistant roles; supports multi-modal (images/audio/PDFs) when model accepts them. Execution happens in the Langfuse Worker (not in your app or browser); debug traces emitted under environment `langfuse-llm-as-a-judge`. Model connectivity validated on evaluator save.",
+    "ragas_alignment": "Ragas metrics (faithfulness, answer relevancy, context precision) are reference-free and can be wrapped as Langfuse evaluators in `run_experiment` (per Langfuse's official integration guide), or applied to production traces by fetching observations via the SDK and writing scores back via `create_score`.",
+    "trulens_alignment": "TruLens provides its own feedback functions (groundedness, context relevance, answer relevance) and integrates with LangChain/LlamaIndex. Compatible with both LangSmith and Langfuse traces via OpenTelemetry or custom callbacks; commonly used alongside (rather than inside) the two platforms."
+  },
+  "integration_with_ragas_trulens": {
+    "ragas": {
+      "langfuse": "First-class integration page (https://langfuse.com/integrations/frameworks/ragas). `ragas.metrics.Faithfulness` and `ResponseRelevancy` wrapped as async evaluator functions and passed to `langfuse.run_experiment`. Same metrics score production traces via SDK or via Langfuse's managed evaluator catalog (built in partnership with Ragas). Reference-free metrics run without ground-truth labels.",
+      "langsmith": "Ragas metrics can be invoked inside custom Python evaluators in LangSmith via the SDK; results are reported as feedback scores on runs. Compatible but no first-party UI template (custom Python evaluator).",
+      "trulens": "TruLens feedback functions (Groundedness, Context Relevance, Answer Relevance) plug into LangChain/LlamaIndex apps and emit scores. Scores can be sent to LangSmith or Langfuse as custom feedback/scores via API."
+    }
+  },
+  "self_hosted_vs_cloud": {
+    "langfuse_self_host": {
+      "free_tier": "OSS is free and feature-complete for tracing, evaluations, prompt management, datasets, dashboards.",
+      "license_key_features": "Enterprise license enables: SSO enforcement, fine-grained RBAC at project level, scheduled exports to blob storage, Instance Management API, Organization Creators, UI customization, advanced compliance.",
+      "ops": "Docker Compose for local/small VM; Helm chart for production Kubernetes; managed deployment guides for AWS/Azure/GCP/Render/Railway.",
+      "tradeoffs": "Own infra, backups, scaling; ClickHouse + Postgres + Redis + S3 stack requires operational maturity; same codebase as Cloud so feature parity is high."
+    },
+    "langsmith_self_host": {
+      "availability": "Self-Hosted and Hybrid (SaaS control plane, self-hosted data plane) only; requires Enterprise plan with custom pricing.",
+      "tradeoffs": "Tightest integration with LangChain platform (Deployment, Engine, Fleet, Sandbox); smallest ops footprint via hybrid."
+    },
+    "decision_factors": [
+      "Compliance/sovereignty needs (PII residency, BAA, EU-only data): Langfuse self-host is the simplest path; LangSmith Enterprise Hybrid can also satisfy EU data residency.",
+      "Stack diversity: Langfuse is OTel-native and model/framework agnostic.",
+      "Single-vendor convenience: LangSmith bundles tracing + runtime + deploy + Gateway; Langfuse is observability-only (delegates runtime to your choice).",
+      "Cost ceiling: Langfuse's graduated unit pricing with volume discounts vs. LangSmith's LCU/LSU bundle pricing tied to compute/storage units."
+    ]
+  },
+  "production_observability_dashboards": {
+    "langsmith": [
+      "Tracing UI (Messages, Turns, Details views) for individual runs and threads",
+      "Insights/Dashboards for quality, latency, cost; alerting on anomalies",
+      "Rules + Webhooks to automate downstream actions on new runs",
+      "Annotation queues + inline feedback collection",
+      "LangSmith Engine (2026): autonomous failure clustering, root-cause diagnosis, and proposed prompt/code fixes, with auto-generated offline+online evals"
+    ],
+    "langfuse": [
+      "Traces, Sessions, Timeline, Users, Agent Graph views",
+      "Custom dashboards (rate-limited per plan) plotting cost/latency/quality",
+      "Alerts via Slack, GitHub Actions, Webhooks with thresholds",
+      "Score Analytics including human-vs-AI confusion matrix and Cohen's Kappa",
+      "AI Gateway (Langfuse) for unified LLM routing/telemetry/cost controls"
+    ]
+  },
+  "cost_analysis_tooling": {
+    "langsmith_cost_features": [
+      "Per-trace token + USD cost rollups",
+      "Cost dashboards by user/project/model",
+      "Spend limits per attached evaluator / project",
+      "Usage calculator on pricing page for LCU/LSU estimation",
+      "LLM Gateway cost controls (rate limits, fallbacks, PII redaction, BYO API keys) bundled"
+    ],
+    "langfuse_cost_features": [
+      "Per-observation token + USD cost with correct pricing for cached inputs (Anthropic 1-hour, OpenAI cache writes, etc.)",
+      "Spend alerts with email notifications at user-defined thresholds",
+      "Graduated usage pricing (volume discounts auto-apply)",
+      "Pricing calculator + public pricing comparison sheet (LangSmith/Braintrust/Arize/Datadog)",
+      "Disability/research/startup/non-profit/open-source discount programs",
+      "Cost visible per user (`userId`), session, tag, prompt version"
+    ],
+    "headline_2026_pricing": {
+      "langsmith_developer": "$0/seat + PAYG; 5k traces/mo",
+      "langsmith_plus": "$39/seat/mo + PAYG; 10k traces/mo",
+      "langsmith_enterprise": "Custom (self-host/hybrid available)",
+      "langfuse_hobby": "$0 - 50k units/mo",
+      "langfuse_core": "$29/mo - 100k units included",
+      "langfuse_pro": "$199/mo - 100k units + 3yr retention + HIPAA",
+      "langfuse_enterprise": "$2,499/mo - custom volume + SLA",
+      "langfuse_self_host_oss": "$0 (Enterprise license required for SSO/org-mgmt features)"
+    }
+  },
+  "production_patterns": {
+    "ai_engineering_loop_langfuse": [
+      "Trace (SDK/OTel) -> captures every LLM and non-LLM call",
+      "Monitor (dashboards + LLM-as-judge + user feedback) on production traces",
+      "Build datasets from interesting production traces (negative feedback, heuristics, LLM-flagged)",
+      "Experiment (prompts, models, code variants) against datasets",
+      "Evaluate (judges + custom evals + human annotation queues); close the loop back to trace"
+    ],
+    "langsmith_lifecycle": [
+      "Development with offline evaluation against datasets (5-10 hand-curated examples first; expand with historical traces; optionally synthetic)",
+      "Initial deployment with online evaluation (rules + auto evaluators on real traffic)",
+      "Continuous improvement: online evals surface issues that become offline test cases; offline evals validate fixes; online evals confirm improvements"
+    ],
+    "best_practices_either_platform": [
+      "Start with 10-20 hand-curated reference examples covering common + edge cases",
+      "Use splits (train/val/test or category-based) to avoid overfitting; tag dataset versions for CI baselines",
+      "Sample production traffic at 1-10% to keep LLM-as-judge cost manageable",
+      "Target observation-level evaluators (Langfuse v4) or run-level + thread-level evaluators (LangSmith) for granular monitoring",
+      "Convert negative user feedback into dataset items to test fixes; aggregate feedback signals over time",
+      "Pair LLM-as-judge with code evaluators for cheap deterministic checks (format, schema, exact match)",
+      "Track both judge-vs-human agreement (Cohen's Kappa) and judge drift over time",
+      "Wire experiments into CI (pytest/Vitest) with pass/fail thresholds on key metrics; gate releases on eval improvements"
+    ],
+    "anti_patterns": [
+      "Evaluating only offline without ever watching production",
+      "Relying on a single LLM-as-judge without human calibration",
+      "Reference-based judges on production (no ground truth exists live)",
+      "Ignoring latency/cost in evaluation (quality != usable product)",
+      "Creating datasets from purely synthetic data without any hand-curated anchors"
+    ]
+  }
+}

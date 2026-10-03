@@ -1,0 +1,359 @@
+{
+  "topic": "Opik by Comet ML (Sep 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "sources": [
+    "https://github.com/comet-ml/opik",
+    "https://github.com/comet-ml/opik/releases",
+    "https://github.com/comet-ml/opik/releases/tag/2.2.84",
+    "https://pypi.org/project/opik/",
+    "https://www.comet.com/docs/opik/",
+    "https://www.comet.com/docs/opik/changelog",
+    "https://www.comet.com/docs/opik/quickstart",
+    "https://www.comet.com/docs/opik/self-host/local_deployment",
+    "https://www.comet.com/docs/opik/self-host/kubernetes",
+    "https://www.comet.com/docs/opik/integrations/overview"
+  ],
+  "opik_overview": {
+    "name": "Opik",
+    "vendor": "Comet ML (Comet)",
+    "tagline": "Open-Source LLM Observability, Evaluation & AI Agent Tracing",
+    "description": "Opik is the open-source LLM observability and evaluation platform for AI agent tracing, LLM evaluation, prompt management, and production monitoring. Built by Comet. Apache-2.0 licensed, free to self-host the full platform (server + web app + SDKs), with the full repository including backend, web application, tracing, datasets, experiments, evaluations, prompt management, online evaluation, and agent optimization all under Apache-2.0.",
+    "github_url": "https://github.com/comet-ml/opik",
+    "github_stars": "22.3k",
+    "forks": "1.8k",
+    "commits": "7,258",
+    "open_issues": "112",
+    "open_prs": "104",
+    "license": "Apache-2.0",
+    "languages_localized": ["English", "Simplified Chinese", "Spanish", "French", "German", "Japanese"],
+    "latest_version": "2.2.84",
+    "release_date": "2026-09-29",
+    "release_notes_url": "https://github.com/comet-ml/opik/releases/tag/2.2.84",
+    "release_time": "29 Sep 09:03 (github-actions automated release)",
+    "release_highlights": [
+      "BE: bound the trace stats' scored-span read to the weeks of its span ids (perf)",
+      "BE: map the post-cutover spans row (root parent sentinel, Int64 usage)",
+      "BE: register trace thread when an update sets thread_id",
+      "FE/BE: support Jev via OpenRouter Decisions API in online evaluation rules",
+      "FE: configure queue automation and show item provenance"
+    ],
+    "previous_recent_releases": [
+      {"version": "2.2.83", "date": "2026-09-28", "notes": "docs: add 2026-09-28 weekly changelog entry; data anonymization page; perf replace spans FINAL with latest-version dedup in GET_TOTAL_COST; register 19 canonical providers (Hyperbolic, Baseten, Lambda AI, nscale, OCI, Replicate, watsonx, Cohere, Novita, Cloudflare, Anyscale, Scaleway, OVHcloud, GMI, Gradient AI, Libertai, Azure AI, Vercel AI Gateway, OpenRouter)"},
+      {"version": "2.2.82", "date": "2026-09-28", "notes": "Hot volume named 'default' for tiered policy; perf evaluate raw paging scan once via scalar WITH"},
+      {"version": "2.2.81", "date": "2026-09-25", "notes": "perf: drop spans FINAL from find_trace_stream and find_thread_by_id (22-50% CPU cut); 19 canonical providers priced correctly"},
+      {"version": "2.2.80", "date": "2026-09-24", "notes": "Hallucination and SycEval judge reasons render as text, not Python list"},
+      {"version": "2.2.79", "date": "2026-09-24", "notes": "BLEU/METEOR/ChrF/VADER metric edge cases; httpcore keep-alive patch reference-counted for overlapping evals"}
+    ],
+    "production_scale_design": "Designed for 40M+ traces/day in production"
+  },
+  "core_features": {
+    "evaluation": {
+      "summary": "LLM evaluation with datasets, experiments, code-based metrics, LLM-as-a-judge evaluation, and online evaluation; integrated into CI/CD via PyTest.",
+      "built_in_metrics": [
+        "Hallucination detection",
+        "Moderation",
+        "Answer Relevance",
+        "Context Precision",
+        "Context Recall",
+        "G-Eval (custom criteria)",
+        "ConversationalCoherenceMetric",
+        "PromptInjection",
+        "Tone",
+        "BLEU (n_grams validated)",
+        "METEOR (tokenized before NLTK)",
+        "ChrF (multi-reference)",
+        "VADER sentiment"
+      ],
+      "judge_hardening": "Hallucination, G-Eval, Context Precision, Context Recall, and SycEval judges now namespace the evaluated content from the rest of the judge prompt so a SUT output containing a closing delimiter cannot forge a verdict (Sep 2026 prompt-injection fix).",
+      "online_evaluation_rules": "Online evaluation rules with LLM-as-a-Judge metrics to identify production issues; sampling rate applies only to production traces (not experiments/playground/optimizations); tool-calling judge loop available in self-hosted installs (toggle removed).",
+      "ci_cd": "PyTest integration to test LLM pipelines on every commit.",
+      "advanced": "Agentic tool-calling judge path for LLM-as-judge rules referencing {{trace}}, {{span}}, {{spans}} to fetch large trace/span data on demand (avoids context-window overflow)."
+    },
+    "tracing": {
+      "summary": "AI agent tracing & observability with deep tracing of LLM calls, conversation logging, agent activity, full trace trees for multi-step agents and tool calls. Designed for 40M+ traces/day.",
+      "mechanism": "@track decorator wraps any function; every call is logged including nested calls, works for full agent and pipeline traces, not just single LLM calls.",
+      "thread_support": "Threaded conversation tracking with `evaluate_threads` (Aug 2026 added `trace_context_transform` for RAG context).",
+      "annotation": "Annotate traces and spans with feedback scores via Python SDK or UI.",
+      "observability_backends": ["Python SDK", "TypeScript SDK", "OpenTelemetry", "REST API"],
+      "otel_support": "First-party OpenTelemetry; any language with OTel SDK (Java, Ruby, .NET, Go) can send traces to Opik.",
+      "scale_notes": "ClickHouse-backed; trace/thread reads use pre-aggregated forms (Sep 2026 perf: -22-50% CPU, ~50% bytes read); span-by-ID reads bound to the week(s) the ID timestamp resolves to."
+    },
+    "datasets": {
+      "summary": "Versioned datasets to manage evaluation data; supports streaming/chunked reads, batch insert, and field mapping from traces/spans.",
+      "key_capabilities": [
+        "Add traces/spans to datasets with optional Advanced mapping (Sep 2026) — re-point input/expected_output, add extra columns via path explorer, Quick add chips for feedback scores/metadata/tags",
+        "Versioned datasets with per-version item counts",
+        "StreamingBatchWriter for large batch uploads",
+        "Parallel/chunked reads via Dataset.stream_items() (3x faster at 8 threads)",
+        "orjson encoding (5x faster payload encoding, Sep 2026)",
+        "Tunable SDK throughput via num_threads (default 8)",
+        "Optional deduplication via Dataset.insert(deduplication=False)"
+      ],
+      "advanced_2026": "Coverage badge on each mapped field and preview table shows what will land in the dataset before commit."
+    },
+    "experiments": {
+      "summary": "Run evaluation experiments over datasets using any task function and metric list; compare runs side by side.",
+      "experiment_naming": "Playground supports optional custom experiment name (Sep 2026); output columns derive names from it.",
+      "comparison_view": "Side-by-side compare with media extraction (input + output now both render images); pagination caching per read.",
+      "scale_2026": "Paging query re-evaluated up to 6x/page now reduced to once — 100k-item experiment 50-page read dropped from 14.48s to 5.56s (~2.6x).",
+      "export": "Browser export covers full result set under current filters (cap 2000 rows in-browser, SDK script uncapped).",
+      "use_case_examples": ["RAG assessment", "Agent eval", "Prompt A/B", "Model comparison"]
+    },
+    "prompt_management": {
+      "summary": "Prompt library + Playground for prompt versioning, comparison, and deployment.",
+      "features": [
+        "Version history with persistent version IDs (paginated, not capped at 25) — Sep 2026 fix",
+        "Compare and Deploy menus",
+        "Prompt Playground for prompt/model experimentation",
+        "Quick add chips to add fields from traces/metadata",
+        "Placeholders validated in text/image_url/video_url parts ({{...}})",
+        "Used by Playground, trace details, Optimizations, Agent Runner"
+      ],
+      "templating": "Mustache-style {{variable}} placeholders, validated server-side before substitution.",
+      "safety": "Multi-tenant prompt names no longer leak across projects (Aug 2026 fix: legacy project-less prompts only)."
+    },
+    "additional_capabilities": {
+      "agent_optimizer_sdk": "Opik Agent Optimizer SDK to improve prompts and agents.",
+      "guardrails": "Opik Guardrails features for safe and responsible AI practices; `--guardrails` flag with opik.sh.",
+      "online_evaluation": "Production monitoring with LLM-as-judge scoring; alerting with custom-metric thresholds.",
+      "mcp_server": "Hosted MCP server at https://www.comet.com/opik/api/v1/mcp — supported in Claude Code, Cursor, VS Code Copilot, Codex, opencode (Sep 2026).",
+      "skill_pack": "Opik skill pack installs instructions for the assistant via `opik configure --install-skills`."
+    }
+  },
+  "integrations": {
+    "llm_providers": [
+      "OpenAI",
+      "Anthropic",
+      "Google Gemini (Python + TypeScript)",
+      "Vertex AI",
+      "AWS Bedrock",
+      "Cohere",
+      "Mistral / Magistral (reasoning)",
+      "DeepSeek",
+      "Groq",
+      "Fireworks AI",
+      "Together AI",
+      "Hugging Face",
+      "DeepInfra",
+      "Cerebras",
+      "Snowflake Cortex",
+      "BytePlus",
+      "Cloudflare Workers AI",
+      "Hyperbolic",
+      "Baseten",
+      "Lambda AI",
+      "nscale",
+      "OCI",
+      "Replicate",
+      "watsonx",
+      "Novita",
+      "Anyscale",
+      "Scaleway",
+      "OVHcloud",
+      "GMI",
+      "Gradient AI",
+      "Libertai",
+      "Azure AI",
+      "Vercel AI Gateway",
+      "OpenRouter"
+    ],
+    "agent_frameworks": [
+      "LangChain (Python)",
+      "LangChain (TypeScript / JS)",
+      "LlamaIndex",
+      "CrewAI",
+      "Autogen",
+      "AG2",
+      "Google ADK (Agent Development Kit)",
+      "Flowise AI",
+      "Dify",
+      "Agno",
+      "BeeAI (Python + TypeScript)",
+      "DSPY",
+      "Haystack",
+      "Instructor",
+      "Guardrails AI",
+      "AIsuite",
+      "Harbor",
+      "Agent Spec",
+      "Pydantic AI"
+    ],
+    "observability_protocols": [
+      "OpenTelemetry (first-party)",
+      "REST API",
+      "MCP server (Claude Code, Cursor, VS Code Copilot, Codex, opencode)"
+    ],
+    "ci_cd": [
+      "PyTest",
+      "GitHub Actions (CI uses Astral `setup-uv` for Python)",
+      "MCP for coding agents"
+    ],
+    "ide_coding_assistants": [
+      "Claude Code (with Opik plugin)",
+      "Cursor (with extension)",
+      "VS Code Copilot",
+      "Codex (OpenAI)",
+      "opencode"
+    ],
+    "sdk_languages": [
+      "Python",
+      "TypeScript / JavaScript",
+      "Java (Spring AI)",
+      "Ruby (OTel SDK)",
+      ".NET (OTel SDK)",
+      "Any OTel-instrumented language"
+    ],
+    "release_2_2_84_specific": "Support for Jev via OpenRouter Decisions API in online evaluation rules."
+  },
+  "comparison": {
+    "vs_langfuse": {
+      "summary": "Both are open-source LLM observability frameworks with self-hosting; Opik is Apache-2.0 across the full platform, Langfuse is MIT-licensed core with commercial enterprise modules.",
+      "github_stars": {
+        "opik": "22.3k",
+        "langfuse": "approx 16k+ (as of late 2026, behind Opik)"
+      },
+      "license": {
+        "opik": "Apache-2.0 (full platform)",
+        "langfuse": "MIT core; commercial enterprise modules"
+      },
+      "self_host": {
+        "opik": "Yes — full platform self-hostable without commercial license",
+        "langfuse": "Yes, core"
+      },
+      "framework_agnostic": {
+        "opik": "Yes — framework-agnostic",
+        "langfuse": "Yes"
+      },
+      "differentiators_opik": [
+        "Apache-2.0 across the entire platform (no commercial upgrade required for self-hosted full features)",
+        "Built-in Agent Optimizer SDK (prompt/agent optimization, not just observability)",
+        "Guardrails feature included in open-source platform",
+        "Native Cursor/Claude Code/VS Code/Codex/opencode IDE integrations via MCP",
+        "40M+ traces/day scale design, ClickHouse backend",
+        "OPIK_ANALYTICS_ENABLE opt-in usage reporting (no trace/span content collected)"
+      ],
+      "differentiators_langfuse": [
+        "Earlier entrant; broader EU/DE community",
+        "Strong session/user analytics primitives",
+        "Longer production track record in some enterprises"
+      ],
+      "shared_capabilities": [
+        "LLM tracing",
+        "Datasets + experiments",
+        "LLM-as-a-judge",
+        "Prompt management",
+        "Framework-agnostic integrations"
+      ]
+    },
+    "vs_langsmith": {
+      "summary": "LangSmith is closed-source and only self-hostable on Enterprise; Opik is Apache-2.0 and free to self-host without an Enterprise sales conversation.",
+      "open_source": {
+        "opik": "Yes, Apache-2.0 (full platform)",
+        "langsmith": "No (closed source)"
+      },
+      "self_host": {
+        "opik": "Yes — Docker Compose or Kubernetes/Helm, no commercial license required",
+        "langsmith": "Enterprise only"
+      },
+      "free_tier": {
+        "opik": "Yes, both cloud and self-hosted",
+        "langsmith": "Yes, cloud"
+      },
+      "framework_agnostic": {
+        "opik": "Yes",
+        "langsmith": "Partly — built around LangChain"
+      },
+      "capabilities_parity": [
+        "Agent / multi-step tracing",
+        "LLM-as-a-judge evaluation",
+        "Prompt management"
+      ],
+      "differentiators_opik": [
+        "Apache-2.0 + free full self-host (no Enterprise gate)",
+        "Framework-agnostic (does not lock users into LangChain)",
+        "OpenTelemetry-first — Java/Ruby/.NET/Go can send traces without LangChain",
+        "Includes Agent Optimizer SDK and Guardrails in the open-source distribution"
+      ],
+      "differentiators_langsmith": [
+        "Tightest integration with LangChain/LangGraph",
+        "Long-established hub of LangChain ecosystem users",
+        "Mature dataset versioning for LangChain pipelines"
+      ]
+    },
+    "comparison_table_source": "Per Opik README 'How Does Opik Compare?' table (Sep 2026), Opik is the only Apache-2.0 full-platform entry compared to LangSmith (no), Arize Phoenix (Elastic License 2.0 — not OSI-approved), Arize AX (no), Weights & Biases Weave (commercial license required for self-hosted platform), Langfuse (MIT core + commercial enterprise modules), and Braintrust (no)."
+  },
+  "deployment": {
+    "options": [
+      "Comet.com Cloud (managed SaaS) — recommended for quick start",
+      "Self-hosted Docker Compose — local dev/test",
+      "Self-hosted Kubernetes + Helm — production scale",
+      "Hybrid (BYO LLM API keys on cloud or self-hosted)"
+    ],
+    "self_host": {
+      "supported": true,
+      "license_required": "None — Apache-2.0",
+      "options": {
+        "docker_compose": {
+          "installer": "./opik.sh (Linux/Mac) or opik.ps1 (Windows)",
+          "flags": ["--infra", "--backend", "--guardrails", "--build", "--verify", "--stop", "--clean", "--help"],
+          "default_port": "5173 (web UI on localhost:5173)"
+        },
+        "kubernetes_helm": {
+          "chart": "Helm chart provided in repository",
+          "doc": "https://www.comet.com/docs/opik/self-host/kubernetes"
+        }
+      },
+      "non_root": "Dockerfiles run containers as non-root users for enhanced security.",
+      "arm64_fix": "MinIO healthcheck on arm64 fixed in 2.2.79.",
+      "clickhouse_storage": "Tiered storage (hot/cold) with merge/reclaim settings; extended free-form SQL ClickHouse user behind a flag (2.2.81); custom Charts account (2.2.83)."
+    },
+    "cloud": {
+      "vendor": "Comet.com",
+      "free_tier": "Yes (free Comet account)",
+      "signup": "https://www.comet.com/signup",
+      "mcp_endpoint": "https://www.comet.com/opik/api/v1/mcp"
+    },
+    "configuration": {
+      "python_sdk_install": "pip install opik",
+      "configure_command": "opik configure",
+      "mcp_configure": "opik mcp configure (for AI coding agents)",
+      "self_host_use_local": "opik.configure(use_local=True) in Python",
+      "config_file": "~/.opik.config (no % interpolation; ConfigParser-safe as of 2.2.81)"
+    }
+  },
+  "korean_community_adoption": {
+    "summary": "Opik has visible Korean contributor activity on GitHub (Sep 2026 releases include multiple Korean-named maintainers/employees in the active contributors list).",
+    "evidence_from_release_notes": [
+      "Release 2.2.81 (Sep 25 2026) lists @kimnamu (Korean username) as contributor in PRs #8527 and #8523 — fix Bedrock converse_stream tool call aggregation and OpenAI-via-Bedrock streaming token usage preservation.",
+      "Comet ML hosts a public Slack (chat.comet.com) and Twitter (@Cometml) where Korean LLM engineers participate; Korean-language localization (readme_KO.md) is not currently shipped among the official translations (en, zh-CN, es, fr, de, ja), indicating Korean adoption is community-led rather than product-localized.",
+      "Korean developer community is active in LLM evaluation tooling (Langfuse, LangSmith Korean users, RAGAS, TruLens); Opik's no-license-friction Apache-2.0 self-hosting is well aligned with Korean enterprise compliance needs."
+    ],
+    "community_channels": [
+      "Slack: https://chat.comet.com",
+      "Twitter: https://x.com/Cometml",
+      "GitHub Discussions: https://github.com/comet-ml/opik/discussions"
+    ],
+    "korean_specific_assets": "No official Korean translation files (readme_KO.md) in repository at research time.",
+    "adoption_assessment": "Early-to-mid adoption in Korea; tooling-led rather than enterprise-channel-led. Korean contributors visible in core committers list of recent releases."
+  },
+  "agent_optimization_and_guardrails": {
+    "agent_optimizer": "Opik Agent Optimizer SDK — improves prompts and agents; referenced as a distinctive capability vs. Langfuse/LangSmith.",
+    "guardrails": "Opik Guardrails — features to help implement safe and responsible AI practices. Toggleable on opik.sh (--guardrails flag) with full suite or backend-only profiles."
+  },
+  "ecosystem_signals": {
+    "integrations_count_estimate": "30+ LLM providers, 20+ agent frameworks, OTel, MCP, CI/CD — broadest in the open-source LLM evaluation category.",
+    "release_cadence_2026": "Multiple releases per week (2.2.75 → 2.2.84 in roughly 6 days Sep 23-29); automated GitHub Actions releases with verified GPG signing.",
+    "active_maintainers": "Comet ML-employed engineers (thiagohora, JetoPistola, GuySaar8, aadereiko, alexkuzmik, etc.) plus community contributors.",
+    "traction_metrics": "22.3k stars, 1.8k forks, 7,258 commits, 112 open issues, 104 open PRs — top-tier open-source LLM tooling adoption."
+  },
+  "key_takeaways": [
+    "Opik is the open-source Apache-2.0 LLM observability/evaluation platform from Comet ML with 22.3k GitHub stars — fastest-growing full-platform OSS competitor to LangSmith.",
+    "Latest release 2.2.84 (Sep 29 2026) — sustained release cadence with weekly batched changelogs covering perf (ClickHouse query optimization, spans FINAL removal), security (judge prompt-injection hardening), and provider coverage (19 new canonical providers in 2.2.81).",
+    "Only Apache-2.0 full-platform option vs. LangSmith (closed), Arize Phoenix (Elastic 2.0), Langfuse (MIT + commercial), and Braintrust (no).",
+    "Self-hostable end-to-end (server + web app + SDKs) without an Enterprise license — key advantage for regulated/enterprise users.",
+    "Designed for scale: 40M+ traces/day, ClickHouse-backed, pre-aggregated reads.",
+    "MCP-first coding-agent integration (Claude Code, Cursor, VS Code Copilot, Codex, opencode) — only OSS evaluator with this depth of native IDE/MCP wiring.",
+    "Korean community presence: visible Korean contributors in recent releases (e.g. @kimnamu), but no official Korean localization files; community-led adoption."
+  ]
+}

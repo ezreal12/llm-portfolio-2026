@@ -1,0 +1,305 @@
+{
+  "topic": "Token Streaming Optimization 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "id": 1,
+      "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+      "url": "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "authors": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Yu, Joey Gonzalez, Hao Zhang, Ion Stoica",
+      "year": 2023,
+      "publisher": "vLLM Blog (UC Berkeley)"
+    },
+    {
+      "id": 2,
+      "title": "How continuous batching enables 23x throughput in LLM inference while reducing p50 latency",
+      "url": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+      "authors": "Cade Daniel, Chen Shen, Eric Liang, Richard Liaw",
+      "year": 2023,
+      "publisher": "Anyscale Blog"
+    },
+    {
+      "id": 3,
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "authors": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica",
+      "year": 2023,
+      "venue": "SOSP 2023 / arXiv:2309.06180",
+      "publisher": "arXiv"
+    },
+    {
+      "id": 4,
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "authors": "Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, Byung-Gon Chun",
+      "year": 2022,
+      "venue": "OSDI '22, pp. 521-538",
+      "publisher": "USENIX Association"
+    },
+    {
+      "id": 5,
+      "title": "Fast and Expressive LLM Inference with RadixAttention and SGLang",
+      "url": "https://lmsys.org/blog/2024-01-17-sglang/",
+      "authors": "Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Jeff Huang, Chuyue Sun, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, Ying Sheng",
+      "year": 2024,
+      "publisher": "LMSYS Org Blog"
+    },
+    {
+      "id": 6,
+      "title": "DeepSpeed-FastGen: High-throughput Text Generation for LLMs via MII and DeepSpeed-Inference",
+      "url": "https://arxiv.org/abs/2401.08671",
+      "authors": "Connor Holmes, Masahiro Tanaka, Michael Wyatt, Ammar Ahmad Awan, Jeff Rasley, Samyam Rajbhandari, Reza Yazdani Aminabadi, Heyang Qin, Arash Bakhtiari, Lev Kurilenko, Yuxiong He",
+      "year": 2024,
+      "publisher": "arXiv:2401.08671 (Microsoft DeepSpeed team)"
+    },
+    {
+      "id": 7,
+      "title": "Optimization and Tuning (vLLM V1 docs)",
+      "url": "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+      "publisher": "vLLM Project Documentation"
+    },
+    {
+      "id": 8,
+      "title": "Notes on vLLM v.s. DeepSpeed-FastGen",
+      "url": "https://blog.vllm.ai/2023/11/14/notes-vllm-vs-deepspeed.html",
+      "year": 2023,
+      "publisher": "vLLM Blog"
+    },
+    {
+      "id": 9,
+      "title": "Streaming (TGI conceptual documentation)",
+      "url": "https://huggingface.co/docs/text-generation-inference/conceptual/streaming",
+      "publisher": "Hugging Face Text Generation Inference"
+    },
+    {
+      "id": 10,
+      "title": "SGLang GitHub Repository",
+      "url": "https://github.com/sgl-project/sglang",
+      "publisher": "LMSYS Org (sgl-project)"
+    },
+    {
+      "id": 11,
+      "title": "Efficiently Programming Large Language Models using SGLang (tech report)",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "authors": "Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Jeff Huang, Chuyue Sun, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, Ying Sheng",
+      "year": 2023,
+      "publisher": "arXiv:2312.07104"
+    }
+  ],
+  "continuous_batching": {
+    "definition": "Continuous batching (also called iteration-level scheduling or dynamic batching) is a serving technique where the batch composition is re-evaluated every model iteration, rather than fixed at request-arrival time. As soon as one sequence in the running batch emits an end-of-sequence token, a new waiting request can be inserted in its slot on the very next iteration.",
+    "origin": "First formally proposed by the Orca system (OSDI '22, Yu et al., Seoul National University / FriendliAI), which described iteration-level scheduling plus selective batching of operations that tolerate batching.",
+    "static_batching_contrast": {
+      "mechanism": "Static (naive) batching holds the batch composition constant until the longest sequence in the batch finishes. Shorter sequences leave their compute slots empty, wasting GPU cycles.",
+      "waste_pattern": "GPU underutilization grows with output-length variance. Anyscale measured naive static batching dropping to 81 tok/s on a high-variance exponential-distribution workload (mean 128, max 1536) on OPT-13B / A100-40GB, while continuous-batching frameworks held >400 tok/s in the same regime."
+    },
+    "throughput_gains": {
+      "continuous_vs_naive_static": "~8x on Ray Serve and Hugging Face TGI; ~4x via NVIDIA FasterTransformer alone (which is optimized but still static).",
+      "vllm_on_top": "Up to ~23x over naive static batching when continuous batching is combined with vLLM's PagedAttention memory optimizations; vLLM roughly doubles naive continuous batching on the same dataset.",
+      "cross_system": "Anyscale's benchmark placed vLLM at saturation around QPS=8 with ~1900 tok/s sustained on OPT-13B/A100, while TGI and Ray Serve latencies approached FasterTransformer's static curve under load."
+    },
+    "prefill_decode_split": "Because prefill is compute-bound and decode is memory-bound, modern continuous-batching frameworks expose a hyperparameter (TGI: `waiting_served_ratio`) that gates how aggressively waiting prefills are admitted alongside ongoing decode steps. Prefill cannot trivially be batched with decode without hurting ITL.",
+    "citation_url": "https://www.anyscale.com/blog/continuous-batching-llm-inference"
+  },
+  "vllm_implementation": {
+    "core_innovation": "PagedAttention: stores KV-cache keys/values in fixed-size blocks (pages), analogous to OS virtual memory. Logical-to-physical block mapping enables non-contiguous memory, near-zero fragmentation, and Copy-on-Write sharing between sibling sequences (e.g., parallel sampling, beam search).",
+    "memory_efficiency": {
+      "waste_without_paging": "60-80% of KV-cache memory wasted to fragmentation and over-reservation in existing systems.",
+      "waste_with_paging": "Less than 4%, confined to the last block of each sequence."
+    },
+    "scheduler_loop": "vLLM's V1 scheduler runs per-iteration: (1) admit waiting prefills into the in-flight batch subject to KV-block budget; (2) append one decode step for every active request; (3) preempt (recompute, by default in V1) sequences whose KV budget was exceeded; (5) free blocks as sequences emit EOS.",
+    "scheduler_priorities_v1": {
+      "decode_first": "V1 prioritizes decode requests before any prefill. All pending decode requests are batched first; remaining `max_num_batched_tokens` budget is consumed by chunked prefill.",
+      "chunked_prefill_default": "Chunked prefill is enabled by default in V1 whenever possible. Large prefills are split and interleaved with decode, balancing TTFT and ITL.",
+      "tuning_knobs": "`max_num_batched_tokens` smaller (e.g., 2048) -> better ITL; larger (>8192) -> better TTFT and aggregate throughput."
+    },
+    "preemption_mode": "V1 default is RECOMPUTE (lower overhead than swap). Swap is the V0 default. Visible as `WARNING ... preempted by PreemptionMode.RECOMPUTE` in logs and as Prometheus metrics.",
+    "performance_results": {
+      "vs_hf_transformers": "Up to 24x throughput on LLaMA-7B/A10G and LLaMA-13B/A100 (ShareGPT-distributed prompts).",
+      "vs_hf_tgi": "2.2-3.5x throughput improvement (single + 3-way parallel sampling).",
+      "lmsys_production": "LMSYS cut serving GPUs by 50% after migrating Chatbot Arena from HF to vLLM, sustaining 30K req/day average and 60K peak."
+    },
+    "vs_deepspeed_fastgen": "vLLM matches or beats DeepSpeed-FastGen in common workloads; DeepSpeed-FastGen's Dynamic SplitFuse is faster only on long-prompt / short-output patterns (then ~2x).",
+    "citation_urls": [
+      "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "https://arxiv.org/abs/2309.06180",
+      "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+      "https://blog.vllm.ai/2023/11/14/notes-vllm-vs-deepspeed.html"
+    ]
+  },
+  "streaming_strategies": {
+    "token_by_token_streaming": {
+      "definition": "Server returns each generated token as soon as it is produced, using Server-Sent Events (SSE) over HTTP. The OpenAI Chat Completions API supports this via `stream: true`; the response is a sequence of `data: {...}` chunks ending with `data: [DONE]`.",
+      "user_experience": "TTFT (Time To First Token) becomes the user-visible latency metric instead of total completion time. Even at 100 tok/s, a 1000-token response shows the first chunk ~10 ms after the prefill; users can abort early, judge quality, and perceive faster interaction.",
+      "transports": "TGI, vLLM, SGLang all default to SSE; some clients (e.g., Hugging Face `InferenceClient`) wrap this in async iterators (`AsyncInferenceClient.chat.completions.create(..., stream=True)`).",
+      "backpressure": "TGI returns an HTTP `overloaded` error when the server is saturated, allowing clients to retry/back-off. Bounded by `--max_concurrent_requests`."
+    },
+    "prefill_streaming": {
+      "definition": "Streaming the prefill phase's intermediate outputs (or KV-cache progress) so that the first decode token can be emitted earlier than a full prefill-and-decode turnaround. With chunked prefill in vLLM, the model can begin decode for a partially-prefilled request as soon as the first chunk is in.",
+      "use_case": "Long-context prompts (multi-K token system prompts) where blocking on full prefill would make TTFT unacceptable. Chunked prefill interleaves prefill chunks with decode steps so short-running decode requests are not blocked by a giant prefill.",
+      "tradeoff": "Naive prefill streaming hurts ITL of concurrent decodes unless the scheduler gives decode priority."
+    },
+    "comparison": {
+      "token_by_token": "Optimizes ITL and final-token latency; TTFT bounded by full prefill.",
+      "prefill_streaming": "Optimizes TTFT under long-context load; ITL slightly affected unless chunked-prefill + decode-priority scheduler is used.",
+      "best_practice": "Use token-by-token SSE on the wire and chunked prefill + decode-priority in the scheduler to optimize both simultaneously."
+    },
+    "citation_urls": [
+      "https://huggingface.co/docs/text-generation-inference/conceptual/streaming",
+      "https://docs.vllm.ai/en/latest/configuration/optimization.html"
+    ]
+  },
+  "kv_cache_sharing": {
+    "why_memory_dominates": "KV cache for a single sequence can be 1.7 GB in LLaMA-13B; aggregate KV-cache memory across a batch is typically the binding constraint on throughput for long-context serving.",
+    "intra_request_sharing": {
+      "parallel_sampling": "Multiple output sequences from one prompt share the prompt's KV blocks. PagedAttention implements this via block-table aliasing with reference counting; Copy-on-Write triggers if the outputs diverge.",
+      "beam_search": "Same mechanism: sibling beams share the prefix's KV blocks until they branch, cutting memory by up to 55% and improving throughput up to 2.2x."
+    },
+    "inter_request_sharing_via_prefix_caching": {
+      "automatic_prefix_caching_vllm": "vLLM hashes prompt token blocks; identical blocks across requests share physical KV pages. Avoids recomputing prefills for repeated or overlapping prefixes.",
+      "radix_attention_sglang": "SGLang stores KV cache in a GPU-resident radix tree keyed by token sequences, with LRU eviction and cache-aware scheduling. Supports four patterns automatically: few-shot exemplars, self-consistency sampling, multi-turn chat history, and tree-of-thought branching. Reports up to 5x throughput vs. vLLM-v0.2.5 / TGI / Guidance on agent and chat benchmarks."
+    },
+    "scaling_concerns": "KV cache scales roughly linearly with sequence length; a 13B-parameter model needs ~1 MB of state per token. On A100-40GB after subtracting 26 GB of weights, ~14 K tokens of KV cache fit, capping batch size at ~28 sequences of length 512.",
+    "citation_urls": [
+      "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "https://arxiv.org/abs/2309.06180",
+      "https://lmsys.org/blog/2024-01-17-sglang/"
+    ]
+  },
+  "scheduling": {
+    "policies": {
+      "fcfs": {
+        "policy": "First-Come-First-Served (default in vLLM and TGI). Requests are admitted to the in-flight batch in arrival order.",
+        "pros": "Simple, fair, no starvation.",
+        "cons": "Head-of-line blocking: a long prompt that just arrived can delay subsequent short, latency-sensitive requests if admitted first."
+      },
+      "sjf_srtf": {
+        "policy": "Shortest-Job-First / Shortest-Remaining-Time-First. Prioritize requests with shortest expected output length.",
+        "pros": "Minimizes mean latency, good for interactive workloads with mixed lengths.",
+        "cons": "Long-output requests can starve. Requires accurate length estimation; chat workloads typically don't provide it."
+      },
+      "priority_queues": {
+        "policy": "Requests carry an explicit priority (e.g., premium tier, batch vs. interactive). High-priority requests preempt or bypass low-priority ones.",
+        "implementation_in_vllm": "vLLM V1 prioritization is dominated by decode-vs-prefill ordering; user-supplied per-request priority is a roadmap item but not the production default.",
+        "use_case": "Multi-tenant serving where SLAs differ across tenants."
+      },
+      "cache_aware_scheduling": {
+        "policy": "Schedule next a request whose prompt prefix overlaps the largest cached prefix. Maximizes KV-cache hit rate, which directly improves TTFT (no prefill needed) and reduces memory pressure.",
+        "implementation": "SGLang's RadixAttention scheduler chooses requests whose token-sequence prefix has the longest match in the radix tree, then uses LRU eviction on misses. Production deployments report this dominates naive FCFS on chat / agent / RAG workloads.",
+        "benefit": "Up to 5x throughput improvement on shared-prefix workloads (LMSYS Jan 2024)."
+      }
+    },
+    "chunked_prefill_scheduling": {
+      "policy": "Mix decode steps with chunks of prefill inside a single iteration. V1 policy prioritizes decode; remaining `max_num_batched_tokens` budget admits prefill chunks.",
+      "tuning": "Smaller budget -> better ITL (decode wins); larger budget -> better TTFT/throughput (more prefill per iteration)."
+    },
+    "citation_urls": [
+      "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+      "https://lmsys.org/blog/2024-01-17-sglang/"
+    ]
+  },
+  "throughput_optimization": {
+    "metrics": {
+      "tokens_per_second_per_gpu": "Primary throughput metric for serving. vLLM saturates OPT-13B/A100 at ~1900 tok/s (Anyscale benchmark). Modern hardware: Qwen3.8-2.4T on GB300 NVL72 PD-serving hits 5K tokens/sec aggregate throughput (vLLM Sep 2026 blog).",
+      "requests_per_second": "Per-endpoint throughput; depends on average output length. Higher when most requests finish quickly.",
+      "requests_per_dollar": "Cost metric: 50% GPU reduction reported by LMSYS after migrating HF -> vLLM for Chatbot Arena at equal traffic."
+    },
+    "techniques": [
+      "Continuous batching + PagedAttention -> ~23x over naive static batching.",
+      "Tensor / pipeline / expert / data parallelism for multi-GPU; vLLM V1 with TP+EP for MoE (DeepSeek, Qwen-MoE, Llama-4).",
+      "Quantization: FP4/FP8/INT4/AWQ/GPTQ reduce weight + activation memory and let larger batches fit.",
+      "Speculative decoding / multi-token prediction (MTP) drafts several tokens at once; SGLang v0.4 reports zero-overhead batch scheduler.",
+      "Chunked prefill + decode interleaving for better GPU utilization when input lengths vary.",
+      "PD-disaggregation (prefill / decode on separate engine instances) at scale; SGLang reports 3.8x prefill and 4.8x decode throughput gains on DeepSeek on GB200 NVL72 (Sep 2025)."
+    ],
+    "citation_urls": [
+      "https://www.anyscale.com/blog/continuous-batching-llm-inference",
+      "https://blog.vllm.ai/2023/06/20/vllm.html",
+      "https://github.com/sgl-project/sglang"
+    ]
+  },
+  "latency_optimization": {
+    "ttft": {
+      "definition": "Time To First Token: elapsed time from request arrival to first streamed token. Dominated by prefill cost: input token count * per-token prefill latency.",
+      "optimizations": [
+        "Prefix caching / RadixAttention to skip prefill of shared prefixes.",
+        "Chunked prefill to start emitting decode tokens earlier for long-context requests.",
+        "Larger `max_num_batched_tokens` to amortize prefill over more requests.",
+        "Lower-precision weights (FP4/FP8) to speed prefill arithmetic."
+      ],
+      "targets": "Sub-200 ms for short prompts on 7-13B models; sub-1 s for multi-K-token context on 70B+ models."
+    },
+    "itl": {
+      "definition": "Inter-Token Latency: average time between consecutive streamed tokens of the same request. Memory-bandwidth-bound; ~`2 * num_layers * kv_size / mem_bw` per token. Roughly 30-60 ms at 70-100 tok/s on A100 for 13B.",
+      "optimizations": [
+        "Decode-priority scheduling so in-flight decodes are not stalled by incoming prefills.",
+        "Larger KV cache budget -> fewer preemptions and recomputes.",
+        "Smaller `max_num_batched_tokens` to leave room for decode-only steps.",
+        "Speculative decoding to amortize one forward pass across multiple tokens.",
+        "Reduce KV-cache fragmentation (PagedAttention) to fit more concurrent decodes."
+      ]
+    },
+    "end_to_end_latency": "Total time = TTFT + (output_tokens - 1) * ITL. Streaming does not change e2e latency vs. non-streaming but shifts perceived latency: the user sees content during generation rather than waiting for the full response.",
+    "citation_urls": [
+      "https://huggingface.co/docs/text-generation-inference/conceptual/streaming",
+      "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+      "https://blog.vllm.ai/2023/06/20/vllm.html"
+    ]
+  },
+  "prefix_sharing": {
+    "problem": "Naive serving recomputes the prefill for every request, even if the prompt is byte-identical to a previous one (system prompt + few-shot examples) or shares a long common prefix (multi-turn chat, agent loop).",
+    "vllm_automatic_prefix_caching": {
+      "how": "Block-level hashing of token sequences. Identical blocks across requests share physical KV pages. First request pays full prefill cost; subsequent ones hit the cache and skip prefill for the shared prefix.",
+      "result": "TTFT collapses to near-zero on cached prefix; throughput improves because compute is spent on decode instead of redundant prefill."
+    },
+    "sglang_radixattention": {
+      "how": "GPU-resident radix tree keyed by token sequences; LRU eviction; cache-aware scheduling that admits requests whose prefixes best match existing tree nodes.",
+      "scope": "Catches four reuse patterns automatically: few-shot exemplars, self-consistency sampling, multi-turn chat history, tree-of-thought branching.",
+      "result": "Up to 5x throughput on Llama-7B/A10G and Mixtral-8x7B/A10G vs. vLLM v0.2.5 / TGI v1.3.0 / Guidance v0.1.8 on agent, chat, RAG, and JSON-decode workloads."
+    },
+    "eviction_policies": "LRU is the default. LFU, ARC, or cost-aware eviction (e.g., evict longest-output first to free KV cache for many incoming short requests) are open research areas.",
+    "citation_urls": [
+      "https://lmsys.org/blog/2024-01-17-sglang/",
+      "https://arxiv.org/abs/2312.07104",
+      "https://docs.vllm.ai/en/latest/design/automatic-prefix-caching.html"
+    ]
+  },
+  "metrics": {
+    "latency_metrics": {
+      "ttft_p50_p95_p99": "Time To First Token percentiles; primary user-perceived latency. Reported in Prometheus from vLLM, TGI, SGLang.",
+      "itl_p50_p95_p99": "Inter-Token Latency percentiles; controls perceived smoothness of streaming.",
+      "end_to_end_latency": "Total request latency from arrival to final EOS token."
+    },
+    "throughput_metrics": {
+      "tokens_per_second": "Aggregate decoded tokens per second across the engine.",
+      "requests_per_second": "Completed requests per second at a given concurrency.",
+      "requests_per_dollar": "Operational cost metric (QPS / GPU-hour-cost)."
+    },
+    "streaming_quality_metrics": {
+      "itl_variance": "Std-dev / coefficient of variation of ITL within a single response. Low variance == smooth perceived streaming; high variance == perceptible 'stuttering'.",
+      "ttft_variance": "Across concurrent users; high variance indicates scheduler instability.",
+      "preemption_count": "Number of times a request was preempted for KV-cache pressure. Surfaces via vLLM Prometheus (`total_cumulative_preemption_cnt`).",
+      "kv_cache_utilization": "Fraction of allocated KV blocks in use at any step. Useful for right-sizing `gpu_memory_utilization` and `max_num_seqs`.",
+      "prefix_cache_hit_rate": "Fraction of prefill tokens served from cached blocks (RadixAttention / Automatic Prefix Caching). Directly translates to TTFT and throughput gains.",
+      "stream_chunk_size": "Bytes/tokens per SSE chunk. Affects wire overhead vs. smoothness; typical default is one token per chunk but can be batched (e.g., 5-10 tokens) to reduce CPU overhead at the cost of slight latency increase."
+    },
+    "slo_targets_typical": {
+      "ttft_p99": "<500 ms for short-prompt chat; <2 s for 4 K-token prompts.",
+      "itl_p99": "<80 ms for chat; <30 ms for interactive agent loops.",
+      "preemption_rate": "<0.1% under steady-state load.",
+      "prefix_cache_hit_rate": ">60% for chat / RAG workloads."
+    },
+    "citation_urls": [
+      "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+      "https://huggingface.co/docs/text-generation-inference/conceptual/streaming",
+      "https://blog.vllm.ai/2023/06/20/vllm.html"
+    ]
+  },
+  "key_takeaways": [
+    "Continuous batching (Orca, OSDI 2022) is the foundational scheduling change that unlocked modern LLM serving throughput. vLLM combined it with PagedAttention for ~23x throughput vs. naive static batching.",
+    "TTFT and ITL are decoupled metrics: TTFT is prefill-dominated, ITL is memory-bandwidth-dominated. Chunked prefill + decode-priority scheduling (vLLM V1 default) optimizes both simultaneously.",
+    "Prefix sharing (vLLM Automatic Prefix Caching, SGLang RadixAttention) is the single biggest TTFT win on chat / agent / RAG workloads: cache-aware scheduling can yield up to 5x throughput.",
+    "Streaming on the wire (SSE, one token per chunk) is orthogonal to scheduling; it gives perceived-latency wins even when e2e latency is unchanged.",
+    "Production telemetry should track TTFT/ITL percentiles, ITL variance (streaming smoothness), preemption count, and prefix-cache hit rate to right-size serving and detect regressions."
+  ]
+}

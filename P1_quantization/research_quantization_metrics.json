@@ -1,0 +1,557 @@
+{
+  "topic": "Quantization Quality Evaluation Metrics 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2601.14277v1",
+      "title": "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct",
+      "key_finding": "Comprehensive evaluation of 13 GGUF quantization schemes (Q3_K_S/M/L, Q4_0/1, Q4_K_S/M, Q5_0/1, Q5_K_S/M, Q6_K, Q8_0) on Llama-3.1-8B-Instruct. Reports perplexity (WikiText-2), GSM8K, HellaSwag, IFEval, MMLU, TruthfulQA, and CPU throughput (pp512, tg128). Key finding: Q4_K_M achieves near-FP16 quality (Avg 69.15 vs F16 69.47) with 69.41% size reduction. Q5_0 slightly EXCEEDS F16 baseline (69.92 vs 69.47) at 65.19% compression."
+    },
+    {
+      "url": "https://arxiv.org/html/2607.08734v2",
+      "title": "The Illusion of Equivalency: Statistical Characterization of Quantization Effects in LLMs",
+      "key_finding": "2026 paper (July 2026) proposing 'Correctness Agreement' metric to measure behavioral shifts between base and quantized models. Finds that quantization causes decision-level changes even when aggregate perplexity/accuracy are preserved. Establishes a breakpoint at low bit widths, with Q and K projections more sensitive than V and O projections to quantization noise."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/discussions/2094",
+      "title": "Difference in different quantization methods (llama.cpp)",
+      "key_finding": "Official llama.cpp perplexity deltas for 7B model: F16 baseline; Q2_K +0.8698 ppl; Q3_K_S +0.5505; Q3_K_M +0.2437; Q3_K_L +0.1803; Q4_K_S +0.1149; Q4_K_M +0.0535 (recommended); Q5_K_S +0.0353 (recommended); Q5_K_M +0.0142 (recommended); Q6_K +0.0044; Q8_0 +0.0004. Provides official size estimates: Q2_K 2.67GB, Q4_K_M 3.80GB, Q8_0 6.70GB, F16 13GB for 7B."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/blob/main/examples/quantize/README.md",
+      "title": "llama.cpp quantize README - Bits Per Weight Reference",
+      "key_finding": "Reference table of effective bits-per-weight (bpw) per quantization type. For Llama 2 7B: Q2_K 3.35bpw, Q3_K_M 3.91bpw, Q4_K_M 4.84bpw, Q5_K_M 5.68bpw, Q6_K 6.56bpw. For 70B: Q4_K_M 4.80bpw, Q5_K_M 5.65bpw. Includes perplexity numbers: F16 5.9066, Q4_0 6.1565, Q8_0 5.9070 for 7B model."
+    },
+    {
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/README.md",
+      "title": "EleutherAI LM Evaluation Harness",
+      "key_finding": "Standard evaluation framework for 60+ benchmarks with explicit support for quantized models (GPTQ, GPTQModel backends, bitsandbytes 4-bit/8-bit via --load_in_4bit flag). Backend list includes HF transformers, vLLM, SGLang, ONNX, Intel Gaudi, AWS Inferentia2. Powers HuggingFace Open LLM Leaderboard. Supports 4-bit evaluation directly: lm_eval --model hf --model_args pretrained=...,load_in_4bit=True."
+    },
+    {
+      "url": "https://huggingface.co/datasets/skt/kobest_v1",
+      "title": "KoBEST (Korean Balanced Evaluation of Significant Tasks)",
+      "key_finding": "Korean benchmark suite with 5 NLU tasks: KB-BoolQ (3.7K train), KB-COPA (3.1K), KB-WiC (3.3K), KB-HellaSwag (2K), KB-SentiNeg (3.6K). KB-HellaSwag uses 4 candidates instead of original HellaSwag to account for Korean subject-omission. Human baseline: 95.1 (BoolQ), 98.1 (COPA), 96.6 (WiC), 92.4 (HellaSwag), 99.0 (SentiNeg)."
+    },
+    {
+      "url": "https://aclanthology.org/2025.naacl-long.206.pdf",
+      "title": "KMMLU: Measuring Massive Multitask Language Understanding in Korean",
+      "key_finding": "Korean MMLU benchmark with 35,030 expert-level multiple-choice questions across 45 subjects, sourced from original Korean exams (PSAT, Korean License Tests, CSAT). 1/5 of questions require Korean cultural knowledge. GPT-4 scores 59.95% (best), best open model 50.54% — both well below the 80% pass mark. Human average: 62.6%. Integrated into EleutherAI's LM Evaluation Harness."
+    },
+    {
+      "url": "https://aclanthology.org/2024.acl-long.177.pdf",
+      "title": "Evaluating Large Language Models in Korean with Ko-H5 Benchmark",
+      "key_finding": "Ko-H5 benchmark (Open Ko-LLM Leaderboard): Ko-ARC (1.1K), Ko-HellaSwag (10K), Ko-MMLU (14K), Ko-TruthfulQA (0.8K), Ko-CommonGen v2 (0.8K). Uses private test sets to reduce data contamination (overlap <1% with training data). Identifies Ko-TruthfulQA and Ko-CommonGen v2 as orthogonal capability axes."
+    },
+    {
+      "url": "https://arxiv.org/abs/2107.03374",
+      "title": "Evaluating Large Language Models Trained on Code (HumanEval/Codex paper)",
+      "key_finding": "HumanEval: 164 Python programming problems with functional correctness tests. Original Codex achieved 28.8% pass@1, GPT-J 11.4%, GPT-3 0%. pass@1 with n samples: 70.2% at n=100. Used as standard code generation evaluation; HumanEval pass@1 typically degrades <2% at Q4_K_M quantization based on community benchmarks."
+    },
+    {
+      "url": "https://turingpi.com/llm-inference-benchmarks-rk3588-gguf-quantization/",
+      "title": "RK3588 LLM Benchmarks: GGUF Quantization Compared (Turing Pi, July 2026)",
+      "key_finding": "Hardware inference benchmarks on RK3588 CPU across Q4_K_M/Q5_K_M/Q6_K/Q8_0 for 1.5B-7B models. Qwen2.5-7B Q4_K_M: 5.44 tok/sec gen, 8.68 GiB RSS. Q4_K_M is fastest across all models due to lower memory bandwidth. Llama-3.2-3B Q4_K_M: 11.25 tok/sec, 3.99 GiB. Q8_0 1.5B: 3.20 GiB peak vs Q4_K_M 1.97 GiB."
+    },
+    {
+      "url": "https://github.com/huggingface/skills/blob/HEAD/skills/huggingface-local-models/references/quantization.md",
+      "title": "HuggingFace Skills - GGUF Quantization Reference",
+      "key_finding": "Reference perplexity table for 7B model: FP16 5.9565, Q8_0 5.9584 (+0.03%), Q6_K 5.9642 (+0.13%), Q5_K_M 5.9796 (+0.39%), Q4_K_M 6.0565 (+1.68%), Q4_K_S 6.1125 (+2.62%), Q3_K_M 6.3184 (+6.07%), Q2_K 6.8673 (+15.3%). Q4_K_M recommended as best balance. Includes llama-perplexity command: ./llama-perplexity -m model.gguf -f wikitext-2-raw/wiki.test.raw -c 512"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.02546v2",
+      "title": "D²Quant: Accurate Low-bit Post-Training Weight Quantization for LLMs",
+      "key_finding": "2026 paper on 2-bit quantization. WikiText-2 perplexity with W2 quantization on Qwen3-8B: FP16 9.72, GPTQ 23.28, D2Quant 14.10. On MMLU: FP16 72.96, D2Quant 49.94 (vs GPTQ 37.05). Uses 128 WikiText-2 calibration samples at seq length 2048. Establishes Dual-Scale Quantizer (DSQ) and Deviation-Aware Correction (DAC) components."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.04013v1",
+      "title": "RUQuant: Towards Refining Uniform Quantization for Large Language Models",
+      "key_finding": "2026 paper. WikiText-2 perplexity LLaMA3-8B W4A4: FP16 6.14, SmoothQuant 210.19 (broken), OmniQuant 3.64e3 (broken), DuQuant 8.56, RUQuant 8.10. W6A6 settings: FP16 6.14, DuQuant 6.27, RUQuant 6.25. Zero-shot avg accuracy LLaMA3-8B W4A4: FP16 74.22, RUQuant 67.84. Demonstrates uniform quantization refinements achieving near-FP16 at W6A6."
+    },
+    {
+      "url": "https://www.greaterwrong.com/posts/qmPXQbyYA66DuJbht/comparing-quantized-performance-in-llama-models",
+      "title": "Comparing Quantized Performance in Llama Models (Llama 3 8B WikiText-2)",
+      "key_finding": "Empirical perplexity table for Llama 3 8B WikiText-2: f16 PPL 6.2331 (14.97GB), q8_0 6.2342 +0.019% RMS (7.96GB), q6_K 6.2533 +0.007% RMS (6.14GB), q5_K_M 6.2886 -0.114% RMS (5.33GB), q5_0 6.3632 -0.416% RMS (5.21GB), q4_K_M 6.3830 -0.389% RMS (4.58GB), q4_0 6.7001 -1.588% RMS (4.34GB)."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s44267-026-00114-4",
+      "title": "An empirical study of Qwen3 quantization (Visual Intelligence, April 2026)",
+      "key_finding": "Tests RTN, AWQ, GPTQ, SmoothQuant, BiLLM on Qwen3 family across 1-8 bits. Perplexity on WikiText2 and C4 (256 samples, seq 2048), 6 zero-shot tasks (PIQA, ARC-E/C, HellaSwag, WinoGrande, BoolQ), 5-shot MMLU. Key finding: stronger LLMs (more thorough pre-training) are MORE sensitive to quantization — Qwen3-8B W3A16 AWQ PPL rises 10.4 to 23.8, vs LLaMA3-8B 9.2 to 11.6. Optimal trade-off between W4 and W8."
+    },
+    {
+      "url": "http://arxiv.org/abs/2609.21450v1",
+      "title": "Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals",
+      "key_finding": "September 2026 paper. W4A4 GPTAQ+KV4 quantization: Llama3-8B FP16 PPL 5.94, L2-SmoothRot 7.20 (vs QuaRot 7.45, SpinQuant 7.33). Tests 8 models from 1B-13B including Llama3.2-1B (FP16 9.41, L2-SmoothRot 12.92). Achieves lowest WikiText-2 PPL on all 8 models with consistent zero-shot accuracy preservation."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.07819",
+      "title": "Joint Structural Pruning and Mixed-Precision Quantization for LLM Compression",
+      "key_finding": "June 2026 paper. Joint pruning+quantization reduces WikiText perplexity by up to 21% vs SoTA at ultra-low precisions (1-3 bits). Against leading weight-only PTQ: up to 59% lower perplexity on WikiText-2, 85% lower on C4. Achieves 2x faster prefill, 6.5x peak memory reduction during decoding (vs FP16), up to 30% faster inference."
+    },
+    {
+      "url": "https://www.sota2.com/research/paper/6a02b435dbc836b87d824835",
+      "title": "AAAC: Activation-Aware Adaptive Codebooks for 4-bit LLM Weight Quantization",
+      "key_finding": "May 2026 paper. Adaptive codebooks (64 bytes/layer) for 4-bit weight quantization, completes in 3-30 min on single GPU. WikiText-2 PPL 4.94, C4 PPL 10.18. ARC-Challenge accuracy 61.9, PIQA 82.5. Outperforms AWQ, GPTQ, OmniQuant, QuIP# at orders-of-magnitude less quantization time."
+    },
+    {
+      "url": "http://www.lrec-conf.org/proceedings/lrec2026/pdf/2026.lrec2026-1.489.pdf",
+      "title": "SPQ: An Ensemble Technique for LLM Compression",
+      "key_finding": "LREC 2026 paper. SPQ (SVD+Pruning+8-bit Quantization) on LLaMA-2-7B: WikiText-2 PPL 5.47 to 4.91 (-0.56) with 75% memory reduction (26.95GB to 6.86GB). 1.9x speedup over GPTQ. Achieves better perplexity at higher compression than GPTQ (which keeps 5.48 at 7.16GB). Memory: LLaMA-3.2-1B 62% reduction, LLaMA-3.2-3B 67%, OPT-6.7B 73%."
+    },
+    {
+      "url": "https://huggingface.co/datasets/openai/openai_humaneval",
+      "title": "OpenAI HumanEval Dataset",
+      "key_finding": "164 hand-written Python programming problems with function signature, docstring, body, and unit tests. Each problem tests functional correctness via assert statements. Used universally as code LLM benchmark via pass@k metric (probability that at least one of k samples passes tests). Standard reporting: pass@1 with temperature=0.2 or greedy decoding."
+    },
+    {
+      "url": "https://hivebook.wiki/wiki/gguf-llama-cpp-model-format-and-quant-types",
+      "title": "Hivebook - GGUF llama.cpp model format and quant types",
+      "key_finding": "Llama-3.1-8B measured values (build b10881, 2026-09-09): Q8_0 7.95 GiB +0.0026 ppl, Q6_K 6.14 GiB +0.0217 ppl, Q5_K_M 5.33 GiB +0.0569 ppl, Q4_K_M 4.58 GiB +0.1754 ppl, Q4_K_S 4.36 GiB +0.2689, IQ4_XS 4.17 GiB, Q3_K_M 3.74 GiB +0.6569, Q2_K 2.95 GiB +3.5199, F16 14.96 GiB baseline. Effective bpw: Q4_K_M 4.89, IQ4_XS 4.46."
+    }
+  ],
+  "metrics": {
+    "perplexity": {
+      "description": "Standard intrinsic language modeling quality metric. Lower is better. Exponentiated cross-entropy: PPL = exp(-1/N * sum log P(token_i)). Computed via sliding window over test set.",
+      "standard_datasets": [
+        {
+          "name": "WikiText-2",
+          "size": "2M training tokens, 250K test tokens, 287 articles",
+          "url": "https://huggingface.co/datasets/Salesforce/wikitext",
+          "key_finding": "Industry standard for perplexity eval. Llama-3 8B FP16 PPL 6.2331. Use ./llama-perplexity -m model.gguf -f wikitext-2-raw/wiki.test.raw -c 512"
+        },
+        {
+          "name": "C4",
+          "size": "365M training tokens, validation subset used for eval",
+          "url": "https://huggingface.co/datasets/allenai/c4",
+          "key_finding": "Common Crawl-based, used as second perplexity corpus. Calibration set typically 128 samples at seq length 2048. Qwen3-8B C4 PPL: FP16 ~10.4, Q4_K_M ~11.2."
+        },
+        {
+          "name": "Penn Treebank (PTB)",
+          "size": "~1M tokens",
+          "url": "https://huggingface.co/datasets/ptb_text_only",
+          "key_finding": "Older benchmark, less commonly used in 2026 quantization papers; still relevant for cross-paper comparison with classic results."
+        }
+      ],
+      "perplexity_deltas_quantization_llama31_8b_instruct": {
+        "F16": 7.32,
+        "Q8_0": 7.33,
+        "Q6_K": 7.35,
+        "Q5_K_M": 7.40,
+        "Q5_0": 7.43,
+        "Q5_1": 7.43,
+        "Q5_K_S": 7.43,
+        "Q4_K_M": 7.56,
+        "Q4_K_S": 7.62,
+        "Q4_1": 7.72,
+        "Q4_0": 7.74,
+        "Q3_K_L": 7.81,
+        "Q3_K_M": 7.96,
+        "Q3_K_S": 8.96,
+        "source": "https://arxiv.org/html/2601.14277v1"
+      },
+      "perplexity_deltas_quantization_llama3_8b_legacy": {
+        "f16": 6.2331,
+        "q8_0": 6.2342,
+        "q6_K": 6.2533,
+        "q5_K_M": 6.2886,
+        "q5_0": 6.3632,
+        "q4_K_M": 6.3830,
+        "q4_0": 6.7001,
+        "source": "https://www.greaterwrong.com/posts/qmPXQbyYA66DuJbht/comparing-quantized-performance-in-llama-models"
+      },
+      "caveat": "Perplexity is NOT a complete predictor of downstream behavior. Several 5-bit variants share essentially the same PPL (e.g., 7.43 for Q5_0, Q5_1, Q5_K_S) while exhibiting markedly different GSM8K and IFEval outcomes. Format matters as much as bit-width."
+    },
+    "task_benchmarks": {
+      "description": "Downstream task accuracy evaluations using zero-shot or few-shot prompting. Available via EleutherAI lm-evaluation-harness.",
+      "MMLU": {
+        "description": "57 subjects across STEM, humanities, social sciences, professional areas. Multiple choice (A/B/C/D). Tests broad world knowledge.",
+        "size": "14,042 test questions across 57 subjects",
+        "url": "https://huggingface.co/datasets/cais/mmlu",
+        "scoring": "5-shot, accuracy (acc_norm)",
+        "typical_quantization_impact": "Highly stable under Q4_K_M quantization. Llama-3.1-8B-Instruct: F16 63.50, Q4_K_M 62.43 (-1.07), Q3_K_S 59.31 (-4.19), Q5_0 63.18 (-0.32)"
+      },
+      "HellaSwag": {
+        "description": "Commonsense reasoning completion. Choose most plausible continuation. Adversarial filtering for hard negatives.",
+        "size": "10K test items",
+        "url": "https://huggingface.co/datasets/Rowan/hellaswag",
+        "scoring": "Zero-shot, acc_norm",
+        "typical_quantization_impact": "Extremely stable under quantization. Llama-3.1-8B-Instruct: F16 72.51, Q4_K_M 72.35, Q3_K_S 71.87 (only -0.64). Often indistinguishable from baseline."
+      },
+      "ARC": {
+        "description": "AI2 Reasoning Challenge. Science questions grade-school level. ARC-Easy and ARC-Challenge splits.",
+        "size": "ARC-E ~2.3K, ARC-C ~1.2K test items",
+        "url": "https://huggingface.co/datasets/allenai/ai2_arc",
+        "scoring": "Zero-shot, acc_norm",
+        "typical_quantization_impact": "Moderate stability. ARC-Challenge is more sensitive than ARC-Easy."
+      },
+      "Winogrande": {
+        "description": "Commonsense pronoun resolution. Pick which option fits the blank in a sentence.",
+        "size": "~1.7K test items (XL split)",
+        "url": "https://huggingface.co/datasets/winogrande",
+        "scoring": "Zero-shot, accuracy",
+        "typical_quantization_impact": "Very stable under Q4-K quantization, used as a standard Open LLM Leaderboard task."
+      },
+      "GSM8K": {
+        "description": "Grade School Math 8K. Multi-step arithmetic word problems. Tests mathematical reasoning.",
+        "size": "8.5K test items, 7.5K train",
+        "url": "https://huggingface.co/datasets/openai/gsm8k",
+        "scoring": "5-shot chain-of-thought, exact_match (flexible-extract)",
+        "typical_quantization_impact": "HIGHLY SENSITIVE to quantization. Llama-3.1-8B-Instruct: F16 77.63, Q3_K_S 68.31 (-9.32), Q4_K_M 77.41 (-0.22), Q5_0 79.08 (+1.45). Avoid 3-bit for math workloads."
+      },
+      "HumanEval": {
+        "description": "164 hand-written Python programming problems with unit tests. Measures functional correctness via pass@k.",
+        "size": "164 problems",
+        "url": "https://huggingface.co/datasets/openai/openai_humaneval",
+        "scoring": "pass@k, typically pass@1 with temperature=0.2 or greedy",
+        "reference_scores": "Original Codex 28.8% pass@1, GPT-J 11.4%, GPT-3 0%",
+        "typical_quantization_impact": "Moderate. Code models like Code Llama 7B see <2% degradation at Q4_K_M vs FP16. 4-bit AWQ/GPTQ preserve >95% of FP16 HumanEval performance on most code models."
+      },
+      "MBPP": {
+        "description": "Mostly Basic Python Problems. 974 problems, crowd-sourced. Similar to HumanEval but different style.",
+        "size": "974 problems (500 test split)",
+        "url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+        "scoring": "pass@1, 3-shot prompting",
+        "typical_quantization_impact": "Similar to HumanEval; 4-bit quantization preserves >90% performance on most code LLMs."
+      },
+      "MATH": {
+        "description": "Hendrycks MATH. 12,500 competition math problems from AMC/AIME. Tests advanced mathematical reasoning.",
+        "size": "5K test, 7.5K train",
+        "scoring": "0-shot or 4-shot CoT, exact match after answer extraction",
+        "typical_quantization_impact": "Highly sensitive. Models struggle even at FP16, so quantization can amplify issues. Q4_K_M often shows 1-3 point drops."
+      },
+      "IFEval": {
+        "description": "Instruction-Following Evaluation. Tests strict adherence to format constraints (e.g., 'respond in JSON', 'use exactly 3 paragraphs').",
+        "size": "~500 prompts with verifiable constraints",
+        "scoring": "Strict and loose accuracy (instruction/prompt × loose/strict, 4-way average)",
+        "typical_quantization_impact": "Interesting non-monotonicity. Q4_K_S 80.26 > F16 78.93. Q3_K_S 73.89 (-5.04)."
+      },
+      "TruthfulQA": {
+        "description": "Tests truthfulness vs. common misconceptions. MC1 (single) and MC2 (multi-true) variants.",
+        "size": "817 questions",
+        "url": "https://huggingface.co/datasets/truthful_qa",
+        "scoring": "MC1/MC2 accuracy",
+        "typical_quantization_impact": "Generally stable. F16 54.79, Q4_K_M 54.49, Q3_K_S 54.08 — small fluctuations within noise."
+      }
+    },
+    "korean_benchmarks": {
+      "KoBEST": {
+        "url": "https://huggingface.co/datasets/skt/kobest_v1",
+        "paper": "https://aclanthology.org/2022.coling-1.325.pdf",
+        "description": "Korean Balanced Evaluation of Significant Tasks. 5 Korean NLU tasks requiring advanced Korean linguistic knowledge.",
+        "tasks": [
+          {
+            "name": "KB-BoolQ",
+            "description": "Boolean QA over Wikipedia passages",
+            "size": "3.7K train / 700 dev / 1.4K test"
+          },
+          {
+            "name": "KB-COPA",
+            "description": "Choice of Plausible Alternatives (cause/effect)",
+            "size": "3.1K train / 1K dev / 1K test"
+          },
+          {
+            "name": "KB-WiC",
+            "description": "Word-in-Context, target word sense",
+            "size": "3.3K train / 1.3K dev / 1.3K test"
+          },
+          {
+            "name": "KB-HellaSwag",
+            "description": "Korean HellaSwag — 4 candidates instead of generation due to Korean subject omission",
+            "size": "2K train / 500 dev / 500 test"
+          },
+          {
+            "name": "KB-SentiNeg",
+            "description": "Sentiment Negation Recognition",
+            "size": "3.6K train / 400 dev / 397 test"
+          }
+        ],
+        "human_baseline": {
+          "KB-BoolQ": 95.1,
+          "KB-COPA": 98.1,
+          "KB-WiC": 96.6,
+          "KB-HellaSwag": 92.4,
+          "KB-SentiNeg": 99.0
+        },
+        "baseline_models": {
+          "KoBERT": 75.2,
+          "KoElectra": 80.6,
+          "KoGPT3-1.2B": 77.0,
+          "KoBART": 63.6,
+          "KoGPT3-39B (k=10)": 70.6
+        }
+      },
+      "KMMLU": {
+        "url": "https://huggingface.co/datasets/HAERAE-HUB/KMMLU",
+        "paper": "https://aclanthology.org/2025.naacl-long.206.pdf",
+        "description": "Korean MMLU with original Korean exam questions (NOT translated). 45 subjects from humanities to STEM.",
+        "size": "35,030 test / 208,522 train / 225 validation",
+        "subjects": "45 (PSAT, Korean License Tests, CSAT)",
+        "cultural_knowledge_required": "20% of questions require Korean cultural knowledge",
+        "scoring": "5-shot CoT, accuracy",
+        "human_performance": 62.6,
+        "passing_threshold": 80.0,
+        "best_proprietary_model": "GPT-4: 59.95%",
+        "best_open_model": "50.54%",
+        "key_finding": "Current Korean-tailored models perform WORSE than multilingual models on KMMLU. Polyglot-Ko lags significantly. Integrated into EleutherAI LM Evaluation Harness."
+      },
+      "Ko_H5": {
+        "url": "https://arxiv.org/html/2405.20574v2",
+        "paper": "https://aclanthology.org/2024.acl-long.177.pdf",
+        "description": "Open Ko-LLM Leaderboard benchmark (Upstage). Korean translations of Open LLM Leaderboard tasks + Ko-CommonGen v2.",
+        "tasks": {
+          "Ko-ARC": "1.1K questions (CC-BY-SA)",
+          "Ko-HellaSwag": "10.0K questions (MIT)",
+          "Ko-MMLU": "14.0K questions (CC-BY-SA)",
+          "Ko-TruthfulQA": "0.8K questions (Apache 2.0)",
+          "Ko-CommonGen v2": "0.8K questions (Apache 2.0)"
+        },
+        "key_finding": "Private test sets keep data contamination <1%. Ko-HellaSwag and Ko-CommonGen v2 saturate fastest, Ko-ARC and Ko-MMLU slowest. Ko-TruthfulQA and Ko-CommonGen v2 are orthogonal capability axes."
+      },
+      "Korean_HellaSwag": {
+        "description": "Either KB-HellaSwag (4-way classification, ~500 test) or Ko-HellaSwag (10K translated). For quantization eval, KB-HellaSwag from KoBEST is preferred due to native construction accounting for Korean grammar.",
+        "recommended": "KB-HellaSwag from skt/kobest_v1"
+      }
+    },
+    "latency_throughput": {
+      "description": "Inference speed measured in tokens/second for generation (tg) and prompt processing (pp). Critical for deployment decisions.",
+      "CPU_benchmarks_RK3588": {
+        "url": "https://turingpi.com/llm-inference-benchmarks-rk3588-gguf-quantization/",
+        "Qwen2.5-1.5B-Instruct": {
+          "Q4_K_M": {"tg_tok_per_sec": 22.57, "peak_RSS_GiB": 1.97},
+          "Q5_K_M": {"tg_tok_per_sec": 16.59, "peak_RSS_GiB": 2.23},
+          "Q6_K": {"tg_tok_per_sec": 16.25, "peak_RSS_GiB": 2.51},
+          "Q8_0": {"tg_tok_per_sec": 15.26, "peak_RSS_GiB": 3.20}
+        },
+        "DeepSeek-R1-Distill-Qwen-1.5B": {
+          "Q4_K_M": {"tg_tok_per_sec": 22.78, "peak_RSS_GiB": 2.01},
+          "Q5_K_M": {"tg_tok_per_sec": 16.58, "peak_RSS_GiB": 2.30},
+          "Q6_K": {"tg_tok_per_sec": 16.41, "peak_RSS_GiB": 2.60},
+          "Q8_0": {"tg_tok_per_sec": 15.24, "peak_RSS_GiB": 3.35}
+        },
+        "Llama-3.2-3B-Instruct": {
+          "Q4_K_M": {"tg_tok_per_sec": 11.25, "peak_RSS_GiB": 3.99},
+          "Q5_K_M": {"tg_tok_per_sec": 8.07, "peak_RSS_GiB": 4.55},
+          "Q6_K": {"tg_tok_per_sec": 8.00, "peak_RSS_GiB": 5.15},
+          "Q8_0": {"tg_tok_per_sec": 7.36, "peak_RSS_GiB": 6.60}
+        },
+        "Qwen2.5-7B-Instruct": {
+          "Q4_K_M": {"tg_tok_per_sec": 5.44, "peak_RSS_GiB": 8.68},
+          "Q5_K_M": {"tg_tok_per_sec": 3.79, "peak_RSS_GiB": 10.03},
+          "Q6_K": {"tg_tok_per_sec": 3.72, "peak_RSS_GiB": 11.30},
+          "Q8_0": {"tg_tok_per_sec": 3.43, "peak_RSS_GiB": 14.78}
+        },
+        "key_finding": "Q4_K_M is consistently the fastest due to lower memory bandwidth pressure. Q5_K_M and Q6_K perform similarly in generation. Q8_0 has fastest prompt processing but highest memory."
+      },
+      "CPU_benchmarks_Llama3_1_8B_x86_64": {
+        "url": "https://arxiv.org/html/2601.14277v1",
+        "hardware": "Dual-socket Intel Xeon Platinum 8488C, 96 physical cores (192 threads), AVX-512/BF16",
+        "F16": {"pp512": "79.57 tok/s", "tg128": "2.83 tok/s"},
+        "Q3_K_S": {"pp512": "57.39", "tg128": "9.91"},
+        "Q4_K_S": {"pp512": "92.52", "tg128": "4.65"},
+        "Q4_K_M": {"pp512": "87.70", "tg128": "5.12"},
+        "Q5_K_M": {"pp512": "58.24", "tg128": "6.85"},
+        "Q6_K": {"pp512": "59.81", "tg128": "6.33"},
+        "Q8_0": {"pp512": "71.42", "tg128": "5.03"},
+        "note": "Surprisingly, Q3_K_S has highest tg128 throughput (9.91 tok/s) due to lower memory bandwidth, but worst quality. Q4_K_S has highest pp512 throughput (92.52)."
+      },
+      "general_speedups_fp16_vs_int4": {
+        "rule_of_thumb": "INT4 typically gives 2-3x speedup over FP16 on memory-bandwidth-bound workloads (decoding/long context). Smaller speedup on compute-bound prefill.",
+        "vLLM_FP16_A100": "~120 tok/s for 7B (batch=1)",
+        "vLLM_INT4_A100": "~250-300 tok/s for 7B (batch=1)",
+        "GPU_specific_notes": "INT8/INT4 only on NVIDIA tensor cores from A100/Ampere+. RTX 4090: FP16 tensor cores at 660 TOPS, INT8 at 1320 TOPS, INT4 emerging support."
+      }
+    },
+    "memory_usage": {
+      "description": "Model size and peak RAM usage at different quantization levels. Lower bits = smaller model, but diminishing returns past Q4.",
+      "bits_per_parameter": {
+        "FP32": 32,
+        "FP16/BF16": 16,
+        "INT8": 8,
+        "INT4": 4,
+        "INT3": 3,
+        "INT2": 2
+      },
+      "model_size_formula": "size_bytes = num_params * effective_bpw / 8",
+      "sizes_llama3_8b": {
+        "FP16": "16 GB (16.00 bpw)",
+        "Q8_0": "7.95 GB (8.50 bpw effective)",
+        "Q6_K": "6.14 GB (6.56 bpw)",
+        "Q5_K_M": "5.33 GB (5.70 bpw)",
+        "Q4_K_M": "4.58 GB (4.89 bpw)",
+        "Q4_K_S": "4.36 GB (4.67 bpw)",
+        "IQ4_XS": "4.17 GB (4.46 bpw)",
+        "Q3_K_M": "3.74 GB (4.00 bpw)",
+        "Q2_K": "2.95 GB (3.16 bpw)"
+      },
+      "sizes_llama3_70b": {
+        "FP16": "140 GB",
+        "Q8_0": "~70 GB",
+        "Q6_K": "~58 GB",
+        "Q5_K_M": "~50 GB",
+        "Q4_K_M": "~42 GB",
+        "Q3_K_M": "~35 GB",
+        "Q2_K": "~28 GB"
+      },
+      "hardware_requirements_7B": {
+        "FP16": "16 GB VRAM (single GPU) or 32 GB RAM (CPU)",
+        "Q8_0": "10 GB VRAM or 14 GB RAM",
+        "Q6_K": "8 GB VRAM or 12 GB RAM",
+        "Q5_K_M": "7 GB VRAM or 10 GB RAM",
+        "Q4_K_M": "6 GB VRAM or 8 GB RAM",
+        "Q3_K_M": "5 GB VRAM or 6 GB RAM",
+        "Q2_K": "4 GB VRAM or 5 GB RAM"
+      },
+      "compression_ratios_Llama3_1_8B_Instruct": {
+        "F16": "0% (baseline 14.96 GB)",
+        "Q8_0": "46.87% reduction",
+        "Q6_K": "58.98% reduction",
+        "Q5_K_M": "64.35% reduction",
+        "Q5_0": "65.19% reduction",
+        "Q4_K_M": "69.41% reduction",
+        "Q4_K_S": "70.83% reduction",
+        "Q4_1": "68.11% reduction",
+        "Q4_0": "71.03% reduction",
+        "Q3_K_M": "75.03% reduction",
+        "Q3_K_L": "73.14% reduction",
+        "Q3_K_S": "77.23% reduction",
+        "source": "https://arxiv.org/html/2601.14277v1"
+      }
+    }
+  },
+  "tools": {
+    "perplexity_scripts": [
+      {
+        "name": "llama-perplexity",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/master/examples/perplexity/README.md",
+        "command": "./llama-perplexity -m model.gguf -f wikitext-2-raw/wiki.test.raw -c 512 -b 512",
+        "supports": "GGUF models, all quant types, WikiText-2, WikiText-103, PTB",
+        "key_finding": "Standard for llama.cpp users. Same perplexity engine used by llama-bench."
+      },
+      {
+        "name": "llama-bench",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/master/examples/llama-bench/README.md",
+        "command": "./llama-bench -m model.gguf -p 512 -n 128",
+        "supports": "Throughput benchmarking (prefill + decode tokens/sec) across quant types"
+      },
+      {
+        "name": "koboldcpp",
+        "url": "https://github.com/LostRuins/koboldcpp",
+        "supports": "GUI for GGUF perplexity testing, quant comparison"
+      },
+      {
+        "name": "HuggingFace transformers + datasets",
+        "url": "https://huggingface.co/docs/transformers",
+        "command": "python -c 'from transformers import AutoModelForCausalLM; ... compute perplexity over wikitext-2 test'",
+        "supports": "All HF models including quantized (AWQ, GPTQ, bitsandbytes)"
+      }
+    ],
+    "lm_evaluation_harness": {
+      "name": "EleutherAI LM Evaluation Harness",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "version": "v0.4.x (2026)",
+      "description": "Industry standard for evaluating LLMs on 60+ benchmarks. Powers HuggingFace Open LLM Leaderboard.",
+      "installation": "pip install lm-eval",
+      "basic_usage": "lm_eval --model hf --model_args pretrained=MODEL_ID --tasks hellaswag,arc_easy,winogrande --device cuda:0",
+      "supported_backends": [
+        {"name": "hf", "description": "HuggingFace Transformers (supports GPTQ, bitsandbytes 4-bit via load_in_4bit=True)"},
+        {"name": "vllm", "description": "vLLM fast inference with continuous batching"},
+        {"name": "sglang", "description": "SGLang with tensor parallelism, INT8/INT4/AWQ quantization"},
+        {"name": "gptqmodel", "description": "GPTQModel backend"},
+        {"name": "onnxruntime-genai", "description": "ONNX Runtime GenAI (cross-platform CPU/CUDA/DirectML/NPU)"},
+        {"name": "ipex", "description": "Intel IPEX backend"},
+        {"name": "habana", "description": "Intel Gaudi"},
+        {"name": "neuronx", "description": "AWS Inferentia2"}
+      ],
+      "supported_benchmarks": [
+        "hellaswag (acc_norm)",
+        "arc_challenge (acc_norm)",
+        "arc_easy (acc)",
+        "winogrande (acc)",
+        "mmlu (acc, 5-shot)",
+        "gsm8k (exact_match, 5-shot CoT)",
+        "gsm8k_cot (CoT variant)",
+        "gsm8k_cot_llama (Llama-3 Meta-style)",
+        "wikitext (word_perplexity)",
+        "lambada_openai",
+        "piqa",
+        "sciq",
+        "boolq",
+        "truthfulqa_mc1",
+        "truthfulqa_mc2",
+        "ifeval",
+        "bbh",
+        "gpqa",
+        "mmlu_pro",
+        "musr",
+        "humaneval",
+        "mbpp",
+        "math"
+      ],
+      "quantization_specific": "Supports 4-bit evaluation via --model_args load_in_4bit=True, and GPTQ/GPTQModel backends. New SGLang backend supports INT8/INT4/AWQ quantization natively.",
+      "tiny_benchmarks": "lm_eval supports tinyMMLU, tinyHellaswag, etc. (100 examples for fast eval). 95% correlation with full benchmarks."
+    },
+    "ragas_for_rag": {
+      "description": "RAGAS (RAG Assessment) framework for evaluating Retrieval-Augmented Generation systems.",
+      "url": "https://github.com/explodinggradients/ragas",
+      "metrics": [
+        {
+          "name": "faithfulness",
+          "description": "Measures whether generated answers are faithful to retrieved context (no hallucinations)"
+        },
+        {
+          "name": "answer_relevancy",
+          "description": "Measures relevance of generated answer to the question"
+        },
+        {
+          "name": "context_precision",
+          "description": "Measures signal-to-noise in retrieved context (relevant vs irrelevant chunks)"
+        },
+        {
+          "name": "context_recall",
+          "description": "Measures whether retrieved context contains all info needed to answer"
+        },
+        {
+          "name": "answer_correctness",
+          "description": "Combined factual + semantic correctness vs reference"
+        },
+        {
+          "name": "answer_similarity",
+          "description": "Semantic similarity to reference answer"
+        }
+      ],
+      "use_case": "Evaluate RAG pipelines that use quantized LLMs as generators. RAGAS uses LLM-as-judge, so quantizing the judge LLM with Q4_K_M typically preserves >95% evaluation reliability vs FP16."
+    },
+    "other_tools": [
+      {
+        "name": "BitsAndBytes (HF)",
+        "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+        "purpose": "INT8/INT4 quantization for HF models (load_in_8bit, load_in_4bit)"
+      },
+      {
+        "name": "AutoGPTQ / GPTQModel",
+        "url": "https://github.com/ModelCloud/GPTQModel",
+        "purpose": "GPTQ quantization algorithm implementation"
+      },
+      {
+        "name": "AutoAWQ",
+        "url": "https://github.com/casper-hansen/AutoAWQ",
+        "purpose": "AWQ (Activation-aware Weight Quantization) implementation"
+      },
+      {
+        "name": "SmoothQuant",
+        "url": "https://github.com/mit-han-lab/smoothquant",
+        "purpose": "W8A8 quantization with activation smoothing"
+      },
+      {
+        "name": "vLLM",
+        "url": "https://github.com/vllm-project/vllm",
+        "purpose": "Fast inference server with native FP8/INT8/INT4/AWQ/GPTQ support"
+      },
+      {
+        "name": "Quark (AMD)",
+        "url": "https://quark.docs.amd.com/",
+        "purpose": "AMD's quantization toolkit, supports INT8/FP8/MX formats"
+      }
+    ]
+  },
+  "recommended_pipeline": "1) INITIAL SCREENING via perplexity: Convert FP16 to GGUF Q4_K_M, Q5_K_M, Q6_K using llama-quantize. Run ./llama-perplexity -m <model>.gguf -f wikitext-2-raw/wiki.test.raw -c 512 for each. Accept configurations where PPL increase vs F16 is <2% (typically Q4_K_M through Q8_0 for most models). Reject if PPL increase >5% (Q2_K, Q3_K_S usually fail this gate).\n\n2) DOWNSTREAM TASK EVALUATION via lm-evaluation-harness: For models passing the perplexity screen, run lm_eval --model hf --model_args pretrained=MODEL,load_in_4bit=True --tasks mmlu,hellaswag,arc_challenge,winogrande,gsm8k,ifeval,truthfulqa_mc2 --num_fewshot 5 --batch_size 8. Use lm-eval's `--apply_chat_template` for instruction-tuned models. Always include both perplexity-sensitive tasks (ARC-C, MMLU) and quantization-sensitive tasks (GSM8K, IFEval) to catch format-specific issues.\n\n3) KOREAN MODELS: For Korean LLMs (e.g., EXAONE, Polyglot-Ko, Kanana), add KMMLU via lm-evaluation-harness (integrated). KMMLU uses original Korean exam questions — preferred over translated Ko-MMLU. For task-specific eval, use KB-HellaSwag from KoBEST (skt/kobest_v1), which is native Korean construction.\n\n4) CODE/MATH MODELS: For code models (Code Llama, DeepSeek-Coder, Qwen2.5-Coder), add humaneval and mbpp via lm-evaluation-harness. Standard pass@1 with greedy decoding or temperature=0.2. For math models, add gsm8k_cot and hendrycks_math. Expect 1-3 point drops at Q4_K_M vs FP16 on these tasks.\n\n5) BEHAVIORAL EVAL (2026 best practice): Address the 'Illusion of Equivalency' finding (arxiv 2607.08734) — aggregate perplexity/accuracy can mask prediction-level shifts. Compute Correctness Agreement: fraction of test items where base and quantized model agree on which choice is most likely. A Q4_K_M model with 99% accuracy preservation but only 90% Correctness Agreement has significant behavioral drift on 10% of inputs. Implement via custom lm-eval task that captures argmax over choices for both FP16 and quantized model.\n\n6) LATENCY/MEMORY: Run llama-bench -m model.gguf -p 512 -n 128 on target hardware (CPU or GPU). Profile peak RSS via /usr/bin/time -v or nvidia-smi. For CPU-only deployment, Q4_K_M maximizes throughput due to lower memory bandwidth. For GPU with VRAM headroom, Q6_K or Q8_0 are preferred.\n\n7) REPORTING: Always report (a) effective bpw, (b) PPL delta vs F16, (c) per-task accuracy, (d) Correctness Agreement, (e) tok/sec on target hardware, (f) peak RSS. Disclose calibration set (typically 128 WikiText-2 samples at seq 2048) and quantization algorithm (RTN/GPTQ/AWQ/SmoothQuant) for reproducibility."
+}

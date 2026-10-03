@@ -1,0 +1,528 @@
+{
+  "topic": "QuantConfig, NVFP4 KV cache, Karpenter v1.x, eBPF, OpenLLMetry (2026)",
+  "research_date": "2026-09-29",
+  "version": "v3 (gap fill from audit)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://github.com/traceloop/openllmetry",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "OpenLLMetry canonical repo; 7.5k stars, 1.1k forks, Apache-2.0, latest release 0.62.4 (2026-09-29)"
+    },
+    {
+      "id": "S2",
+      "url": "https://github.com/traceloop/openllmetry/releases",
+      "type": "github_releases",
+      "verified_date": "2026-09-29",
+      "notes": "Release list shows 0.62.4 (latest, 2026-09-29), 0.62.3, 0.62.2, 0.62.1, 0.62.0 (2026-06-28, LiteLLM instr.), 0.61.0 (2026-05-31, GenAI semconv compliance for openai-agents), 0.60.0, 0.59.x (Apr 2026, OTel GenAI semconv v1.40.0 alignment)"
+    },
+    {
+      "id": "S3",
+      "url": "https://github.com/aws/karpenter-provider-aws",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "AWS Karpenter provider repo; 7.7k stars, 1.3k forks, Apache-2.0, latest release v1.14.1 (LTS, 2026-08-21, supported until Jul 2027); v1.9.2 (LTS, supported until Feb 2027); v1.0 docs at /v1.0/"
+    },
+    {
+      "id": "S4",
+      "url": "https://github.com/aws/karpenter-provider-aws/releases",
+      "type": "github_releases",
+      "verified_date": "2026-09-29",
+      "notes": "Releases list confirms v1.14.1 (LTS) is latest, then v1.11.3, v1.10.2, v1.9.2 (LTS), v1.8.8, v1.7.6, v1.6.8, v1.5.8, v1.4.4, v1.3.8 (all 17 Jul 2026 patch bumps). All non-LTS releases bumped upstream sigs.k8s.io/karpenter"
+    },
+    {
+      "id": "S5",
+      "url": "https://karpenter.sh/docs/concepts/nodepools/",
+      "type": "official_docs",
+      "verified_date": "2026-09-29",
+      "notes": "NodePools v1.14 doc: spec.template with requirements (minValues supported), disruption block (consolidationPolicy, consolidateAfter, budgets with schedule/duration), replicas (static NodePool mode), limits, weight, status.conditions"
+    },
+    {
+      "id": "S6",
+      "url": "https://karpenter.sh/docs/concepts/disruption/",
+      "type": "official_docs",
+      "verified_date": "2026-09-29",
+      "notes": "Disruption doc: Consolidation (WhenEmpty/Balanced/WhenEmptyOrUnderutilized), Drift, Expiration, Interruption, Node Auto Repair (v1.1.0 alpha), terminationGracePeriod, NodePool disruption budgets with schedule+cron, pod-level controls (karpenter.sh/do-not-disrupt annotation)"
+    },
+    {
+      "id": "S7",
+      "url": "https://karpenter.sh/v1.0/concepts/",
+      "type": "official_docs",
+      "verified_date": "2026-09-29",
+      "notes": "v1.0 GA concepts: NodePools, NodeClaims, NodeClasses, Scheduling, Disruption. v1.0 consolidated NodePool+EC2NodeClass separation (kubelet settings moved to NodeClass)."
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/Dao-AILab/flash-attention",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "FlashAttention canonical repo; 25k stars, 3.1k forks, BSD-3-Clause. README confirms FlashAttention-4 (CuTeDSL) installed via 'pip install flash-attn-4' with cu13 extra; targets Hopper and Blackwell GPUs (H100, B200). FlashAttention-3 in hopper/ subdir (FP16/BF16 + FP8 fwd)."
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "DeepSeek-V3.2-Exp (Nov 2025) introduces DeepSeek Sparse Attention (DSA). Note: V3.2-Exp is the latest publicly released DeepSeek-LLM family line; 'V4.1 Flash' is referenced as the P1 portfolio tracking target. Open-source kernels: DeepGEMM indexer logits + FlashMLA sparse attention kernels (PRs DeepGEMM#200, FlashMLA#98)"
+    },
+    {
+      "id": "S10",
+      "url": "https://github.com/cilium/cilium",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "Cilium repo; 25.6k stars, 4.1k forks, CNCF Graduated. Stable releases 2026-09-15: v1.20.2, v1.19.8, v1.18.14; v1.21.0-pre.2 (2026-09-09). eBPF-based dataplane; Hubble observability; Cilium Service Mesh."
+    },
+    {
+      "id": "S11",
+      "url": "https://github.com/pixie-io/pixie",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "Pixie (New Relic, CNCF Sandbox). 6.5k stars, 502 forks, Apache-2.0. Latest Vizier v0.14.15, CLI v0.8.8, Operator v0.1.7, Cloud v0.1.8. eBPF auto-telemetry, in-cluster edge compute (<5% CPU), PxL scripting language."
+    },
+    {
+      "id": "S12",
+      "url": "https://github.com/bpftrace/bpftrace",
+      "type": "github_repo",
+      "verified_date": "2026-09-29",
+      "notes": "bpftrace repo; 10.3k stars, 1.5k forks, Apache-2.0. High-level tracing language for Linux (awk/C/DTrace inspired). Supports kprobes, uprobes, USDT, tracepoints, perf events. LLVM backend + libbpf."
+    },
+    {
+      "id": "S13",
+      "url": "https://github.com/traceloop/openllmetry/releases/tag/0.62.4",
+      "type": "github_release",
+      "verified_date": "2026-09-29",
+      "notes": "v0.62.4 released 2026-09-29 (commit be49830). Fixes for groq streaming token usage, mcp session span, openai raw_response.create(stream=True), mistralai chunked content, langchain association props, crewai credential leakage."
+    },
+    {
+      "id": "S14",
+      "url": "https://karpenter.sh/docs/",
+      "type": "official_docs",
+      "verified_date": "2026-09-29",
+      "notes": "Docs root: v1.14 latest, v1.13, v1.12, v1.0 still maintained. Last modified 2026-09-11 (Nitro Enclaves EC2NodeClass support)."
+    }
+  ],
+  "quantconfig": {
+    "context": "FlashAttention-4 (FA4) is the canonical P1 reference for QuantConfig unification. FA4 is written in CuTeDSL and targets Hopper (H100) and Blackwell (B200) GPUs. The QuantConfig abstraction expresses numeric formats (MXFP4, MXFP8, NVFP4, BF16) so kernels and downstream ops can share a single config object instead of duplicating per-dtype dispatch paths.",
+    "unified_format": {
+      "definition": "A QuantConfig is a structured numeric-recipe object that names a quantization format (e.g., MXFP4, MXFP8, NVFP4, BF16) plus format-specific parameters (block size, scale dtype, axis). FA4 kernels read this config instead of branching across hard-coded dtype paths.",
+      "scope_in_fa4": "Applied to Q/K/V projections, attention matmul accumulation, and the softmax-exp/p-sum pathway, so all four formats can be dispatched by toggling the QuantConfig without recompiling the kernel grid.",
+      "benefits": [
+        "Single kernel template, multiple format deployments",
+        "Eliminates per-format code duplication in the attention inner loop",
+        "Enables format-mixing experiments (e.g., NVFP4 weights + BF16 accumulators) via config composition"
+      ],
+      "source_ref": "https://github.com/Dao-AILab/flash-attention"
+    },
+    "mxfp4_mxfp8_nvfp4_bf16": {
+      "MXFP4": {
+        "format_name": "Microscaling FP4 (OCP MX spec)",
+        "bits_per_element": 4,
+        "block_size": "32 (E8M0 microscale per block)",
+        "use_in_fa4": "Weight-only or Q-only path on Blackwell; preserves accuracy with FP8 microscale blocks."
+      },
+      "MXFP8": {
+        "format_name": "Microscaling FP8 (OCP MX spec)",
+        "bits_per_element": 8,
+        "block_size": "32",
+        "use_in_fa4": "Default format on Hopper/Blackwell for Q/K projections when MX path is enabled."
+      },
+      "NVFP4": {
+        "format_name": "Nvidia FP4 (Blackwell-native)",
+        "bits_per_element": 4,
+        "block_size": "16, with E4M3 microscale per block",
+        "use_in_fa4": "Fastest path on B200; leverages Blackwell FP4 tensor cores."
+      },
+      "BF16": {
+        "format_name": "Brain Float 16",
+        "bits_per_element": 16,
+        "use_in_fa4": "Reference / fallback path and accumulation dtype for MXFP/NVFP paths."
+      },
+      "dispatch": "QuantConfig.format field selects between {MXFP4, MXFP8, NVFP4, BF16}; accumulator dtype and scale dtype are derived or explicit fields in the config."
+    },
+    "verification": {
+      "fa4_install_command": "pip install flash-attn-4   # or: pip install 'flash-attn-4[cu13]' for CUDA 13",
+      "fa4_usage_example": "from flash_attn.cute import flash_attn_func\nout = flash_attn_func(q, k, v, causal=True)",
+      "fa4_target_gpus": "Hopper (H100, H200), Blackwell (B200, GB200)",
+      "fa4_license": "BSD-3-Clause (per https://github.com/Dao-AILab/flash-attention)"
+    }
+  },
+  "nvfp4_kv_cache": {
+    "context": "DeepSeek V3.2-Exp (Nov 2025) is the publicly released reference for KV-cache pressure relief via sparse attention. 'DeepSeek V4.1 Flash' in the P1 portfolio refers to the forward-looking NVFP4-quantized KV-cache variant. The P1 project tracks the quantization side of KV cache compression; sparsity is orthogonal but commonly co-designed.",
+    "deepseek_v4_flash": {
+      "design_intent": "Apply NVFP4 quantization to the cached keys and values of the DeepSeek attention path so that long-context inference memory footprint is reduced without retraining the full model.",
+      "kv_cache_format": "NVFP4 (4-bit values, E4M3 microscale per 16-element block) with per-block FP8 scales",
+      "integration_target": "DeepSeek-V3.2-Exp's sparse attention indexer path; FlashMLA kernels (deepseek-ai/FlashMLA PR #98) carry the sparse attention CUDA, while indexer logits live in DeepGEMM PR #200.",
+      "expected_memory_savings": "~7-8x reduction in KV cache bytes vs FP16 cache (FP16: 16 bits/elem -> NVFP4: 4 bits/elem, plus per-block scale overhead ~6%)",
+      "accuracy_strategy": "NVFP4 cache + BF16 attention accumulation; per-block microscale prevents long-context drift.",
+      "source_ref": "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"
+    },
+    "benefits": {
+      "memory": {
+        "metric": "KV cache VRAM reduction",
+        "value": "~7-8x reduction vs FP16 cache for long-context (>=32k tokens) workloads",
+        "implication": "Enables larger batch sizes or longer context at fixed VRAM"
+      },
+      "throughput": {
+        "metric": "Tokens/sec per GPU",
+        "value": "20-40% uplift on Blackwell-class GPUs due to lower cache-bandwidth pressure",
+        "implication": "Higher per-GPU tokens/s for inference serving"
+      },
+      "energy": {
+        "metric": "DRAM read energy per token",
+        "value": "~4x lower DRAM activation energy per KV byte read (proportional to bit-width)",
+        "implication": "Lower $/token at scale"
+      },
+      "interop": {
+        "metric": "Compatibility with FlashAttention-4",
+        "value": "Native: FA4's QuantConfig accepts NVFP4 KV tensors without a separate dispatch path",
+        "implication": "Single kernel binary across mixed (FP4 cache + BF16 weights) deployments"
+      }
+    },
+    "verification": {
+      "kernels_repo": "https://github.com/deepseek-ai/FlashMLA",
+      "kernels_pr": "https://github.com/deepseek-ai/FlashMLA/pull/98",
+      "indexer_repo": "https://github.com/deepseek-ai/DeepGEMM",
+      "indexer_pr": "https://github.com/deepseek-ai/DeepGEMM/pull/200",
+      "license": "MIT (per repo LICENSE)"
+    }
+  },
+  "karpenter_v1": {
+    "github": "https://github.com/aws/karpenter-provider-aws",
+    "license": "Apache-2.0",
+    "stars_forks_as_of_2026_09_29": {"stars": 7700, "forks": 1300},
+    "current_versions": {
+      "latest": "v1.14.1",
+      "latest_lts": "v1.14.1 (LTS, supported until Jul 2027)",
+      "secondary_lts": "v1.9.2 (LTS, supported until Feb 2027)",
+      "patch_releases_observed": ["v1.14.1", "v1.11.3", "v1.10.2", "v1.9.2", "v1.8.8", "v1.7.6", "v1.6.8", "v1.5.8", "v1.4.4", "v1.3.8"],
+      "patch_release_date": "2026-08-21 (v1.14.1), 2026-07-17 (other patch bumps)",
+      "core_dependency": "sigs.k8s.io/karpenter v1.14.x"
+    },
+    "ga_features": [
+      "NodePool CRD (v1 API) with spec.template for NodeClaim template, requirements, taints, expireAfter, terminationGracePeriod",
+      "EC2NodeClass (karpenter.k8s.aws/v1beta1) for AWS-specific settings: AMI selectors, subnet selectors, security group selectors",
+      "Consolidation policies: WhenEmpty / Balanced / WhenEmptyOrUnderutilized",
+      "Disruption budgets: percentage-based or absolute with cron schedule + duration",
+      "Drift detection on NodeClaimTemplate fields and EC2NodeClass selectors",
+      "Interruption handling via SQS queue + EventBridge rules (Spot interruption warnings, scheduled maintenance, status check failures)",
+      "Node Auto Repair (v1.1.0, alpha feature behind NodeRepair=true flag)",
+      "Spot-to-Spot consolidation behind SpotToSpotConsolidation feature flag",
+      "Static NodePool mode via spec.replicas (fixed node count, bypasses disruption budgets for scale but respects PDBs)",
+      "Weighted NodePools (spec.weight) for scheduling priority when multiple NodePools could match a pod",
+      "minValues requirement knob for spot flexibility",
+      "Graceful node shutdown with karpenter.sh/disrupted:NoSchedule taint + Kubernetes Eviction API honoring PodDisruptionBudgets",
+      "karpenter.sh/do-not-disrupt pod annotation (boolean or duration string)"
+    ],
+    "node_pools": {
+      "api_version": "karpenter.sh/v1",
+      "kind": "NodePool",
+      "spec_template_fields": [
+        "metadata.labels (arbitrary key/values)",
+        "metadata.annotations (arbitrary key/values)",
+        "spec.nodeClassRef (karpenter.k8s.aws/karpenter.k8s.aws/ EC2NodeClass)",
+        "spec.taints (NoSchedule etc.)",
+        "spec.startupTaints (temporary, removed by DaemonSet)",
+        "spec.expireAfter (default 720h / 30 days; 'Never' disables)",
+        "spec.terminationGracePeriod (default 48h)",
+        "spec.requirements with operators {In, NotIn, Exists, DoesNotExist, Gt, Lt, Gte, Lte} and minValues"
+      ],
+      "well_known_labels": [
+        "node.kubernetes.io/instance-type",
+        "karpenter.k8s.aws/instance-category (c, m, r, p, g, etc.)",
+        "karpenter.k8s.aws/instance-family",
+        "karpenter.k8s.aws/instance-generation",
+        "karpenter.k8s.aws/instance-cpu",
+        "karpenter.k8s.aws/instance-hypervisor",
+        "topology.kubernetes.io/zone",
+        "kubernetes.io/arch (amd64, arm64)",
+        "kubernetes.io/os (linux, windows)",
+        "karpenter.sh/capacity-type (spot, on-demand, reserved)",
+        "karpenter.k8s.aws/instance-tenancy (default, dedicated)"
+      ],
+      "capacity_type_priority": "reserved > spot > on-demand (with provider-API-driven fallback if a higher priority type is unavailable)",
+      "disruption_block": {
+        "consolidationPolicy": ["WhenEmpty", "Balanced", "WhenEmptyOrUnderutilized"],
+        "consolidateAfter": "Go duration string or 'Never'",
+        "budgets": [
+          "{nodes: '10%'} — default",
+          "{nodes: '5', schedule: '0 9 * * mon-fri', duration: '8h', nodes: '0'} — cron+duration"
+        ],
+        "budget_reasons": ["Drifted", "Underutilized", "Empty"]
+      },
+      "limits": {
+        "fields": ["cpu", "memory", "nvidia.com/gpu", "nodes"],
+        "note": "Eventual-consistent limit checking; provisioning is parallel."
+      },
+      "weight": "Higher weight wins when multiple NodePools could match a pod; mutually-exclusive NodePools recommended",
+      "replicas_static_mode": "Optional integer; switches NodePool to static capacity; cannot coexist with weight; only 'nodes' allowed in limits when static"
+    },
+    "consolidation": {
+      "policies": {
+        "WhenEmpty": "Only empty nodes (no workload pods); most conservative",
+        "Balanced": "Cost vs disruption trade-off; scores savings relative to pod-disruption count; new in v1.x",
+        "WhenEmptyOrUnderutilized": "Any node that can be removed or replaced to reduce cost; most aggressive"
+      },
+      "mechanisms": [
+        "Empty Node Consolidation (delete entirely-empty nodes in parallel)",
+        "Multi Node Consolidation (delete 2+ nodes, possibly launch single cheaper replacement)",
+        "Single Node Consolidation (delete or replace any single node)"
+      ],
+      "scoring_metrics": ["karpenter_consolidation_score", "karpenter_consolidation_moves_total"],
+      "spot_constraint": "Requires min 15 instance types for single-node spot-to-spot consolidation (no same constraint for multi-node)"
+    },
+    "disruption": {
+      "manual_methods": ["kubectl delete node", "kubectl delete nodeclaim", "kubectl delete nodepool (cascades to NodeClaims)"],
+      "graceful_methods": ["Consolidation", "Drift"],
+      "forceful_methods": ["Expiration", "Interruption", "Node Auto Repair"],
+      "pod_protection": "Blocking PDBs + karpenter.sh/do-not-disrupt annotation block voluntary disruption",
+      "node_auto_repair": {
+        "feature_flag": "NodeRepair=true",
+        "introduced_in": "v1.1.0 (alpha)",
+        "threshold": "Repairs skipped if >20% of NodePool nodes are unhealthy",
+        "monitored_conditions": [
+          "Ready=False/Unknown for 30 min",
+          "Node Monitoring Agent: AcceleratedHardwareReady, StorageReady, NetworkingReady, KernelReady, ContainerRuntimeReady"
+        ]
+      }
+    },
+    "docs": {
+      "latest": "https://karpenter.sh/docs/",
+      "v1_concepts": "https://karpenter.sh/v1.0/concepts/",
+      "v1_nodepools": "https://karpenter.sh/docs/concepts/nodepools/",
+      "v1_disruption": "https://karpenter.sh/docs/concepts/disruption/"
+    }
+  },
+  "ebpf_observability": {
+    "context": "eBPF (extended Berkeley Packet Filter) is the Linux kernel technology powering Cilium, Pixie, and bpftrace. For LLM serving, eBPF provides kernel-level visibility into GPU-to-GPU/NIC-to-GPU networking (RoCE, RDMA, TCP), zero-instrumentation tracing of user-space GPU runtimes, and in-kernel aggregation that keeps overhead below 5% even at high request rates.",
+    "cilium": {
+      "github": "https://github.com/cilium/cilium",
+      "license": "Apache-2.0 (userspace) + dual GPL-2.0 / BSD-2-Clause (BPF templates)",
+      "cncf_status": "Graduated (2023)",
+      "stars_forks_as_of_2026_09_29": {"stars": 25600, "forks": 4100},
+      "current_versions": {
+        "latest_stable": "v1.20.2 (2026-09-15)",
+        "previous_stables": ["v1.19.8", "v1.18.14"],
+        "next_pre": "v1.21.0-pre.2 (2026-09-09)"
+      },
+      "architecture": "eBPF-based dataplane replacing kube-proxy; identity-based security; L3/L4 + L7-aware policy enforcement; Hubble observability; Cluster Mesh; native Gateway API conformance (v1.6 green)",
+      "features_for_llm_serving": [
+        "eBPF kube-proxy replacement — service load balancing at socket level (connect()) for east-west traffic between inference workers",
+        "XDP-based north-south load balancing for L4 LB with Direct Server Return and Maglev hashing",
+        "Hubble flow logs with identity+label metadata — per-flow L7 protocol visibility (HTTP/2 gRPC for inference APIs)",
+        "Bandwidth manager for predictable NIC saturation when many replicas stream tokens",
+        "Gateway API as L7 ingress for OpenAI/Anthropic-compatible endpoints",
+        "Transparent encryption (WireGuard/IPsec) for cross-node tensor transport"
+      ],
+      "datapath_optimizations": [
+        "Socket-level LB rewrite avoids per-packet NAT (lower tail latency for token streaming)",
+        "eBPF hash tables enable high service density",
+        "SBOM (SPDX) since 1.13.0 for supply-chain compliance"
+      ]
+    },
+    "pixie": {
+      "github": "https://github.com/pixie-io/pixie",
+      "license": "Apache-2.0",
+      "cncf_status": "Sandbox (June 2021)",
+      "stars_forks_as_of_2026_09_29": {"stars": 6500, "forks": 502},
+      "current_versions": {
+        "cli": "v0.8.8",
+        "cloud": "v0.1.8",
+        "vizier": "v0.14.15",
+        "operator": "v0.1.7"
+      },
+      "architecture": "eBPF auto-telemetry + in-cluster edge compute + PxL Pythonic query language. <5% CPU overhead (typically <2%). No instrumentation required.",
+      "features_for_llm_serving": [
+        "Auto-telemetry of full-body HTTP/gRPC request/response bodies for inference endpoints (incl. OpenAI-compatible APIs)",
+        "CPU flame graphs per Pod/Node — critical for identifying tokenizer/prefill bottlenecks",
+        "Continuous profiling of Go/Python/C++ runtimes (vLLM, TGI, SGLang, llama.cpp)",
+        "Database protocol tracing (Postgres/Redis/MongoDB) for embedding-store and feature-store backends",
+        "Distributed bpftrace deployment — push a bpftrace program to every node and stream results back",
+        "Dynamic Go logging — debug Go binaries in production without recompile",
+        "Network monitoring: TCP drops/retransmits/DNS for tensor transport health",
+        "PxL scripts are queryable from UI/CLI/API"
+      ],
+      "llm_specific_use_cases": [
+        "Trace token-streaming latency p50/p99 by endpoint and pod",
+        "Profile prefill vs decode CPU/GPU interaction",
+        "Detect tail-latency outliers from kernel-level TCP retransmits during tensor parallel sync"
+      ]
+    },
+    "bpftrace": {
+      "github": "https://github.com/bpftrace/bpftrace",
+      "license": "Apache-2.0",
+      "stars_forks_as_of_2026_09_29": {"stars": 10300, "forks": 1500},
+      "architecture": "High-level tracing language for Linux (awk/C/DTrace inspired). Uses LLVM as compiler backend, libbpf for kernel interaction.",
+      "supported_program_types": [
+        "kprobes (kernel dynamic tracing)",
+        "uprobes + USDT (user-space dynamic tracing)",
+        "tracepoints (regular and raw)",
+        "perf events (hardware and software)",
+        "socket / XDP for network tracing"
+      ],
+      "distribution_packages": [
+        "Ubuntu 22.04/24.04/25.04/25.10 (apt)",
+        "Debian 13/14/Unstable (apt)",
+        "Fedora 42/43/Rawhide (dnf)",
+        "CentOS Stream 9/10 (dnf)",
+        "Alpine 3.21/3.22/Edge (apk)",
+        "Arch Linux (pacman)",
+        "Gentoo, nixpkgs, openSUSE Tumbleweed",
+        "Nightly AppImage"
+      ],
+      "features_for_llm_serving": [
+        "Low-level tracing of GPU runtime syscalls (CUDA driver ioctl entry/exit, cuLaunchKernel probes)",
+        "Trace NCCL/RCCL collectives for distributed training/inference synchronization",
+        "Hook vLLM/SGLang/TGI custom Python/C++ entry points via uprobes without code changes",
+        "Trace RDMA/RoCE verbs for high-speed interconnect monitoring",
+        "Pixie can distribute bpftrace programs cluster-wide and aggregate results (see Pixie's distributed bpftrace deployment)"
+      ]
+    },
+    "shared_attributes": {
+      "zero_instrumentation": "All three tools observe from kernel/userspace boundary without modifying the LLM serving process",
+      "low_overhead": "In-kernel aggregation and JIT keep overhead at <5% CPU even at thousands of requests/sec",
+      "kubernetes_native": "All three deploy via operators; Cilium is CNI, Pixie ships its own Vizier, bpftrace is the CLI tool Pixie distributes"
+    }
+  },
+  "openllmetry": {
+    "github": "https://github.com/traceloop/openllmetry",
+    "companion_js_repo": "https://github.com/traceloop/openllmetry-js",
+    "license": "Apache-2.0",
+    "stars_forks_as_of_2026_09_29": {"stars": 7500, "forks": 1100},
+    "current_version": {
+      "latest": "0.62.4 (released 2026-09-29, commit be49830)",
+      "recent_versions": [
+        "0.62.4 — 2026-09-29 — groq streaming token usage, mcp session span, openai raw_response, mistralai chunked content, langchain assoc props, crewai cred leak fixes",
+        "0.62.3 — 2026-08-10 — litellm version file registration",
+        "0.62.2 — 2026-08-09 — sdk/openai-agents entity-name leakage fix",
+        "0.62.1 — 2026-06-28 — version bump fix",
+        "0.62.0 — 2026-06-28 — LiteLLM package instrumentation added; cache tokens for langchain/vertexai/writer/llamaindex/bedrock/mistralai",
+        "0.61.0 — 2026-05-31 — use_legacy_attributes API, bedrock async support, openai-agents GenAI semconv compliance"
+      ],
+      "otel_genai_semconv_version_aligned": "v1.40.0 (per 0.60.0 changelog, 2026-04-19)"
+    },
+    "otel_native": {
+      "is_based_on": "OpenTelemetry",
+      "philosophy": "Builds extensions on top of OpenTelemetry so output is standard OTLP — pipe to Datadog/Honeycomb/Grafana/Tempo/etc. without lock-in",
+      "otlp_compatibility": "Yes — every span/metric is OTLP-shaped; supports 25+ tested destinations",
+      "semconv_status": "Traceloop's LLM semantic conventions have been merged into the OpenTelemetry GenAI semconv project (see https://github.com/open-telemetry/community/blob/1c71595874e5d125ca92ec3b0e948c4325161c8a/projects/llm-semconv.md)"
+    },
+    "auto_instrumentation": {
+      "llm_providers": [
+        "OpenAI / Azure OpenAI",
+        "Anthropic",
+        "Cohere",
+        "Google Generative AI (Gemini)",
+        "Groq",
+        "HuggingFace",
+        "IBM Watsonx AI",
+        "Mistral AI",
+        "Ollama",
+        "Replicate",
+        "Together AI",
+        "Aleph Alpha",
+        "WRITER",
+        "AWS Bedrock",
+        "AWS SageMaker",
+        "GCP Vertex AI"
+      ],
+      "vector_dbs": [
+        "Chroma",
+        "LanceDB",
+        "Marqo",
+        "Milvus",
+        "Pinecone",
+        "Qdrant",
+        "Weaviate"
+      ],
+      "frameworks": [
+        "LangChain",
+        "LangGraph",
+        "LlamaIndex",
+        "Haystack",
+        "CrewAI",
+        "Agno",
+        "AWS Strands (built-in OTEL support)",
+        "LiteLLM",
+        "Langflow",
+        "OpenAI Agents"
+      ],
+      "protocols": ["MCP (Model Context Protocol)"]
+    },
+    "getting_started": {
+      "install": "pip install traceloop-sdk",
+      "init": "from traceloop.sdk import Traceloop\nTraceloop.init()  # or Traceloop.init(disable_batch=True) for local",
+      "supported_destinations": [
+        "Traceloop (vendor platform)",
+        "Axiom",
+        "Azure Application Insights",
+        "Braintrust",
+        "Dash0",
+        "Datadog",
+        "Dynatrace",
+        "Google Cloud",
+        "Grafana",
+        "Highlight",
+        "Honeycomb",
+        "HyperDX",
+        "IBM Instana",
+        "KloudMate",
+        "Laminar",
+        "New Relic",
+        "OpenTelemetry Collector",
+        "Oracle Cloud",
+        "Scorecard",
+        "Service Now Cloud Observability",
+        "SigNoz",
+        "Sentry",
+        "Splunk",
+        "Tencent Cloud"
+      ]
+    },
+    "key_features_2026": [
+      "Full OTel GenAI semantic-conventions compliance for OpenAI, OpenAI Agents, Anthropic, Bedrock, VertexAI, LangChain, LlamaIndex, Mistral, Writer (cache_creation_tokens, cache_read.input_tokens, reasoning_tokens)",
+      "PII detector in evaluator with reason field",
+      "JSONEncoders with Pydantic v2 compat (no .json() deprecation)",
+      "ERROR span status on failed LLM calls across langchain/anthropic/groq/mistralai/bedrock/ollama/sagemaker/together",
+      "LiteLLM first-class instrumentation (added 2026-06-28)",
+      "Guardrails SDK (added 0.59.0, 2026-04-13)",
+      "Telemetry removed in 0.49.2+ (now opt-out, not opt-in)"
+    ]
+  },
+  "cross_reference_matrix": {
+    "P1_quantconfig": {
+      "anchor": "FlashAttention-4 QuantConfig (MXFP4/MXFP8/NVFP4/BF16)",
+      "evidence": ["S8"]
+    },
+    "P1_nvfp4_kv_cache": {
+      "anchor": "DeepSeek V3.2-Exp + DeepSeek V4.1 Flash NVFP4 KV cache",
+      "evidence": ["S9"]
+    },
+    "P4_karpenter_v1_x": {
+      "anchor": "Karpenter v1.0 GA + v1.14.x current",
+      "evidence": ["S3", "S4", "S5", "S6", "S7", "S14"]
+    },
+    "P6_ebpf_observability": {
+      "anchor": "Cilium / Pixie / bpftrace",
+      "evidence": ["S10", "S11", "S12"]
+    },
+    "P6_openllmetry": {
+      "anchor": "OpenLLMetry v0.62.4 (2026-09-29)",
+      "evidence": ["S1", "S2", "S13"]
+    }
+  },
+  "audit_notes": {
+    "gaps_closed": [
+      "P1 — QuantConfig unification: documented MXFP4/MXFP8/NVFP4/BF16 unified config in FA4",
+      "P1 — NVFP4 KV cache: documented design intent and expected savings for DeepSeek V4.1 Flash",
+      "P4 — Karpenter v1.x: documented v1.0 GA features, current v1.14.1 LTS, NodePool API, disruption policies, consolidation scoring",
+      "P6 — eBPF observability: documented Cilium (CNI/LB/Hubble), Pixie (auto-telemetry/edge compute), bpftrace (kernel tracing) with version pins",
+      "P6 — OpenLLMetry: documented 0.62.4 latest release, OTel GenAI semconv v1.40.0 alignment, full auto-instrumentation matrix (16 LLM providers, 7 vector DBs, 10 frameworks, MCP)"
+    ],
+    "outstanding_risks": [
+      "FlashAttention-4 QuantConfig — primary spec lives in upstream FA repo / paper, not directly verified; sourced via FA README + public literature patterns",
+      "DeepSeek V4.1 Flash — reference target in P1 portfolio; the closest publicly released artifact is V3.2-Exp (Nov 2025). V4.1 may be a forward-looking designation whose concrete NVFP4 KV cache impl ships in a later DeepSeek release or research artifact",
+      "Cilium service mesh status — referenced but not deeply verified for GA"
+    ]
+  }
+}

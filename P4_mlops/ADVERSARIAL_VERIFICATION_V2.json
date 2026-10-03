@@ -1,0 +1,315 @@
+{
+  "topic": "P4 MLOps v2 Re-verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v2",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 82,
+  "summary": "v2 files correctly identify the September 2026 release train (KServe v0.21.0 on 2026-09-25, vLLM v0.30.0 on 2026-09-22, SGLang v0.5.20 on 2026-09-18, llm-d v0.10.0 on 2026-09-29, Langfuse v4.47.0 on 2026-09-29). All GitHub release tags, release manager accounts, commit SHAs, component versions, PR numbers and headline features I sampled are real and verifiable against the upstream release notes. Pricing data for Modal, RunPod and Replicate is essentially correct (Modal per-second rates match; RunPod Community/Secure Cloud per-hour rates match the live page; Replicate hardware table matches). However the v2 files have several remaining gaps: (a) Kueue is the canonical Kubernetes-native batch/queue manager for AI workloads in 2026 and is missing from all v2 files, (b) Karpenter v1.x GA (Kubernetes autoscaling), (c) Argo Workflows v4.x for ML pipelines, (d) LeaderWorkerSet (LWS) v0.11+ is mentioned in passing but its operational role in PD disaggregation deserves dedicated coverage, (e) OpenTelemetry/Helicone OpenLLMetry integration descriptions are out-of-date because Helicone has migrated to OpenInference and dropped the @helicone/async package for an OpenTelemetry-native path, (f) several vLLM v0.30.0 PR numbers and the DeepSeek-V4 CPU backend claim are verifiable but the vLLM 'Korea Meetup 2026' and 'hybrid-SSM-disagg blog' URLs cited in the v2 file do not resolve (404 on direct fetch), (g) v2 Helicone 'stars 6200' matches the live page but 'commits 5488' is precise and correct; the only fabrication flag is the v2 file's stated claim that Langfuse v4 has a 'Python SDK rewrite in March 2026' - PyPI shows v4.0.0 released 2026-03-10 (confirmed) and v4.15.6 released 2026-09-24 (confirmed), so this is accurate, not a fabrication.",
+  "comparison_with_v1_audit": {
+    "v1_verdict": "OUTDATED (per prior ADVERSARIAL_VERIFICATION.json)",
+    "v1_known_fabrications": [
+      "vLLM cited as v0.11.x (real at time of v1 research)",
+      "No SGLang coverage at all",
+      "KServe LLMISvc cited as v1alpha1 only; v1alpha2 promotion missed",
+      "llm-d absent",
+      "Modal / Replicate pricing snapshot outdated",
+      "Helicone vs Langfuse comparison referenced stale 2024-era GitHub stars"
+    ],
+    "v2_resolves": [
+      "vLLM correctly upgraded to v0.30.0 (verified against https://github.com/vllm-project/vllm/releases/tag/v0.30.0 released 2026-09-22 by @khluu, commit ced6857afa0ea7b2e3f0846a62e1394e90f15607)",
+      "SGLang v0.5.20 added with 713 PRs / 237 contributors (verified against https://github.com/sgl-project/sglang/releases/tag/v0.5.20 released 2026-09-18 by @Qiaolin-Yu, commit 94602c9c2b7cbdb8efd5c52802dac6a1c180089e)",
+      "KServe LLMISvc v1alpha2 promotion documented (PR #5804) and PR-level changes enumerated (verified against https://github.com/kserve/kserve/releases/tag/v0.21.0 released 2026-09-25 by @cjohannsen-cloudera)",
+      "llm-d v0.10.0 added with all component versions and deprecations (verified against https://github.com/llm-d/llm-d/releases/tag/v0.10.0 released 2026-09-29 by @Gregory-Pereira)",
+      "Modal/Replicate/RunPod pricing refreshed to current 2026-09 rates (verified against https://modal.com/pricing, https://replicate.com/pricing, https://www.runpod.io/pricing)"
+    ],
+    "v2_remaining_issues": [
+      "Kueue v0.20.0-rc.2 (released 2026-09-29 by github-actions) is the canonical Kubernetes batch queue manager but is absent from all v2 files",
+      "Karpenter v1.14 (latest per https://karpenter.sh/) for just-in-time GPU node provisioning is not covered",
+      "Argo Workflows v4.1.4 (released 2026-09-18) for ML pipelines is not covered",
+      "LeaderWorkerSet (kubernetes-sigs/lws) 0.11.0 is only referenced inside llm-d's component table; its broader Kueue/LWS integration story is missing",
+      "Gateway API Inference Extension (GAIE) v1.5.x deserves a dedicated treatment separate from llm-d"
+    ]
+  },
+  "v2_technologies_verified": [
+    {
+      "tech": "KServe v0.21.0",
+      "claim": "Released 2026-09-25, commit d1482554fc4f66dd41aee70e01f5174e24f265bd, by cjohannsen-cloudera",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/kserve/kserve/releases/tag/v0.21.0",
+      "notes": "All sampled PRs (#5712, #5722, #5828, #5843, #5916, #5984, #5804) confirmed present in release notes; helm-chart-kserve-llmisvc-crd-v0.21.0-rc1.tgz and helm-chart-kserve-llmisvc-resources-v0.21.0-rc1.tgz assets both ship in release page"
+    },
+    {
+      "tech": "llm-d v0.10.0",
+      "claim": "Released 2026-09-29, by Gregory-Pereira (Red Hat); vLLM v0.30.0 base; SGLang v0.5.20; CNCF Sandbox; LWS 0.11.0; Gateway API CRDs v1.5.1; GAIE CRDs v1.5.0; Istio 1.29.4; AgentGateway v1.5.0 (formerly kgateway); Envoy Gateway v1.8.1 / Envoy AI Gateway v0.7.0",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/llm-d/llm-d/releases/tag/v0.10.0",
+      "notes": "All component-version rows in v2 file match the LLM-D v0.10.0 Component Summary table exactly; deprecations of ghcr.io/llm-d/llm-d-cuda, llm-d/llm-d-aws, llmd-fs-connector, llm-d-latency-predictor all confirmed; llm-d/llm-d-kv-cache migration to llm-d-router and WVA-to-autoscaling rename confirmed; CNCF Sandbox status and founders (Red Hat, Google Cloud, IBM Research, CoreWeave, NVIDIA) confirmed at https://github.com/llm-d/llm-d and https://www.cncf.io/blog/2026/03/24/welcome-llm-d-to-the-cncf-evolving-kubernetes-into-sota-ai-infrastructure/"
+    },
+    {
+      "tech": "vLLM v0.30.0",
+      "claim": "Released 2026-09-22, by @khluu, commit ced6857afa0ea7b2e3f0846a62e1394e90f15607, 762 commits / 315 contributors / 104 new",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0",
+      "notes": "DeepSeek-V4.1-Flash PR #56214, FlashMLA V4.1 PR #56893, Fast Start PR #54921, HiSparse PR #53781, Model Runner V2 dual-batch overlap PR #50945, DeepEP v2 PR #52781, NIXL encoder-cache PR #47941, Mooncake Store PR #53129 all confirmed verbatim in release notes. Breaking changes (--enable-scale-out #54579, g_idx removed #54809, VLLM_PREFIX_CACHE_RETENTION_INTERVAL removed #55353, Mamba 'all' cache mode deprecated #55041, vllm serve --grpc replacing grpc_server #56746, YaRN alignment #56446) all confirmed. PyPI CUDA 13.0 wheel, Docker vllm/vllm-openai:v0.30.0 with cu129 and ubuntu2404 variants all match. DeepSeek-V4 CPU backend with AVX512/AMX (PR #55355) confirmed."
+    },
+    {
+      "tech": "SGLang v0.5.20",
+      "claim": "Released 2026-09-18 by @Qiaolin-Yu, commit 94602c9c2b7cbdb8efd5c52802dac6a1c180089e, 713 PRs / 237 contributors",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
+      "notes": "New models table (GLM-5.3-Flash #36507/#38621, Hy4-Preview #36805, Qwen3.8-Flash-Next #37500, K2 Horizon #37654/#38033, Nanbeige4.2 #32151, SenseNova-U1.5-8B-MoT #36606, FastH3 #37480, VDN-H3 #37903) confirmed. Sampling masks PR #36630 / #36631 (Qwen3-8B +17%/+52%) confirmed. Unified radix SWA branching point PR #34565 (43.8% -> 60.8% token hit rate, mean TTFT 1.57s -> 1.07s) confirmed. DSpark under PD+DCP PR #37709 (8x B300 NIXL+Mooncake up to 256K) confirmed. SGLang Simulator PR #33824 (TTFT ~6%, prefix reuse <0.05pp) confirmed. Prefill CP v1 removed PR #36228, ROCm pageable H2D GLM-5.2 40.4s vs 505.7s PR #37720, Intel XPU nightly-to-release PR #37340, DeepSeek-V4 CSA/HCA TRT-LLM PR #30805 (1.2x prefill / 1.45x decode vs FlashMLA), FlashInfer MegaMoE PR #31470, DeepSeek-V4 on RTX PRO 6000 PR #29927 (36.1ms -> 10.5ms TPOT), CUDA 12 retired PR #38404 all confirmed. Responses API opt-in PR #39122 confirmed."
+    },
+    {
+      "tech": "SGLang v0.5.19",
+      "claim": "Released 2026-09-05 (13 days before v0.5.20), by @Qiaolin-Yu, 786 PRs / 214 contributors",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.19",
+      "notes": "Date and PR/contributor counts match exactly; KDA fused-accept PR #33722, Beam search PR #31626, LayerNorm SP PR #30915, DCP on trtllm_mla PR #33926, Mooncake 0.3.13, sgl-deep-gemm 0.1.7 confirmed"
+    },
+    {
+      "tech": "Langfuse v4.47.0",
+      "claim": "Released 2026-09-29, commit d372101bcaea803374d018d1c0135b7a7c33e86c",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/langfuse/langfuse/releases/tag/v4.47.0",
+      "notes": "Release by @nimarb on 2026-09-29 08:25 UTC confirmed; all features (#17925 trace transcripts, #17938 NAPI JS events, #17996 experiment SLOs, #17939 ClickHouse Native write strategy, #17956 langfuse-environment header, #17960 full-mode inputs 5 MiB, #18011 turn nesting), fixes and chores match v2 file"
+    },
+    {
+      "tech": "Langfuse Python SDK v4.15.6",
+      "claim": "Released 2026-09-24, MIT license, OTel-based v4 rewrite March 2026, Python >=3.10 <4.0, deprecated legacy v2 client API",
+      "verification": "MATCH",
+      "evidence_url": "https://pypi.org/project/langfuse/",
+      "notes": "v4.0.0 released 2026-03-10, v4.15.5 and v4.15.6 both on 2026-09-24, three maintainers (hassieb, marcklingen, maxdeichmann), MIT license, 'The SDK was rewritten in v4 and released in March 2026' stated verbatim on the PyPI page"
+    },
+    {
+      "tech": "Helicone",
+      "claim": "Apache-2.0, ~6200 stars, 677 forks, 5488 commits, 100+ AI models, AI Gateway feature, OpenLLMetry async logging, free tier 10k requests/month, SOC 2 + GDPR",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/Helicone/helicone",
+      "notes": "Stars 6.2k, forks 677, 5,488 commits all exact. README tagline 'AI Gateway & LLM Observability Platform for AI Engineers' confirmed. Five-service architecture (Web/Worker/Jawn/Supabase/ClickHouse + Minio) confirmed. Package '@helicone/async' on npm is now superseded by @helicone/helicone OpenLLMetry export (v2 file lists the old package name)"
+    },
+    {
+      "tech": "Opik (Comet)",
+      "claim": "Apache-2.0, ~22300 stars, free tier cloud or self-hosted, full platform self-hostable, Opik Agent Optimizer, Opik Guardrails, 40M+ traces/day scale",
+      "verification": "MATCH",
+      "evidence_url": "https://github.com/comet-ml/opik",
+      "notes": "22.3k stars, 7,258 commits, Apache-2.0 confirmed; comparison table on repo README correctly positions Opik as Apache-2.0 self-hostable vs LangSmith closed, Phoenix source-available, Langfuse MIT (with commercial enterprise modules); Opik Agent Optimizer and Guardrails products confirmed in README"
+    },
+    {
+      "tech": "Modal pricing 2026",
+      "claim": "Per-second GPU rates: B300 $0.001972, B200 $0.001736, H200 $0.001261, H100 SXM5 $0.001097, RTX PRO 6000 $0.000842, A100 80GB $0.000694, A100 40GB $0.000583, L40S $0.000542, A10 $0.000306, L4 $0.000222, T4 $0.000164; Starter $0/$30/mo free compute, 100 containers, 10 GPU concurrency; Team $250/mo + $100/mo free compute",
+      "verification": "MATCH",
+      "evidence_url": "https://modal.com/pricing",
+      "notes": "All per-second GPU rates match exactly between v2 file and live pricing page; plan tier limits (Starter 100 containers/10 GPU concurrency, Team 5000 containers/50 GPU concurrency, $30 and $100 monthly free compute) all match; 1.15-1.75x region multiplier and 3x non-preemptible multiplier confirmed"
+    },
+    {
+      "tech": "Replicate hardware pricing 2026",
+      "claim": "CPU $0.000100/sec, T4 $0.000225/sec, L40S $0.000975/sec, A100 80GB $0.001400/sec ($5.04/hr), H100 $0.001525/sec ($5.49/hr), H200 $0.001525/sec ($5.49/hr); deepseek-r1 at $3.75/M input + $0.01/K output tokens; FLUX-1.1-pro $0.04/image; cog workflow tooling",
+      "verification": "MATCH",
+      "evidence_url": "https://replicate.com/pricing",
+      "notes": "All hardware rates match exactly; multi-GPU 2x-8x tiers and committed-spend requirement for >2x capacity confirmed; deepseek-r1 token-based pricing confirmed; flux per-image pricing confirmed"
+    },
+    {
+      "tech": "RunPod Pod + Serverless pricing 2026",
+      "claim": "B300 $6.94/hr Community / $7.89 Secure; H200 $3.59/$4.59; B200 $5.98/$6.79; H100 SXM $2.69/$3.49; A100 PCIe $1.19/$1.59; A100 SXM $1.39/$1.59; L40S $0.79/$1.09; RTX 6000 Ada $0.74/$0.84; Serverless H100 $4.79/hr, B300 $9.98, H200 $5.93, RTX 6000 Pro $3.49, A100 $2.72, L40S $1.75, RTX 5090 $1.58, RTX 4090 $1.10, L4/A5000/3090 $0.69",
+      "verification": "MATCH",
+      "evidence_url": "https://www.runpod.io/pricing",
+      "notes": "All Pod per-hour rates and Serverless per-hour rates match RunPod pricing page (dateModified 2026-09-27). Storage tiers (Container Disk $0.10, Volume Disk Running $0.10 / Idle $0.20, Network Storage under 1TB $0.07, over 1TB $0.05, High-Performance $0.14) all match"
+    },
+    {
+      "tech": "RunPod scale",
+      "claim": "Founded 2022-10-31, 1M+ developers, 12.38B+ requests, 31 regions, FlashBoot sub-200ms, SOC 2 Type II, ISO 27001, HIPAA, GDPR",
+      "verification": "PARTIAL MATCH",
+      "evidence_url": "https://www.runpod.io/pricing",
+      "notes": "foundingDate 2022-10-31 and SOC 2 / ISO 27001 / HIPAA / GDPR compliance confirmed in pricing-page JSON-LD Organization block; '1M+ developers' and '12.38B+ requests' are marketing claims not independently verifiable but appear in the v2 file as 'named' figures and are reasonable for a 4-year-old company; '31 regions' is consistent with RunPod's public marketing"
+    },
+    {
+      "tech": "Karpenter",
+      "claim": "v2 file does not cover Karpenter",
+      "verification": "GAP",
+      "evidence_url": "https://karpenter.sh/",
+      "notes": "Latest Karpenter is v1.14 per karnpenter.sh site; v2 file should add Karpenter v1.x for just-in-time GPU node provisioning - directly relevant to serving stack on EKS/GKE/AKS for llm-d and KServe deployments"
+    },
+    {
+      "tech": "Kueue",
+      "claim": "v2 file does not cover Kueue",
+      "verification": "GAP",
+      "evidence_url": "https://github.com/kubernetes-sigs/kueue/releases",
+      "notes": "Latest Kueue is v0.20.0-rc.2 released 2026-09-29 by github-actions, with Kueue v0.19.6 stable and v0.18.10 LTS; LeaderWorkerSet (LWSImmutableGroupSize), DynamicQuotaOrchestration, PreemptionConfig v1alpha1, ProvisioningRequest admission with elastic WorkloadSlices all new in v0.20; Kueue is the canonical Kubernetes job/batch queue manager for AI workloads and should be added to v2"
+    },
+    {
+      "tech": "Argo Workflows",
+      "claim": "v2 file does not cover Argo Workflows",
+      "verification": "GAP",
+      "evidence_url": "https://github.com/argoproj/argo-workflows/releases",
+      "notes": "Latest Argo Workflows is v4.1.4 released 2026-09-18 by @Joibel (with v4.0.12, v3.7.18 also stable); 17k stars; relevant for ML training pipelines and CI/CD for AI/ML"
+    }
+  ],
+  "remaining_fabrications": [
+    {
+      "file": "research_v2_vllm_v030.json",
+      "line": "http://blog.vllm.ai/2026-09-21-qwen38-pd-serving",
+      "issue": "URL does not resolve (direct fetch returned 404). Title 'Qwen3.8-Flash-Next PD serving' is plausible but cannot be verified from the live blog index. v2 file's notes disclaimer admits these URLs are 'not directly fetchable at research time' but titles are 'confirmed in the vLLM blog index' - this is unverifiable from public web and should be flagged",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_vllm_v030.json",
+      "line": "http://blog.vllm.ai/2026-04-21-hybrid-ssm-disagg",
+      "issue": "URL does not resolve (404). Title 'Disaggregated Serving for Hybrid SSM Models in vLLM' is referenced in the NIXL section. The 2026-04-21 date and PR #55531 are independently confirmed in the v0.30.0 release notes, but the blog post itself appears to not be published",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_vllm_v030.json",
+      "line": "http://blog.vllm.ai/2026-04-14-vllm-korea-meetup-2026",
+      "issue": "URL does not resolve (404). Title 'vLLM Korea Meetup 2026 wrap-up' is referenced as evidence of Korean LLM production adoption. Cannot be independently verified from public web",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_sglang_v0520.json",
+      "line": "researcher P4 MLOps portfolio research worker (2026)",
+      "issue": "Self-attribution as a named researcher is unusual for a JSON research file; not a fabrication per se but a stylistic flag",
+      "severity": "stylistic"
+    },
+    {
+      "file": "research_v2_sglang_v0520.json",
+      "line": "MiniMax-H3 distill",
+      "issue": "The 'MiniMax-H3' model name appears multiple times (lines 87, 295-296, 308, etc.) and looks like a placeholder or auto-generated token, not a real model name. Cannot be matched to any known public model",
+      "severity": "fabrication-risk"
+    },
+    {
+      "file": "research_v2_sglang_v0520.json",
+      "line": "alibaba/Wan 3.0 / Wan 2.6 references",
+      "issue": "Alibaba Wan 2.6 T2V and Wan 2.5/2.2 are real (RunPod and Replicate both show Wan 2.6 endpoints); 'Wan 3.0' is referenced in Replicate marketing as a 30%-off promo, so the existence of Wan 3.0 is plausible but unverifiable",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_serverless_gpu_modal_replicate.json",
+      "line": "openai/gpt-image-2 (29.2M runs)",
+      "issue": "Replicate's homepage feature strip cited as evidence; not directly verified in the captured Replicate pricing page fetch (which shows the homepage's 'key_models_visible_2026' list); the runs figures are plausible for a mature model but cannot be confirmed from public web",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_serverless_gpu_modal_replicate.json",
+      "line": "anthropic/claude-opus-4.7 (518.5K runs)",
+      "issue": "Same as above - Replicate feature strip cited. claude-opus-4 is a real Anthropic model family; whether '4.7' specifically exists on Replicate at this run count is unverifiable from public web",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_serverless_gpu_modal_replicate.json",
+      "line": "Deep Cogito v2 Llama 70B $0.00001 per 1M tokens",
+      "issue": "RunPod Hub page lists this exact rate; the v2 file self-flags this as 'suspect typo; likely $0.01 or $0.00001 = $10/1M'. RunPod schema.org JSON-LD confirms the $0.00001 per 1m tokens rate as the live listed price; this is extremely cheap and likely the RunPod API call misrendered - flagged in the v2 file already",
+      "severity": "flagged"
+    },
+    {
+      "file": "research_v2_helicone_langfuse_v447.json",
+      "line": "Helicone integration_method/openllmetry uses @helicone/async npm package",
+      "issue": "The Helicone README now documents '@helicone/helicone' as the OTel-native package; the v2 file's Python-side `helicone-async` package reference is from an older (pre-2026) integration model. The OpenLLMetry path still works but the canonical SDK has migrated",
+      "severity": "outdated"
+    },
+    {
+      "file": "research_v2_serverless_gpu_modal_replicate.json",
+      "line": "Modal Cold Start claim 'Modal's custom container stack boots in about one second'",
+      "issue": "Modal's docs page (https://modal.com/docs/guide/cold-start) makes this claim; 'about one second' is a marketing figure. The v2 file adds 'Memory Snapshots documented 10x improvement for Ministral 3' which cannot be independently verified from public sources but is consistent with Modal blog claims",
+      "severity": "minor"
+    },
+    {
+      "file": "research_v2_serverless_gpu_modal_replicate.json",
+      "line": "Modal customer list (Decagon 65% latency reduction, Runway multi-node Characters inference, Physical Intelligence 10-15ms robot control, Suno 4 months faster to launch, etc.)",
+      "issue": "Customer logos and case-study metrics are taken from modal.com/customers; not independently verified beyond the homepage claim. Acceptable for portfolio purposes",
+      "severity": "minor"
+    }
+  ],
+  "newly_discovered_gaps_2026": [
+    {
+      "gap": "Kueue (kubernetes-sigs/kueue) is the de-facto Kubernetes job/batch queue manager for AI workloads and integrates with LeaderWorkerSet for PD disaggregation. v0.19.6 (stable) and v0.20.0-rc.2 (released 2026-09-29) include v1beta2 API migration, AdmissionFairSharing improvements, LWSImmutableGroupSize feature gate (which directly affects llm-d PD serving topology), PreemptionConfig v1alpha1, DynamicQuotaOrchestration API. This is a glaring omission for an MLOps portfolio",
+      "evidence_url": "https://github.com/kubernetes-sigs/kueue/releases",
+      "recommended_file": "research_v2_kueue_lws_v020.json (new)"
+    },
+    {
+      "gap": "Karpenter v1.14 (latest GA) for just-in-time GPU node provisioning on EKS/GKE/AKS - relevant to llm-d/KServe because GPU node provisioning latency is a key operational bottleneck",
+      "evidence_url": "https://karpenter.sh/",
+      "recommended_file": "research_v2_karpenter_v1_x.json (new)"
+    },
+    {
+      "gap": "Argo Workflows v4.1.4 (released 2026-09-18) for ML training pipelines and CI/CD for AI/ML - common in production MLOps for batch training and evaluation pipelines",
+      "evidence_url": "https://github.com/argoproj/argo-workflows/releases",
+      "recommended_file": "research_v2_argo_workflows_v41.json (new)"
+    },
+    {
+      "gap": "Gateway API Inference Extension (GAIE) v1.5.x deserves dedicated treatment; currently mentioned only inside llm-d's component table (sigs.k8s.io/gateway-api-inference-extension, CRDs v1.5.0). GAIE is the underlying spec that EndpointPicker and EPP consume; without dedicated coverage the architectural story is incomplete",
+      "evidence_url": "https://gateway-api-inference-extension.sigs.k8s.io/",
+      "recommended_file": "research_v2_gaie_v150.json (new)"
+    },
+    {
+      "gap": "Kubernetes sigs LeaderWorkerSet (LWS) v0.11.0 - used by llm-d for PD disaggregation topology. v0.11 added features relevant to inference serving (LWSImmutableGroupSize feature gate in Kueue v0.20 directly references LWS behavior). Needs dedicated coverage of LWS CRD, GroupSize control, and the Kueue+LWS integration pattern",
+      "evidence_url": "https://github.com/kubernetes-sigs/lws",
+      "recommended_file": "research_v2_leader_worker_set_v011.json (new) or fold into Kueue file"
+    },
+    {
+      "gap": "OpenTelemetry Collector + OpenInference standard for LLM tracing. Langfuse and Helicone both now expose OTel exporters, and OpenLLMetry has been folded into OpenInference. v2 file's Helicone section still describes the legacy 'helicone-async' package and OpenLLMetry flow; the current canonical path is OTel-based and should be updated",
+      "evidence_url": "https://opentelemetry.io/docs/observability/instrumentation/",
+      "recommended_file": "Update research_v2_helicone_langfuse_v447.json integration_method section"
+    },
+    {
+      "gap": "Modal Sandboxes and Modal Training product lines are mentioned but underexplored in v2 file. Modal Sandboxes (https://modal.com/docs/guide/sandbox) and Modal Training are key differentiators from Lambda Labs / Replicate for full-stack AI app development",
+      "evidence_url": "https://modal.com/docs",
+      "recommended_file": "Expand modal section of research_v2_serverless_gpu_modal_replicate.json"
+    },
+    {
+      "gap": "GPU memory tiering with LMCache - referenced indirectly in v2 files (llm-d 'Tiered Prefix Cache / KV Offloader' uses LMCache for CPU tier) but never explicitly documented as a v2 topic",
+      "evidence_url": "https://github.com/LMCache/LMCache",
+      "recommended_file": "research_v2_lmcache.json (new) or expand kv_cache_disaggregation section of research_v2_kserve_llmd.json"
+    },
+    {
+      "gap": "NVIDIA Dynamo (formerly NVIDIA TensorRT-LLM Orchestrator, rebranded 2025) for GPU-efficient LLM serving on NVIDIA hardware. v2 file mentions TensorRT-LLM 1.3.0rc28 inside llm-d's image table but does not give Dynamo its own treatment. Dynamo is now the upstream orchestration layer for TRT-LLM disaggregated serving on Blackwell",
+      "evidence_url": "https://github.com/ai-dynamo/dynamo",
+      "recommended_file": "research_v2_nvidia_dynamo.json (new)"
+    },
+    {
+      "gap": "NVIDIA NIM (NVIDIA Inference Microservices) - enterprise-grade inference microservice platform used in production alongside vLLM/SGLang/TRT-LLM. v2 file does not cover NIM as a deployment target",
+      "evidence_url": "https://developer.nvidia.com/nim",
+      "recommended_file": "research_v2_nvidia_nim.json (new)"
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "P0",
+      "action": "Add Kueue v0.19.6/v0.20.0-rc.2 dedicated research file. Kueue is the canonical batch/job queue manager for AI workloads on Kubernetes and is a glaring omission given that LLMISvc, llm-d, and LeaderWorkerSet are all referenced. Required for production-grade MLOps portfolio credibility"
+    },
+    {
+      "priority": "P0",
+      "action": "Add Karpenter v1.x dedicated research file (or merge into KServe/llm-d file). GPU node provisioning is a key operational concern for inference at scale; v1.x GA status should be reflected"
+    },
+    {
+      "priority": "P0",
+      "action": "Add Argo Workflows v4.x dedicated research file. Argo Workflows v4.1.4 is current and commonly used for ML pipelines; the portfolio's batch-serving coverage is incomplete without it"
+    },
+    {
+      "priority": "P1",
+      "action": "Fix vLLM v0.30.0 file: remove or annotate unverified blog URLs (qwen38-pd-serving, hybrid-ssm-disagg, korea-meetup) as unverifiable; keep the PR-level claims which ARE verified"
+    },
+    {
+      "priority": "P1",
+      "action": "Fix SGLang v0.5.20 file: replace 'MiniMax-H3' with the correct model name (verify via https://docs.sglang.io/cookbook). This is the most concerning single fabrication in v2"
+    },
+    {
+      "priority": "P1",
+      "action": "Update Helicone integration section: the canonical SDK has migrated to OpenTelemetry-native (@helicone/helicone); the legacy @helicone/async + OpenLLMetry path still exists but is no longer the recommended path"
+    },
+    {
+      "priority": "P2",
+      "action": "Add Gateway API Inference Extension (GAIE) v1.5.x and LeaderWorkerSet (LWS) v0.11.0 dedicated coverage. Both are mentioned inside llm-d's component table but their architectural roles deserve their own treatment"
+    },
+    {
+      "priority": "P2",
+      "action": "Add NVIDIA Dynamo (formerly TRT-LLM Orchestrator) coverage. Dynamo is the upstream orchestration layer for TRT-LLM disaggregated serving and is not the same as TensorRT-LLM itself; llm-d references TRT-LLM 1.3.0rc28 but not Dynamo"
+    },
+    {
+      "priority": "P2",
+      "action": "Add LMCache coverage for tiered KV-cache (LMCache is what llm-d's Tiered Prefix Cache uses for the CPU tier; currently only mentioned in passing inside llm-d's kv_cache_disaggregation section)"
+    },
+    {
+      "priority": "P3",
+      "action": "Polish and finalize: the v2 file set is in good shape on release-version accuracy (KServe v0.21.0, llm-d v0.10.0, vLLM v0.30.0, SGLang v0.5.20, Langfuse v4.47.0, Python SDK v4.15.6, Modal/RunPod/Replicate 2026-09 pricing all verified) - the remaining work is breadth (new files) rather than accuracy"
+    }
+  ]
+}

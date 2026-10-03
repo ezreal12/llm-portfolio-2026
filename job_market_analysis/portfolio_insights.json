@@ -1,0 +1,198 @@
+{
+  "portfolio_match": {
+    "Agent": {
+      "count": 5,
+      "keywords": [
+        "multi-agent",
+        "agent",
+        "에이전트",
+        "agentic",
+        "agent harness"
+      ]
+    },
+    "RAG": {
+      "count": 4,
+      "keywords": [
+        "rag",
+        "retrieval",
+        "vector db",
+        "벡터 db"
+      ]
+    },
+    "Fine-tuning": {
+      "count": 3,
+      "keywords": [
+        "fine-tuning",
+        "fine tuning",
+        "파인튜닝"
+      ]
+    },
+    "LangChain/LangGraph": {
+      "count": 4,
+      "keywords": [
+        "langchain",
+        "langgraph",
+        "langsmith",
+        "langfuse"
+      ]
+    },
+    "MCP": {
+      "count": 2,
+      "keywords": [
+        "mcp",
+        "model context protocol"
+      ]
+    },
+    "Prompt Engineering": {
+      "count": 4,
+      "keywords": [
+        "prompt",
+        "프롬프트",
+        "prompt engineering",
+        "프롬프트 엔지니어링"
+      ]
+    },
+    "Evaluation": {
+      "count": 4,
+      "keywords": [
+        "evaluation",
+        "eval",
+        "평가",
+        "benchmark"
+      ]
+    },
+    "Production Deploy": {
+      "count": 6,
+      "keywords": [
+        "deploy",
+        "배포",
+        "production",
+        "운영",
+        "serving",
+        "서빙"
+      ]
+    },
+    "OpenAI API": {
+      "count": 2,
+      "keywords": [
+        "openai",
+        "chatgpt"
+      ]
+    },
+    "Claude/Anthropic": {
+      "count": 3,
+      "keywords": [
+        "claude",
+        "anthropic",
+        "claude api"
+      ]
+    },
+    "Multimodal": {
+      "count": 2,
+      "keywords": [
+        "멀티모달",
+        "vision"
+      ]
+    },
+    "Vector DB": {
+      "count": 1,
+      "keywords": [
+        "vector db"
+      ]
+    },
+    "Agent Orchestration": {
+      "count": 3,
+      "keywords": [
+        "workflow",
+        "orchestrate",
+        "오케스트레이션"
+      ]
+    },
+    "Local LLM Hosting": {
+      "count": 2,
+      "keywords": [
+        "on-prem",
+        "오프라인"
+      ]
+    },
+    "CI/CD": {
+      "count": 2,
+      "keywords": [
+        "ci/cd",
+        "github actions"
+      ]
+    },
+    "GPU Optimization": {
+      "count": 5,
+      "keywords": [
+        "gpu",
+        "cuda",
+        "triton",
+        "vllm",
+        "tensorrt"
+      ]
+    },
+    "Quantization": {
+      "count": 2,
+      "keywords": [
+        "quantization",
+        "양자화"
+      ]
+    },
+    "Streaming": {
+      "count": 1,
+      "keywords": [
+        "sse"
+      ]
+    },
+    "Observability": {
+      "count": 4,
+      "keywords": [
+        "observability",
+        "관측",
+        "모니터링",
+        "langfuse"
+      ]
+    }
+  },
+  "gap_analysis": [
+    "✅ Fine-tuning: 매우 수요 높음 (3회) — 사용자 보유",
+    "✅ LangChain/LangGraph: 매우 수요 높음 (4회) — 사용자 보유",
+    "⚠️ MCP: 수요 있지만 약함 (2회)",
+    "🟡 Evaluation: 높음 (4회) — 사용자 강화 권장",
+    "🟡 Production Deploy: 높음 (6회) — 사용자 강화 권장",
+    "✅ Claude/Anthropic: 매우 높음 (3회) — 사용자 강함",
+    "🟡 Multimodal: 있음 (2회) — 사용자 SD FT 매치",
+    "✅ Agent Orchestration: 매우 수요 높음 (3회) — 사용자 보유",
+    "⚠️ Local LLM Hosting: 수요 있지만 약함 (2회)",
+    "🔴 GPU Optimization: 매우 수요 (5회) — 사용자 보완 필요",
+    "🔴 Quantization: 매우 수요 (2회) — 사용자 보완 필요",
+    "🟡 Observability: 있음 (4회) — 사용자 가능"
+  ],
+  "user_portfolio_categories": {
+    "매우 강함 (★★★)": [
+      "LangChain",
+      "LangGraph",
+      "Multi-Agent",
+      "MCP (Figma)",
+      "LLM 파인튜닝 (LLaMA, SD)",
+      "AIRGAP 로컬 LLM 호스팅",
+      "FastAPI"
+    ],
+    "강함 (★★)": [
+      "OpenAI API",
+      "Claude API",
+      "Agent 오케스트레이션",
+      "RAG",
+      "PyTorch",
+      "TypeScript 풀스택"
+    ],
+    "보통 (★)": [
+      "Vector DB (Pinecone 등)",
+      "Docker",
+      "PostgreSQL"
+    ],
+    "부재 (✗)": []
+  },
+  "generated_at": "2026-09-29T17:55:24.124570"
+}

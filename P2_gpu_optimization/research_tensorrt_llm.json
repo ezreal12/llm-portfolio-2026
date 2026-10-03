@@ -1,0 +1,659 @@
+{
+  "topic": "TensorRT-LLM 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc29",
+      "title": "TensorRT-LLM v1.3.0rc29 Release Notes (29 Sep 2026)",
+      "type": "release_notes",
+      "key_facts": [
+        "Latest pre-release tag is v1.3.0rc29, released 29 Sep 2026",
+        "Public PyTorch upgraded to 2.14, Triton to 3.8, C++ to 20",
+        "Helix speculative verification extended to FP8, FP4 MLA, DSpark groups",
+        "W4A16 NVFP4 group_size=32 validated",
+        "AutoDeploy integration removed (BREAKING)",
+        "Triton MoE backend deprecated in favor of supported implementations",
+        "Star count: 14.7k | Forks: 2.8k"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/supported-hardware.html",
+      "title": "TensorRT-LLM Supported Hardware (last updated 26 Sep 2026)",
+      "type": "docs",
+      "key_facts": [
+        "Officially supported GPU families: NVIDIA Blackwell (B200, GB200, B300, GB300, DGX Spark), Hopper (H100, H200, GH200), Ada Lovelace (L20, L40/L40S), Ampere (A100)",
+        "Notably absent from official supported-hardware list: RTX 4090 / RTX 3090 (consumer GeForce cards)"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/features/quantization.html",
+      "title": "Quantization in TensorRT-LLM (last updated 26 Sep 2026)",
+      "type": "docs",
+      "key_facts": [
+        "Supported recipes: NVFP4, MXFP4, FP8 (per tensor / block scaling / rowwise), FP8 KV Cache, NVFP4 KV Cache, W4A8/W4A16 AWQ, W4A8/W4A16 GPTQ",
+        "Default PyTorch backend supports FP4 and FP8 quantization on Blackwell and Hopper",
+        "On sm100/sm103/sm107 the FP8 block-wise GEMM kernels use MXFP8 recipe (E4M3 act/weight + UE8M0 scales)",
+        "Ada Lovelace supports FP8 per-tensor, FP8 rowwise, FP8 KV Cache (limited), W4A8/W4A16 AWQ, W4A16 GPTQ; no NVFP4/MXFP4",
+        "Pre-quantized Model Optimizer checkpoints auto-loaded from HuggingFace via `LLM(model='nvidia/Llama-3.1-8B-Instruct-FP8')`",
+        "NVFP4 KV Cache requires ModelOpt offline quantization"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/features/paged-attention-ifb-scheduler.html",
+      "title": "Paged Attention, IFB, and Request Scheduling",
+      "type": "docs",
+      "key_facts": [
+        "In-flight batching (IFB) = continuous batching, interleaves context-phase and generation-phase requests",
+        "Default `max_num_tokens=8192` since v0.11",
+        "Two KV cache implementations: contiguous (legacy, monolithic tensor) and paged (vLLM-style block manager)",
+        "KVCacheManagerV2 enabled by default for Llama/Llama4 as of v1.3.0rc28",
+        "Chunked context (chunked prefill) supported, removes input-length constraints and balances TTFT",
+        "Two scheduler policies: max_batch_size + max_num_tokens"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/features/speculative-decoding.html",
+      "title": "Speculative Decoding (last updated 26 Sep 2026)",
+      "type": "docs",
+      "key_facts": [
+        "Supported algorithms: Draft/Target, EAGLE 3 (with dynamic tree mode), NGram, MTP, PARD, DFlash (and DFlash 2), Suffix Automaton (SA) standalone or as enhancer",
+        "Dynamic tree mode requires `use_dynamic_tree=True` with `dynamic_tree_max_topK` and `max_total_draft_tokens`; not supported with sliding-window or MLA",
+        "EAGLE 3 draft checkpoints available from `yuhuili` on HuggingFace and NVIDIA's speculative-decoding-modules collection",
+        "Suffix Automaton (SA) can be combined with MTP / EAGLE 3 / PARD for exact-pattern repetition matching",
+        "Speeds gains only at low batch size"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/quick-start-guide.html",
+      "title": "Quick Start Guide (last updated 26 Sep 2026)",
+      "type": "docs",
+      "key_facts": [
+        "`trtllm-serve \"TinyLlama/TinyLlama-1.1B-Chat-v1.0\"` launches an OpenAI-compatible server with one command",
+        "Pre-quantized checkpoints served directly: `trtllm-serve \"nvidia/Qwen3-8B-FP8\"`",
+        "LLM Python API: `from tensorrt_llm import LLM; llm = LLM(model=...)` accepts HuggingFace model IDs, local paths, or Model Optimizer quantized checkpoints"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/installation/installation-guide.html",
+      "title": "Installation Guide",
+      "type": "docs",
+      "key_facts": [
+        "Recommended: pull NGC container `nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc29`",
+        "pip install requires CUDA Toolkit 13.2 + PyTorch 2.14.0 + libopenmpi-dev",
+        "Source builds available; pre-built wheel built against public PyTorch (cu132 build)"
+      ]
+    },
+    {
+      "url": "https://docs.sglang.ai/",
+      "title": "SGLang Documentation (LMSYS)",
+      "type": "docs",
+      "key_facts": [
+        "High-performance serving framework under LMSYS non-profit org; powers 400k+ GPUs",
+        "Native multi-platform: NVIDIA, AMD, Intel Xeon, Google TPU, Ascend NPU, Moore Threads MUSA",
+        "Key features: RadixAttention, prefix caching, multi-GPU parallelism, broad HuggingFace / OpenAI API compatibility",
+        "Day-0 support track record for DeepSeek-V4.1, Qwen3.8-Flash-Next, GLM-5.3-Flash, Kimi-K3",
+        "NVFP4 KV Cache documented Sept 2026 blog: https://lmsys.org/blog/2026-09-16-nvfp4-kv-cache/",
+        "SSD Expert Pack (Aug 2026) for running DeepSeek-V4-Flash on consumer hardware"
+      ]
+    },
+    {
+      "url": "https://github.com/InternLM/lmdeploy",
+      "title": "LMDeploy (InternLM, MMRazor/MMDeploy teams)",
+      "type": "repo",
+      "key_facts": [
+        "Apache-2.0 toolkit: compression, deployment, serving of LLMs",
+        "Two engines: TurboMind (ultimate perf) and PyTorch (developer-friendly)",
+        "Claims up to 1.8x higher request throughput than vLLM via persistent batch, blocked KV cache, dynamic split&fuse, tensor parallelism",
+        "4-bit inference performance 2.4x higher than FP16; TurboMind added MXFP4 support since 2025/09 achieving 1.5x of vLLM on H800 for gpt-oss",
+        "DeepSeek PD disaggregation via DLSlime + Mooncake integration (2025/06)",
+        "EuroSys 2027 acceptance of 'LMDeploy Accelerates Mixed-Precision LLM Inference with TurboMind' (Aug 2026 paper)",
+        "Stars: 8.1k | PyPI default wheels CUDA 12.8 since v0.13.0, supports RTX 50 series"
+      ]
+    },
+    {
+      "url": "https://github.com/triton-inference-server/server/blob/main/docs/user_guide/architecture.md",
+      "title": "Triton Inference Server Architecture",
+      "type": "docs",
+      "key_facts": [
+        "Triton is a model-server orchestration layer with HTTP/REST, gRPC, and C API frontends",
+        "Routes to per-model schedulers with configurable batching/scheduling algorithms",
+        "Pluggable backends via C API; TensorRT-LLM has long been available as a Triton backend (`triton_backend/python_backend` / `tensorrtllm` backend)",
+        "Triton provides health endpoints, Prometheus metrics, model management API"
+      ]
+    },
+    {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases",
+      "title": "TensorRT-LLM releases page (Sept 2026)",
+      "type": "release_notes",
+      "key_facts": [
+        "Active 1.x line; rc cycle advancing to v1.3.0rc29",
+        "v1.3.0rc28 (23 Sep 2026) added KV-cache manager V2 default for Llama/Llama4, NIXL transceiver buffering, NCCL-EP 0.2 low-latency EP, DFlash 2",
+        "Backward-incompatible removals: deprecated Triton MoE backend (favor CUTEDSL/FlashInfer), AutoDeploy integration, Eagle choices field, callable telemetry schema"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/features/torch_compile_and_piecewise_cuda_graph.html",
+      "title": "Torch Compile & Piecewise CUDA Graph",
+      "type": "docs",
+      "key_facts": [
+        "torch.compile + Piecewise CUDA Graph reduce prefill (context) launch overhead",
+        "Pre-fill CUDA graph runs attention eagerly; captures model body",
+        "Auto multi-stream scheduler uses DAG-based critical-path scheduling on up to `max_num_streams`",
+        "Fusion patterns for AllReduce + Residual + RMSNorm (+ FP8/FP4 quantization)"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H100vsA100.html",
+      "title": "H100 4.6x A100 Performance Blog",
+      "type": "blog",
+      "key_facts": [
+        "H100 FP8 vs A100 FP16: GPT-J 6B 64-batch 128/128 throughput 10,907 vs 3,679 out tok/s (3.0x)",
+        "1st-token latency 102ms (H100) vs 481ms (A100) at 64-batch (4.7x faster)",
+        "Sub-10ms 1st-token latency achievable for min-latency serving on H100",
+        "H100 FP8 spec uses E4M3 (weights/activations) and E5M2 (gradients) per FP8 paper"
+      ]
+    },
+    {
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H200launch.html",
+      "title": "H200 12,000 tok/s on Llama2-13B",
+      "type": "blog",
+      "key_facts": [
+        "H200 on Llama2-13B achieves nearly 12,000 tokens/sec in TensorRT-LLM"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/collections/nvidia/model-optimizer-66aa84f7966b3150262481a4",
+      "title": "Pre-quantized Model Optimizer checkpoints on HuggingFace",
+      "type": "hub",
+      "key_facts": [
+        "NVIDIA publishes FP8/NVFP4 checkpoints for Llama-3.1, Qwen, Gemma, EXAONE, Phi, GPT-OSS, DeepSeek-R1 etc.",
+        "TensorRT-LLM's `LLM(model='nvidia/Llama-3.1-8B-Instruct-FP8')` auto-loads these"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/collections/nvidia/speculative-decoding-modules",
+      "title": "NVIDIA Speculative Decoding Modules collection",
+      "type": "hub",
+      "key_facts": [
+        "Draft checkpoints for GPT-OSS-120B, Qwen3 and others; plug into `Eagle3DecodingConfig(speculative_model=...)`"
+      ]
+    }
+  ],
+  "version_info": {
+    "current_stable_line": "1.x (post-1.0 release line)",
+    "latest_release_tag": "v1.3.0rc29",
+    "release_date": "2026-09-29",
+    "previous_release_tag": "v1.3.0rc28",
+    "previous_release_date": "2026-09-23",
+    "pre_release_status": "Active rc cycle; v1.3.0 GA expected soon",
+    "core_dependency_versions": {
+      "pytorch": "2.14 (upgraded in v1.3.0rc28)",
+      "triton": "3.8 (upgraded in v1.3.0rc28)",
+      "cxx_standard": "C++20 (upgraded from C++17 in v1.3.0rc28)",
+      "cuda_toolkit": "13.2 for pip wheels",
+      "torch_cuda_build": "cu132 (PyTorch 2.14.0)"
+    },
+    "github_metrics": {
+      "stars": 14700,
+      "forks": 2800,
+      "open_issues": 606,
+      "open_pull_requests": 903
+    },
+    "license": "Apache-2.0 (inherited from NVIDIA open source; TensorRT engine binaries remain under NVIDIA TensorRT EULA)",
+    "notable_breaking_changes_in_1_3_cycle": [
+      "Removed AutoDeploy integration and its public entry points (#19028)",
+      "Removed obsolete cpp_only build option (#19421)",
+      "Removed deprecated TensorRT serve, evaluation, benchmark, and stress paths (#19022, #19021, #18850)",
+      "Removed deprecated Eagle choices configuration field (#18210)",
+      "Removed unused LlmRequest methods and legacy request code (#18977, #18902)",
+      "Deprecated Triton MoE backend in favor of CUTEDSL/FlashInfer implementations (#19035)"
+    ],
+    "container_image": "nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc29",
+    "container_alt_image": "nvcr.io/nvidia/tensorrt-llm/devel (developer image with build toolchain)"
+  },
+  "architecture_support": {
+    "blackwell": {
+      "supported_skus": ["B200", "GB200", "B300", "GB300", "DGX Spark"],
+      "compute_capabilities": ["sm100", "sm103", "sm120 (RTX 50 series Blackwell consumer, e.g. RTX 5090)", "sm107 (Rubin)"],
+      "first_class_features": [
+        "NVFP4 (weights/activations) and MXFP4",
+        "FP8 (per-tensor + block scaling + rowwise)",
+        "FP8 KV cache + NVFP4 KV cache (sm100/103/107)",
+        "MXFP8 GEMM kernels via E4M3 act/weight + UE8M0 scales",
+        "CuTeDSL MoE backend (Kimi K3 NVFP4 SiTU)",
+        "DeepEP low-latency expert parallel (NCCL-EP 0.2)",
+        "MNNVL all-reduce via Ray orchestrator"
+      ]
+    },
+    "hopper": {
+      "supported_skus": ["H100", "H200", "GH200"],
+      "compute_capability": "sm90",
+      "first_class_features": [
+        "FP8 (per-tensor, block scaling, rowwise) + FP8 KV cache",
+        "W4A8/W4A16 AWQ + W4A8/W4A16 GPTQ",
+        "No NVFP4/MXFP4 (Blackwell-only)",
+        "FP8 block-wise uses FP32 act/weight scales (different from SM100 MXFP8)",
+        "Hyperlink/NVLink all-to-all for MoE (DeepEP)"
+      ]
+    },
+    "ada_lovelace": {
+      "supported_skus": ["L20", "L40", "L40S"],
+      "compute_capability": "sm89",
+      "first_class_features": [
+        "FP8 per-tensor + FP8 rowwise",
+        "FP8 KV cache",
+        "W4A8/W4A16 AWQ, W4A16 GPTQ (weight-only INT4)",
+        "No NVFP4/MXFP4"
+      ],
+      "important_caveat": "RTX 4090 (also sm89 Ada Lovelace) is NOT in the official supported-hardware list. The community GeForce path is unofficially workable but not a tier-1 supported SKU"
+    },
+    "ampere": {
+      "supported_skus": ["A100"],
+      "compute_capability": "sm80 / sm86 / sm89 (varies by SKU)",
+      "first_class_features": [
+        "FP16 + INT8 KV cache",
+        "W4A16 AWQ + W4A16 GPTQ (weight-only INT4)",
+        "No FP8/NVFP4"
+      ]
+    },
+    "consumer_gpu_support_summary": "Officially supported GeForce-class GPUs in 2026 are RTX 50 series (Blackwell, sm120) per the supported-hardware page. RTX 4090 (sm89) and RTX 3090 (sm86) are technically capable of running AWQ/GPTQ INT4 weight-only inference but are not in the official supported-hardware list. RTX 5090 sm120 has full FP8/FP4 support."
+  },
+  "quantization_features": {
+    "weight_only_int4": {
+      "W4A16_AWQ": {
+        "supports_weights": "INT4",
+        "supports_activations": "FP16",
+        "hardware": ["Hopper", "Ada Lovelace", "Ampere"],
+        "use_case": "Legacy INT4 weight-only for Ada/Ampere; works on consumer RTX 4090/3090",
+        "calibration": "AWQ activation-aware weight quantization"
+      },
+      "W4A8_AWQ": {
+        "supports_weights": "INT4",
+        "supports_activations": "INT8",
+        "hardware": ["Hopper", "Ada Lovelace"],
+        "use_case": "Hopper-friendly INT4 weights + INT8 activations"
+      },
+      "W4A16_GPTQ": {
+        "supports_weights": "INT4",
+        "supports_activations": "FP16",
+        "hardware": ["Hopper", "Ada Lovelace", "Ampere"],
+        "use_case": "GPTQ calibration-based weight-only INT4"
+      },
+      "W4A8_GPTQ": {
+        "supports_weights": "INT4",
+        "supports_activations": "INT8",
+        "hardware": ["Hopper", "Ada Lovelace"]
+      }
+    },
+    "fp8": {
+      "FP8_per_tensor": {
+        "hardware": ["Blackwell (sm100/103/107/120)", "Hopper", "Ada Lovelace"],
+        "use_case": "Native FP8 (E4M3 + FP32 scales) on Hopper; broader Blackwell support"
+      },
+      "FP8_block_scaling": {
+        "hardware": ["Blackwell (sm100/103/107)", "Hopper"],
+        "note": "On Blackwell sm100+ uses MXFP8 (E4M3 + UE8M0); on Hopper uses E4M3 + FP32 act/weight scale"
+      },
+      "FP8_rowwise": {
+        "hardware": ["Blackwell (sm100/103/107/120)", "Hopper", "Ada Lovelace", "Ampere"],
+        "use_case": "Most flexible activation quantization"
+      },
+      "FP8_KV_cache": {
+        "hardware": ["Blackwell (sm100/103/107)", "Hopper", "Ada Lovelace"],
+        "config": "`KvCacheConfig(dtype='fp8')`",
+        "use_case": "Halve KV cache memory, increases batch size"
+      }
+    },
+    "fp4": {
+      "NVFP4": {
+        "hardware": ["Blackwell (sm100/103/107/120)"],
+        "use_case": "Native NVFP4 on Blackwell only; supports weights, activations, and KV cache",
+        "config": "`KvCacheConfig(dtype='nvfp4')`"
+      },
+      "MXFP4": {
+        "hardware": ["Blackwell (sm100/103/107/120)"],
+        "use_case": "E2M1 + UE4M3 group scales; preferred for GPT-OSS checkpoints"
+      },
+      "W4A16_NVFP4_group32": {
+        "hardware": ["Blackwell"],
+        "use_case": "NVFP4 weight-only (W4A16) with group_size=32, validated in v1.3.0rc29 (#19091)"
+      }
+    },
+    "activation_quantization_note": "There is no INT8 activation quantization in the main QuantConfig matrix in 2026 (INT8 is only present as KV-cache dtype and W4A8 AWQ/GPTQ). The dominant activation quantization is FP8 and NVFP4.",
+    "quantization_tooling": {
+      "model_optimizer": "NVIDIA Model Optimizer (https://github.com/NVIDIA/Model-Optimizer) - offline PTQ scripts in `examples/llm_ptq/scripts/huggingface_example.sh`",
+      "llm_compressor_integration": "TensorRT-LLM also consumes `vllm-project/llm-compressor` checkpoints (noted in LMDeploy v0.12+ release notes)"
+    },
+    "pre_quantized_checkpoint_collection": "https://huggingface.co/collections/nvidia/model-optimizer-66aa84f7966b3150262481a4"
+  },
+  "inference_optimizations": {
+    "in_flight_batching": {
+      "alias": "IFB / continuous batching",
+      "description": "Iteration-level scheduling that interleaves context-phase (prefill) and generation-phase (decode) requests so the GPU is never idle. Sequences in the context phase are processed together with sequences in the generation phase, with packed (no-padding) input tensors.",
+      "implementation": "Paged KV cache manager (`KVCacheManager`) + Chunked Context + scheduler honoring `max_batch_size` and `max_num_tokens`",
+      "constraints_2026": "Sequences in context-phase must appear before sequences in generation-phase in the packed input tensor; with `max_num_tokens=8192` default",
+      "best_practice": "Enable paged KV cache + chunked context; recommended chunk size is integer multiple of KV-cache block size",
+      "overlap_scheduler": "Optional per-request overlap scheduler (modeled separately from IFB) that overlaps host-side compute with device-side execution",
+      "checkpoint_constraint": "Requires `--remove_input_padding` and `--context_fmha` (FMHA paged KV-cache)",
+      "url": "https://nvidia.github.io/TensorRT-LLM/features/paged-attention-ifb-scheduler.html"
+    },
+    "kv_cache": {
+      "contiguous": {
+        "shape": "[max_batch_size * max_beam_width, 2, num_heads, max_seqlen, hidden_dim_per_head]",
+        "use_case": "Legacy; wastes memory when sequences are short"
+      },
+      "paged": {
+        "block_manager": "vLLM-style block manager; C++ implementation in `cpp/include/tensorrt_llm/batch_manager`",
+        "block_size": "Configurable; default 16/32/64 tokens",
+        "benefits": "Near-zero fragmentation, dynamic block reuse across requests",
+        "url": "https://nvidia.github.io/TensorRT-LLM/features/kvcache.html"
+      },
+      "kv_cache_manager_v2": {
+        "status": "Enabled by default for Llama and Llama4 as of v1.3.0rc28",
+        "cold_page_codec": "Compresses cold pages to host/disk with NVFP4 to keep active GPU KV-cache at FP16; documented in `developer-guide/kv-cache-cold-page-codec.html`",
+        "compression_methods": [
+          "FP8 KV cache",
+          "NVFP4 KV cache",
+          "ColdPageQuantizationCompressionConfig",
+          "TriAttentionKvCacheCompressionConfig (tri-attention compression)"
+        ]
+      },
+      "kv_cache_reuse": {
+        "block_reuse_config": "`BlockReuseConfig` API",
+        "prefix_caching": "Hash-based prefix block reuse; reuse tracked by source tier (v1.3.0rc28 PR #18583)",
+        "modes": ["public pool (cross-request)", "private per-request"]
+      },
+      "kv_cache_transfer": {
+        "disaggregated_serving": "Separates prefill (context) and decode (generation) onto different GPU pools",
+        "transceivers": ["NIXL (default)", "CacheTransceiverConfig"],
+        "url": "https://nvidia.github.io/TensorRT-LLM/developer-guide/kv-transfer.html"
+      },
+      "kv_cache_offloading": {
+        "to_host_or_disk": "Cold pages offloaded with NVFP4 compression",
+        "vswa_support": "Variable sliding-window attention offload supported"
+      }
+    },
+    "speculative_decoding": {
+      "supported_algorithms_2026": {
+        "draft_target": {
+          "description": "Generic draft + target model pair; both must share tokenizer",
+          "use_case": "Simplest path; works for any draft checkpoint on HuggingFace"
+        },
+        "eagle3": {
+          "paper": "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test (arXiv 2503.01840)",
+          "draft_checkpoints": ["yuhuili/EAGLE3-LLaMA3.1-Instruct-8B (and family)", "nvidia/Llama-4-Maverick-17B-128E-Eagle3"],
+          "dynamic_tree_mode": "use_dynamic_tree=True with dynamic_tree_max_topK and max_total_draft_tokens; not supported on sliding-window or MLA models"
+        },
+        "ngram": {
+          "description": "Prompt Lookup Decoding style n-gram matcher",
+          "config": "NGramDecodingConfig(max_draft_len, max_matching_ngram_size, is_public_pool, is_keep_all, is_use_oldest)",
+          "advantage": "No draft model required; works with any target"
+        },
+        "mtp": {
+          "description": "Multi-Token Prediction (native to DeepSeek, Qwen3.8 MoE, Qwen3.5 MoE, Step-3.x)",
+          "config": "MTPDecodingConfig(max_draft_len, num_nextn_predict_layers, relaxed_topk, relaxed_delta, use_relaxed_acceptance_for_thinking)"
+        },
+        "pard": {
+          "paper": "PARD: Parallel Drafting for Speculative Decoding (arXiv 2504.18583)",
+          "description": "Predicts K draft tokens in a single forward pass via mask tokens"
+        },
+        "dflash": {
+          "paper": "DFlash: Distilled Flash Speculative Decoding (arXiv 2602.06036)",
+          "attention_backend_options": ["VANILLA (FlashAttention)", "TRTLLM (SM100/103 only)", "FA4 (SM90 only)"],
+          "dflash2_support": "Yes (same config)"
+        },
+        "suffix_automaton_sa": {
+          "description": "Model-free GPU pattern matcher",
+          "config": "SADecodingConfig(max_draft_len)",
+          "combinations": ["MTP+SA", "EAGLE3+SA", "PARD+SA"],
+          "sa_spec_threshold": "Min suffix match length to override neural draft (default 4)"
+        },
+        "user_provided_drafter": {
+          "description": "User implements `Drafter.prepare_draft_tokens` and registers via `UserProvidedDecodingConfig`"
+        }
+      },
+      "url": "https://nvidia.github.io/TensorRT-LLM/features/speculative-decoding.html"
+    },
+    "additional_optimizations": {
+      "piecewise_cuda_graph": "Prefill CUDA Graph runs attention eagerly and captures model body in CUDA Graph to reduce host launch overhead",
+      "torch_compile_integration": "torch.compile + custom CUTEDSL backend with AllReduce+RMSNorm+FP8/FP4 fusion patterns",
+      "auto_multi_stream": "DAG-based critical-path scheduling across up to N CUDA streams",
+      "xqa_kernel": "XQA kernel delivers 2.4x more Llama-70B throughput within the same latency budget",
+      "flashinfer_decode_overrides": "FlashInfer decode path with complete autotuner candidate logging (v1.3.0rc28 PR #19162)"
+    }
+  },
+  "triton_integration": {
+    "architecture_role": "Triton Inference Server is an HTTP/gRPC model server with pluggable backends. TensorRT-LLM is exposed as one such backend (`tensorrtllm` backend in the Triton backend repo).",
+    "deployment_path": "Users put TensorRT-LLM compiled engines in a Triton model repository; Triton handles HTTP/gRPC routing, request batching, multi-model orchestration, Prometheus metrics, model lifecycle",
+    "pytorch_backend_status": "TensorRT-LLM v1.x has removed the legacy TensorRT backend in favor of the PyTorch backend (the 'TensorRT Backend Removed' migration guide ships in 2026). Triton integration continues but uses the PyTorch backend path",
+    "triton_inference_server_repo": "https://github.com/triton-inference-server/server (11k stars)",
+    "triton_backend_repo": "https://github.com/triton-inference-server/backend (contains the `tensorrtllm` backend)",
+    "metrics_and_observability": "Prometheus metrics via `PrometheusMetricsConfig` in TensorRT-LLM; Triton exposes health, liveness, and per-model counters",
+    "triton_3_8_upgrade": "Triton (the GPU compiler, not the server) was upgraded to 3.8 in TensorRT-LLM v1.3.0rc28 to support newer kernels"
+  },
+  "vs_competitors": {
+    "vllm": {
+      "url": "https://github.com/vllm-project/vllm",
+      "ecosystem_position": "Open-source LLM serving engine under LF AI & Data; the original PagedAttention implementation",
+      "key_features": [
+        "Continuous batching (vLLM v0.x)",
+        "PagedAttention KV cache",
+        "vLLM v1 unified architecture (2025) - single execution path",
+        "Speculative decoding (EAGLE, n-gram, MTP, draft-model)",
+        "Chunked prefill",
+        "Prefix caching, multimodal, LoRA"
+      ],
+      "tensorrt_llm_differentiators": [
+        "Deeper Blackwell optimizations (NVFP4 weights, MXFP8 GEMM, CuTeDSL MoE)",
+        "Native FP8/NVFP4/NVFP4-KV-cache without offline quantization step",
+        "Disaggregated serving built-in (prefill/decode split with KV transfer via NIXL)",
+        "Helix parallelism for multi-million-token decoding (KV-cache sharding)",
+        "Wide Expert Parallelism (Wide-EP) for MoE on NVL72",
+        "First-class Triton compiler integration with CUTEDSL kernels",
+        "More aggressive model-specific optimization recipes (DeepSeek-V3.2/V4, Kimi-K3, GLM-5, Qwen3.8 MoE)"
+      ],
+      "vllm_strengths": [
+        "Larger community and broader hardware support (NVIDIA + AMD + TPU + CPU)",
+        "Lower friction to add new models (HF-native, no engine build)",
+        "Mature prefix caching and chunked prefill"
+      ],
+      "typical_2026_choice": "TensorRT-LLM when deploying NVIDIA-only at scale on Blackwell/Hopper with NVFP4; vLLM when hardware flexibility, ease of deployment, or community model coverage matter more"
+    },
+    "sglang": {
+      "url": "https://docs.sglang.ai",
+      "ecosystem_position": "LMSYS-hosted inference framework; '400k+ GPUs' scale claimed in 2026",
+      "key_features": [
+        "RadixAttention (automatic prefix-cache tree)",
+        "Multi-platform: NVIDIA, AMD, Intel Xeon, Google TPU, Ascend NPU, Moore Threads MUSA",
+        "Day-0 support for new models (DeepSeek-V4.1, Qwen3.8-Flash-Next, GLM-5.3-Flash, Kimi-K3, MiniMax-H3 in 2026)",
+        "NVFP4 KV cache documented Sept 2026",
+        "SSD Expert Pack (Aug 2026) - run DeepSeek-V4-Flash / Kimi-K3 on consumer GPUs with SSD offload",
+        "Diffusion serving for video+audio (MiniMax-H3)"
+      ],
+      "tensorrt_llm_differentiators": [
+        "Deeper Blackwell-specific optimizations (NVFP4, MXFP4, CuTeDSL MoE, Wide-EP)",
+        "Disaggregated serving with native KV transfer (NIXL)",
+        "First-party NVIDIA hardware kernel library (Triton + CUTLASS + CUTEDSL)",
+        "Helix parallelism for million-token context"
+      ],
+      "sglang_strengths": [
+        "Faster day-0 support for new open models",
+        "Cross-platform (especially strong AMD ROCm support)",
+        "Strong structured output / agent workflow support",
+        "RadixAttention is unusually effective for shared-prefix workloads (multi-turn, agents, RAG)"
+      ],
+      "typical_2026_choice": "SGLang when hardware diversity, new-model agility, or RadixAttention prefix sharing is critical; TensorRT-LLM for NVIDIA-only max-throughput production"
+    },
+    "lmdeploy": {
+      "url": "https://github.com/InternLM/lmdeploy",
+      "ecosystem_position": "InternLM / MMRazor / MMDeploy toolkit; two engines: TurboMind (perf) and PyTorch (dev)",
+      "key_features": [
+        "TurboMind engine with persistent batch, blocked KV cache, dynamic split&fuse, tensor parallelism",
+        "PyTorch engine for rapid experimentation",
+        "AWQ W4A16 (since 2023/08)",
+        "MXFP4 support since 2025/09 - claims 1.5x of vLLM on H800 for gpt-oss models",
+        "DeepSeek PD disaggregation via DLSlime + Mooncake integration (2025/06)",
+        "FP8 MoE optimizations (2025/06)",
+        "DeepSeek-specific integration: FlashMLA, DeepGemm, DeepEP, MicroBatch, eplb (2025/04)",
+        "4-bit weight-only inference 2.4x over FP16",
+        "Online INT8/INT4 KV cache quantization (2024/04)",
+        "CUDA graph mode doubled PyTorch engine speed (2024/09)"
+      ],
+      "paper": "LMDeploy Accelerates Mixed-Precision LLM Inference with TurboMind - EuroSys 2027 (Aug 2026)",
+      "tensorrt_llm_differentiators": [
+        "NVFP4 / MXFP4 native Blackwell kernels",
+        "Helix, Wide-EP, MoE-as-Dense-GEMM (advanced parallelism)",
+        "Disaggregated serving with NIXL",
+        "Deeper Hopper-specific kernel library"
+      ],
+      "lmdeploy_strengths": [
+        "Out-of-the-box support for many Chinese LLMs (InternLM, Qwen, GLM, DeepSeek, MiniMax, Moonshot)",
+        "Lightweight deployment on RTX 50 series consumer cards since v0.13.0",
+        "Mix-precision engine with INT4 weight + INT4 KV cache combo",
+        "TurboMind historically competitive with vLLM at lower GPU memory footprint"
+      ],
+      "typical_2026_choice": "LMDeploy for Chinese-LLM-heavy or InternLM/Qwen/GLM-centric stacks; TensorRT-LLM for raw NVIDIA throughput and Blackwell NVFP4 leadership"
+    },
+    "summary_table": {
+      "framework": ["TensorRT-LLM", "vLLM", "SGLang", "LMDeploy"],
+      "best_for": [
+        "Max-throughput NVIDIA-only production (Hopper/Blackwell NVFP4)",
+        "Hardware-flexible, broad community, fast model add",
+        "Day-0 model support, multi-platform, RadixAttention",
+        "Chinese LLM stack, mixed-precision TurboMind"
+      ],
+      "engine_build_required": ["yes (auto via LLM API in 2026)", "no (JIT)", "no (JIT)", "no (JIT)"],
+      "fp4_native": ["yes (NVFP4/MXFP4 on Blackwell)", "limited (NVFP4 emerging)", "yes (NVFP4 KV cache, Sept 2026)", "yes (MXFP4 since 2025/09)"],
+      "consumer_gpu_native": ["limited (RTX 50 only officially)", "yes (RTX 4090/3090 well-supported)", "yes (incl. 2x RTX 5090)", "yes (RTX 50 series since v0.13.0)"]
+    }
+  },
+  "build_workflow": {
+    "modern_pytorch_path_no_engine_build": {
+      "description": "As of 2026, the legacy TensorRT engine-build path has been REMOVED. The PyTorch backend is now default; no separate trtllm-build step required.",
+      "flow": [
+        "1. Pull `nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc29` container (or `pip install tensorrt_llm` on Linux with CUDA 13.2)",
+        "2. Choose model source: HuggingFace ID, local HF path, or Model Optimizer pre-quantized checkpoint",
+        "3. Pass to LLM API: `from tensorrt_llm import LLM; llm = LLM(model='nvidia/Llama-3.1-8B-Instruct-FP8')`",
+        "4. (Optional) Quantize: `Model-Optimizer/examples/llm_ptq/scripts/huggingface_example.sh --model <hf_card> --quant fp8`",
+        "5. Launch server: `trtllm-serve \"<model_id_or_path>\"`",
+        "6. Call OpenAI-compatible endpoint at `http://localhost:8000/v1/chat/completions`"
+      ]
+    },
+    "yaml_config_prefill_cuda_graph": {
+      "description": "Enable torch.compile + Piecewise CUDA Graph via YAML config passed to `trtllm-serve`",
+      "example_yaml_snippet": "prefill_cuda_graph_backend: piecewise\nprefill_capture_num_tokens: '${capture_num_tokens}'\ntorch_compile_config:\n  enable_userbuffers: false"
+    },
+    "pre_quantized_model_loading": {
+      "examples": [
+        "`nvidia/Llama-3.1-8B-Instruct-FP8`",
+        "`nvidia/Qwen3-8B-FP8`",
+        "`nvidia/Llama-3.3-70B-Instruct-FP4`",
+        "`nvidia/DeepSeek-R1-FP8`",
+        "`nvidia/gpt-oss-120b-MXFP4`"
+      ],
+      "collection_url": "https://huggingface.co/collections/nvidia/model-optimizer-66aa84f7966b3150262481a4"
+    },
+    "offline_quantization_with_modelopt": {
+      "fp8_workflow": "git clone https://github.com/NVIDIA/Model-Optimizer && cd Model-Optimizer/examples/llm_ptq && scripts/huggingface_example.sh --model <hf_card> --quant fp8",
+      "nvfp4_kv_cache_workflow": "scripts/huggingface_example.sh --model <hf_card> --quant fp8 --kv_cache_quant nvfp4",
+      "note": "When enabling NVFP4 KV cache, TRT-LLM only supports FP8 weight/activation quantization -- --quant fp8 is required"
+    },
+    "cli_commands_2026": {
+      "trtllm_serve": "Online OpenAI-compatible server",
+      "trtllm_bench": "Throughput/latency benchmarking harness",
+      "trtllm_eval": "Model accuracy/quality evaluation"
+    }
+  },
+  "consumer_gpu_deployment": {
+    "official_support_2026": "Only the Ada Lovelace data-center cards (L20, L40, L40S) are listed on the official Supported Hardware page for that family. RTX 4090 (sm89) and RTX 3090 (sm86) are technically capable but not officially tier-1 supported SKUs.",
+    "rtx_4090_ada_consumer": {
+      "compute_capability": "sm_89",
+      "supported_quantizations_official": ["W4A16 AWQ", "W4A16 GPTQ", "W4A8 AWQ", "W4A8 GPTQ (with caveats)", "FP8 rowwise (Ampere-class kernels)", "INT8 KV cache"],
+      "not_supported": ["NVFP4", "MXFP4", "FP8 block scaling (Hopper+)"],
+      "typical_deployment": "INT4 weight-only (AWQ) Llama-3.1-8B fits in 24GB VRAM; Llama-3.1-70B requires 2x RTX 4090 with TP=2",
+      "community_status": "Common in 2026 but treated as best-effort; success depends on the model-specific recipes and may require custom builds"
+    },
+    "rtx_3090_ampere_consumer": {
+      "compute_capability": "sm_86",
+      "supported_quantizations_official": ["W4A16 AWQ", "W4A16 GPTQ", "INT8 KV cache"],
+      "not_supported": ["FP8 (Ampere has no FP8 tensor cores)", "NVFP4/MXFP4"],
+      "typical_deployment": "INT4 weight-only only; can run small/medium models (7B-13B INT4) but not large models at usable throughput"
+    },
+    "rtx_5090_blackwell_consumer": {
+      "compute_capability": "sm_120",
+      "supported_quantizations_official": ["NVFP4", "MXFP4", "FP8 (per-tensor, block, rowwise)", "FP8 KV cache (partial)"],
+      "status": "Listed in Blackwell sm120 row of the quantization hardware-support matrix as a fully-supported Blackwell SKU",
+      "deployment": "Best consumer experience for TensorRT-LLM in 2026 - same code path as B200 but smaller VRAM (vs B200's 192GB)",
+      "caveat": "DGX Spark is the officially-listed Blackwell consumer/small-form-factor SKU"
+    },
+    "alternative_frameworks_for_consumer_gpus": {
+      "llama_cpp": "Best CPU/Apple Silicon/AMD GPU path; GGUF quantizations",
+      "ollama": "Easy local deployment",
+      "vllm": "Excellent RTX 4090/3090 support; no engine build step",
+      "sglang": "Supports 2x RTX 5090 (per MiniMax-H3 cookbook)",
+      "lmdeploy": "Officially supports RTX 50 series since v0.13.0; older cards via TurboMind",
+      "exllamav2": "INT4/EXL2 weight-only; excellent RTX 4090/3090 single-GPU throughput for 7B-70B models"
+    },
+    "practical_2026_recommendation": "For RTX 4090/3090 production deployments, the community typically defaults to vLLM, SGLang, or llama.cpp / exllamav2 over TensorRT-LLM because of friction (no first-class GeForce support, build steps). For RTX 5090 / DGX Spark, TensorRT-LLM's Blackwell sm120 path is excellent."
+  },
+  "benchmarks": {
+    "h100_vs_a100_2024_blog_still_valid_for_baseline": {
+      "model": "GPT-J 6B",
+      "config": "BS=64, ISL=128, OSL=128, TP=1",
+      "h100_fp8_throughput_tok_s": 10907,
+      "a100_fp16_throughput_tok_s": 3679,
+      "speedup": "3.0x",
+      "h100_first_token_ms": 102,
+      "a100_first_token_ms": 481,
+      "latency_speedup": "4.7x",
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H100vsA100.html"
+    },
+    "h200_throughput": {
+      "model": "Llama2-13B",
+      "throughput_tok_s": 12000,
+      "note": "Nearly 12,000 tokens/sec on H200 with TensorRT-LLM",
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H200launch.html"
+    },
+    "xqa_kernel_speedup": {
+      "model": "Llama-70B",
+      "speedup": "2.4x more throughput within same latency budget (XQA kernel)",
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/XQA-kernel.html"
+    },
+    "mlperf_h100_fp8": {
+      "speedup_vs_a100_fp16": "2x",
+      "speedup_with_fp8": "2x additional",
+      "total_speedup": "up to 4.5x",
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/H100vsA100.html"
+    },
+    "awq_falcon_180b_single_h200": {
+      "note": "Falcon-180B runs on a single H200 GPU with INT4 AWQ; 6.7x faster Llama-70B vs A100",
+      "url": "https://nvidia.github.io/TensorRT-LLM/blogs/Falcon180B-H200.html"
+    },
+    "sglang_minimax_h3_h200_2026": {
+      "model": "MiniMax-H3 (video+audio diffusion)",
+      "throughput_speedup_lossless": "1.95x",
+      "throughput_speedup_at_0.76_to_0.91_ssim": "up to 6.24x",
+      "url": "https://lmsys.org/blog/2026-08-27-minimax-h3-h200/"
+    },
+    "lmdeploy_vs_vllm_h800_gpt_oss": {
+      "engine": "TurboMind",
+      "speedup": "1.5x of vLLM on H800 for openai gpt-oss models",
+      "quantization": "MXFP4",
+      "url": "https://github.com/InternLM/lmdeploy"
+    }
+  },
+  "key_takeaways_2026": {
+    "version_line": "v1.x is the active release line; v1.3.0 GA imminent after v1.3.0rc29",
+    "major_2026_themes": [
+      "Native NVFP4 / MXFP4 on Blackwell for weights, activations, and KV cache",
+      "Decommissioning of legacy TensorRT backend (now PyTorch-only)",
+      "Disaggregated serving and KV-cache transfer built-in (NIXL)",
+      "Helix parallelism for multi-million-token decoding",
+      "Wide Expert Parallelism (Wide-EP) for MoE on NVL72",
+      "Sparse attention family (GVR V2, DSA, PrimTS, Rocket, MiniMax-M3, QSA) for long context",
+      "Six speculative-decoding algorithms unified: Draft, EAGLE3, NGram, MTP, PARD, DFlash + Suffix Automaton enhancer"
+    ],
+    "consumer_gpu_state": "Officially supported consumer SKU in 2026 is RTX 50 series (sm120 Blackwell); RTX 4090/3090 are best-effort with INT4 weight-only recipes. Most community work on GeForce uses vLLM/SGLang/exllamav2/lmdeploy rather than TensorRT-LLM.",
+    "framework_choice_short_form": "NVIDIA-only max throughput on Hopper/Blackwell: TensorRT-LLM. Hardware flexibility / new-model agility: SGLang. Chinese-LLM stack: LMDeploy. Broadest community: vLLM."
+  }
+}

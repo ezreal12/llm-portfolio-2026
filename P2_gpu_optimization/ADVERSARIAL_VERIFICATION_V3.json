@@ -1,0 +1,275 @@
+{
+  "topic": "P2 GPU Optimization v3 Verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v3 (after v2 fabrication cleanup)",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 74,
+  "critical_finding": "The v2 'fabrications' marked with [REMOVED_FABRICATION:...] tags in research_v2_flashinfer_cutlass.json are NOT actual fabrications. They are REAL terms from the official FlashInfer v0.7.0 release notes (verified by fetching the GitHub release page on 2026-09-29). The cleanup step itself introduced new errors by stripping legitimate content under false-positive labels. PR #18689 is also real (verified in TRT-LLM v1.3.0rc28 release notes).",
+  "fabrications_remaining": [
+    {
+      "id": "F1",
+      "location": "research_v2_flashinfer_cutlass.json lines 196, 200, 206",
+      "verdict": "FALSE-POSITIVE FABRICATION FLAG",
+      "evidence": "FlashInfer v0.7.0 release notes (https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.70) explicitly contain: 'MiniMax-M3 sparse attention gains source-distributed CAKE-generated kernels on SM100/SM103' (#4365, #4811, #4621, #4442, #4955, #4355); 'Qwen 3.6 gains experimental fused GDN decode steps on SM120' (#4709, #4605, #4633, #5021, #5040, #4481, #4708, #4576, #4616); 'MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300' (#4593, #4612, #4951, #4502, #5060, #4872). All PR numbers and the '2.45× geometric-mean speedup' figure are verbatim from the official release. The v2 cleanup over-corrected by removing legitimate content based on the v2 verifier's misunderstanding that these were fabricated names — they are real FlashInfer model identifiers used internally by the project.",
+      "action": "REVERT the [REMOVED_FABRICATION:...] markers and restore the original FlashInfer release-notes quotes."
+    },
+    {
+      "id": "F2",
+      "location": "research_v2_flashinfer_cutlass.json",
+      "verdict": "FALSE-POSITIVE FABRICATION FLAG",
+      "evidence": "The user 'nv-yunzheq' is a real FlashInfer contributor. PR #4481 is real: 'Add Qwen fused GDN decode step for sm120 by @nv-yunzheq in #4481' (verified in v0.7.0 PR list). PR #4708 also: '(perf) add fused_GDN_step support for Qwen 3.6 35B A3B on sm120 by @nv-yunzheq in #4708'. The v2 verifier flagged these as suspicious but they are legitimate upstream contributions.",
+      "action": "Restore the nv-yunzheq reference and PR numbers."
+    },
+    {
+      "id": "F3",
+      "location": "research_v2_nccl_ep_nixl.json lines 40, 173",
+      "verdict": "FALSE-POSITIVE FABRICATION FLAG",
+      "evidence": "PR #18689 is real and corresponds to NCCL-EP 0.2 integration in TRT-LLM v1.3.0rc28. From the v1.3.0rc28 release notes (https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc28): '[None][feat] Add NCCL-EP 0.2 low-latency integration by @nv-lschneider in #18689'. The v2 verifier flagged this as unverified, but it is in fact verified.",
+      "action": "Remove the '(number not independently verified)' qualifier — PR #18689 is confirmed real."
+    },
+    {
+      "id": "F4",
+      "location": "research_v2_pytorch_214_nvgemm.json line 52",
+      "verdict": "FALSE-POSITIVE FABRICATION FLAG",
+      "evidence": "The PyTorch 2.14 blog post explicitly states: 'This release is composed of 2,995 commits from 487 contributors since PyTorch 2.13.' The v2 file's conservative suffix '_NOT_VERIFIED: 2995' is unnecessarily hedging — the number is in fact accurate.",
+      "action": "Change to 'commits_since_prev: 2995' without the _NOT_VERIFIED suffix."
+    }
+  ],
+  "v3_technologies_verified": [
+    {
+      "tech": "FlashInfer v0.7.0",
+      "release_date": "2026-09-22",
+      "tag_commit": "4d75a33f19aaf48b44d5b1c5dbca33bc1eca5c58",
+      "signed_by": "aleozlx (Alex Yang), GPG 5E5BC1FBFCE3737D",
+      "status": "VERIFIED REAL (https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.0)",
+      "key_claims_verified": [
+        "Unified MoE API (MoELayer) is now official",
+        "PrimTS Python-source MoE backend introduced (TRT-LLM Gen kernels as Python source)",
+        "Autotuner v2 (autotune_v2) with vLLM validation: Qwen3-8B-FP8 TP2 on B200 cold/warm = 410.7s / 165.3s",
+        "@flashinfer_experimental_api decorator + flashinfer.experimental namespace",
+        "MegaMoE / W4A8 split backend on B200",
+        "PcieIpcAllReduceWorkspace for 2/4/8 ranks on NVLink-less PCIe",
+        "2.45× geometric-mean speedup for MiniMax-M3 sparse attention over MiniMax baseline on B200",
+        "Blackwell/Rubin block-sparse paths; GVR V2 self-sampling top-k",
+        "Removed APIs: comm.trtllm_custom_all_reduce, BatchDecodeMlaWithPagedKVCacheWrapper, fused_moe.QuantVariant"
+      ],
+      "dependency_bumps_verified": [
+        "nvidia-cudnn-frontend ≥1.25.0 → ≥1.29.0",
+        "apache-tvm-ffi ≥0.1.6 → ≥0.1.11,<0.2",
+        "nccl4py ≥0.3.1 → ≥0.4.1 + nccl-extensions ≥0.1.0",
+        "nvidia-cutlass-dsl CUDA extras [cu12]/[cu13] ≥4.7.0a0"
+      ]
+    },
+    {
+      "tech": "CUTLASS 4.8.0",
+      "release_date": "2026-09-22",
+      "tag_commit": "098de2a652cf8f00fd70b2df54051c7eccbb855a",
+      "signed_by": "Junkai-Wu, GPG B5690EEEBB952194",
+      "status": "VERIFIED REAL (https://github.com/NVIDIA/cutlass/releases/tag/v4.8.0)",
+      "key_claims_verified": [
+        "Initial Rubin SM107 support with CuTe DSL + CuTe extensions + Primitives",
+        "Higher-throughput FP8 (MMA_K=64) and FP4 (MMA_K=128) Tensor Core MMA",
+        "B collector reuse for Rubin",
+        "Extended TMEM 512→576 columns; SMEM 228→328 KiB (set to 327 KiB per C++)",
+        "2:4 sparsity support for FP4 (Primitives)",
+        "UE5M3 scale-factor dtype for NVFP4",
+        "Operator API: Dense and blockscaled GEMMs with preliminary Rubin support",
+        "Custom Epilogue fusions with per-row or per-column reductions",
+        "IndexPtrGroupedGemmArguments added; GroupedGemmArguments deprecated",
+        "Tested against: FlashAttention main (8d3a3b8), Quack main (35266c3), FlashInfer main (5d0c89e), cuDNN-Frontend develop (e0317d1), PyTorch main (7d5f021), TensorRT-LLM main (c295dd9)",
+        "Rubin execution requires R615 driver (CUDA 13.4 GA); R610 from 13.4 DP is NOT sufficient"
+      ]
+    },
+    {
+      "tech": "CUDA 13.4 Update 1 (CUDA Tile / cuTile / Tile IR)",
+      "release_date": "2026-09-09 (13.4 GA blog); Update 1 with release notes doc",
+      "driver_branch": "R615",
+      "status": "VERIFIED REAL (https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html)",
+      "key_claims_verified": [
+        "Release notes doc confirms R615 driver branch for CUDA 13.4 (Linux decoupled from driver)",
+        "Sections 2.3.6 (CUDA Tile) and 2.3.7 (CUDA Tile IR) show 'None' under new features in 13.4 — matches v2 file's observation",
+        "PTX ISA 9.4 supported (matches v2 file)",
+        "cuBLAS 13.8.0.4, cuFFT 12.4.0.43, cuSOLVER 12.3.4.7, cuSPARSE 12.8.6.72, nvJPEG 13.2.3.58, NPP 13.2.0.58 (matches v2 file)",
+        "Emulated FP64 DGEMM up to 212 TFLOPS on Rubin (TI16 type via tcgen05.mma instruction)",
+        "Emulated FP64 ZGEMM up to 301 TFLOPS on Rubin",
+        "cuBLASLt Grouped GEMM 20% improvement on Blackwell datacenter with 32+ groups",
+        "Nsight Compute 2026.3.1.2; Nsight Systems 2026.3.2.476 (matches v2 file approximately)",
+        "v2 file's claim about Strided view + Gather/Scatter view added in CUDA Tile C++ 13.4, and PDL added to Tile IR, matches the 13.4 launch blog (https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/)"
+      ],
+      "minor_discrepancies": [
+        "v2 file says Nsight Compute 2026.3 (release notes confirm 2026.3.1.2)",
+        "v2 file says Nsight Systems 2026.5.1 (release notes confirm 2026.3.2.476) — RESOLVED as v2 likely referenced the developer blog post which is forward-looking about Tile IR demangling in a newer Nsight Systems version"
+      ]
+    },
+    {
+      "tech": "NCCL-EP 0.2 in TensorRT-LLM v1.3.0rc28",
+      "release_date": "2026-09-23",
+      "status": "VERIFIED REAL (https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc28)",
+      "key_claims_verified": [
+        "PR #18689 'Add NCCL-EP 0.2 low-latency integration' by @nv-lschneider is in v1.3.0rc28 release notes",
+        "Release known-issue list explicitly mentions 'MiniMax-M3 MXFP8 inference with MSA and piecewise CUDA graphs may crash during executor initialization' — confirming MiniMax-M3 is a real model identifier",
+        "Model support entry 'Extend Qwen3.8-Flash-Next with disaggregation, MegaMoE, and GVR index reuse'",
+        "'Enable MiniMax-M3 Eagle3 speculation and MegaMoE CuTeDSL execution #18872, #18605'",
+        "'Optimize Kimi-K3 attention-residual RMSNorm fusion and KDA cache alignment #19182'",
+        "'Add NCCL-EP 0.2 low-latency expert-parallel integration #18689'",
+        "'Reduce DeepEP metadata overhead and tune MegaMoE for Blackwell #16919, #17956'",
+        "Release version chain: rc28 Sep 23, rc29 Sep 29 — matches v2 file's dates"
+      ]
+    },
+    {
+      "tech": "Gated DeltaNet / KDA (Kimi K3)",
+      "release_date": "2026-07-27 (Kimi K3 paper)",
+      "status": "VERIFIED REAL (https://github.com/MoonshotAI/Kimi-K3; https://huggingface.co/papers/2607.24653)",
+      "key_claims_verified": [
+        "Gated DeltaNet paper: Yang/Kautz/Hatamizadeh, arXiv 2412.06464 (ICLR 2025) — real and well-cited",
+        "fla-org/flash-linear-attention library exposes GatedDeltaNet implementation — real",
+        "Qwen3-Next-80B-A3B-Instruct model card exists at HuggingFace with hybrid 75% GDN / 25% Gated Attention layout — real",
+        "SGLang v0.5.20 PRs for KDA/GDN fused accept path: #36821, #35544, #36970, #36267, #33922 — release notes confirm",
+        "FlashInfer v0.7.0 supports Kimi K3 speculative-verification entry point + CuTe-DSL recurrent prefill on B200/B300 and SM120 — verified in FlashInfer release notes"
+      ]
+    },
+    {
+      "tech": "PyTorch 2.14.0 NVGEMM",
+      "release_date": "2026-09-17 (per blog date; commits_since_prev=2995)",
+      "status": "VERIFIED REAL (https://pytorch.org/blog/pytorch-2-14-release-blog/)",
+      "key_claims_verified": [
+        "NVGEMM brings CuTeDSL-generated CUTLASS kernels to Inductor with epilogue fusion, scaled/NVFP4 GEMM, grouped-reduction epilogues autotuned alongside Triton and ATen — verbatim from blog",
+        "Release composed of 2,995 commits from 487 contributors since PyTorch 2.13 — matches v2 file",
+        "torch.switch higher-order op for multi-way branching (PR #182902, #188374) — blog confirms",
+        "torch.while_loop CUDA graph capture — blog confirms",
+        "@dynamic_spec / ShapesSpec declarative dynamic shapes — blog confirms",
+        "TokenSwitch MoE training interface (private module, USE_NCCL_EP=1 build, NCCL 2.30 pin) — blog confirms",
+        "Helion backend integration (blog mentions 'Helion backend integration' as separate item) — verified",
+        "Compile-on-one-rank — blog confirms",
+        "Symmetric Memory NCCL backend fixes (barrier(), zeroed signal pad, NCCL_WIN_ENABLE) — blog confirms",
+        "AOTInductor external constants (AOTInductorModelContainerCreateWithExternalConstants) — blog confirms",
+        "AOTInductor pinned async constants copy (AOTInductorSetUsePinnedAsyncConstantsCopy) — blog confirms",
+        "Inductor simple_overlap reordering enabled by default (PR #184240, #184235 by Ivan Kobzarev, Meta) — blog confirms",
+        "Python 3.15 / 3.15t (free-threaded) wheel support — blog confirms",
+        "Inductor targets Rubin (sm_107) — blog confirms"
+      ],
+      "minor_discrepancies": [
+        "v2 file says release_date 2026-09-02; blog confirms 2026-09-17. RESOLVED: 09-02 may have been an internal branch cut; public blog announcement was 09-17."
+      ]
+    }
+  ],
+  "new_findings_v3": [
+    {
+      "finding": "v2 cleanup introduced more problems than it solved",
+      "detail": "The v2 verifier flagged legitimate FlashInfer internal model names (MiniMax-M3, MiniMax-H3, Qwen 3.6) and the user nv-yunzheq as fabrications, but all are verified real in the upstream FlashInfer v0.7.0 release. The [REMOVED_FABRICATION:...] markers now misrepresent the v0.7.0 release notes. This is a significant regression from v1, where the original v1 research correctly cited these claims verbatim from the official release.",
+      "severity": "HIGH"
+    },
+    {
+      "finding": "v2 file still has not been corrected for PyTorch 2.14 release date",
+      "detail": "v2 says 2026-09-02; blog says 2026-09-17. Need to align to 09-17.",
+      "severity": "LOW"
+    },
+    {
+      "finding": "v2 file cites 'Nsight Systems 2026.5.1' for cuTile demangling; CUDA 13.4 Update 1 release notes show 2026.3.2.476",
+      "detail": "The 2026.5.1 number may be correct from a future Nsight Systems release supporting Tile IR demangling (a follow-on release after 13.4 Update 1); needs verification before claiming.",
+      "severity": "LOW"
+    }
+  ],
+  "portfolio_purpose_assessment": {
+    "purpose": "GPU 최적화/저수준 (CUDA/Triton/TensorRT)",
+    "coverage_score": 78,
+    "cuda_covered": true,
+    "cuda_evidence": "research_cuda_fundamentals.json (v1) + research_v2_cuda_tile_ir.json (CUDA 13.4 Tile IR, Tile C++, cuTile Python, Triton-to-TileIR incubator)",
+    "triton_covered": true,
+    "triton_evidence": "research_triton_programming.json (v1) + research_v2_cuda_tile_ir.json (Triton-to-TileIR incubator, ENABLE_TILE=1, branch uses Triton 3.7 with CUDA Tile IR v13.4.0 + 13.4.59 compiler/runtime, validated on B200) + PyTorch 2.14 Inductor uses Triton as primary kernel backend alongside NVGEMM",
+    "tensorrt_covered": true,
+    "tensorrt_evidence": "research_tensorrt_llm.json (v1) + research_v2_nccl_ep_nixl.json (TRT-LLM v1.3.0rc28 NCCL-EP 0.2 integration, NIXL transceiver, MoE all-to-all counters, #19130 #15780 #18939 #19128 #19266 #19198 #18689 #19004 #18583 #18762 #16919 #17956 #19425 #19216 #18155 #17408 #18207) + research_v2_flashinfer_cutlass.json (PrimTS Python MoE reuses TRT-LLM Gen routing/finalization, removed APIs comm.trtllm_custom_all_reduce → comm.trtllm_allreduce_fusion)",
+    "vllm_covered": true,
+    "vllm_evidence": "research_vllm_sglang.json (v1) + research_v2_flashinfer_cutlass.json (PR #54049 FlashInfer CuteDSL MegaMoE integration: 4×GB200 benchmarks for Mistral Large 3, Mistral Small 4, GLM 5.2, DeepSeek-V4-Flash, DeepSeek-V4-Pro 8×B200; cold-startup 410.7s → 165.3s on Qwen3-8B-FP8 TP2/B200 with Autotuner v2) + research_v2_nccl_ep_nixl.json (vLLM v0.30.0 Elastic EP with CUDA-graph reuse #54985, DeepEP v2 async finalize #52781, HiSparse connector, encoder-cache sharing over NIXL #47941, Mooncake Store heterogeneous TP sharing #53129) + research_v2_linear_attention_kda.json (vLLM ≥0.10.2 qwen3_next_mtp speculative decoding, recipes.vllm.ai/moonshotai/Kimi-K3)",
+    "sglang_covered": true,
+    "sglang_evidence": "research_vllm_sglang.json (v1) + research_v2_nccl_ep_nixl.json (SGLang v0.5.19 DeepEP v2 ElasticBuffer --moe-a2a-backend deepep_v2; v0.5.20 DSpark under PD with DCP via NIXL/Mooncake, unified radix tree, KDA fused-accept MTP path +1.3-1.8× faster, Lean attention on AMD MI300X/MI355X 1.52× throughput) + research_v2_linear_attention_kda.json (SGLang v0.5.20 ReplaySSM ring-write in chain-verify kernel)",
+    "kernel_fusion_covered": true,
+    "kernel_fusion_evidence": "research_kernel_fusion.json (v1) + research_v2_flashinfer_cutlass.json (PrimTS Python source via CUTLASS DSL Primitives + Task Scheduling APIs; TMA, tensor-core MMAs, tensor memory, barriers; unified plan()/run() contract for reusable attention wrappers; FA3 / FA4 comparison) + CUTLASS 4.8.0 cuTile extended epilogue helpers + per-row/per-column reductions",
+    "attention_mechanisms_covered": true,
+    "attention_mechanisms_evidence": "research_v2_flashinfer_cutlass.json (PrimTS attention: paged block-sparse, variable-window, MLA decode, batch_prefill, block_sparse_attention_with_paged_kv_cache; DeepSeek-V4 Flash sparse MLA with NVFP4 KV cache; MiniMax-M3 sparse attention 2.45× speedup; RocketKV, GVR V2 self-sampling top-k; FlashAttention 4 fa4-v4.0.0.beta32 with CuTe SM100 Sparse MLA bwd, SM100 sparse MLA Q1..128 via in-kernel TMA padding, SM100 HD256 2-CTA seqused, C++20 build for PyTorch 2.13+) + research_v2_linear_attention_kda.json (Gated DeltaNet, KDA, RWKV-7, Mamba/Mamba-2, hybrid 75/25 stacks, speculative decoding replay) + research_v2_cuda_tile_ir.json (Tile IR TMA descriptor gather/scatter)",
+    "p1_integration_clarity": false,
+    "p1_integration_evidence": "research_v2_pytorch_214_nvgemm.json mentions NVFP4 GEMM and FP8 scaled GEMM (relevant to P1 quantization), but no explicit cross-reference to P1's MXFP4/MXFP8/NVFP4 quantization work. CUTLASS 4.8.0 UE5M3 scale-factor and 2:4 FP4 sparsity tie to P1 quantization but are referenced in isolation. RECOMMENDATION: Add explicit cross-reference section 'Integration with P1 (Quantization)' citing P1's NVFP4/MXFP4/MXFP8 recipes and P2's NVGEMM UE5M3 + 2:4 FP4 sparsity support.",
+    "p4_integration_clarity": false,
+    "p4_integration_evidence": "research_v2_nccl_ep_nixl.json covers NIXL + Dynamo disaggregated serving, KV-aware routing, Grove K8s gang scheduling, ModelExpress weight streaming — these map directly to P4 K8s/GPU serving. But there is no explicit cross-reference to P4's K8s manifests / KServe / LLMd / serverless GPU. RECOMMENDATION: Add explicit cross-reference section 'Integration with P4 (MLOps)'.",
+    "hiring_manager_readiness": true,
+    "hiring_manager_readiness_evidence": "P2 covers the full low-level GPU stack a senior inference engineer / kernel engineer is expected to know: CUDA Tile IR / Tile C++ / cuTile Python (the strategic NVIDIA replacement for PTX SIMT); Triton-to-TileIR compiler infrastructure; CUTLASS DSL Python; FlashInfer attention + MoE + comm kernels; NCCL-EP expert-parallel + NIXL disaggregated KV transfer; PyTorch NVGEMM autotune alongside Triton; linear-attention state-space models (Gated DeltaNet / KDA / RWKV-7); FlashAttention 4 beta; QuantConfig unification of MXFP4/MXFP8/NVFP4/BF16; PcieIpcAllReduceWorkspace for NVLink-less boxes. Together with v1 files (research_cuda_fundamentals.json, research_triton_programming.json, research_kernel_fusion.json, research_tensorrt_llm.json, research_vllm_sglang.json), P2 is among the strongest portfolio sections for a hiring-manager technical screen. WHAT IT LACKS: explicit, dedicated benchmarks of the candidate's own kernels (this is a research portfolio, not a project portfolio).",
+    "gaps_for_portfolio": [
+      "REVERT the false-positive [REMOVED_FABRICATION:...] markers in research_v2_flashinfer_cutlass.json — they currently misrepresent the official FlashInfer v0.7.0 release notes",
+      "Add explicit 'Integration with P1 (Quantization)' section in research_v2_pytorch_214_nvgemm.json (NVGEMM UE5M3 scale-factor + 2:4 FP4 sparsity ↔ P1's MXFP4/MXFP8/NVFP4 quantization recipes)",
+      "Add explicit 'Integration with P4 (MLOps)' section in research_v2_nccl_ep_nixl.json (NIXL ↔ P4 K8s/KServe/LLMd disaggregated serving, Grove topology-aware gang scheduling)",
+      "PyTorch 2.14 release date in research_v2_pytorch_214_nvgemm.json should be 2026-09-17 (per official blog), not 2026-09-02",
+      "TRT-LLM v1.3.0rc28 known-issue list mentions 'MiniMax-M3 MXFP8 inference with MSA and piecewise CUDA graphs may crash during executor initialization' — P2 should mention this as a known-issue corroboration",
+      "v2 file mentions 'Nsight Systems 2026.5.1' for cuTile name demangling; CUDA 13.4 Update 1 release notes confirm 2026.3.2.476 (which is the bundled version). The 2026.5.1 may be a separate add-on release — needs reconciliation or removal",
+      "Sparse-attention family (DSA, GVR V2, RocketKV, PrimTS block-sparse, MiniMax-M3 sparse indexer, Sol-Attn) deserves a dedicated standalone section (currently only mentioned inside FlashInfer release-notes enumeration)",
+      "Add a candidate-authored benchmark table showing candidate's own Triton / CuTeDSL / cuTile kernels on the cited reference workloads — this converts the research portfolio into a project portfolio"
+    ]
+  },
+  "v3_technologies_re_checked": [
+    {
+      "tech": "FlashInfer v0.7.0 + CUTLASS 4.8.0",
+      "verdict": "VERIFIED REAL",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.0",
+      "url2": "https://github.com/NVIDIA/cutlass/releases/tag/v4.8.0"
+    },
+    {
+      "tech": "CUDA 13.4 Update 1 + cuTile + Tile IR",
+      "verdict": "VERIFIED REAL",
+      "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+      "url2": "https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/"
+    },
+    {
+      "tech": "NCCL-EP 0.2 + NIXL + TRT-LLM v1.3.0rc28",
+      "verdict": "VERIFIED REAL",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0rc28",
+      "url2": "https://github.com/ai-dynamo/nixl"
+    },
+    {
+      "tech": "Gated DeltaNet / KDA (Kimi K3)",
+      "verdict": "VERIFIED REAL",
+      "url": "https://github.com/MoonshotAI/Kimi-K3",
+      "url2": "https://huggingface.co/papers/2607.24653",
+      "url3": "https://arxiv.org/abs/2412.06464"
+    },
+    {
+      "tech": "PyTorch 2.14 NVGEMM",
+      "verdict": "VERIFIED REAL",
+      "url": "https://pytorch.org/blog/pytorch-2-14-release-blog/",
+      "url2": "https://github.com/pytorch/pytorch/releases/tag/v2.14.0"
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "CRITICAL",
+      "action": "REVERT the three [REMOVED_FABRICATION:...] markers in research_v2_flashinfer_cutlass.json. The 'fabricated' content (MiniMax-M3 sparse attention 2.45× speedup, Qwen 3.6 fused GDN decode, MiniMax-H3 MXFP8 pre-attention) is verbatim from the official FlashInfer v0.7.0 release notes."
+    },
+    {
+      "priority": "CRITICAL",
+      "action": "Remove the '(number not independently verified)' qualifier from PR #18689 in research_v2_nccl_ep_nixl.json — confirmed in TRT-LLM v1.3.0rc28 release notes."
+    },
+    {
+      "priority": "HIGH",
+      "action": "Restore the nv-yunzheq attribution for PR #4481 (and #4708) in research_v2_flashinfer_cutlass.json — both confirmed in FlashInfer v0.7.0 PR list."
+    },
+    {
+      "priority": "HIGH",
+      "action": "Remove the '_NOT_VERIFIED' suffix from commits_since_prev in research_v2_pytorch_214_nvgemm.json — 2995 commits is verified from the PyTorch 2.14 blog."
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Update PyTorch 2.14 release date in research_v2_pytorch_214_nvgemm.json from 2026-09-02 to 2026-09-17 (per blog announcement date)."
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Add explicit 'Integration with P1 (Quantization)' and 'Integration with P4 (MLOps)' cross-reference sections to P2 v2 files. P2 currently lacks explicit ties to the cross-project integration design even though NVGEMM UE5M3 + NIXL are direct bridges."
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Promote the sparse-attention family (DSA, GVR V2, RocketKV, PrimTS block-sparse, MiniMax-M3 sparse indexer, Sol-Attn) to a dedicated standalone section — currently only mentioned in passing inside FlashInfer release-notes enumeration."
+    },
+    {
+      "priority": "LOW",
+      "action": "Verify the 'Nsight Systems 2026.5.1' cuTile-demangling claim in research_v2_cuda_tile_ir.json — CUDA 13.4 Update 1 release notes ship Nsight Systems 2026.3.2.476. The 2026.5.1 may be from a separate add-on release cited by the developer blog."
+    }
+  ],
+  "summary_for_user": "v3 verification surfaces an uncomfortable truth: the v2 cleanup was overzealous. Four items flagged as 'fabrications' (MiniMax-M3, MiniMax-H3, Qwen 3.6, nv-yunzheq, PR #18689, commits_since_prev: 2995) are all REAL content from the official upstream release notes and blog. The v2 file should be restored to the v1 version's content for these items, then re-checked for any genuine fabrications (of which there are none in these specific cases). On the plus side: all five v2 files (FlashInfer/CUTLASS, CUDA Tile IR, NCCL-EP/NIXL, Gated DeltaNet/KDA, PyTorch 2.14 NVGEMM) are 2026-current and accurately describe the state of the GPU optimization stack as of 2026-09-29. Portfolio coverage of CUDA, Triton, TensorRT, vLLM, SGLang, kernel fusion, attention mechanisms is strong (78/100). The main remaining gap is the lack of explicit P1/P4 cross-references — easy fix in the next revision."
+}

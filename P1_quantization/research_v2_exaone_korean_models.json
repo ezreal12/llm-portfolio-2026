@@ -1,0 +1,421 @@
+{
+  "topic": "K-EXAONE 2.0 & EXAONE-4.5 Korean Model Quantization 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "note": "Adversarial verification correction: the 2026 LG AI Research flagship is K-EXAONE 2.0 750B-A37B (NOT the earlier K-EXAONE 236B-A23B which was the prior generation). The 236B/23B model still exists on HF as the predecessor that K-EXAONE 2.0 was scaled 'more than three times' from via upcycling.",
+  "sources": [
+    {
+      "id": "hf_org",
+      "title": "LGAI-EXAONE HuggingFace Organization (LG AI Research)",
+      "url": "https://huggingface.co/LGAI-EXAONE",
+      "type": "primary",
+      "notes": "Lists all 50 official EXAONE models, 5 datasets, 9 collections, and 2 papers. Confirms K-EXAONE 2.0 collection has 5 items, EXAONE 4.5 collection has 5 items."
+    },
+    {
+      "id": "hf_k_exaone_2_bf16",
+      "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+      "type": "primary",
+      "notes": "BF16 base MoE. 749B params, 37B active. Apache-2.0. Updated Aug 7. 3.24k downloads/month."
+    },
+    {
+      "id": "hf_k_exaone_2_fp8",
+      "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8",
+      "type": "primary",
+      "notes": "FP8 quantized variant. 1.16k downloads/month. F8_E4M3 tensor type."
+    },
+    {
+      "id": "hf_k_exaone_2_nvfp4",
+      "title": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4",
+      "type": "primary",
+      "notes": "NVFP4 (Blackwell-native 4-bit) variant. 411B params (post-quantization). 470 downloads/month."
+    },
+    {
+      "id": "hf_exaone_4_5_fp8",
+      "title": "LGAI-EXAONE/EXAONE-4.5-33B-FP8",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-FP8",
+      "type": "primary",
+      "notes": "FP8 native quantized VLM. 34B params (31.7B LM + 1.29B vision encoder). 262K context. 48.4k downloads/month."
+    },
+    {
+      "id": "hf_exaone_4_5_awq",
+      "title": "LGAI-EXAONE/EXAONE-4.5-33B-AWQ",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-AWQ",
+      "type": "primary",
+      "notes": "AWQ with 4-bit group-wise weight-only quantization (W4A16g128). 8B post-quant size. 4.49k downloads/month."
+    },
+    {
+      "id": "hf_exaone_4_5_gguf",
+      "title": "LGAI-EXAONE/EXAONE-4.5-33B-GGUF",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF",
+      "type": "primary",
+      "notes": "GGUF quantized variant for llama.cpp/Ollama/LM Studio. 2.67k downloads/month."
+    },
+    {
+      "id": "hf_exaone_4_0_32b",
+      "title": "LGAI-EXAONE/EXAONE-4.0-32B",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B",
+      "type": "primary",
+      "notes": "Hybrid reasoning model. 30.95B params (without embeddings), 131K context. Released Jul 2025 (arXiv:2507.11407). 25k downloads/month."
+    },
+    {
+      "id": "hf_k_exaone_236b",
+      "title": "LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "type": "primary",
+      "notes": "PREDECESSOR model (NOT current flagship). 236B/23B MoE. 19k downloads. K-EXAONE 2.0 was scaled 'more than 3x' from this via upcycling."
+    },
+    {
+      "id": "arxiv_k_exaone_2",
+      "title": "K-EXAONE 2.0 Technical Report (arXiv:2608.04505)",
+      "url": "https://arxiv.org/abs/2608.04505",
+      "type": "primary",
+      "notes": "Published Aug 5, 2026. Authored by LG AI Research. 29 paper discussions on HF."
+    },
+    {
+      "id": "arxiv_exaone_4_5",
+      "title": "EXAONE 4.5 Technical Report (arXiv:2604.08644)",
+      "url": "https://arxiv.org/abs/2604.08644",
+      "type": "primary",
+      "notes": "Published Apr 9, 2026. 74 paper discussions."
+    },
+    {
+      "id": "hf_dataset_kmmlu",
+      "title": "LGAI-EXAONE/KMMLU-Pro",
+      "url": "https://huggingface.co/datasets/LGAI-EXAONE/KMMLU-Pro",
+      "type": "primary",
+      "notes": "Korean professional knowledge benchmark. 2.82k rows, 769 downloads. Public dataset."
+    },
+    {
+      "id": "hf_dataset_kolongrag",
+      "title": "LGAI-EXAONE/Ko-LongRAG",
+      "url": "https://huggingface.co/datasets/LGAI-EXAONE/Ko-LongRAG",
+      "type": "primary",
+      "notes": "Korean long-context RAG benchmark. 600 rows."
+    }
+  ],
+  "models": {
+    "k_exaone_2_750b": {
+      "name": "K-EXAONE-2.0-750B-A37B",
+      "vendor": "LG AI Research",
+      "release": "August 2026",
+      "is_2026_flagship": true,
+      "predecessor": "K-EXAONE-236B-A23B (scaled >3x via upcycling)",
+      "hf_url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+      "license": "Apache-2.0",
+      "architecture": "MoE",
+      "total_params": "750B (749B on HF)",
+      "active_params": "37B",
+      "hidden_dim": 6144,
+      "intermediate_size": 18432,
+      "layers": "78 main layers (2 dense heading + 76 sparse) + 1 MTP",
+      "attention_pattern": "1 x Global (NoPE) + 1 x 4096 SWA + 19 x [3 x 128 SWA + 1 x Global]",
+      "attention_heads": "64 Q-heads / 8 KV-heads (GQA)",
+      "head_dim": 128,
+      "experts": "1 shared + 256 total + 8 activated",
+      "expert_dim": 2048,
+      "vocab_size": 153600,
+      "context_length": 262144,
+      "knowledge_cutoff": "2025 Q2",
+      "training_innovations": [
+        "Upcycling from K-EXAONE predecessor (depth + width expansion)",
+        "Clamping after two SwiGLU branches mitigates exploding activations in deeper layers",
+        "Continual pretraining, difficulty-focused mid-training, and post-training"
+      ],
+      "languages_supported": ["Korean", "English", "Spanish", "German", "Japanese", "Vietnamese", "French", "Italian", "Polish", "Portuguese"],
+      "speculative_decoding": ["MTP (Multi-Token Prediction) via vLLM/SGLang", "DSpark (dedicated HF repo: K-EXAONE-2.0-750B-A37B-DSpark)"],
+      "inference_speedup": "~3-5x via MTP or DSpark speculative decoding",
+      "reasoning_mode": "enable_thinking=True (default), supports preserve_thinking for agentic workflows",
+      "tool_calling": "qwen3_coder (SGLang) / qwen3_xml (vLLM) parsers",
+      "deployment_requirements": "2 nodes x 8 x H200 GPUs (TP=16) for full BF16; 1 node x 8 x H200 (TP=8) for FP8",
+      "quantization_variants": {
+        "bf16": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B (749B, F32+BF16)",
+        "fp8": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8 (749B, F8_E4M3)",
+        "nvfp4": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4 (411B post-quant, Blackwell-native)"
+      }
+    },
+    "exaone_4_5_33b_fp8": {
+      "name": "EXAONE-4.5-33B-FP8",
+      "vendor": "LG AI Research",
+      "release": "August 9, 2026 (FP8 variant of EXAONE-4.5-33B base released Jul 6, 2026)",
+      "type": "Image-Text-to-Text (multimodal VLM)",
+      "hf_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-FP8",
+      "license": "EXAONE AI Model License Agreement 1.2 - NC",
+      "architecture": "Dense (LM) + Vision Encoder",
+      "total_params": "34B (31.7B language + 1.29B vision encoder + 1B misc)",
+      "hidden_dim": 5120,
+      "intermediate_size": 27392,
+      "layers": "64 main + 1 MTP",
+      "attention_pattern": "16 x (3 sliding window + 1 global)",
+      "sw_sliding_window_size": 4096,
+      "attention_heads": "40 Q-heads / 8 KV-heads (GQA)",
+      "head_dim": 128,
+      "vocab_size": 153600,
+      "context_length": 262144,
+      "knowledge_cutoff": "December 2024",
+      "quantization": "FP8 (F8_E4M3) native",
+      "vision_encoder": "GQA with 2D RoPE",
+      "norm": "Reordered Norm: normalization after Attention/MLP, before residual connection (Post-LN)",
+      "deployment": "Single H200 GPU or 2x A100-40GB via TP=2 with 256K context",
+      "tensor_types_supported_in_repo": ["BF16", "F8_E4M3"],
+      "inference_engines": ["TensorRT-LLM (zero-day support)", "vLLM >=0.5.8", "SGLang (lkm2835 fork)", "transformers >=5.8.0"],
+      "speculative_decoding": "MTP via vLLM (num_speculative_tokens=3) or EAGLE via SGLang",
+      "language_coverage": "6 languages (Korean + 5 others)",
+      "first_exaone_vlm": true,
+      "quantization_variants": {
+        "bf16": "LGAI-EXAONE/EXAONE-4.5-33B (54.2k downloads/month)",
+        "fp8": "LGAI-EXAONE/EXAONE-4.5-33B-FP8 (48.4k downloads/month, official)",
+        "awq_int4": "LGAI-EXAONE/EXAONE-4.5-33B-AWQ (8B post-quant, W4A16g128)",
+        "gguf": "LGAI-EXAONE/EXAONE-4.5-33B-GGUF (for llama.cpp/Ollama)"
+      },
+      "fp8_vs_bf16_quality": "Negligible degradation: MMMU 78.1 vs 78.7, K-Viscuit 81.8 vs 80.1, KRETA 91.0 vs 91.9. Average drop <0.5 points across 10 VLM benchmarks.",
+      "awq_vs_bf16_quality": "Slightly larger drop: MMMU 77.4 vs 78.7, MathVista 84.3 vs 85.0. Acceptable for edge/single-GPU deployment."
+    },
+    "exaone_4_0_series_evolution": {
+      "context": "Predecessor generation. Released July 2025 (arXiv:2507.11407).",
+      "exaone_4_0_32b": {
+        "hf_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B",
+        "params": "32B (30.95B without embeddings)",
+        "context": 131072,
+        "layers": 64,
+        "vocab_size": 102400,
+        "innovation": "Hybrid reasoning (non-reasoning + reasoning modes selectable via enable_thinking)",
+        "attention": "Hybrid: 3 SWA + 1 Global (NoPE for global)",
+        "norm": "QK-Reorder-Norm (Post-LN + RMS norm after Q/K projection)",
+        "languages": "English, Korean, Spanish",
+        "quantization_community_variants": "20+ community quantizations on HF (GGUF, AWQ, GPTQ, etc.)"
+      },
+      "exaone_4_0_1_2b": {
+        "purpose": "On-device deployment",
+        "params": "1.28B",
+        "languages": "English, Korean, Spanish"
+      },
+      "transition_to_4_5": "EXAONE 4.5 inherits EXAONE 4.0's hybrid attention and Reordered Norm, adds vision encoder (1.29B), extends context to 262K, expands vocab to 153,600."
+    },
+    "k_exaone_236b_predecessor": {
+      "name": "K-EXAONE-236B-A23B",
+      "hf_url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "role": "PREDECESSOR to K-EXAONE 2.0 (not current flagship)",
+      "status": "Still available on HF, 19k downloads/month, but superseded by 750B",
+      "clarification": "The 236B/23B model was the previous Korean flagship. K-EXAONE 2.0 750B is the 2026 flagship scaled >3x via upcycling."
+    }
+  },
+  "korean_benchmarks": {
+    "note": "All Korean benchmark numbers below are from official EXAONE 4.5 and K-EXAONE 2.0 model cards.",
+    "korean_language_benchmarks": {
+      "KMMLU-Pro": {
+        "k_exaone_2_750b": 69.1,
+        "k_exaone_236b": 67.3,
+        "exaone_4_5_33b": 67.6,
+        "exaone_4_0_32b_reasoning": 67.7,
+        "qwen3.5": 77.4,
+        "glm_5_1": 75.8,
+        "deepseek_v4_pro_max": 80.5,
+        "dataset_hf": "https://huggingface.co/datasets/LGAI-EXAONE/KMMLU-Pro"
+      },
+      "KMMLU-Redux": {
+        "exaone_4_0_32b_reasoning": 72.7,
+        "qwen3_235b": 74.5,
+        "deepseek_r1_0528": 77.0
+      },
+      "KSM_HRM8K": {
+        "k_exaone_2_750b": 91.1,
+        "k_exaone_236b": 91.9,
+        "exaone_4_0_32b_reasoning": 87.6
+      },
+      "Click": {
+        "k_exaone_2_750b": 84.2,
+        "k_exaone_236b": 83.9,
+        "qwen3.5": 88.9
+      },
+      "KoBALT": {
+        "exaone_4_5_33b": 52.1,
+        "qwen3_vl_235b": 51.1,
+        "qwen3.5_27b": 54.9,
+        "gpt5_mini": 63.6
+      },
+      "Ko-LongBench": {
+        "k_exaone_2_750b": 89.6,
+        "k_exaone_236b": 86.8,
+        "qwen3.5": 91.3,
+        "dsv4_pro_max": 91.4,
+        "exaone_4_0_32b_nonreasoning": 76.9
+      }
+    },
+    "korean_vlm_benchmarks": {
+      "KMMMU": {
+        "exaone_4_5_33b": 42.7,
+        "qwen3_vl_235b": 42.1,
+        "gpt5_mini": 42.6,
+        "qwen3.5_27b": 51.7
+      },
+      "K-Viscuit": {
+        "exaone_4_5_33b": 80.1,
+        "qwen3_vl_235b": 83.9,
+        "gpt5_mini": 78.5
+      },
+      "KRETA": {
+        "exaone_4_5_33b": 91.9,
+        "gpt5_mini": 94.8,
+        "qwen3_vl_235b": 92.8,
+        "qwen3.5_27b": 96.5
+      }
+    },
+    "korean_safety_benchmarks": {
+      "KGC-Safety": {
+        "k_exaone_2_750b": 99.8,
+        "k_exaone_236b": 96.1,
+        "glm_5_1": 69.3
+      },
+      "ROK-Fortress": {
+        "k_exaone_2_750b": 89.5,
+        "k_exaone_236b": 60.9,
+        "dsv4_pro_max": 47.6
+      }
+    },
+    "long_context_benchmarks": {
+      "OpenAI-MRCR": {
+        "k_exaone_2_750b": 94.4,
+        "k_exaone_236b": 52.3,
+        "qwen3.5": 93.0,
+        "dsv4_pro_max": 92.9
+      },
+      "AA-LCR": {
+        "k_exaone_2_750b": 56.2,
+        "exaone_4_5_33b": 50.6,
+        "qwen3.5": 65.7
+      }
+    }
+  },
+  "quantization_recipes": {
+    "k_exaone_2_750b_a37b_fp8_serving": {
+      "model": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8",
+      "inference_engines": ["SGLang (lkm2835/add-k-exaone2 fork)", "vLLM (lkm2835/add-k-exaone2 fork)"],
+      "transformers_branch": "nuxlear/transformers@add-k-exaone2",
+      "sglang_command_example": "sglang serve --model-path LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8 --tp 8 --kv-cache-dtype fp8_e4m3 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --speculative-algo EAGLE --speculative-num-steps 4 --swa-full-tokens-ratio 0.3",
+      "vllm_command_example": "vllm serve LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-FP8 --tensor-parallel-size 8 --kv-cache-dtype fp8_e4m3 --speculative_config '{\"method\":\"mtp\",\"num_speculative_tokens\":4}'",
+      "hardware_target": "1 node x 8 x NVIDIA H200 (TP=8) with FP8 weights; 2 nodes x 8 H200 (TP=16) with BF16",
+      "memory_savings_vs_bf16": "~50% (FP8 weights vs BF16)",
+      "notes": "DSpark speculative decoding not yet supported on vLLM (HF reports limitation). B200 GPUs require --disable-prefill-cuda-graph flag to avoid model generation collapse."
+    },
+    "k_exaone_2_750b_a37b_nvfp4_serving": {
+      "model": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B-NVFP4",
+      "target_hardware": "NVIDIA Blackwell (B200/GB200)",
+      "size_post_quant": "411B (vs 749B BF16, 749B FP8)",
+      "use_case": "Frontier-scale deployment on Blackwell clusters with 4-bit weights"
+    },
+    "exaone_4_5_33b_fp8_serving": {
+      "model": "LGAI-EXAONE/EXAONE-4.5-33B-FP8",
+      "engines": ["TensorRT-LLM (zero-day)", "vLLM >=0.5.8", "SGLang (lkm2835/add-exaone4_5 fork)"],
+      "trtllm_command": "trtllm-serve LGAI-EXAONE/EXAONE-4.5-33B-FP8 --tp_size 2 --reasoning-parser qwen3",
+      "vllm_command": "vllm serve LGAI-EXAONE/EXAONE-4.5-33B-FP8 --tensor-parallel-size 2 --max-model-len 262144 --speculative_config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}' --limit-mm-per-prompt '{\"image\":64}'",
+      "hardware": "Single H200 or 2x A100-40GB (TP=2) for 256K context",
+      "quality_retention_fp8_vs_bf16": "Negligible (<0.5pp avg drop across 10 VLM benchmarks)"
+    },
+    "exaone_4_5_33b_awq_serving": {
+      "model": "LGAI-EXAONE/EXAONE-4.5-33B-AWQ",
+      "format": "AWQ W4A16g128 (4-bit weight-only, group-wise quantization)",
+      "size_post_quant": "~8B (vs 33B BF16)",
+      "hardware": "Single H200 or 2x A100-40GB (TP=2) for 256K context",
+      "use_case": "Memory-constrained deployment, single-GPU servers",
+      "quality_retention_awq_vs_bf16": "Small drop (1-3pp on most benchmarks)"
+    },
+    "exaone_4_5_33b_gguf": {
+      "model": "LGAI-EXAONE/EXAONE-4.5-33B-GGUF",
+      "format": "GGUF (llama.cpp, Ollama, LM Studio compatible)",
+      "use_case": "Local/CPU/edge deployment with various quantization levels (Q4_K_M, Q5_K_M, Q8_0, etc.)"
+    }
+  },
+  "deployment_recommendations": {
+    "tier_1_frontier_korean_apps": {
+      "recommended_model": "K-EXAONE-2.0-750B-A37B-FP8",
+      "reasoning": "Best open Korean frontier model. Apache-2.0 license (commercial-friendly). SOTA on Korean safety (KGC-Safety 99.8, ROK-Fortress 89.5). Strong multilingual (10 languages).",
+      "hardware": "2x 8xH200 nodes (FP8) or 1x 8xH200 (FP8 + kv-cache fp8_e4m3)",
+      "speculative_decoding": "MTP via vLLM (4x speedup) or DSpark via SGLang (3-5x speedup)"
+    },
+    "tier_2_korean_vision_language": {
+      "recommended_model": "EXAONE-4.5-33B-FP8",
+      "reasoning": "Best Korean VLM. FP8 native quantization with negligible quality loss. Single H200 deployment viable. Apache-style license (NC: research/educational).",
+      "hardware": "Single H200 (FP8) or 2x A100-40GB (BF16 with TP=2)"
+    },
+    "tier_3_single_gpu_korean_production": {
+      "recommended_model": "EXAONE-4.5-33B-AWQ",
+      "reasoning": "AWQ 4-bit brings 33B model to single-GPU range. Quality retention acceptable for most production tasks.",
+      "hardware": "Single H200 or single A100-80GB"
+    },
+    "tier_4_on_device_or_edge": {
+      "recommended_model": "EXAONE-4.0-1.2B (from EXAONE 4.0 series) or EXAONE-4.5-33B-GGUF (Q4)",
+      "reasoning": "1.2B model designed for on-device Korean. GGUF variants for llama.cpp/Ollama."
+    },
+    "comparison_with_qwen3_korean_support": {
+      "k_exaone_2_750b_vs_qwen3_5": {
+        "korean_kmmlu_pro": {"k_exaone_2": 69.1, "qwen3.5": 77.4},
+        "korean_ko_longbench": {"k_exaone_2": 89.6, "qwen3.5": 91.3},
+        "korean_safety_kgc": {"k_exaone_2": 99.8, "qwen3.5": 92.0},
+        "korean_safety_rok_fortress": {"k_exaone_2": 89.5, "qwen3.5": 86.1},
+        "takeaway": "Qwen3.5 leads on raw Korean knowledge benchmarks (KMMLU-Pro +8.3pp); K-EXAONE 2.0 leads on Korean safety (KGC-Safety +7.8pp, ROK-Fortress +3.4pp). Qwen3.5 has 397B total / 17B active vs K-EXAONE 2.0's 750B / 37B active."
+      },
+      "exaone_4_5_vs_qwen3_vl": {
+        "korean_kmmmu": {"exaone_4_5_33b": 42.7, "qwen3_vl_235b": 42.1},
+        "korean_kviscuit": {"exaone_4_5_33b": 80.1, "qwen3_vl_235b": 83.9},
+        "korean_kreta": {"exaone_4_5_33b": 91.9, "qwen3_vl_235b": 92.8},
+        "takeaway": "33B dense EXAONE 4.5 is competitive with 235B MoE Qwen3-VL on Korean VLM benchmarks at ~7x smaller active parameters."
+      }
+    },
+    "comparison_with_exaone_3_5": {
+      "evolution_path": "EXAONE 3.5 -> EXAONE 4.0 -> EXAONE 4.5 -> K-EXAONE 2.0",
+      "exaone_3_5_to_4_0": "Added hybrid reasoning (enable_thinking), QK-Reorder-Norm, hybrid attention (SWA + Global NoPE), extended to Spanish (3 langs total)",
+      "exaone_4_0_to_4_5": "Added vision encoder (1.29B params), 262K context (2x), 153K vocab (1.5x), Post-LN reordered norm",
+      "exaone_4_5_to_k_exaone_2": "Massive scale-up: 33B dense -> 750B MoE (23x total, N/A -> 37B active), 6 -> 10 languages, added DSpark speculative decoding",
+      "korean_performance_progression": {
+        "KMMLU_Pro": {"exaone_4_0_32b_reasoning": 67.7, "exaone_4_5_33b": 67.6, "k_exaone_2_750b": 69.1},
+        "Ko-LongBench": {"exaone_4_0_32b_nonreasoning": 76.9, "k_exaone_2_750b": 89.6},
+        "OpenAI-MRCR_longctx": {"k_exaone_236b_predecessor": 52.3, "k_exaone_2_750b": 94.4}
+      }
+    }
+  },
+  "korean_enterprise_use_cases": {
+    "document_understanding": "EXAONE-4.5-33B-FP8 leads on Korean OCR/document tasks (KRETA 91.9, OmniDocBench 81.2). Use case: Korean legal contracts, financial reports, government documents.",
+    "agentic_workflows": "EXAONE 4.5 + K-EXAONE 2.0 support tool calling (hermes / qwen3_coder parsers), MCP integration, and long-horizon reasoning. Use case: Korean enterprise RPA, customer service agents.",
+    "safety_sensitive_apps": "K-EXAONE 2.0 leads KGC-Safety (99.8) and ROK-Fortress (89.5). Use case: Korean government, finance, healthcare where Korean-specific safety alignment matters.",
+    "multilingual_korean_centric_products": "K-EXAONE 2.0 supports 10 languages including Korean. Use case: Korean companies expanding to JP/VN/ES/DE/FR/IT/PL/PT markets.",
+    "long_context_korean_analysis": "K-EXAONE 2.0 OpenAI-MRCR 94.4 (vs predecessor 52.3). Use case: 262K context Korean legal/medical/academic document analysis.",
+    "lg_internal_integration": "EXAONE models are developed by LG AI Research (https://www.lgresearch.ai/), part of LG Group, indicating deep LG Electronics/LG Chem/LG Energy Solution integration potential."
+  },
+  "huggingface_organization": {
+    "name": "LGAI-EXAONE",
+    "url": "https://huggingface.co/LGAI-EXAONE",
+    "team_website": "https://www.lgresearch.ai/",
+    "followers": 1868,
+    "model_count": 50,
+    "dataset_count": 5,
+    "collection_count": 9,
+    "paper_count": 2,
+    "team_members": 5,
+    "license_philosophy": "K-EXAONE 2.0 under Apache-2.0 (full commercial). EXAONE 4.5 and earlier under EXAONE AI Model License 1.2 - NC (non-commercial; restricts competing EXAONE development; allows educational/research use).",
+    "datasets": [
+      "MANTA-1M (1M rows, vision-language)",
+      "Ko-LongRAG (600 rows, Korean long-context RAG)",
+      "KMMLU-Pro (2.82k rows, Korean professional knowledge)",
+      "KMMLU-Redux (2.59k rows)",
+      "KoMT-Bench (80 rows, Korean multi-turn bench)"
+    ],
+    "recent_activity": [
+      "Updated EXAONE-Path-2.0-rev-EGFR (28 days ago)",
+      "Published K-EXAONE 2.0 Technical Report (1 month ago)",
+      "EXAONE-4.5-33B-FP8 community bug report on strict config validation (2 months ago)"
+    ]
+  },
+  "adversarial_verification_correction": {
+    "fabricated_claim_rejected": "The previous research incorrectly cited K-EXAONE 236B/23B as the 2026 flagship.",
+    "verified_2026_flagship": "K-EXAONE 2.0 750B-A37B (released August 2026, Apache-2.0, 749B params / 37B active MoE).",
+    "236B_role_clarified": "K-EXAONE-236B-A23B is the PREDECESSOR to K-EXAONE 2.0. The 750B was scaled 'more than three times' from the 236B via upcycling (depth + width expansion). Both are still hosted on HF.",
+    "evidence": [
+      "K-EXAONE 2.0 model card: 'K-EXAONE 2.0 was scaled to more than three times the size of its predecessor through upcycling'",
+      "K-EXAONE 2.0 benchmark table explicitly labels 236B/23B as 'K-EXAONE' (predecessor) vs 750B/37B as 'K-EXAONE 2.0' (current)",
+      "HF collections page lists 'K-EXAONE-2.0' as a separate collection from any prior K-EXAONE release"
+    ]
+  }
+}

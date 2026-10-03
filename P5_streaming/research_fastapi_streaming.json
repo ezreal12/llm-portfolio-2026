@@ -1,0 +1,232 @@
+{
+  "topic": "FastAPI LLM Streaming 2026",
+  "research_date": "2026-09-29",
+  "sources": [
+    {
+      "title": "FastAPI Custom Response - StreamingResponse",
+      "url": "https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "FastAPI Server-Sent Events (SSE) Tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/server-sent-events/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "FastAPI Stream JSON Lines Tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/stream-json-lines/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "FastAPI WebSockets Tutorial",
+      "url": "https://fastapi.tiangolo.com/advanced/websockets/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "FastAPI CORS Tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/cors/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "FastAPI Background Tasks Tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "FastAPI Server Workers - Uvicorn with Workers",
+      "url": "https://fastapi.tiangolo.com/deployment/server-workers/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "fastapi 0.141.1 on PyPI",
+      "url": "https://pypi.org/project/fastapi/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "Uvicorn - ASGI web server for Python",
+      "url": "https://github.com/Kludex/uvicorn",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "Granian - Rust HTTP server for Python",
+      "url": "https://github.com/emmett-framework/granian",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "Hypercorn - ASGI/WSGI server based on Hyper",
+      "url": "https://github.com/pgjones/hypercorn",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "Pydantic Performance Tips",
+      "url": "https://docs.pydantic.dev/latest/concepts/performance/",
+      "accessed": "2026-09-29"
+    },
+    {
+      "title": "SlowAPI - Rate limiter for Starlette and FastAPI",
+      "url": "https://github.com/laurentS/slowapi",
+      "accessed": "2026-09-29"
+    }
+  ],
+  "fastapi_version": {
+    "current_latest": "0.141.1",
+    "release_date": "2026-07-29",
+    "minimum_python": "3.10",
+    "supported_python_versions": ["3.10", "3.11", "3.12", "3.13", "3.14"],
+    "key_streaming_releases": {
+      "0.134.0": "Added first-class Stream JSON Lines support (yield-based streaming with Pydantic validation)",
+      "0.135.0": "Added first-class Server-Sent Events (SSE) support (EventSourceResponse, ServerSentEvent)"
+    },
+    "foundation": "Built on Starlette (web layer) and Pydantic (data validation/serialization)",
+    "license": "MIT",
+    "installation": "pip install 'fastapi[standard]'  (includes uvicorn[standard] with uvloop + httptools, fastapi-cli, httpx, jinja2, python-multipart, email-validator)",
+    "notes": "FastAPI 0.141.1 is the current production release as of 2026-07-29. The framework bundles fastapi-cloud-cli for one-command deployment to FastAPI Cloud. Performance: one of the fastest Python frameworks per TechEmpower benchmarks."
+  },
+  "streaming_response": {
+    "overview": "StreamingResponse takes an async generator (or sync generator/iterator) and streams the response body chunk-by-chunk to the client. Sourced from Starlette. Useful for LLM token streaming, video, large file downloads.",
+    "important_cancellation_note": "An async task can ONLY be cancelled when it reaches an await. If there is no await inside the generator, the generator cannot be cancelled properly and may keep running even after cancellation is requested. Use `await anyio.sleep(0)` (or any other await) between yields so the event loop can handle cancellation. This is even more important for large/infinite streams.",
+    "minimal_example": "import anyio\nfrom fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\nasync def fake_video_streamer():\n    for i in range(10):\n        yield b\"some fake video bytes\"\n        await anyio.sleep(0)\n\n@app.get(\"/\")\nasync def main():\n    return StreamingResponse(fake_video_streamer())",
+    "advanced_pattern": "Instead of returning a StreamingResponse directly, use yield inside a path operation function declared as AsyncIterable[Model]. FastAPI handles cancellation, OpenAPI documentation, Pydantic validation, and JSON serialization automatically (Rust-side, faster than orjson).",
+    "headers": "StreamingResponse sets Transfer-Encoding: chunked automatically (no Content-Length)."
+  },
+  "sse_implementation": {
+    "overview": "Server-Sent Events (SSE) is a one-directional streaming standard using `text/event-stream` content type. Supported natively by browsers via the EventSource API. FastAPI has first-class SSE support since 0.135.0 via fastapi.sse.EventSourceResponse and ServerSentEvent.",
+    "use_cases": ["AI chat / LLM token streaming", "live notifications", "log / observability streaming", "agent event streams (e.g. MCP protocol over POST)"],
+    "wire_format": "Each event is a text block with fields like `data:`, `event:`, `id:`, `retry:`, separated by blank lines. Example:\ndata: {\"name\":\"Portal Gun\",\"price\":999.99}\n\ndata: {\"name\":\"Plumbus\",\"price\":32.99}",
+    "event_source_response_example": "from collections.abc import AsyncIterable\nfrom fastapi import FastAPI\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\nitems = [Item(name=\"Plumbus\", price=32.99), Item(name=\"Portal Gun\", price=999.99)]\n\n@app.get(\"/items/stream\", response_class=EventSourceResponse)\nasync def stream_items() -> AsyncIterable[ServerSentEvent]:\n    yield ServerSentEvent(comment=\"stream of item updates\")\n    for i, item in enumerate(items):\n        yield ServerSentEvent(data=item, event=\"item_update\", id=str(i + 1), retry=5000)",
+    "yielding_raw_model_example": "from collections.abc import AsyncIterable\nfrom fastapi import FastAPI\nfrom fastapi.sse import EventSourceResponse\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\nitems = [Item(name=\"Plumbus\"), Item(name=\"Portal Gun\")]\n\n@app.get(\"/items/stream\", response_class=EventSourceResponse)\nasync def sse_items() -> AsyncIterable[Item]:\n    for item in items:\n        yield item  # Pydantic will serialize each to JSON on the Rust side",
+    "raw_data_for_sentinels": "yield ServerSentEvent(raw_data=\"[DONE]\", event=\"done\")  # use raw_data instead of data when NOT wanting JSON encoding (e.g. sentinels like [DONE])",
+    "sse_with_post_llm_example": "@app.post(\"/chat/stream\", response_class=EventSourceResponse)\nasync def stream_chat(prompt: Prompt) -> AsyncIterable[ServerSentEvent]:\n    words = prompt.text.split()\n    for word in words:\n        yield ServerSentEvent(data=word, event=\"token\")\n    yield ServerSentEvent(raw_data=\"[DONE]\", event=\"done\")",
+    "last_event_id_resume": "Browsers reconnect after a connection drop and send `Last-Event-ID` header. Read it via Header() to resume stream from where client left off:\n@app.get(\"/items/stream\", response_class=EventSourceResponse)\nasync def stream_items(last_event_id: Annotated[int | None, Header()] = None) -> AsyncIterable[ServerSentEvent]:\n    start = last_event_id + 1 if last_event_id is not None else 0\n    for i, item in enumerate(items):\n        if i < start: continue\n        yield ServerSentEvent(data=item, id=str(i))",
+    "automatic_headers_and_behaviors": [
+      "Sends a 'keep alive' ping comment every 15 seconds when no messages, per HTML spec (prevents proxy timeouts)",
+      "Sets `Cache-Control: no-cache` to prevent caching of the stream",
+      "Sets `X-Accel-Buffering: no` to prevent buffering by Nginx and similar proxies"
+    ]
+  },
+  "websocket_endpoint": {
+    "overview": "WebSockets provide full-duplex persistent connections. FastAPI supports them via @app.websocket(\"/path\") decorator, accepting a WebSocket object. WebSocket class is re-exported from Starlette. Required dep: `websockets` (pip install websockets).",
+    "minimal_example": "from fastapi import FastAPI, WebSocket\nfrom fastapi.responses import HTMLResponse\n\napp = FastAPI()\n\nhtml = \"\"\"\n<!DOCTYPE html><html><head><title>Chat</title></head><body>\n<h1>WebSocket Chat</h1>\n<form action=\"\" onsubmit=\"sendMessage(event)\">\n    <input type=\"text\" id=\"messageText\" autocomplete=\"off\"/>\n    <button>Send</button>\n</form>\n<ul id='messages'></ul>\n<script>\nvar ws = new WebSocket(\"ws://localhost:8000/ws\");\nws.onmessage = function(event) {\n    var messages = document.getElementById('messages')\n    var message = document.createElement('li')\n    var content = document.createTextNode(event.data)\n    message.appendChild(content)\n    messages.appendChild(message)\n};\nfunction sendMessage(event) {\n    var input = document.getElementById(\"messageText\")\n    ws.send(input.value)\n    input.value = ''\n    event.preventDefault()\n}\n</script></body></html>\n\"\"\"\n\n@app.get(\"/\")\nasync def get():\n    return HTMLResponse(html)\n\n@app.websocket(\"/ws\")\nasync def websocket_endpoint(websocket: WebSocket):\n    await websocket.accept()\n    while True:\n        data = await websocket.receive_text()\n        await websocket.send_text(f\"Message text was: {data}\")",
+    "supports_binary_text_json": "You can receive and send binary, text, and JSON data via receive_bytes / send_bytes / receive_json / send_json.",
+    "dependencies_in_websocket": "WebSocket endpoints support Depends, Security, Cookie, Header, Path, Query just like HTTP path operations. Example:\n@app.websocket(\"/items/{item_id}/ws\")\nasync def websocket_endpoint(*, websocket: WebSocket, item_id: str, q: int | None = None, cookie_or_token: Annotated[str, Depends(get_cookie_or_token)]): ...",
+    "websocket_exception": "Raise WebSocketException(code=status.WS_1008_POLICY_VIOLATION) (NOT HTTPException) when authentication/auth fails in the dependency.",
+    "connection_manager_pattern": "For multi-client broadcast / chat, use a ConnectionManager class holding `active_connections: list[WebSocket]`. Detect disconnects via WebSocketDisconnect exception in receive_text loop.",
+    "production_multi_process_note": "The in-memory list pattern only works within a single process. For multi-process broadcast, use a pub/sub backend like encode/broadcaster (Redis, PostgreSQL).",
+    "websocket_vs_sse_for_llm": "SSE is simpler and one-directional (server to client). WebSockets are bidirectional and lower-overhead for high-frequency bi-directional traffic. For LLM token streaming, SSE is often preferred (OpenAI/Anthropic use SSE). Use WebSockets if you also need client-to-server streaming (audio input to model)."
+  },
+  "asgi_servers": {
+    "overview": "Three main ASGI servers for FastAPI in 2026: Uvicorn (default, pure-Python+optional Cython), Hypercorn (pure-Python HTTP/1+2+3, trio support), and Granian (Rust-based, single dependency, highest throughput).",
+    "uvicorn": {
+      "github_stars": 11000,
+      "project_url": "https://github.com/Kludex/uvicorn",
+      "language": "Python with optional Cython/Rust acceleration (uvloop, httptools)",
+      "protocols_supported": "HTTP/1.1, HTTP/2, WebSockets",
+      "fastapi_default": true,
+      "install": "pip install 'uvicorn[standard]'   # adds uvloop + httptools + websockets + watchfiles + python-dotenv + PyYAML",
+      "run_command": "uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4",
+      "production_recommended": "Run behind a reverse proxy (nginx, traefik, caddy). For LLM streaming, enable --proxy-headers, --forwarded-allow-ips. Use --workers N to match CPU cores.",
+      "websocket_backend": "websockets (default) or wsproto"
+    },
+    "hypercorn": {
+      "github_stars": 1600,
+      "project_url": "https://github.com/pgjones/hypercorn",
+      "language": "Pure Python (sans-io hyper, h11, h2, wsproto)",
+      "protocols_supported": "HTTP/1, HTTP/2, HTTP/3 (experimental via aioquic with hypercorn[h3]), WebSockets (over HTTP/1 and HTTP/2), ASGI, WSGI",
+      "event_loops": "asyncio, uvloop, or trio (unique among the three)",
+      "install": "pip install hypercorn   # or pip install hypercorn[h3] for HTTP/3",
+      "run_command": "hypercorn module:app",
+      "best_for": "When HTTP/3 support is needed, or trio-based application code, or pure-Python deployment without C extensions.",
+      "forked_from": "Quart 0.5.0"
+    },
+    "granian": {
+      "github_stars": 5700,
+      "project_url": "https://github.com/emmett-framework/granian",
+      "language": "Rust (built on Hyper + Tokio) with Python embedded runtime",
+      "protocols_supported": "HTTP/1, HTTP/2, HTTPS/mTLS, WebSockets, direct static files, ASGI/RSGI/WSGI",
+      "key_features": ["single-binary, no gunicorn+uvicorn+httptools composition", "Prometheus metrics exporter (--metrics)", "backpressure control (--backpressure)", "workers respawn on RSS limit / lifetime", "ASGI pathsend extension support"],
+      "install": "pip install granian   # or pip install granian[pname,uvloop] for extras",
+      "run_command": "granian --interface asgi --host 0.0.0.0 --port 8000 --workers 1 main:app",
+      "best_for": "Maximum throughput, single dependency to ship, WebSocket concurrency, HTTP/2 streaming. NOT a pure-Python solution and limited debugging story; doesn't yet support trio/gevent.",
+      "linux_requirement": "Using multiple workers + respawn on Linux requires kernel >= 5.14 with net.ipv4.tcp_migrate_req enabled (else queued connections dropped on respawn)"
+    },
+    "comparison_table": {
+      "throughput": "granian > uvicorn[standard] > hypercorn > uvicorn[minimal]",
+      "websocket_concurrency": "granian > uvicorn > hypercorn (all support websockets)",
+      "http3_support": "hypercorn (via aioquic extra) > granian (planned) > uvicorn (no)",
+      "pure_python": "hypercorn > uvicorn > granian",
+      "fastapi_default": "uvicorn (bundled with fastapi[standard])",
+      "trio_support": "hypercorn only",
+      "ecosystem_maturity": "uvicorn >> hypercorn > granian"
+    },
+    "recommendation_for_llm_streaming": {
+      "low_to_mid_scale": "uvicorn[standard] with --workers (N=CPU cores); easy debug, huge ecosystem",
+      "high_throughput_or_http2": "granian --interface asgi; single-binary, lower memory, better backpressure",
+      "http3_or_trio": "hypercorn (with [h3] extra for HTTP/3)"
+    }
+  },
+  "pydantic_v2": {
+    "overview": "Pydantic v2 is FastAPI's default data validation/serialization library. The Rust core (pydantic-core) is dramatically faster than v1, with 5-50x typical speedups. Critical for LLM streaming because every token is validated and serialized.",
+    "key_for_streaming": [
+      "Declare return type as `AsyncIterable[YourModel]` (or `Iterable[YourModel]` for sync) so FastAPI uses Pydantic to validate and serialize each yielded item on the Rust side",
+      "Use `model_dump_json()` for serializing single tokens; it is faster than `json.dumps(model.model_dump())`",
+      "Use `model_validate_json()` rather than `model_validate(json.loads(...))` — avoids Python-side JSON parsing step",
+      "Instantiate `TypeAdapter` ONCE at module level, not per-call, to avoid re-constructing validators/serializers",
+      "Prefer TypedDict over nested BaseModel for ~2.5x faster validation of large payloads",
+      "Use `FailFast` (added in v2.8) on Annotated[list[bool], FailFast()] to skip remaining validation after first failure (trades visibility for speed)"
+    ],
+    "fastapi_typed_streaming": "@app.get(\"/items/stream\")\nasync def stream_items() -> AsyncIterable[Item]:\n    for item in items:\n        yield item    # FastAPI + Pydantic-rust will JSON-encode each on emit",
+    "per_token_event_model_example": "from pydantic import BaseModel\n\nclass TokenEvent(BaseModel):\n    token: str\n    index: int\n    finish_reason: str | None = None\n\n# Used with SSE:\n#   yield ServerSentEvent(data=TokenEvent(token=t, index=i), event='token')",
+    "rust_serialization_perf_tip": "Performance tip from FastAPI docs: 'As Pydantic will serialize it in the Rust side, you will get much higher performance than if you don't declare a return type.' Always annotate the AsyncIterable return type.",
+    "model_dump_json_vs_json_dumps": "print(m.model_dump_json())  # compact, fast\n# equivalent but slower: json.dumps(m.model_dump())",
+    "classifiers": "Pydantic v2 is FastAPI's listed classifier: 'Framework :: Pydantic :: 2'"
+  },
+  "background_tasks": {
+    "overview": "FastAPI's BackgroundTasks runs after the response is sent but in the SAME process. Imported from starlette.background. Useful for post-stream cleanup, logging usage, persisting conversation state after SSE/WebSocket close.",
+    "key_behavior": "Tasks run AFTER the response is sent, but the underlying connection may already be torn down for streaming. Suitable for fire-and-forget work that doesn't need to block the streaming response.",
+    "minimal_example": "from fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\n\ndef write_notification(email: str, message=\"\"):\n    with open(\"log.txt\", mode=\"w\") as email_file:\n        email_file.write(f\"notification for {email}: {message}\")\n\n@app.post(\"/send-notification/{email}\")\nasync def send_notification(email: str, background_tasks: BackgroundTasks):\n    background_tasks.add_task(write_notification, email, message=\"some notification\")\n    return {\"message\": \"Notification sent in the background\"}",
+    "dependency_injection_compat": "BackgroundTasks works in path operation functions, dependencies, sub-dependencies — all tasks are merged and run in order after response.",
+    "caveat_for_streaming": "For LLM streaming, BackgroundTasks only runs after the streaming response is COMPLETE (after the generator is exhausted). It is NOT for cancelling mid-stream. For real concurrency use asyncio.create_task() inside the streaming generator. For heavy multi-process background work (Celery/Redis queue) use Celery/Arq instead.",
+    "websocket_disconnect_vs_background": "Inside a WebSocket endpoint you do NOT use BackgroundTasks. Use try/finally around the receive/send loop and call cleanup code in the finally block when WebSocketDisconnect is raised."
+  },
+  "cors": {
+    "overview": "CORS for streaming endpoints matters because EventSource / fetch streaming from a browser frontend to a different-origin FastAPI backend requires Access-Control-Allow-Origin headers AND special handling for streaming responses.",
+    "minimum_for_streaming_cors": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\norigins = [\n    \"http://localhost:3000\",   # Next.js dev\n    \"https://your-frontend.example.com\",\n]\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,         # explicit list preferred over \"*\"\n    allow_credentials=True,        # for cookies/auth headers\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n    expose_headers=[\"*\"],          # expose custom headers like X-Request-Id to browser JS\n    max_age=600,\n)",
+    "wildcard_rule": "When allow_credentials=True (needed for auth), you CANNOT use \"*\" for allow_origins/allow_methods/allow_headers. Must specify explicitly.",
+    "expose_headers_for_streaming": "Custom response headers (e.g. X-Stream-Id, X-Accel-Buffering) must be in expose_headers to be visible to the browser's EventSource/fetch stream reader.",
+    "sse_specific_headers_added_by_fastapi": "EventSourceResponse automatically sets Cache-Control: no-cache and X-Accel-Buffering: no — both of which need CORS exposure if accessed cross-origin.",
+    "preflight_options": "CORSMiddleware automatically handles OPTIONS preflight requests (returns 200/400). No special config needed for SSE POST or GET."
+  },
+  "rate_limiting": {
+    "overview": "Streaming endpoints are an easy DoS vector (long-lived, expensive, LLM cost). Apply rate limits at three layers: ingress (nginx), per-IP/per-token (app middleware), and per-tenant (API gateway).",
+    "slowapi_for_streaming": {
+      "github": "https://github.com/laurentS/slowapi",
+      "stars": 2100,
+      "description": "Flask-Limiter adapted for Starlette/FastAPI. Backed by `limits` library. Supports sync + async, redis/memcached/in-memory backends.",
+      "install": "pip install slowapi",
+      "limitation": "websocket endpoints are NOT supported; HTTP endpoints only — applies cleanly to SSE/StreamingResponse.",
+      "example": "from slowapi import Limiter\nfrom slowapi.util import get_remote_address\nfrom fastapi import Request\n\nlimiter = Limiter(key_func=get_remote_address)\napp.state.limiter = limiter\n\n@app.get(\"/v1/chat/stream\")\n@limiter.limit(\"10/minute\")\nasync def stream_chat(request: Request, prompt: str):\n    # ... streaming generator\n    return StreamingResponse(gen())"
+    },
+    "token_bucket_for_llm": "For LLM streaming, combine IP-based rate limit (slowapi) with a token-budget middleware that subtracts tokens-per-request from a per-user Redis bucket. Token budget MUST count prompt + max completion tokens.",
+    "ingress_level": "Use nginx limit_req zone=llm_zone burst=20 nodelay; before proxying to Uvicorn/Granian. Provides protection before requests even hit Python.",
+    "websocket_limitation": "SlowAPI does NOT support websocket endpoints. For WebSocket rate limiting implement a custom in-handshake middleware that tracks connections per-IP and rejects excess with WebSocketException(code=1008)."
+  },
+  "production": {
+    "overview": "Production deployment patterns for FastAPI LLM streaming in 2026. Combines: ASGI server choice, containerization, reverse proxy with no-buffering, health/readiness probes, and observability.",
+    "containerized_pattern_recommended": "Run ONE Uvicorn/Granian process per container. Let Kubernetes/ECS scale by replicas, NOT by --workers within a container. This makes rolling deploys, HPA, and resource limits clean.",
+    "docker_example_for_streaming": "FROM python:3.12-slim\nWORKDIR /app\nCOPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/\nCOPY pyproject.toml uv.lock ./\nRUN uv sync --frozen --no-dev\nCOPY . .\nEXPOSE 8000\nCMD [\"uv\", \"run\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--proxy-headers\", \"--forwarded-allow-ips=*\"]",
+    "nginx_streaming_config": "Critical: disable response buffering for SSE/streaming endpoints:\nlocation /v1/chat/stream {\n    proxy_pass http://fastapi_backend;\n    proxy_http_version 1.1;\n    proxy_set_header Connection \"\";\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n    proxy_set_header X-Forwarded-Proto $scheme;\n    proxy_buffering off;                    # ESSENTIAL for streaming\n    proxy_cache off;\n    proxy_read_timeout 3600s;               # long-lived SSE/WebSocket\n    proxy_send_timeout 3600s;\n    chunked_transfer_encoding on;\n}",
+    "fastapi_cloud": "Since 0.115, FastAPI Cloud (fastapicloud.com) offers `uv run fastapi deploy` for zero-config deploys. Auto-detects app, handles TLS, scaling. Primary commercial sponsor of the open-source project.",
+    "observability_for_streaming": [
+      "Log first-byte latency (TTFB) — most useful metric for streaming UX",
+      "Log tokens/second emitted per request",
+      "Trace spans per token are too expensive; trace per request only, count tokens as span attribute",
+      "Use OpenTelemetry FastAPI instrumentation (opentelemetry-instrumentation-fastapi)"
+    ],
+    "graceful_shutdown": "Use lifespan events (replaced startup/shutdown) to close LLM client connections, flush buffers. Uvicorn sends SIGTERM, waits --timeout-graceful-shutdown (default 30s), then SIGKILL. Long-running SSE streams may exceed this — set --timeout-keep-alive low and ensure clients reconnect via Last-Event-ID.",
+    "kubernetes_health_checks": "Add /healthz (liveness) and /readyz (readiness, checks DB/queue). Do NOT include streaming endpoints in readiness probes.",
+    "horizontal_pod_autoscaling": "HPA on CPU + custom metric (e.g. active_streams from Prometheus). WebSocket-heavy apps should scale on concurrent connection count, not CPU.",
+    "websocket_scaling_challenge": "WebSockets are sticky by nature. Either use a Redis pub/sub (encode/broadcaster) for cross-pod broadcast, or accept that each pod handles its own client set and route consistently.",
+    "fastapi_version_recommendation": "Pin FastAPI >= 0.135.0 for native SSE/JSONL streaming support. Use >= 0.141.1 (latest stable as of 2026-07-29). Pin pydantic >= 2.8 for FailFast annotation support.",
+    "env_template_recommended": "ENV PYTHONUNBUFFERED=1 \\\n    PYTHONDONTWRITEBYTECODE=1 \\\n    UVICORN_TIMEOUT_KEEP_ALIVE=30 \\\n    UVICORN_TIMEOUT_GRACEFUL_SHUTDOWN=60 \\\n    UVICORN_WORKERS=1 \\\n    OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317"
+  }
+}

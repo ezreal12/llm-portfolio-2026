@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "verification_date": "2026-09-29",
+    "verifier": "Sisyphus Adversarial Verification Pipeline",
+    "method": "6개 프로젝트 × 1개 적대적 검증 에이전트 = 6개 병렬 실행",
+    "user_suspicion": "리서치 파일이 2026년 최신 기술이 아닐 수 있다"
+  },
+  "overall_verdict": {
+    "suspicion_confirmed": true,
+    "summary": "사용자 의혹 부분 입증 — 6개 프로젝트 중 1개는 완전 최신, 5개는 부분적으로 구식. 대부분 핵심 기술은 정확하나 2026년 신규 릴리즈가 다수 누락됨.",
+    "projects_latest": [
+      "P2_gpu_optimization"
+    ],
+    "projects_partially_outdated": [
+      "P1_quantization",
+      "P3_evaluation",
+      "P4_mlops",
+      "P5_streaming",
+      "P6_integration"
+    ],
+    "projects_fully_outdated": [],
+    "average_confidence": 85.5
+  },
+  "key_findings": {
+    "critical_missing_technologies": {
+      "P1_quantization": [
+        "DeepSeek V4 family (V4-Flash, V4-Pro 1.7T, V4.1-Flash)",
+        "K-EXAONE 2.0 750B-A37B (LG 2026 한국어 모델)",
+        "EXAONE-4.5-33B-FP8 (FP8 양자화 한국어 모델)",
+        "Qwen3.8-2.4T-A95B (2026-08-12 출시)",
+        "DeepSpec / eagle3 speculative decoding (2026-06-28)",
+        "Mistral NVFP4 quantized (2026-09)",
+        "llm-compressor v0.14.0 (2026-09-22)"
+      ],
+      "P2_gpu_optimization": [
+        "FlashInfer v0.7.0 (2026-09-22)",
+        "CUTLASS 4.8.0 with Rubin SM107 (2026-09-22)",
+        "CUDA Tile IR / cuTile (CUDA 13.4, 2026-04)",
+        "NCCL-EP 0.2 (저지연 expert parallel)",
+        "NIXL (KV-cache transfer layer)",
+        "Gated DeltaNet / KDA (Kimi K3 linear attention)",
+        "PyTorch 2.14 NVGEMM (2026-09-02)"
+      ],
+      "P3_evaluation": [
+        "Opik (Comet ML, 22.3k stars)",
+        "arize-phoenix (Arize AI 2026 features)",
+        "Maxim AI, Braintrust, Confident AI",
+        "Inspect AI (UK AISI)",
+        "Skywork-Reward-Gundam, PandaLM v2"
+      ],
+      "P4_mlops": [
+        "KServe v0.21.0 (research는 v0.13)",
+        "llm-d v0.10.0 (inference scheduler/disaggregation)",
+        "SGLang v0.5.20",
+        "vLLM v0.30.0 (2026-09-22)",
+        "Helicone, Langfuse v4.47.0"
+      ],
+      "P5_streaming": [
+        "Model Context Protocol (MCP) Streamable HTTP",
+        "LitServe (Lightning AI inference server)",
+        "OpenAI Realtime API / gpt-realtime",
+        "Granian RSGI protocol",
+        "Free-threaded Python (PEP 703)",
+        "Modal/Replicate/RunPod serverless GPU",
+        "Cloudflare Workers AI + Durable Objects"
+      ],
+      "P6_integration": [
+        "Playwright MCP server",
+        "Cilium service mesh (1.18+)",
+        "OpenObserve, SigNoz, HyperDX",
+        "Pyroscope/Parca continuous profiling",
+        "Envoy v1.39.1, Grafana v13.2.3 정확한 버전"
+      ]
+    },
+    "fabricated_or_outdated_claims": {
+      "P1": [
+        "\"DeepSeek V3.2\" — 존재하지 않는 모델명",
+        "\"Qwen3.6-27B\" — 존재하지 않는 모델명 (실제: Qwen3, Qwen3-2507)",
+        "\"K-EXAONE 236B/23B\" — 현재는 750B-A37B가 플래그십",
+        "Llama-4 Maverick: active params 109B로 기재 — 실제 17B"
+      ],
+      "P5": [
+        "gpt-6-astra, claude-opus-5-5 같은 fabricate 모델명",
+        "WebSocketStream \"Chromium only\" — Firefox 127+/Safari 17.4+ 지원"
+      ]
+    }
+  },
+  "recommendations_priority": {
+    "immediate_actions": [
+      "P1/P4 research_open_source_models.json 재작성 (DeepSeek V4, EXAONE 2.0 추가)",
+      "P3 evaluation에 Opik/Phoenix/Braintrust 전담 파일 추가",
+      "P5 streaming에 MCP/LitServe 전담 파일 추가",
+      "모든 fabricate 모델명 제거 (gpt-6-astra, Qwen3.6, DeepSeek V3.2)"
+    ],
+    "next_30_days": [
+      "llm-compressor v0.14.0 사용 검증",
+      "vLLM v0.30.0, SGLang v0.5.20 마이그레이션 테스트",
+      "NCCL-EP 0.2 expert parallel PoC",
+      "NIXL KV-cache transfer 실험"
+    ]
+  },
+  "detailed_results_per_project": {
+    "P1_quantization": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 87,
+      "verified_count": 13,
+      "missing_count": 9,
+      "outdated_count": 9
+    },
+    "P2_gpu_optimization": {
+      "verdict": "LATEST",
+      "confidence": 88,
+      "verified_count": 18,
+      "missing_count": 8,
+      "outdated_count": 5
+    },
+    "P3_evaluation": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 82,
+      "verified_count": 14,
+      "missing_count": 11,
+      "outdated_count": 6
+    },
+    "P4_mlops": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 92,
+      "verified_count": 21,
+      "missing_count": 15,
+      "outdated_count": 8
+    },
+    "P5_streaming": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 82,
+      "verified_count": 12,
+      "missing_count": 10,
+      "outdated_count": 10
+    },
+    "P6_integration": {
+      "verdict": "PARTIALLY_OUTDATED",
+      "confidence": 82,
+      "verified_count": 15,
+      "missing_count": 10,
+      "outdated_count": 8
+    }
+  }
+}

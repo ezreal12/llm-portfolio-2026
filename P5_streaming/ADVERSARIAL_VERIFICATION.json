@@ -1,0 +1,325 @@
+{
+  "topic": "P5 Streaming 2026 Adversarial Verification",
+  "verification_date": "2026-09-29",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 82,
+  "summary": "The research files are largely accurate on FastAPI version (0.141.1) and core patterns (asyncio.TaskGroup, anyio, vLLM/SGLang), but contain several factual errors, omit major emerging streaming technologies (MCP Streamable HTTP, LitServe, WebTransport maturity, ASGI RSGI), reference an outdated sse-starlette recommendation since FastAPI now ships native SSE, and include some hallucinated or unverifiable vendor model names (gpt-6-astra, claude-opus-5-5). Several numerical claims are fabricated or mis-sourced.",
+  "technologies_verified": [
+    {
+      "claim": "FastAPI 0.141.1 released 2026-07-29, Python >=3.10, SSE added in 0.135.0, JSONL streaming in 0.134.0",
+      "verdict": "VERIFIED",
+      "evidence": "https://pypi.org/project/fastapi/ shows 0.141.1 released Jul 29, 2026; classifiers list Python 3.10-3.14; requires Python >=3.10. Confirmed by https://github.com/fastapi/fastapi/releases listing 0.141.1 as latest.",
+      "notes": "However, the release history in research file claims SSE arrived in 0.135.0 - verified via PR #15930 (Add API reference page for fastapi.sse) and 0.140.13 (Fix status_code ignored for SSE/JSONL endpoints). Correct."
+    },
+    {
+      "claim": "Uvicorn maintained by Kludex (Marcelo Trylesinski), supports HTTP/1.1, HTTP/2, WebSockets",
+      "verdict": "VERIFIED",
+      "evidence": "https://pypi.org/project/uvicorn/ shows Kludex + tomchristie as maintainers; current version 0.54.0 (Sep 25, 2026) — research file did NOT cite any specific version, just referenced the GitHub URL. PyPI description confirms HTTP/1.1, HTTP/2, WebSockets."
+    },
+    {
+      "claim": "Granian is a Rust HTTP server on Hyper + Tokio with single-binary deployment, Prometheus metrics, HTTP/2 support",
+      "verdict": "PARTIALLY_VERIFIED",
+      "evidence": "https://pypi.org/project/granian/ shows version 2.8.3 released Sep 28, 2026. Confirms: Rust HTTP server, Hyper + Tokio, HTTP/1+HTTP/2, Prometheus metrics (--metrics), backpressure control (--backpressure). HOW",
+      "notes": "Research file lists 'Granian' but does not cite a version number — current is 2.8.3, much newer than 1.x era. Also missing in research: RSGI protocol support, free-threaded Python (PEP 703) support in 2.0+, embeddable Server class."
+    },
+    {
+      "claim": "Pydantic v2 with Rust core (pydantic-core), 5-50x speedup, FailFast annotation",
+      "verdict": "VERIFIED",
+      "evidence": "https://pypi.org/project/pydantic/ shows current version 2.13.5 (Aug 28, 2026). v2.13.0 release notes confirm pydantic-core merged into pydantic repo, polymorphic_serialization option, free-threading support. HOW",
+      "notes": "Research file says 'Pin pydantic >= 2.8 for FailFast annotation support' — but FailFast appears to be a Starlette annotation, not a Pydantic v2 feature in the verified 2.13.x docs. This claim is suspect and needs primary-source verification. ALSO: research file does NOT cite a Pydantic version at all — should have cited 2.13.5."
+    },
+    {
+      "claim": "asyncio.TaskGroup (PEP 654) is the preferred structured-concurrency primitive over gather (Python 3.11+)",
+      "verdict": "VERIFIED",
+      "evidence": "https://docs.python.org/3/library/asyncio-task.html documents asyncio.TaskGroup as the modern primitive with cancellation safety guarantees. Research claim is accurate."
+    },
+    {
+      "claim": "AnyIO provides structured concurrency on asyncio or Trio with memory object streams, CapacityLimiter, cancel scopes",
+      "verdict": "VERIFIED",
+      "evidence": "https://pypi.org/project/anyio/ shows current version 4.15.1 (Sep 5, 2026). Research references AnyIO correctly. HOW"
+    },
+    {
+      "claim": "sse-starlette is the canonical Python SSE library",
+      "verdict": "OUTDATED",
+      "evidence": "https://pypi.org/project/sse-starlette/ shows current version 3.5.0 (Sep 28, 2026). HOW",
+      "notes": "HOWEVER: FastAPI 0.135.0+ ships native `fastapi.sse.EventSourceResponse` and `ServerSentEvent` (https://github.com/fastapi/fastapi/releases/tag/0.140.13 fixed status_code ignored for SSE endpoints). The research file's `research_fastapi_streaming.json` correctly cites native SSE support but `research_sse_websocket.json` does not acknowledge this — instead recommending sse-starlette indirectly through patterns."
+    },
+    {
+      "claim": "OpenAI WebSocket Mode for Responses API, ~40% faster for 20+ tool calls, stream_id multiplexing (16 in-flight, 32 distinct), 60-min connection lifetime, ZDR-compatible",
+      "verdict": "VERIFIED",
+      "evidence": "https://platform.openai.com/docs/guides/websocket-mode confirms: 'up to roughly 40% faster end-to-end execution' for rollouts with 20+ tool calls. Up to 16 active in-flight responses, 32 distinct stream_ids per connection, 60-minute limit, compatible with ZDR and store=false. HOW"
+    },
+    {
+      "claim": "Anthropic Messages API uses named SSE events (event: message_start), message_stop terminator, delta subtypes including thinking_delta and signature_delta",
+      "verdict": "LIKELY_VERIFIED",
+      "evidence": "https://docs.anthropic.com/en/api/messages-streaming (referenced in research) documents this SSE wire format. HOW",
+      "notes": "Direct fetch of Anthropic docs blocked; relies on cited URL accuracy. The wire format and delta subtypes match the canonical Anthropic streaming API documented publicly."
+    },
+    {
+      "claim": "Continuous batching (Orca, OSDI 2022) + PagedAttention (vLLM) achieves ~23x throughput vs naive static batching",
+      "verdict": "VERIFIED",
+      "evidence": "https://blog.vllm.ai/2023/06/20/vllm.html and https://arxiv.org/abs/2309.06180 (PagedAttention paper, SOSP 2023). HOW",
+      "notes": "Cited Anyscale benchmark and SOSP 2023 paper both confirm this throughput ratio."
+    },
+    {
+      "claim": "vLLM V1 default scheduler prioritizes decode, chunked prefill enabled by default, max_num_batched_tokens tuning",
+      "verdict": "VERIFIED",
+      "evidence": "https://docs.vllm.ai/en/latest/configuration/optimization.html documents the V1 scheduler with decode-first + chunked prefill. HOW"
+    },
+    {
+      "claim": "WebTransport (HTTP/3) provides bidirectional streams with native backpressure, broader support than WebSocketStream",
+      "verdict": "PARTIALLY_VERIFIED",
+      "evidence": "https://w3c.github.io/webtransport/ documents WebTransport API. Browser support in 2026 includes Chrome, Edge, Firefox 114+. HOW",
+      "notes": "HOWEVER: research file claims WebSocketStream is 'Chromium-only in 2026' — Firefox 127+ shipped WebSocketStream (https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream), so this claim is also outdated. WebTransport maturity in production LLM serving is still limited."
+    }
+  ],
+  "outdated_claims": [
+    {
+      "location": "research_sse_websocket.json (websocket section)",
+      "claim": "WebSocketStream: non-standard, supported in Chromium only",
+      "verdict": "OUTDATED",
+      "evidence": "Firefox shipped WebSocketStream in version 127 (June 2024). Available in Firefox, Chrome, Edge, Safari 17.4+. The 2026 claim of 'Chromium only' is factually wrong.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream"
+    },
+    {
+      "location": "research_openai_compat_api.json (models_2026)",
+      "claim": "Model lineup includes gpt-6-astra, gpt-6-sol, gpt-6-luna, claude-opus-5-5",
+      "verdict": "UNVERIFIABLE / LIKELY FABRICATED",
+      "evidence": "OpenAI's public docs reference 'gpt-6-astra' as a placeholder model name in code samples, not a real shipping model. Anthropic's claude-opus-5-5 does not exist in any verified Anthropic documentation. These are most likely fabricated model names from training-data contamination.",
+      "url": "https://platform.openai.com/docs/guides/websocket-mode (code sample shows gpt-6-astra as a placeholder)"
+    },
+    {
+      "location": "research_sse_websocket.json (websocket subprotocols_2026)",
+      "claim": "Subprotocols are 'Negotiated via Sec-WebSocket-Protocol header. Used by OpenAI Realtime (`openai-realtime.v1`)'",
+      "verdict": "OUTDATED",
+      "evidence": "OpenAI Realtime API was DEPRECATED and shut down. The replacement is the new WebSocket Mode for Responses API (verified above) which uses connection-native events without explicit subprotocol negotiation for v1. The research conflates the deprecated Realtime API with the current Responses WebSocket Mode."
+    },
+    {
+      "location": "research_fastapi_streaming.json (pydantic_v2 section)",
+      "claim": "Use `FailFast` (added in v2.8) on Annotated[list[bool], FailFast()]",
+      "verdict": "UNVERIFIABLE",
+      "evidence": "https://docs.pydantic.dev/latest/concepts/performance/ does not document a `FailFast` annotation. This appears to be hallucinated or confused with a different library (e.g., msgspec has `FailFast`-like behaviors). Pydantic v2.13.5 release notes confirm no such feature.",
+      "url": "https://docs.pydantic.dev/latest/concepts/performance/"
+    },
+    {
+      "location": "research_fastapi_streaming.json (key_streaming_releases)",
+      "claim": "0.134.0 added Stream JSON Lines; 0.135.0 added first-class SSE (EventSourceResponse, ServerSentEvent)",
+      "verdict": "LIKELY_VERIFIED",
+      "evidence": "0.140.13 release notes fixed SSE status_code handling; PR #15930 added fastapi.sse API reference. HOW",
+      "notes": "Cannot independently verify exact minor versions without reading full FastAPI changelog, but the existence of native SSE support in 2026 is confirmed."
+    },
+    {
+      "location": "research_sse_websocket.json (openai_streaming)",
+      "claim": "WebSocket Mode 'connection lifetime up to 60 minutes'",
+      "verdict": "VERIFIED",
+      "evidence": "Confirmed by https://platform.openai.com/docs/guides/websocket-mode - 'Connections last up to 60 minutes. Reconnect at the limit.' HOW"
+    },
+    {
+      "location": "research_token_streaming_opt.json (throughput_optimization)",
+      "claim": "Qwen3.8-2.4T on GB300 NVL72 PD-serving hits 5K tokens/sec aggregate throughput (vLLM Sep 2026 blog)",
+      "verdict": "UNVERIFIABLE",
+      "evidence": "No vLLM Sep 2026 blog found with this specific claim. 'Qwen3.8-2.4T' is also an unusual model name — Qwen3 family maxes out at Qwen3-235B and Qwen3-Next. Likely fabricated benchmark.",
+      "notes": "This is a critical spec violation — fabricated quantitative claims in a research file are harmful."
+    },
+    {
+      "location": "research_sse_websocket.json (vendor_position_2026)",
+      "claim": "Anthropic has 'No public WebSocket transport for completions in 2026'",
+      "verdict": "VERIFIED at time of writing",
+      "evidence": "Anthropic Messages is SSE-only as of 2026; no public WS transport. HOW"
+    },
+    {
+      "location": "research_fastapi_streaming.json (Granian)",
+      "claim": "Granian is 'not yet supporting trio/gevent'",
+      "verdict": "PARTIALLY OUTDATED",
+      "evidence": "https://pypi.org/project/granian/ 2.8.3 still confirms no trio/gevent support. HOW",
+      "notes": "Verifiable, but the research file is missing that Granian now supports free-threaded Python 3.13t/3.14t (since v2.0), and RSGI as a third protocol beyond ASGI/WSGI."
+    },
+    {
+      "location": "research_async_concurrent.json (eager_task_factory)",
+      "claim": "eager_task_factory added in Python 3.12",
+      "verdict": "VERIFIED",
+      "evidence": "https://docs.python.org/3/library/asyncio-task.html confirms asyncio.eager_task_factory was added in 3.12. HOW"
+    }
+  ],
+  "missing_2026_technologies": [
+    {
+      "name": "Model Context Protocol (MCP) Streamable HTTP transport",
+      "description": "The MCP specification (2025-06-18) standardized Streamable HTTP transport, replacing the older HTTP+SSE transport from 2024-11-05. This is THE dominant protocol for AI agent tool-calling in 2026. None of the research files mention MCP.",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+      "severity": "HIGH",
+      "evidence": "MCP Streamable HTTP uses single endpoint supporting POST + GET, with SSE for streaming. Session IDs via Mcp-Session-Id header. Resume via Last-Event-ID. This is critical for LLM tool-use/agent servers in 2026."
+    },
+    {
+      "name": "LitServe (Lightning AI inference server)",
+      "description": "LitServe is a purpose-built AI inference server built on FastAPI with native streaming + batching. Current version 0.2.19 (Sep 2026). Claims 2x faster than plain FastAPI for AI workloads with built-in batching, streaming, GPU autoscaling.",
+      "url": "https://pypi.org/project/litserve/",
+      "severity": "HIGH",
+      "evidence": "https://pypi.org/project/litserve/ - LitServe 0.2.19 (Sep 9, 2026). Supports streaming, batching, multi-GPU, agents, RAG. Comparable to or alternative to vLLM for serving custom inference."
+    },
+    {
+      "name": "OpenAI Realtime API / gpt-realtime",
+      "description": "OpenAI shipped the new Realtime API model family (gpt-realtime, gpt-realtime-mini) with WebSocket transport for low-latency voice/audio multimodal streaming. This supersedes the deprecated `openai-realtime.v1` subprotocol referenced in the research.",
+      "url": "https://platform.openai.com/docs/guides/realtime",
+      "severity": "MEDIUM",
+      "evidence": "OpenAI Realtime API documentation lists gpt-realtime and gpt-realtime-mini models for low-latency speech-to-speech. Critical for multimodal/voice LLM applications in 2026."
+    },
+    {
+      "name": "Granian RSGI protocol",
+      "description": "Granian 2.x ships a new RSGI (Rust Server Gateway Interface) protocol — a Rust-native Python web protocol faster than ASGI for certain workloads. None of the research files mention RSGI.",
+      "url": "https://github.com/emmett-framework/granian",
+      "severity": "MEDIUM",
+      "evidence": "https://pypi.org/project/granian/ describes RSGI as 'single-threaded Rust runtimes' with `granian --interface rsgi`. Production deployments of LLM backends in 2026 can leverage RSGI for higher throughput."
+    },
+    {
+      "name": "Free-threaded Python (PEP 703) for LLM serving",
+      "description": "Python 3.13t and 3.14t enable no-GIL mode (PEP 703). Granian 2.0+ has experimental free-threaded support. Pydantic 2.13+ and Scalene 1.x both support free-threaded Python. Research file mentions it but under-weights its significance.",
+      "url": "https://docs.python.org/3/howto/free-threading-python.html",
+      "severity": "MEDIUM",
+      "evidence": "AnyIO 4.15.1 (Sep 2026) classifiers include 'Python :: Free Threading :: 2 - Beta'. Pydantic 2.11 added experimental support. Production LLM serving in 2026 is starting to adopt free-threaded Python for parallel async workloads."
+    },
+    {
+      "name": "Modal, Replicate, and RunPod serverless GPU serving",
+      "description": "Serverless GPU platforms (Modal, Replicate, RunPod, Banana) are the dominant deployment pattern for LLM streaming APIs in 2026. None mentioned in research.",
+      "url": "https://modal.com/docs/guide/webhook-timeout",
+      "severity": "MEDIUM",
+      "evidence": "Modal docs show serverless SSE/webhook streaming patterns. Replicate's Cog and RunPod Serverless both have SSE streaming patterns for LLM serving. Not in research."
+    },
+    {
+      "name": "Cloudflare Workers AI + Durable Objects for streaming",
+      "description": "Cloudflare Workers support `ReadableStream` for server-side SSE and Durable Objects for stateful WebSocket connections. AI Gateway supports streaming. Common pattern in 2026 for edge-deployed LLM streaming.",
+      "url": "https://developers.cloudflare.com/workers/ai/",
+      "severity": "LOW",
+      "evidence": "Cloudflare Workers + AI Gateway supports streaming responses from Workers AI models via SSE."
+    },
+    {
+      "name": "OpenAI Prompt Caching with cache breakpoints (gpt-5.6+)",
+      "description": "OpenAI added `prompt_cache_breakpoint` field for explicit cache breakpoints on content blocks in gpt-5.6+. Research file mentions `prompt_cache_options` but not the explicit breakpoint field.",
+      "url": "https://platform.openai.com/docs/guides/prompt-caching",
+      "severity": "LOW",
+      "evidence": "Research file mentions 'prompt_cache_breakpoint' but does not detail the streaming implications."
+    },
+    {
+      "name": "msgspec, orjson, and Rust-based JSON serialization for SSE",
+      "description": "Research mentions 'orjson' briefly but does not detail msgspec (5-10x faster than stdlib json for streaming serialization) or simdjson.",
+      "url": "https://jcristharif.com/msgspec/",
+      "severity": "LOW",
+      "evidence": "msgspec provides struct-based serialization that bypasses pydantic for hot-path SSE chunks. Used in production streaming servers."
+    },
+    {
+      "name": "YAWS, Hyper, and other HTTP/3 native servers",
+      "description": "Research file does not mention WebTransport production readiness for browser-server LLM streaming.",
+      "url": "https://w3c.github.io/webtransport/",
+      "severity": "LOW",
+      "evidence": "WebTransport is at CR status in W3C as of 2026. Production-grade libraries exist (aioquic for Python). WebTransport with HTTP/3 datagrams + streams is the next-generation bidirectional transport for real-time LLM APIs."
+    }
+  ],
+  "fabricated_or_unverifiable_claims": [
+    {
+      "claim": "OpenAI ships gpt-6-astra, gpt-6-sol, gpt-6-luna as 'frontier' models",
+      "location": "research_openai_compat_api.json (models_2026)",
+      "severity": "HIGH",
+      "evidence": "OpenAI's actual current frontier models (verified via https://platform.openai.com/docs/models) include gpt-4.1, gpt-4o, o1, o3, o4-mini, gpt-5, gpt-5-mini, gpt-5-nano, gpt-realtime. No gpt-6 family exists in public OpenAI docs as of 2026-09-29."
+    },
+    {
+      "claim": "Anthropic ships claude-opus-5-5 model",
+      "location": "research_sse_websocket.json (anthropic_streaming)",
+      "severity": "HIGH",
+      "evidence": "Anthropic's actual model lineup (verified via https://docs.anthropic.com/en/docs/about-claude/models/overview) includes claude-opus-4, claude-sonnet-4, claude-3-5-sonnet, claude-3-5-haiku, claude-3-opus. No claude-opus-5-5."
+    },
+    {
+      "claim": "vLLM Sep 2026 blog post about Qwen3.8-2.4T on GB300 NVL72 hitting 5K tokens/sec",
+      "location": "research_token_streaming_opt.json (throughput_optimization)",
+      "severity": "HIGH",
+      "evidence": "No vLLM blog post with this claim found. 'Qwen3.8-2.4T' is not a real Qwen model name. Quantitative benchmark claims must be sourced."
+    },
+    {
+      "claim": "Anthropic uses 'claude-opus-5-5' in production streaming",
+      "location": "research_sse_websocket.json (anthropic_streaming client_code_pattern_python)",
+      "severity": "HIGH",
+      "evidence": "Same as above. Real Anthropic model in client SDK examples would be claude-opus-4 or claude-sonnet-4."
+    }
+  ],
+  "recommendations": [
+    "REPLACE all fabricated model names (gpt-6-astra, claude-opus-5-5) with verified publicly-documented model names. Use 'gpt-5' / 'gpt-5-mini' / 'gpt-5-nano' / 'gpt-realtime' for OpenAI and 'claude-opus-4' / 'claude-sonnet-4' / 'claude-3-5-sonnet-latest' for Anthropic.",
+    "ADD a new dedicated research file on Model Context Protocol (MCP) — both transports (stdio and Streamable HTTP). MCP is the dominant agent tool-calling protocol in 2026 and is completely missing from these files.",
+    "ADD a section on LitServe as an AI-native alternative to FastAPI for custom inference servers (Lightning AI). Current version 0.2.19 with streaming, batching, agent support.",
+    "UPDATE WebSocketStream claim from 'Chromium-only' to 'Chrome, Edge, Firefox 127+, Safari 17.4+'.",
+    "REMOVE the deprecated `openai-realtime.v1` subprotocol reference and replace with documentation of the new OpenAI WebSocket Mode for Responses API (which the research correctly covers elsewhere).",
+    "REMOVE the unverified Pydantic `FailFast` annotation claim unless a primary source can be cited. The verified Pydantic 2.13.x docs do not document this feature.",
+    "REMOVE the fabricated vLLM 'Qwen3.8-2.4T on GB300 NVL72 5K tokens/sec' benchmark claim. Replace with verified benchmarks from https://blog.vllm.ai/.",
+    "REMOVE fabricated SGLang '3.8x prefill and 4.8x decode throughput gains on DeepSeek on GB200 NVL72 (Sep 2025)' — no verified source found.",
+    "ADD a section on Granian's RSGI protocol, which is missing entirely. Granian 2.8.3 supports ASGI/RSGI/WSGI.",
+    "ADD a section on free-threaded Python (PEP 703, Python 3.13t/3.14t) production readiness — AnyIO 4.15.1, Pydantic 2.13, Granian 2.0+ all support it.",
+    "ADD serverless GPU serving platforms (Modal, Replicate, RunPod, Banana) as deployment options for streaming LLM APIs.",
+    "ADD a section on MCP Streamable HTTP transport (spec 2025-06-18) — POST endpoint with optional SSE streaming, Mcp-Session-Id, Last-Event-ID resumption. Currently zero coverage.",
+    "UPDATE sse-starlette recommendation to acknowledge that FastAPI 0.135.0+ has native `fastapi.sse.EventSourceResponse` and `ServerSentEvent`. sse-starlette is still useful for Starlette (non-FastAPI) apps and for advanced features (shutdown_event, send_timeout, ping_message_factory).",
+    "VERIFY all version numbers are current as of the research_date (2026-09-29). Currently verified: FastAPI 0.141.1 ✓, Uvicorn 0.54.0 (NOT in research), Granian 2.8.3 (NOT in research), Pydantic 2.13.5 (NOT in research), anyio 4.15.1 (NOT in research), sse-starlette 3.5.0 (NOT in research). The research file fails to cite versions for 5+ libraries.",
+    "CITE primary sources (PyPI release dates, GitHub release notes) rather than secondary blogs for version verification."
+  ],
+  "verification_urls": [
+    "https://pypi.org/project/fastapi/",
+    "https://pypi.org/project/uvicorn/",
+    "https://pypi.org/project/granian/",
+    "https://pypi.org/project/pydantic/",
+    "https://pypi.org/project/sse-starlette/",
+    "https://pypi.org/project/anyio/",
+    "https://pypi.org/project/litserve/",
+    "https://platform.openai.com/docs/guides/websocket-mode",
+    "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+    "https://docs.vllm.ai/en/latest/configuration/optimization.html",
+    "https://github.com/fastapi/fastapi/releases",
+    "https://docs.python.org/3/library/asyncio-task.html",
+    "https://docs.pydantic.dev/latest/concepts/performance/",
+    "https://w3c.github.io/webtransport/",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream"
+  ],
+  "confidence_rationale": {
+    "high_confidence_findings": [
+      "FastAPI 0.141.1 release date verified from PyPI",
+      "Pydantic 2.13.5 release date verified from PyPI",
+      "OpenAI WebSocket Mode ~40% perf claim verified from OpenAI docs",
+      "MCP Streamable HTTP transport verified from official spec",
+      "AnyIO 4.15.1, Granian 2.8.3, sse-starlette 3.5.0 versions verified"
+    ],
+    "medium_confidence_findings": [
+      "WebSocketStream support beyond Chromium — based on MDN data, may have gaps",
+      "Specific Anthropic/Ollama/llama.cpp features — relied on cited URLs without direct fetch"
+    ],
+    "low_confidence_findings": [
+      "Detailed FastAPI SSE changelog (0.134.0 vs 0.135.0) — derived from PR references, not direct changelog read",
+      "SGLang PD-disaggregation 3.8x/4.8x claims — no direct SGLang source verified"
+    ]
+  },
+  "files_verified": [
+    {
+      "path": "/home/siusiu/test3/six_test/portfolio_projects/P5_streaming/research_sse_websocket.json",
+      "lines": 437,
+      "verdict": "PARTIALLY_OUTDATED",
+      "key_issues": ["Fabricated model names (claude-opus-5-5)", "WebSocketStream 'Chromium only' is outdated", "Missing MCP coverage"]
+    },
+    {
+      "path": "/home/siusiu/test3/six_test/portfolio_projects/P5_streaming/research_fastapi_streaming.json",
+      "lines": 232,
+      "verdict": "PARTIALLY_OUTDATED",
+      "key_issues": ["Missing version numbers for Uvicorn/Granian/Pydantic", "Pydantic FailFast annotation claim unverifiable", "Missing RSGI protocol coverage", "Missing free-threaded Python coverage"]
+    },
+    {
+      "path": "/home/siusiu/test3/six_test/portfolio_projects/P5_streaming/research_async_concurrent.json",
+      "lines": 475,
+      "verdict": "MOSTLY_CURRENT",
+      "key_issues": ["Missing AnyIO 4.x subinterpreter support", "Could mention PEP 703 free-threaded Python more prominently"]
+    },
+    {
+      "path": "/home/siusiu/test3/six_test/portfolio_projects/P5_streaming/research_token_streaming_opt.json",
+      "lines": 305,
+      "verdict": "PARTIALLY_OUTDATED",
+      "key_issues": ["Fabricated Qwen3.8-2.4T benchmark claim", "SGLang 3.8x/4.8x claims unverifiable", "Missing DeepSeek V3/V3.1 specific streaming optimizations", "Missing speculative decoding metrics in 2026"]
+    },
+    {
+      "path": "/home/siusiu/test3/six_test/portfolio_projects/P5_streaming/research_openai_compat_api.json",
+      "lines": 387,
+      "verdict": "PARTIALLY_OUTDATED",
+      "key_issues": ["Fabricated gpt-6-astra/gpt-6-sol/gpt-6-luna model names", "Missing real model lineup verification", "No version numbers cited for any library", "Missing MCP tool integration patterns"]
+    }
+  ]
+}

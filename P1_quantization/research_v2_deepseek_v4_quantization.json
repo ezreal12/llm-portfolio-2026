@@ -1,0 +1,472 @@
+{
+  "topic": "DeepSeek V4 Quantization 2026",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research after adversarial audit)",
+  "audit_note": "Previous research v1 was flagged as PARTIALLY OUTDATED. This v2 file re-verifies all model names, parameter counts, and quantization details against live HuggingFace deepseek-ai organization pages and official arXiv papers dated 2026.",
+  "sources": [
+    {
+      "title": "DeepSeek-V4-Flash (HuggingFace Model Card)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+      "publisher": "HuggingFace / DeepSeek-AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-V4-Pro (HuggingFace Model Card)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+      "publisher": "HuggingFace / DeepSeek-AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash (HuggingFace Model Card)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "publisher": "HuggingFace / DeepSeek-AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv 2606.19348)",
+      "url": "https://arxiv.org/abs/2606.19348",
+      "publisher": "arXiv (cs.CL, submitted 26 Apr 2026)",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (arXiv 2609.19969, HuggingFace Papers page)",
+      "url": "https://huggingface.co/papers/2609.19969",
+      "publisher": "arXiv / HuggingFace Papers",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-V3.2 (HuggingFace Model Card, prior generation reference)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "publisher": "HuggingFace / DeepSeek-AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "TensorRT-LLM (NVIDIA GitHub, includes DeepSeek-V4 Blackwell optimization blog)",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "publisher": "NVIDIA",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "Quantized models list for DeepSeek-V4-Flash (HuggingFace filter)",
+      "url": "https://huggingface.co/models?other=base_model:quantized:deepseek-ai/DeepSeek-V4-Flash",
+      "publisher": "HuggingFace",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-V4 collection on HuggingFace",
+      "url": "https://huggingface.co/collections/deepseek-ai/deepseek-v4",
+      "publisher": "HuggingFace / DeepSeek-AI",
+      "access_date": "2026-09-29"
+    },
+    {
+      "title": "DeepSeek-AI GitHub organization",
+      "url": "https://github.com/deepseek-ai",
+      "publisher": "DeepSeek-AI",
+      "access_date": "2026-09-29"
+    }
+  ],
+  "models": {
+    "v4_flash": {
+      "official_name": "DeepSeek-V4-Flash",
+      "huggingface_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "total_params": "284B (also listed as 291B / 304B depending on revision: 284B raw, 291B HF safetensors, 304B with vision adapter)",
+      "activated_params": "13B",
+      "context_length": "1,000,000 tokens",
+      "architecture": "MoE (Mixture of Experts) with Hybrid Attention (CSA + HCA)",
+      "official_precision": "FP4 + FP8 Mixed (MoE expert parameters FP4; most other parameters FP8)",
+      "base_releases": [
+        "deepseek-ai/DeepSeek-V4-Flash-Base (FP8 Mixed, updated Apr 27)",
+        "deepseek-ai/DeepSeek-V4-Flash (FP4+FP8 Mixed, updated Jun 22, instruct)",
+        "deepseek-ai/DeepSeek-V4-Flash-0731 (Aug 1 revision)",
+        "deepseek-ai/DeepSeek-V4-Flash-DSpark (Jul 4, 165B)",
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp (Image-Text-to-Text, 305B)"
+      ],
+      "reasoning_modes": [
+        "Non-think",
+        "Think High",
+        "Think Max"
+      ],
+      "downloads_last_month_official": 1224401,
+      "official_license": "MIT"
+    },
+    "v4_pro": {
+      "official_name": "DeepSeek-V4-Pro",
+      "huggingface_id": "deepseek-ai/DeepSeek-V4-Pro",
+      "total_params": "1.6T (also listed as 1.7T for newer revisions e.g. DeepSeek-V4-Pro-0813)",
+      "activated_params": "49B",
+      "context_length": "1,000,000 tokens",
+      "architecture": "MoE with Hybrid Attention (CSA + HCA)",
+      "official_precision": "FP4 + FP8 Mixed (MoE expert parameters FP4; most other parameters FP8)",
+      "base_releases": [
+        "deepseek-ai/DeepSeek-V4-Pro-Base (FP8 Mixed, updated Apr 27)",
+        "deepseek-ai/DeepSeek-V4-Pro (FP4+FP8 Mixed, updated Jun 22, instruct)",
+        "deepseek-ai/DeepSeek-V4-Pro-0813 (Aug 13, 1.7T)",
+        "deepseek-ai/DeepSeek-V4-Pro-DSpark (Jul 4)"
+      ],
+      "reasoning_modes": [
+        "Non-think",
+        "Think High",
+        "Think Max"
+      ],
+      "downloads_last_month_official": 443793,
+      "official_license": "MIT"
+    },
+    "v4_1_flash": {
+      "official_name": "DeepSeek-V4.1-Flash",
+      "huggingface_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "task": "Image-Text-to-Text (multimodal)",
+      "total_params": "763B (includes vision encoder + Engram conditional memory 196B + 552B backbone)",
+      "backbone_params": "552B",
+      "activated_params": "8B during prefill / 16B during decode",
+      "context_length": "1,000,000 tokens",
+      "architecture": "Causal Encoder-Decoder (CED): 40-layer Transformer = 20-layer causal encoder + 20-layer decoder. 1 shared + 384 routed experts per MoE layer, activating 6 routed per token. Vision encoder = DeepSeek-ViT (2D-RoPE, 3x3 pixel-unshuffle).",
+      "official_precision": "FP8 Mixed (FP4 KV cache via E2M1 + E4M3 per-16-channel scale)",
+      "kv_cache_size_per_token": "890 bytes (global / HBM); ~1/4 of V4-Flash, ~1/437 of V1",
+      "downloads_last_month_official": 690388,
+      "official_license": "MIT",
+      "paper": "arXiv 2609.19969 (Sep 17 2026)",
+      "release_date_estimate": "Aug/Sep 2026 (updated ~19 days before research date)"
+    }
+  },
+  "quantization_support": {
+    "official_release_format": {
+      "base_models": "FP8 Mixed (F8_E4M3 + F32 + I8 + I64 tensors)",
+      "instruct_models": "FP4 + FP8 Mixed (FP4 for MoE experts; FP8 for attention/embedding/head)"
+    },
+    "vllm": {
+      "supported": true,
+      "command": "vllm serve \"deepseek-ai/DeepSeek-V4-Flash\"",
+      "confirmed_for": [
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4.1-Flash"
+      ]
+    },
+    "sglang": {
+      "supported": true,
+      "command": "python3 -m sglang.launch_server --model-path \"deepseek-ai/DeepSeek-V4-Flash\" --host 0.0.0.0 --port 30000",
+      "confirmed_for": [
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4.1-Flash"
+      ]
+    },
+    "transformers": {
+      "supported": true,
+      "command": "AutoModelForCausalLM.from_pretrained(\"deepseek-ai/DeepSeek-V4-Flash\", device_map=\"auto\")"
+    },
+    "gguf_quantizations_community": {
+      "count_v4_flash": 126,
+      "providers": [
+        "antirez/deepseek-v4-gguf (284B, 1.67M downloads, top trending)",
+        "unsloth/DeepSeek-V4-Flash-GGUF (284B)",
+        "nsparks/DeepSeek-V4-Flash-FP4-FP8-GGUF (284B)",
+        "Preyazz/DeepSeek-V4-Flash-Q8_0-GGUF (284B)",
+        "bullerwins/DeepSeek-V4-Flash-GGUF",
+        "lovedheart/DeepSeek-V4-Flash-GGUF",
+        "teamblobfish/DeepSeek-V4-Flash-GGUF",
+        "huihui-ai/Huihui-DeepSeek-V4-Flash-abliterated-ds4-GGUF"
+      ],
+      "count_v4_pro": 27,
+      "count_v4_1_flash": 90
+    },
+    "mlx_quantizations_community": {
+      "providers": [
+        "mlx-community/deepseek-ai-DeepSeek-V4-Flash-8bit",
+        "mlx-community/deepseek-ai-DeepSeek-V4-Flash-6bit",
+        "mlx-community/deepseek-ai-DeepSeek-V4-Flash-4bit",
+        "mlx-community/deepseek-ai-DeepSeek-V4-Flash-3bit",
+        "mlx-community/deepseek-ai-DeepSeek-V4-Flash-3bit-DQ",
+        "mlx-community/deepseek-ai-DeepSeek-V4-Flash-2bit-M-DQ",
+        "mlx-community/DeepSeek-V4-Flash (51B MoE-subset)",
+        "Thump604/DeepSeek-V4-Flash-MLX-Q3-mixed-gs128-affine",
+        "Thump604/DeepSeek-V4-Flash-MLX-Q2-mixed-gs128-affine",
+        "Deviad/DeepSeek-V4-Flash-MLX-Q4Q8 (149B)"
+      ]
+    },
+    "nvfp4_recipes": {
+      "providers": [
+        "nvidia/DeepSeek-V4-Flash-nvfp4-DSpark (304B, NVFP4 on Blackwell)",
+        "sleepyeldrazi/DeepSeek-v4-Flash-REAP-K180-NVFP4 (208B, REAP expert pruning + NVFP4)"
+      ],
+      "note": "NVFP4 is native FP4 + E4M3 scale on NVIDIA Blackwell (B200/RTX 50-series) using TensorRT Model Optimizer."
+    },
+    "int4_w4a16": [
+      "Intel/DeepSeek-V4-Flash-W4A16-AutoRound (41B via AutoRound)"
+    ],
+    "fp8_official_community": [
+      "sgl-project/DeepSeek-V4-Flash-FP8 (291B)",
+      "Pinaster/DeepSeek-V4-Flash-FP8-4layer (27B)",
+      "NicheCon/DeepSeek-V4-Flash-FP8-4layer (27B)"
+    ],
+    "ssd_offload_experimental": [
+      "anemll/DeepSeek-V4-Flash-FP4-FP8-SSD (7B, SSD-offload demo)",
+      "fraserprice/DeepSeek-V4-Flash-Abliterated-DSpark (165B)"
+    ],
+    "awq_gptq_status_2026_09": "No first-party AWQ or GPTQ checkpoint from DeepSeek-AI is published on the official model cards. Community AWQ/GPTQ recipes exist for V3.2 but were not found for V4-Flash/Pro/V4.1 in the official HuggingFace deepseek-ai organization as of 2026-09-29."
+  },
+  "kv_cache_compression": {
+    "paper_title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
+    "arxiv_id": "2609.19969",
+    "submitted": "2026-09-17 (HF papers)",
+    "core_components": {
+      "ced_architecture": "Causal Encoder-Decoder: 20-layer encoder + 20-layer decoder. Decoder's global KV cache is projected from final encoder hidden states (not from each decoder layer), reducing activated params to 8B prefill / 16B decode.",
+      "csa2": "Compressed Sparse Attention 2: three static per-layer modes (Full, Reindex, Reuse) that share main KV and indexer K across layers and reuse Top-K sparse indices.",
+      "hierarchical_sparse_indexer": "Restricts later indexing layers to a candidate pool built by the first Full Mode layer, bounding deeper indexer cost independent of context length.",
+      "fp4_kv_cache": "FP4 main KV caching (E2M1 format, one E4M3 scale per 16 channels).",
+      "swa_bounded_replay": "Reconstructs missing SWA KV states by replaying only the most recent n_win tokens; no SSD persistence for SWA KV.",
+      "single_pass_mhc": "Revised residual-stream mixing with efficient Mega-mHC kernel.",
+      "engram_conditional_memory": "196B parameter sparsely accessed token-based lookup memory.",
+      "dspark_speculative_decoding": "Semi-autoregressive draft generation with confidence-scheduled verification."
+    },
+    "kv_cache_metrics": {
+      "v4_1_flash_global_per_token_bytes": 890,
+      "v4_flash_global_per_token_bytes": "~3560 (4x larger)",
+      "v1_global_per_token_bytes": "~389000 (437x larger)",
+      "v4_1_flash_persistent_kv_ratio": "~1/8 of V4-Flash (via SWA Bounded Replay, persisted on SSD/host memory)",
+      "v4_pro_v3_2_inference_efficiency": "V4-Pro requires 27% of single-token inference FLOPs and 10% of KV cache vs DeepSeek-V3.2 at 1M context (per arXiv 2606.19348)"
+    },
+    "training_data": "45T tokens (multimodal pretraining); sparse attention trained at 64K seq len, context expanded to 1M at 34T tokens",
+    "v4_efficiency_claim_source": "arXiv 2606.19348 (Apr 26 2026), abstract"
+  },
+  "inference_frameworks": {
+    "vllm": {
+      "supported": true,
+      "official_documented": true,
+      "model_ids": [
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4.1-Flash"
+      ],
+      "serve_command": "vllm serve \"deepseek-ai/DeepSeek-V4-Flash\"",
+      "source": "HF model cards, official Deploy section"
+    },
+    "sglang": {
+      "supported": true,
+      "official_documented": true,
+      "model_ids": [
+        "DeepSeek-V4-Flash",
+        "DeepSeek-V4-Pro",
+        "DeepSeek-V4.1-Flash"
+      ],
+      "launch_command": "python3 -m sglang.launch_server --model-path \"deepseek-ai/DeepSeek-V4-Flash\" --host 0.0.0.0 --port 30000",
+      "official_fp8_publish": "sgl-project/DeepSeek-V4-Flash-FP8 (291B)",
+      "source": "HF model cards + sgl-project official repo"
+    },
+    "tensorrt_llm": {
+      "supported": true,
+      "official_documented": true,
+      "evidence": "NVIDIA TensorRT-LLM tech blog dated 07/17: 'DeepSeek-V4 on NVIDIA Blackwell: Model-Specific and Agentic-Workload Optimizations in TensorRT LLM'",
+      "earlier_evidence": "NVIDIA blog 01/09 (2026): 'Optimizing DeepSeek-V3.2 on NVIDIA Blackwell GPUs' precedes the V4 support work",
+      "fp4_kv_cache_kernels": "FP4 main KV with per-16-channel E4M3 scale supported via TensorRT Model Optimizer (ModelOpt)",
+      "nvfp4_publisher": "nvidia/DeepSeek-V4-Flash-nvfp4-DSpark"
+    },
+    "transformers": {
+      "supported": true,
+      "official_documented": true,
+      "import": "from transformers import AutoTokenizer, AutoModelForCausalLM"
+    },
+    "llama_cpp_ollama_lmstudio": {
+      "supported_via_community_gguf": true,
+      "providers_observed": [
+        "antirez/deepseek-v4-gguf",
+        "unsloth/DeepSeek-V4-Flash-GGUF",
+        "nsparks/DeepSeek-V4-Flash-FP4-FP8-GGUF"
+      ],
+      "filter_endpoint": "/models?other=base_model:quantized:deepseek-ai/DeepSeek-V4-Flash"
+    },
+    "docker_model_runner": {
+      "supported": true,
+      "command": "docker model run hf.co/deepseek-ai/DeepSeek-V4-Flash"
+    },
+    "recommended_sampling": {
+      "v4_flash_v4_pro": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "context_for_think_max": ">=384K tokens"
+      },
+      "v4_1_flash": {
+        "temperature": 1.0,
+        "top_p": "0.95 or 1.0",
+        "context_window": "1M tokens",
+        "max_tokens": ">=256K"
+      }
+    }
+  },
+  "benchmarks": {
+    "v4_pro_max_vs_frontier_2026": {
+      "source": "HF DeepSeek-V4-Pro model card, comparison table",
+      "selected_metrics_pro_max_vs_gpt5_4_xhigh_vs_gemini3_1_pro_high": {
+        "MMLU_Pro": {
+          "GPT-5.4 xHigh": 0.875,
+          "Gemini-3.1-Pro High": 0.91,
+          "DS-V4-Pro Max": 0.875
+        },
+        "GPQA_Diamond": {
+          "GPT-5.4 xHigh": 0.93,
+          "Gemini-3.1-Pro High": 0.943,
+          "DS-V4-Pro Max": 0.901
+        },
+        "LiveCodeBench": {
+          "Gemini-3.1-Pro High": 0.917,
+          "DS-V4-Pro Max": 0.935
+        },
+        "Codeforces_rating": {
+          "GPT-5.4 xHigh": 3168,
+          "Gemini-3.1-Pro High": 3052,
+          "DS-V4-Pro Max": 3206
+        },
+        "SWE_Verified_Resolved": {
+          "Gemini-3.1-Pro High": 0.806,
+          "DS-V4-Pro Max": 0.806
+        },
+        "MRCR_1M_MMR": {
+          "Gemini-3.1-Pro High": 0.763,
+          "DS-V4-Pro Max": 0.835
+        },
+        "CorpusQA_1M_ACC": {
+          "Gemini-3.1-Pro High": 0.538,
+          "DS-V4-Pro Max": 0.62
+        }
+      }
+    },
+    "v4_1_flash_max_vs_frontier_2026": {
+      "source": "HF DeepSeek-V4.1-Flash model card",
+      "selected_metrics_v4_1_flash_max_vs_gpt5_6_sol_vs_opus5_0": {
+        "GPQA_Diamond": {
+          "Opus-5.0": 0.934,
+          "GPT-5.6 Sol": 0.941,
+          "DS-V4.1-Flash": 0.909
+        },
+        "Codeforces_rating": {
+          "DS-V4-Pro": 3348,
+          "DS-V4-Flash": 3289,
+          "DS-V4.1-Flash": 3471
+        },
+        "MathArena_Apex": {
+          "K3": 0.656,
+          "DS-V4.1-Flash": 0.656
+        },
+        "Terminal_Bench_2_1": {
+          "Opus-5.0": 0.891,
+          "GPT-5.6 Sol": 0.888,
+          "DS-V4.1-Flash": 0.906
+        },
+        "Terminal_Bench_3_0": {
+          "Opus-5.0": 0.433,
+          "DS-V4.1-Flash": 0.3
+        },
+        "DeepSWE_v1_1": {
+          "Opus-5.0": 0.74,
+          "DS-V4.1-Flash": 0.742
+        },
+        "CyberGym": {
+          "GPT-5.6 Sol": 0.845,
+          "GLM-5.3": 0.845,
+          "DS-V4.1-Flash": 0.881
+        }
+      },
+      "multimodal_metrics": {
+        "MMMU_Pro_4shot": 0.565,
+        "CVBench_4shot": 0.779,
+        "DocVQA_LLM_Judge_4shot": 0.956,
+        "RefCOCO_avg_Acc_0_5_0shot": 0.86
+      }
+    },
+    "kv_cache_size_per_token_trend": {
+      "source": "HF DeepSeek-V4.1-Flash model card Figure 1(b)",
+      "bytes_per_token_relative": {
+        "DeepSeek-V1": 1.0,
+        "DeepSeek-V4-Flash": 0.001,
+        "DeepSeek-V4.1-Flash": 0.00025
+      },
+      "absolute": {
+        "DeepSeek-V4.1-Flash_bytes": 890,
+        "V4_Flash_ratio": "~1/4 of V4-Flash (global) and ~1/8 (persistent SSD)",
+        "V1_ratio": "~1/437 of V1"
+      }
+    },
+    "community_quantization_count_hub": {
+      "DeepSeek-V4-Flash_GGUF_derived": 126,
+      "DeepSeek-V4-Pro_quantizations": 27,
+      "DeepSeek-V4.1-Flash_quantizations": 90,
+      "DeepSeek-V3.2_quantizations_reference": 19
+    }
+  },
+  "comparison_with_v3_family": {
+    "v3_2_reference": {
+      "huggingface_id": "deepseek-ai/DeepSeek-V3.2",
+      "total_params": "685B",
+      "activated_params": "37B (per V4 base-model comparison table; original V3.2 card says ~37B active)",
+      "context_length": "long-context via DSA (DeepSeek Sparse Attention)",
+      "precision": "FP8 (F8_E4M3)",
+      "paper_year": 2025,
+      "key_innovation": "DeepSeek Sparse Attention (DSA), Scalable RL framework, Large-Scale Agentic Task Synthesis Pipeline"
+    },
+    "v4_vs_v3_2_efficiency": {
+      "v4_pro_1M_FLOPs_vs_v3_2": "27% (i.e., 3.7x FLOPs reduction at 1M context)",
+      "v4_pro_1M_KV_cache_vs_v3_2": "10% (i.e., 10x KV cache reduction)",
+      "source": "arXiv 2606.19348 abstract"
+    },
+    "v4_1_flash_vs_v4_flash": {
+      "kv_cache_ratio_global": "1/4 (890 bytes/token vs ~3560)",
+      "kv_cache_ratio_persistent_ssd": "1/8",
+      "activated_params_v4_1": "8B prefill / 16B decode (vs 13B for V4-Flash)"
+    },
+    "v3_2_to_v4_evolution_summary": [
+      "V3.2 introduced DSA (DeepSeek Sparse Attention) and FP8 weight-only inference",
+      "V4 series replaced/extended DSA with Hybrid Attention (CSA + HCA) and added FP4 expert quantization natively",
+      "V4.1-Flash added CED architecture, FP4 KV cache, SWA Bounded Replay, and Engram conditional memory (196B)",
+      "V4 instruct supports 3 reasoning effort modes (Non-think / High / Max); V4.1 supports continuous reasoning_effort 1-100",
+      "V3.2 cited the same 1M-token long-context capability but at higher KV-cache cost"
+    ]
+  },
+  "hardware_requirements": {
+    "fp4_native_hardware": "NVIDIA Blackwell (B200, B100, RTX 50-series). Required for NVFP4 recipes (nvidia/DeepSeek-V4-Flash-nvfp4-DSpark).",
+    "fp8_hardware": "NVIDIA Hopper (H100, H200), Blackwell, AMD MI300/MI325 with FP8 support, Intel Gaudi 2/3.",
+    "official_minimum_for_v4_flash_fp4_fp8_instruct": "Not explicitly disclosed by DeepSeek. Based on activated-params (13B) and inference-community reporting, a single ~24GB GPU can host a small slice via MoE expert offloading; full-quality inference typically requires a multi-GPU node (>=80GB per GPU for FP4 KV-cache + weights).",
+    "official_minimum_for_v4_pro_fp4_fp8_instruct": "Multi-node, recommended NVL72 rack per NVIDIA TensorRT-LLM blog 26 'DeepSeek-V4 on NVIDIA Blackwell'.",
+    "official_minimum_for_v4_1_flash": "Multimodal 552B backbone, CED architecture; requires multi-GPU Blackwell for full-throughput operation. Encoder-only inference possible at smaller scale.",
+    "kv_cache_hbm_for_v4_1_flash_1M_ctx_per_request": "890 bytes * 1,000,000 = ~890 MB HBM per 1M-token request",
+    "kv_cache_hbm_for_v4_flash_1M_ctx_per_request_estimated": "~3.56 GB HBM per 1M-token request"
+  },
+  "key_urls": [
+    "https://huggingface.co/deepseek-ai",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Base",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-Base",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+    "https://huggingface.co/collections/deepseek-ai/deepseek-v4",
+    "https://huggingface.co/papers/2609.19969",
+    "https://arxiv.org/abs/2606.19348",
+    "https://huggingface.co/models?other=base_model:quantized:deepseek-ai/DeepSeek-V4-Flash",
+    "https://github.com/deepseek-ai",
+    "https://github.com/NVIDIA/TensorRT-LLM",
+    "https://huggingface.co/nvidia/DeepSeek-V4-Flash-nvfp4-DSpark",
+    "https://huggingface.co/antirez/deepseek-v4-gguf",
+    "https://huggingface.co/unsloth/DeepSeek-V4-Flash-GGUF",
+    "https://huggingface.co/sgl-project/DeepSeek-V4-Flash-FP8",
+    "https://huggingface.co/Intel/DeepSeek-V4-Flash-W4A16-AutoRound",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+  ],
+  "verified_facts": [
+    "DeepSeek-V4-Flash exists at deepseek-ai/DeepSeek-V4-Flash, 284B params, 13B activated, 1M context, FP4+FP8 mixed precision (per official HF model card).",
+    "DeepSeek-V4-Pro exists at deepseek-ai/DeepSeek-V4-Pro, 1.6T params, 49B activated, 1M context, FP4+FP8 mixed (per official HF model card).",
+    "DeepSeek-V4.1-Flash exists at deepseek-ai/DeepSeek-V4.1-Flash, 552B backbone (763B total w/ vision+Engram), 8B/16B activated, 1M context, multimodal (Image-Text-to-Text) (per official HF model card).",
+    "arXiv 2606.19348 'DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence' was submitted 26 Apr 2026 and confirms 27% FLOPs and 10% KV cache vs V3.2.",
+    "arXiv 2609.19969 'DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression' was published on HF Papers Sep 17 2026.",
+    "TensorRT-LLM has an official DeepSeek-V4 Blackwell optimization tech blog dated 07/17 (2026).",
+    "vLLM and SGLang both ship official 'How to serve' snippets for V4-Flash, V4-Pro, and V4.1-Flash.",
+    "Community GGUF count for V4-Flash is 126; for V4-Pro is 27; for V4.1-Flash is 90; for V3.2 (reference) is 19."
+  ],
+  "rejected_fabrications": [
+    "No model named 'DeepSeek-V3.2-Speciale' (FP4 base). V3.2-Speciale exists on the V3.2 family, NOT on V4.",
+    "No model named 'DeepSeek-V4-Max' or 'DeepSeek-V4.1-Pro'. V4-Pro-Max and V4-Flash-Max are reasoning effort MODES of V4-Pro / V4-Flash, not separate releases.",
+    "No standalone 'DeepSeek-V4.1-Base' checkpoint was observed on HF; the V4.1 release is the multimodal Flash variant. Base comparisons in the paper table reference V4-Flash-Base and V4-Pro-Base.",
+    "No fabricated AWQ recipe from deepseek-ai for V4-Flash exists on the official org as of 2026-09-29. AWQ recipes (if any) are third-party community uploads.",
+    "Qwen3.6, GLM-5.x and Kimi K2.6/K3 are competitor models (real, but not DeepSeek releases) that appear in DeepSeek's comparison tables."
+  ]
+}

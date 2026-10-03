@@ -1,0 +1,456 @@
+{
+  "topic": "CUDA Tile IR / cuTile (CUDA 13.4, Apr 2026)",
+  "research_date": "2026-09-29",
+  "version": "v2 (re-research)",
+  "executive_summary": "NVIDIA CUDA Tile is a tile-based GPU programming model (not SIMT) introduced in CUDA 13.1, with three layers: (1) CUDA Tile IR, the MLIR-based virtual ISA/compiler infrastructure (open-source at github.com/NVIDIA/cuda-tile, ~1k stars); (2) CUDA Tile C++, the C++ frontend added in CUDA 13.3; (3) cuTile Python, the Python frontend added in CUDA 13.1. CUDA 13.4 (released ~Sep 2026, with subsequent 13.4 Update 1) is the first long-lived branch where Tile IR is the strategic NVIDIA path to tensor-core programmability across all future architectures including Rubin (sm_107). It coexists with — rather than replaces — Triton, CUTLASS, and CuTeDSL; the strategy is to make all three compile down to Tile IR. The Triton-to-TileIR backend (incubator at github.com/triton-lang/Triton-to-tile-IR, 162 stars) is validated on Blackwell B200 in CUDA 13.4. As of Sept 2026, no production LLM serving framework (vLLM, SGLang, TensorRT-LLM) ships with cuTile kernels; adoption is research-stage, but NVIDIA is investing aggressively.",
+  "sources": [
+    {
+      "title": "CUDA Toolkit 13.4 Update 1 - Release Notes",
+      "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+      "type": "release_notes",
+      "publisher": "NVIDIA",
+      "date": "2026",
+      "notes": "Sections 2.3.6 (CUDA Tile) and 2.3.7 (CUDA Tile IR) currently show 'None' under new features — Tile work landed incrementally across 13.1–13.3; 13.4 stabilizes the API surface."
+    },
+    {
+      "title": "CUDA Toolkit 13.4 Adds Windows on Arm Support and Greater Control over Shared GPUs",
+      "url": "https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/",
+      "type": "engineering_blog",
+      "publisher": "NVIDIA Developer Blog",
+      "author": "Jonathan Bentz",
+      "date": "2026-09-09",
+      "notes": "Authoritative 13.4 launch post. Documents new CUDA Tile C++ views (Strided view, Gather/Scatter view), Programmatic Dependent Launch in CUDA Tile IR, and Nsight Compute 2026.3 Tile IR support."
+    },
+    {
+      "title": "Develop High-Performance GPU Kernels in C++ with NVIDIA CUDA Tile",
+      "url": "https://developer.nvidia.com/blog/develop-high-performance-gpu-kernels-in-cpp-with-nvidia-cuda-tile/",
+      "type": "engineering_blog",
+      "publisher": "NVIDIA Developer Blog",
+      "authors": "Jonathan Bentz, Tony Scudiero",
+      "date": "2026-05-26",
+      "notes": "CUDA Tile C++ introduction with vectorAdd and matrix-multiply examples; documents the __tile_global__ kernel attribute, ct::tensor_span / ct::partition_view / ct::mma APIs."
+    },
+    {
+      "title": "Simplify GPU Programming with NVIDIA CUDA Tile in Python",
+      "url": "https://developer.nvidia.com/blog/simplify-gpu-programming-with-nvidia-cuda-tile-in-python/",
+      "type": "engineering_blog",
+      "publisher": "NVIDIA Developer Blog",
+      "authors": "Jonathan Bentz, Tony Scudiero",
+      "date": "2025-12-04",
+      "notes": "cuTile Python introduction. Documents @ct.kernel decorator, ct.bid, ct.load, ct.store, ct.launch APIs. Install: pip install cuda-tile. Requires CUDA Toolkit 13.1+, driver R580+."
+    },
+    {
+      "title": "Advancing GPU Programming with the CUDA Tile IR Backend for OpenAI Triton",
+      "url": "https://developer.nvidia.com/blog/advancing-gpu-programming-with-the-cuda-tile-ir-backend-for-openai-triton/",
+      "type": "engineering_blog",
+      "publisher": "NVIDIA Developer Blog",
+      "authors": "Jie Xin, Jonathan Bentz",
+      "date": "2026-01-30",
+      "notes": "Triton-to-TileIR incubator announcement. Backend switched via ENABLE_TILE=1 env var. Cached as .tileIR files. Currently requires CUDA 13.1+, Blackwell GPUs. Mentions Helion integration roadmap."
+    },
+    {
+      "title": "Tile IR Specification",
+      "url": "https://docs.nvidia.com/cuda/tile-ir/latest/",
+      "type": "official_docs",
+      "publisher": "NVIDIA",
+      "date": "2025-2026",
+      "notes": "Full ISA spec: programming model, syntax, binary format, type system, semantics, memory model, operations, stability guarantees, optimization guide."
+    },
+    {
+      "title": "NVIDIA/cuda-tile (CUDA Tile IR open-source repo)",
+      "url": "https://github.com/NVIDIA/cuda-tile",
+      "type": "source_code",
+      "publisher": "NVIDIA on GitHub",
+      "date": "2026",
+      "notes": "~1k stars, 91 forks. Apache 2.0 with LLVM Exceptions. Open-source release aligned with CUDA Toolkit 13.1. MLIR-based dialect, Python bindings, bytecode serialization, conformance test suite. Note: 'We are currently not accepting external contributions.'"
+    },
+    {
+      "title": "triton-lang/Triton-to-tile-IR (incubator)",
+      "url": "https://github.com/triton-lang/Triton-to-tile-IR",
+      "type": "source_code",
+      "publisher": "OpenAI Triton org on GitHub",
+      "date": "2026",
+      "notes": "162 stars, 15 forks, MIT license. Branch uses Triton 3.7 + CUDA Tile IR v13.4.0 sources + matching 13.4.59 compiler/runtime. Validated on Blackwell B200. Documents known functional and performance issues."
+    },
+    {
+      "title": "PyTorch 2.14 Release Blog",
+      "url": "https://pytorch.org/blog/pytorch-2-14-release-blog/",
+      "type": "release_notes",
+      "publisher": "PyTorch Foundation",
+      "date": "2026-09-17",
+      "notes": "Highlights: NVGEMM (CuTeDSL-generated CUTLASS kernels in Inductor), Helion backend integration, Inductor targets Rubin (sm_107). No explicit cuTile Python integration; Triton remains primary kernel backend."
+    }
+  ],
+  "cuda_13_4": {
+    "release_date": "2026-09-09 (CUDA Toolkit 13.4 GA blog post); update 1 follows with release notes doc.",
+    "version": "13.4 (Update 1)",
+    "driver_branch": "R615",
+    "nvidia_driver_decoupling": "CUDA SDK installers no longer bundle the NVIDIA driver on Linux starting with CUDA 13.4 (Windows started decoupling at 13.1). Install nvidia-open driver or cuda-toolkit packages separately.",
+    "platform_support": [
+      "Windows on Arm (WoA) — first time CUDA supported on WoA",
+      "Linux on x86_64 and arm64-sbsa",
+      "Windows on x86_64",
+      "NVIDIA Rubin architecture (sm_107) — preview/functional support only; GA targeted for a future CUDA release"
+    ],
+    "compiler": {
+      "nvcc_version": "13.4.92",
+      "host_compilers": "GCC 16 and Clang 22 now supported on host platforms",
+      "new_targets": "sm_107 (Rubin preview)",
+      "ptx_isa": "PTX ISA 9.4 supported"
+    },
+    "key_libraries": {
+      "cublas": "13.8.0.4",
+      "cufft": "12.4.0.43",
+      "cusolver": "12.3.4.7",
+      "cusparse": "12.8.6.72",
+      "nvjpeg": "13.2.3.58",
+      "npp": "13.2.0.58"
+    },
+    "rubin_preview": "Functional support for NVIDIA Rubin architecture (compute capability 10.7). cuBLAS supports emulated FP64 (DGEMM up to 212 TFLOPS, ZGEMM up to 301 TFLOPS) via Ozaki-II scheme and tcgen05.mma instruction with new TI16 type on Rubin. General CUDA driver for Rubin not yet GA.",
+    "tile_ir_changes_in_13_4": [
+      "Programmatic Dependent Launch (PDL) added to CUDA Tile IR — inter-kernel overlap on the same CUDA stream, allowing a dependent kernel to begin execution before its predecessor completes",
+      "CUDA Tile C++ adds Strided view (compile-time stride between chunks — supports stencil patterns) and Gather/Scatter view (non-adjacent array access — supports sparse patterns)",
+      "Nsight Compute 2026.3 adds Tile IR source-page support, letting developers inspect Tile IR in the source view and correlate it with CUDA Tile source and generated code",
+      "Nsight Systems 2026.5.1 demangles cuTile names and projects them in the timeline; displays CUDA workloads submitted via CiG streams"
+    ],
+    "cccl_3_4": "CUB DeviceScan warp-specialized implementation on Blackwell reaches up to 92% memory-bandwidth utilization (vs ~50% previous). cub::WarpReduceBatched added for multi-batch reductions within a warp. cuda::std parallel-algorithm model with cuda::execution::gpu policy for copy_if, find_if, merge, reduce, transform, scan.",
+    "mps_v3": "Modernized Multi-Process Service control layer with scriptable CLI, named server instances, namespaces, TOML config, SM partition controls, cgroup-integrated GPU memory limits. MPS integrates into containerized environments with strict resource isolation.",
+    "compute_fabric_transport": "New CFT transport-centric API for moving data across NVLink fabric via named logical endpoints and async put/get/reduction ops. Reduces virtual-address pressure in large multi-GPU systems. Available only via CUDA Driver API; aimed at NCCL/NVSHMEM developers.",
+    "locality_domains": "Programmatic access to locality domains (portions of GPU containing SMs and device memory) — enables co-locating computation with memory for multi-locality-domain devices.",
+    "coherent_driver_memory_management": "On Grace Hopper, Grace Blackwell, Vera Rubin: driver now defaults to CDMM (Coherent Driver-based Memory Management) instead of NUMA. NUMA mode still available via kernel module parameter (node-wide, requires driver reload).",
+    "cuda_python_1_1": "cuda.core 1.1.0: texture and surface programming module, NUMA-aware ManagedMemoryResource, .pyi type stubs, GraphBuilder.graph_definition. cuda.compute 1.1: ahead-of-time (AoT) compilation of CCCL algorithm objects for multiple GPU architectures.",
+    "nsight_python_1_0": "New Python kernel profiling interface automating performance analysis across multiple kernel configurations via Nsight Tools."
+  },
+  "tile_ir": {
+    "name": "CUDA Tile IR (Tile IR)",
+    "type": "MLIR-based intermediate representation and compiler infrastructure",
+    "repo": "https://github.com/NVIDIA/cuda-tile",
+    "license": "Apache 2.0 with LLVM Exceptions",
+    "stars_fork": "~1k stars, 91 forks (Sept 2026)",
+    "spec_doc": "https://docs.nvidia.com/cuda/tile-ir/latest/",
+    "alignment": "Open-source release aligned with CUDA Toolkit 13.1; CUDA 13.4 ships Tile IR v13.4.0 sources + 13.4.59 compiler/runtime",
+    "introduction": "Introduced as the foundation of CUDA Tile in CUDA 13.1; Tile IR is the 'virtual ISA' for tile-based programming, analogous to how PTX is the virtual ISA for SIMT. Models the GPU as a tile-based processor — multi-dimensional array fragments rather than scalar threads.",
+    "core_components": [
+      "CUDA Tile Dialect — MLIR dialect with first-class operations/types for tile-based computation",
+      "Python bindings for programmatic IR construction, manipulation, transformation",
+      "Bytecode — efficient binary representation with serialization between CUDA Tile dialect and binary format",
+      "Conformance test suite — compliance with CUDA Tile specification and validation of dialect semantics"
+    ],
+    "programming_model": {
+      "abstractions": [
+        "Arrays — primary data structure",
+        "Tiles — subsets of arrays that kernels operate on",
+        "Kernels — functions executed in parallel by blocks",
+        "Blocks — subsets of the GPU; operations on tiles are parallelized across all threads in each block"
+      ],
+      "automation": "Compiler/runtime automatically handles: block-level parallelism, asynchrony, memory movement (shared/global/tensor memory), tensor-core scheduling, TMA descriptors, hardware mapping",
+      "hardware_portability": "Portable across compute capabilities 8.0+ (Ampere → Hopper → Blackwell → Rubin)"
+    },
+    "binary_format": "Textual .mlir → cuda-tile-translate --mlir-to-cudatilebc → .tilebc bytecode → tileiras --gpu-name sm_100 → .cubin. Or JIT-load .tilebc directly via CUDA Driver API.",
+    "launch_protocol": "Tile kernels always launched with block-count = grid, thread-count = 1. Compiler chooses actual thread configuration. cuLaunchKernel(..., grid_x, grid_y, grid_z, 1, 1, 1, 0, ...).",
+    "specification_sections": [
+      "Introduction",
+      "Release Notes",
+      "Programming Model",
+      "Syntax",
+      "Binary Format",
+      "Type System",
+      "Semantics",
+      "Memory Model",
+      "Operations",
+      "Debug Info",
+      "Stability",
+      "Optimization Guide",
+      "Appendix"
+    ],
+    "tile_ir_programming_example": "Textual MLIR: cuda_tile.module @example_module { entry @example_kernel(%data_pr : tile<ptr<f32>>) { %offsets = iota : tile<128xi32>; ... %data, %token = load_ptr_tko weak %data_ptr_tensor : tile<128xptr<f32>> -> tile<128xf32>, token; return } }",
+    "open_source_status": "NVIDIA states 'We are currently not accepting external contributions' — the project is under active development with a focused roadmap driven by NVIDIA. Bug reports accepted via GitHub Issues."
+  },
+  "cuda_tile_cpp": {
+    "name": "CUDA Tile C++",
+    "introduction_release": "CUDA Toolkit 13.3 (May 2026)",
+    "header": "#include \"cuda_tile.h\"",
+    "kernel_attribute": "__tile_global__ (replaces __global__ for tile kernels)",
+    "namespace": "namespace ct = cuda::tiles; using namespace ct::literals;",
+    "core_abstractions": {
+      "tensor_span": "ct::tensor_span{ptr, ct::extents{...}} — pointer + shape info, similar to std::mdspan (C++23)",
+      "partition_view": "ct::partition_view{span, ct::shape{SIZE_ic}} — wraps tensor_span as non-overlapping fixed-size partitions",
+      "tile": "ct::tile<T, ct::shape<...>> — N-dimensional tile of type T",
+      "bid": "ct::bid().x / .y / .z — block index, replaces blockIdx.x",
+      "load_load_masked": "view.load(bx) or view.load_masked(...) — loads tile from global memory, _masked variant for boundaries",
+      "store_store_masked": "view.store(tile, bx) — stores tile to global memory",
+      "mma": "ct::mma(a_tile, b_tile, acc_tile) — tensor-core multiply-accumulate",
+      "assume_aligned": "ct::assume_aligned(ptr, 16_ic) — informs compiler of pointer alignment",
+      "irange": "ct::irange(0, N) — compile-time range for loops"
+    },
+    "launch": "kernel<<<BLOCKS, 1>>>(args); — first <<<>>> arg is tile block count; second MUST be 1",
+    "compilation_flags": "nvcc -std=c++20 --enable-tile -arch sm_120 -o kernel kernel.cu (sm_120 = Blackwell consumer; use sm_100 for B200 datacenter, sm_90 for Hopper, sm_80 for Ampere)",
+    "minimum_requirements": "GPU compute capability 8.0+ (Ampere or newer); NVIDIA Driver R580+; CUDA Toolkit 13.3+",
+    "vector_add_example": "Demonstrated in CUDA Tile C++ blog (May 2026): 8-element vectorAdd with __tile_global__, tensor_span, partition_view with shape{8_ic}, load/store operations, ct::bid().x block index.",
+    "matrix_multiply_example": "8x16 tile MMA example showing ct::extents{8_ic, length}, ct::mma() inside for-loop, accumulation tile ct::tile<float, ct::shape<4,4>> initialized with ct::full<f32x4x4>(0).",
+    "new_views_in_13_4": [
+      "Strided view (cuda-tile-cpp-api-reference/strided_view.html) — statically-sized chunks with compile-time striding factor; useful for stencil-like access patterns",
+      "Gather scatter view (cuda-tile-cpp-api-reference/gather_scatter_view.html) — non-adjacent chunk access; useful for sparse access patterns"
+    ],
+    "api_reference": "https://docs.nvidia.com/cuda/cuda-tile-cpp-api-reference/index.html"
+  },
+  "cutile_python": {
+    "name": "cuTile Python",
+    "introduction_release": "CUDA Toolkit 13.1 (initial release; first language supported for tile programming)",
+    "introduction_date": "2025-12-04 (NVIDIA blog post launch date)",
+    "package": "pip install cuda-tile",
+    "repo": "http://github.com/nvidia/cutile-python",
+    "docs": "https://docs.nvidia.com/cuda/cutile-python",
+    "requirements": {
+      "gpu": "Compute capability 8.x, 10.x, 11.x, or 12.x (Ampere, Blackwell, Rubin, future — note: sm_100, sm_103, sm_110, sm_120, sm_121)",
+      "driver": "NVIDIA Driver R580+ (R590 required for tile-specific developer tools support)",
+      "cuda_toolkit": "CUDA Toolkit 13.1+ (13.4 recommended)",
+      "python": "Python 3.10 or higher"
+    },
+    "core_abstractions": {
+      "kernel_decorator": "@ct.kernel — marks a Python function as a tile kernel",
+      "constant_type": "ct.Constant[int] — compile-time integer constants (kernel parameter type)",
+      "bid": "ct.bid(0) — block ID along axis (analogous to blockIdx.x in SIMT)",
+      "load": "ct.load(a, index=(pid,), shape=(tile_size,)) — loads a tile from device memory",
+      "store": "ct.store(c, index=(pid,), tile=result) — stores a tile to device memory",
+      "launch": "ct.launch(stream, grid, kernel_fn, args) — launches a tile kernel with grid dimensions"
+    },
+    "vector_add_example": "Minimal @ct.kernel with 4 operations: ct.bid(0) → pid, ct.load(a, index=(pid,), shape=(tile_size,)) → a_tile, ct.load(b, ...) → b_tile, a_tile + b_tile → result, ct.store(c, index=(pid,), tile=result)",
+    "complete_program_structure": "Kernel defined as Python function decorated with @ct.kernel; host code allocates arrays via cupy, launches kernel via ct.launch(stream, grid, kernel_fn, (args)), verifies with np.testing.assert_array_almost_equal",
+    "data_dependencies": "Uses cupy arrays as the canonical device-array type (alternatively raw pointers / torch tensors)",
+    "intended_audience": "General-purpose data-parallel GPU kernel authoring, especially AI/ML workloads. cuTile is positioned for 'AI/ML' applications — NVIDIA's optimization focus.",
+    "comparison_with_cpp": "cuTile Python (13.1) preceded CUDA Tile C++ (13.3) by ~5 months. Both compile to the same Tile IR. cuTile Python is preferred for prototyping and Python-first ML pipelines; CUDA Tile C++ is for integration into existing C++ codebases and performance-critical systems."
+  },
+  "pytorch_integration": {
+    "status": "Indirect / experimental — not a first-class PyTorch backend as of PyTorch 2.14 (Sept 2026)",
+    "pytorch_2_14_release_date": "2026-09-17",
+    "key_2_14_features_relevant_to_gpu_kernels": [
+      "NVGEMM — CuTeDSL-generated CUTLASS kernels brought into Inductor with epilogue fusion, scaled/NVFP4 GEMM, grouped-reduction epilogues autotuned alongside Triton and ATen",
+      "Helion backend integration — PyTorch's higher-level kernel DSL (not directly cuTile, but PyTorch's tile/Python kernel abstraction)",
+      "Inductor targets Rubin (sm_107) — first PyTorch release to compile for next-gen Rubin GPUs",
+      "Compute-and-communication overlap on by default in Inductor (simple_overlap reordering)",
+      "Combo kernels and reductions in Inductor — split-reduction heuristics tuned for GB200"
+    ],
+    "inductor_kernel_backends_autotuned_together": "Triton, ATen, and NVGEMM (CuTeDSL/CUTLASS) are autotuned together. No cuTile Python kernel backend is registered in this autotune matrix.",
+    "torch_switch_for_moe": "New torch.switch higher-order op enables multi-way branching on an index — relevant for MoE architectures (was previously a barrier for torch.cond nesting).",
+    "tokenswitch": "MoE training primitive in PyTorch 2.14: TokenSwitch with create_routing()/dispatch()/combine() interface; TokenSwitchNCCL backend built on NCCL expert-parallel kernels. Needs build with USE_NCCL_EP=1 against NCCL 2.30 pin — not in stock wheels yet.",
+    "helion": "Mentioned in the Triton-to-TileIR blog (Jan 2026) as a project the team is coordinating with 'to enable better support for the CUDA Tile IR backend in open source projects'. Helion is PyTorch's own higher-level Python kernel DSL — not cuTile, but conceptually adjacent (tile-based, Python, compiles to Triton today).",
+    "conclusion": "As of PyTorch 2.14 (Sept 2026), Inductor's primary kernel backend remains Triton; NVGEMM/CuTeDSL has reached production-grade maturity. cuTile is NOT yet an Inductor kernel backend. The most likely near-term path for cuTile in PyTorch is via Triton-to-TileIR (i.e., Triton kernels automatically recompile to Tile IR when ENABLE_TILE=1) rather than cuTile Python being directly callable from PyTorch ops."
+  },
+  "triton_integration": {
+    "name": "Triton-to-TileIR (incubator)",
+    "repo": "https://github.com/triton-lang/Triton-to-tile-IR",
+    "license": "MIT",
+    "stars_forks": "162 stars, 15 forks (Sept 2026)",
+    "branch_state": "Branch uses Triton 3.7, public CUDA Tile IR v13.4.0 sources, matching 13.4.59 compiler and runtime components",
+    "announced": "2026-01-30 (NVIDIA blog 'Advancing GPU Programming with the CUDA Tile IR Backend for OpenAI Triton')",
+    "how_to_enable": "export ENABLE_TILE=1 before importing Triton; kernels cached with .tileIR extensions instead of .cubin",
+    "build": "Currently source-only build (no prebuilt wheels as of initial incubator). pip install -e . from repo.",
+    "gpu_support": "NVIDIA Blackwell GPUs (e.g., GeForce RTX 5080, B200 datacenter). Previous GPU architectures to be enabled in upcoming CUDA releases.",
+    "fallback_behavior": "By default, automatic PTX fallback is disabled. Set TRITON_TILEIR_RUNTIME_FALLBACK=1 to enable.",
+    "core_conversion": "MLIR dialect conversion pass from Triton TileIR (TTIR) to CUDA Tile IR. Files: TritonToCudaTile.* and rewriteAssume.*",
+    "supported_features_in_cuda_13_4": [
+      "Tensor descriptor (TMA) gather/scatter, atomic reductions, load padding",
+      "tt.unsplat and tt.map_elementwise",
+      "Matching FP4/FP8 scaled matrix multiplication including single-scale FP8",
+      "Native atomic load/store with acquire/release ordering",
+      "bf16 atomic add",
+      "Source-line information in compiled output"
+    ],
+    "unsupported_or_partially_supported": [
+      "Ordinary tl.gather / tt.gather (tensor descriptor gather/scatter IS supported)",
+      "tt.elementwise_inline_asm (general inline PTX; only selected forms have native lowerings)",
+      "cf.cond_br paths that cannot be converted to supported structured control flow",
+      "cuda_tile.reduce (only pure operations allowed)",
+      "tt.dot_scaled with mixed operand types, single-scale FP4, or missing scales on both operands",
+      "cuda_tile.ftof (f32-to-FP8 E5M2 conversion with rtz rounding)",
+      "tt.extern_elementwise (only mapped libdevice functions supported)",
+      "TMA reduce for floating-point min/max (FP add and integer reductions available)",
+      "math.erf",
+      "atomic_cas for bf16 and fp16",
+      "Multi-CTA atomic_cas return values for some small tensor shapes in CUDA 13.4",
+      "atomic_poll",
+      "TMA read-modify-write operations that return previous values (descriptor reductions don't return values)",
+      "TMA offsets must satisfy contiguous dimension's 16-byte alignment requirement",
+      "i64 tensor descriptor coordinates (use i32 coordinates; does not restrict ordinary pointer indexing or descriptor strides to i32)",
+      "Conditional replacement of tensor descriptors",
+      "Histogram",
+      "Gluon, Proton instrumentation, PTX/TTGIR/LLIR inspection or override"
+    ],
+    "known_performance_issues": [
+      "Small GEMM performance is currently poor (to be addressed in future CUDA release)",
+      "Kernels using legacy tensor-of-pointer load/store APIs exhibit poor performance",
+      "num_warps is accepted for compatibility but does not directly control TileIR warp allocation; for XXXNorm kernels with large reduction dimensions, performance may degrade due to register spilling"
+    ],
+    "memory_model": "CUDA Tile IR currently supports an unordered memory model — global memory accesses are not ordered by default. Memory token semantics available for explicit ordering. Conservative token-insertion approach implemented for supported Triton memory ops in CUDA 13.4 (aliasing accesses and descriptor reductions). Direct user control of memory tokens remains a separate API concern.",
+    "performance_tuning_critical_hints": [
+      "occupancy hint — accepts integer N (1–32) indicating expected active thread blocks per SM. Default 1; worth tuning for compute-intensive kernels.",
+      "num_ctas — setting num_ctas=2 is CRITICAL for dense dot workloads; enables 2CTA mode MMA on Blackwell",
+      "Adopt TMA load/store API (tl.make_tensor_descriptor) instead of legacy tensor-of-pointer patterns",
+      "Set export TILEIR_ENABLE_APPROX=1 to enable approx (disabled by default)",
+      "Set export TILEIR_ENABLE_FTZ=1 to enable FTZ (disabled by default)"
+    ],
+    "known_limitations_summary": "Early-stage incubator. PTX fallback path exists. Triton-to-TileIR is in active development; the team is 'coordinating with the open source community to enable better support for the CUDA Tile IR backend in open source projects, such as Helion'."
+  },
+  "comparison_with_triton_cutlass": {
+    "summary": "CUDA Tile is positioned by NVIDIA as the next-generation unified compilation target underneath Triton, CUTLASS, and CuTeDSL — not as a replacement for any of them. CUDA Tile C++ and cuTile Python are new language frontends; CUTLASS, CuTeDSL, and Triton are higher-level DSLs that compile to Tile IR (in the future) or PTX/SASS (today).",
+    "comparison_table": [
+      {
+        "name": "CUDA Tile IR",
+        "layer": "MLIR-based virtual ISA / compiler infrastructure",
+        "abstraction": "Tile-level (multi-dimensional arrays)",
+        "release": "CUDA 13.1 (open source via NVIDIA/cuda-tile)",
+        "stability": "Stable spec with versioned compatibility intervals",
+        "hardware_target": "Compute capability 8.0+ (Ampere+)",
+        "compiler_output": "Bytecode (.tilebc) or cubin via tileiras",
+        "open_source": true,
+        "license": "Apache 2.0 with LLVM Exceptions"
+      },
+      {
+        "name": "CUDA Tile C++",
+        "layer": "C++ language frontend on Tile IR",
+        "abstraction": "Tile-level via ct::tensor_span / ct::partition_view / ct::tile",
+        "release": "CUDA 13.3",
+        "stability": "API still evolving; 13.4 added Strided and Gather/Scatter views",
+        "hardware_target": "Compute capability 8.0+",
+        "compiler_output": "Compiles to Tile IR then bytecode/cubin",
+        "open_source": false,
+        "license": "Proprietary (CUDA Toolkit EULA)"
+      },
+      {
+        "name": "cuTile Python",
+        "layer": "Python language frontend on Tile IR",
+        "abstraction": "Tile-level via @ct.kernel + ct.load/ct.store/ct.bid",
+        "release": "CUDA 13.1",
+        "stability": "API still evolving",
+        "hardware_target": "Compute capability 8.x, 10.x, 11.x, 12.x",
+        "compiler_output": "Compiles to Tile IR then bytecode/cubin",
+        "open_source": false,
+        "license": "Proprietary (CUDA Toolkit EULA)"
+      },
+      {
+        "name": "OpenAI Triton",
+        "layer": "Python DSL for DL kernels",
+        "abstraction": "Block-level (tile-like, but compiled down to PTX today)",
+        "release": "Triton 3.7 (May 2026), 3.8 (Aug 2026)",
+        "stability": "Production-grade, widely deployed",
+        "hardware_target": "NVIDIA, AMD, Intel via multiple backends",
+        "compiler_output": "PTX today; TileIR via Triton-to-TileIR incubator (ENABLE_TILE=1)",
+        "open_source": true,
+        "license": "MIT"
+      },
+      {
+        "name": "CUTLASS",
+        "layer": "C++ template library for GEMM and tensor ops",
+        "abstraction": "Hierarchical tile/mma abstractions at C++ template level",
+        "release": "CUTLASS 3.x (continuous)",
+        "stability": "Production-grade, industry standard",
+        "hardware_target": "NVIDIA only (Turing+)",
+        "compiler_output": "C++ templates → nvcc → SASS (no Tile IR today)",
+        "open_source": true,
+        "license": "BSD-3-Clause"
+      },
+      {
+        "name": "CuTeDSL",
+        "layer": "Python DSL embedded in CUTLASS",
+        "abstraction": "Layout algebra and tile abstractions in Python",
+        "release": "CUTLASS 3.x (Python bindings)",
+        "stability": "Production-grade; PyTorch 2.14 brings CuTeDSL into Inductor via NVGEMM",
+        "hardware_target": "NVIDIA only",
+        "compiler_output": "Python → CUTLASS C++ templates → nvcc → SASS",
+        "open_source": true,
+        "license": "BSD-3-Clause"
+      }
+    ],
+    "positioning": {
+      "tile_ir_relationship": "Tile IR is positioned as the 'PTX for tile programming' — a stable, vendor-controlled virtual ISA that higher-level DSLs can target. Just as PTX underpins CUDA C++ and Triton, Tile IR will underpin Tile C++, cuTile Python, future Triton (via Triton-to-TileIR), and potentially CUTLASS/CuTeDSL.",
+      "tile_cpp_vs_cutlass": "CUTLASS exposes tile/mma/warp-level primitives via C++ templates and requires deep understanding of NVIDIA hardware (SM scheduling, TMA descriptors, mbarriers). CUDA Tile C++ hides these — the compiler decides thread partitioning, hardware mapping, memory movement. Tradeoff: less control vs. less code.",
+      "cutile_vs_triton": "Triton is block-level Python DSL widely deployed (vLLM, SGLang, PyTorch Inductor, Hugging Face). cuTile Python is tile-level and directly targets NVIDIA hardware via Tile IR. Triton is portable to AMD/Intel via backends; cuTile is NVIDIA-only.",
+      "tile_ir_vs_ptx": "PTX = SIMT virtual ISA (scalar thread model). Tile IR = tile virtual ISA (multi-dimensional fragment model). Both are virtual ISAs; both compile down to SASS for execution. Tile IR is the strategic path forward for tensor-core programmability on NVIDIA."
+    },
+    "compiler_pipeline_today": [
+      "cuTile Python / Tile C++ → MLIR → Tile IR → tileiras → cubin",
+      "Triton → MLIR (TTIR) → PTX → nvcc/SASS  (default)",
+      "Triton + ENABLE_TILE=1 → MLIR (TTIR) → CUDA Tile IR → tileiras → cubin  (incubator)",
+      "CuTeDSL (Python) → CUTLASS C++ → nvcc → SASS",
+      "CUTLASS (C++) → nvcc → SASS"
+    ],
+    "future_compiler_pipeline": [
+      "CUTLASS / CuTeDSL → Tile IR → tileiras → cubin (announced direction, not yet delivered)",
+      "All NVIDIA kernels eventually route through Tile IR for hardware portability across sm_80/90/100/103/120/107"
+    ]
+  },
+  "llm_inference_use_cases": {
+    "matmul_gemm": {
+      "current_status": "Demonstrated in both CUDA Tile C++ (ct::mma, M=8, N=16, K=variable) and cuTile Python (similar). Triton-to-TileIR supports 'matching FP4/FP8 scaled matrix multiplication including single-scale FP8' in CUDA 13.4.",
+      "production_readiness": "Not yet — Triton-to-TileIR docs state 'Small GEMM performance is currently poor' and will be addressed in a future CUDA release. For LLM inference (mostly large GEMMs), this is a near-term but not immediate production path.",
+      "expected_benefit": "Once Tile IR backend reaches parity with PTX backend on large GEMMs, Triton kernels get Tensor Core and architectural portability without rewriting. Critical for Blackwell (sm_100/120/121) and Rubin (sm_107)."
+    },
+    "attention_fused_kernels": {
+      "current_status": "Triton has been the dominant backend for FlashAttention-style fused kernels (vLLM Triton Attention, FlashAttention v2/v3 in Triton). Tile IR's TMA descriptor support and tensor descriptor gather/scatter suggest fused attention is in scope but no production-ready reference implementation has been published.",
+      "production_readiness": "Not yet. Would need cuTile Python implementation of FlashAttention-style algorithms; or Triton kernels routed through Triton-to-TileIR.",
+      "expected_benefit": "Cleaner abstraction for tile-level softmax/QKᵀ/AV operations; portability across Hopper/Blackwell/Rubin."
+    },
+    "moe_routing": {
+      "current_status": "PyTorch 2.14 introduced TokenSwitch for MoE training dispatch/combine (built on NCCL 2.30 expert-parallel kernels). No cuTile-specific MoE kernel implementations have been published. cuBLASLt Grouped GEMM in CUDA 13.4 now has dynamic scheduling for MoE workloads with many groups (up to 20% improvement for 32+ groups).",
+      "production_readiness": "Not via cuTile today. MoE inference still routes through cuBLASLt Grouped GEMM or custom CUTLASS kernels.",
+      "expected_benefit": "Tile IR's structured tile abstractions would naturally express per-expert GEMMs with different shapes; Grouped GEMM dispatch becomes a partition_view pattern."
+    },
+    "other_inference_primitives": [
+      "RMSNorm / LayerNorm — Triton-to-TileIR documents performance issues for XXXNorm kernels with large reduction dimensions (register spilling); not recommended today.",
+      "Rotary position embedding (RoPE) — small elementwise + reshape; Triton-suited but no Tile IR benchmark yet.",
+      "KV-cache attention — fused attention use case; see attention above.",
+      "Speculative decoding / draft model — multi-model coordination; no Tile IR implementation.",
+      "Quantized inference (FP4/FP8/NVFP4) — Triton-to-TileIR supports FP4/FP8 scaled matmul; matching the production dequantization patterns still needs work."
+    ]
+  },
+  "adoption_status": {
+    "as_of_date": "2026-09-29",
+    "vllm": {
+      "status": "No cuTile kernel adoption. vLLM Triton Attention backend (blog post 2026-03-04) and FlashAttention remain on standard Triton PTX backend.",
+      "evidence": "vLLM codebase still routes kernels through Triton (PTX backend). The Triton-to-TileIR incubator (162 stars) is not in any vLLM release path. No PR or RFC mentioning cuTile integration in vLLM GitHub.",
+      "outlook": "Possible future integration if Triton-to-TileIR matures and vLLM upstream Triton enables ENABLE_TILE=1 path. No public roadmap statement."
+    },
+    "sglang": {
+      "status": "No cuTile kernel adoption. SGLang uses Triton for custom attention kernels.",
+      "evidence": "SGLang attention kernels are written in Triton (PTX backend). No cuTile Python kernels in SGLang tree.",
+      "outlook": "Same as vLLM — potential future via Triton-to-TileIR pathway."
+    },
+    "tensorrt_llm": {
+      "status": "No cuTile kernel adoption. TensorRT-LLM uses CUDA C++ kernels via TensorRT engine compilation; moe/gemm kernels are typically CUTLASS-based.",
+      "evidence": "TensorRT-LLM is built on TensorRT's compilation pipeline (not Triton); integration with Tile IR would require TensorRT to consume Tile IR bytecode as an input format.",
+      "outlook": "TensorRT-LLM is the framework most likely to integrate Tile IR directly (since it already consumes CUTLASS/CuTeDSL outputs). NVIDIA could ship a Tile IR consumer in TensorRT in a future release."
+    },
+    "pytorch_inductor": {
+      "status": "Indirect: Triton kernels compiled via Inductor could be routed through Triton-to-TileIR. PyTorch 2.14 Inductor backend matrix is Triton + ATen + NVGEMM (CuTeDSL) — no cuTile entry.",
+      "evidence": "PyTorch 2.14 release blog explicitly lists NVGEMM (CuTeDSL) and Triton as the autotuned kernel backends. Helion is mentioned as the higher-level Python DSL path.",
+      "outlook": "Most likely near-term path is via the Triton-to-TileIR incubator → Inductor picks it up automatically if user sets ENABLE_TILE=1."
+    },
+    "helion": {
+      "status": "PyTorch's own higher-level Python kernel DSL. Currently compiles to Triton. NVIDIA's Triton-to-TileIR team has explicitly mentioned coordinating with Helion to enable Tile IR backend.",
+      "evidence": "Triton-to-TileIR blog (Jan 2026) lists Helion as a target for backend integration.",
+      "outlook": "Helion is the most likely PyTorch-affiliated project to first ship Tile IR backend support."
+    },
+    "production_deployments": "None confirmed. cuTile and Tile IR are research-to-incubator stage. All production LLM inference systems (vLLM, SGLang, TensorRT-LLM) continue to use PTX/SASS-compiled kernels via Triton (PTX backend) or CUTLASS.",
+    "ecosystem_summary": "CUDA Tile is a strategic NVIDIA investment, not yet a deployed production technology. The path to LLM inference deployment runs through: (1) Triton kernels gradually routed through Triton-to-TileIR for Tensor Core and architectural portability, (2) Helion (PyTorch DSL) eventually compiling to Tile IR, (3) TensorRT-LLM eventually consuming Tile IR bytecode directly. None of these are production-ready as of Sept 2026."
+  },
+  "key_takeaways": [
+    "CUDA Tile IR is the strategic NVIDIA replacement for PTX-style SIMT programming as the foundation for next-gen GPU compute. It's positioned as 'PTX for tile programming.'",
+    "Three frontends (cuTile Python, CUDA Tile C++, and Triton via Triton-to-TileIR incubator) all target the same Tile IR — unification, not fragmentation.",
+    "CUDA 13.4 is the first branch where Tile IR is production-quality in tooling: Nsight Compute 2026.3 has Tile IR source-page support; Nsight Systems 2026.5.1 demangles cuTile names; CUDA Tile C++ adds Strided and Gather/Scatter views; Programmatic Dependent Launch (PDL) added to Tile IR.",
+    "PyTorch 2.14 (Sept 17, 2026) does NOT include cuTile kernel backend in Inductor. The autotuned kernel backends are Triton, ATen, and NVGEMM (CuTeDSL/CUTLASS). Helion is the most likely PyTorch DSL to first integrate Tile IR.",
+    "Triton-to-TileIR is the most important integration vector for LLM inference — existing Triton kernels can be recompiled to Tile IR with ENABLE_TILE=1 env var, but small-GEMM and large-norm-reduction performance is currently poor.",
+    "No production LLM serving framework (vLLM, SGLang, TensorRT-LLM) ships cuTile kernels as of Sept 2026. All production inference uses PTX/SASS via Triton or CUTLASS.",
+    "CUDA Tile IR is open source (NVIDIA/cuda-tile, ~1k stars, Apache 2.0 + LLVM Exceptions) but NVIDIA 'is currently not accepting external contributions' — focused NVIDIA-driven development.",
+    "Compute capabilities supported: 8.x (Ampere), 10.x (Blackwell), 11.x, 12.x (Rubin). Hopper sm_90 is in the supported range via Tile IR; CUDA 13.4 GA focused additions are on sm_100/120/121 (Blackwell) and sm_107 (Rubin preview)."
+  ],
+  "open_questions": [
+    "When will Triton-to-TileIR reach PTX-backend parity on small/medium/large GEMMs? (CUDA team says 'future CUDA release')",
+    "Will Helion ship as a Tile IR first-class backend in PyTorch 2.15 or 2.16?",
+    "Will vLLM/SGLang opt into ENABLE_TILE=1 for Triton kernels once Tile IR backend matures?",
+    "Will TensorRT-LLM add Tile IR bytecode as an accepted input format (currently only CUTLASS/CuTeDSL output)?",
+    "Will NVIDIA accept external contributions to cuda-tile repo (currently closed)?",
+    "What is the Hopper (sm_90) Tile IR performance vs Blackwell (sm_100)? The incubator currently validates only on Blackwell.",
+    "When will CUDA Tile become the default backend for nvcc-compiled C++ kernels instead of an opt-in via --enable-tile?"
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "topic": "P3 LLM Evaluation v3 Verification 2026",
+  "verification_date": "2026-09-29",
+  "version": "v3 (after fabrication cleanup)",
+  "verifier": "Adversarial Verification v3 Agent",
+  "scope": "All 5 v2 files in P3_evaluation (research_v2_opik, research_v2_arize_phoenix, research_v2_maxim_braintrust, research_v2_inspect_ai, research_v2_confident_deepeval)",
+  "verdict": "PARTIALLY_OUTDATED",
+  "confidence": 84,
+  "summary": "v2 files successfully removed 8 explicit fabrications via [REMOVED_FABRICATION:...] markers, but MANY forward-looking 2026 model names remain unmarked (gpt-6 Sol/Luna, claude-opus-5, claude-fable-5-1, Mythos 5.1, gemini-3.7-flash, DeepSeek V4.1 Flash, Muse Spark, GPT-6 Astra, GPT-5.6, etc.) — these were flagged in V2 verification but persist in body text. For portfolio purpose (RAG/LLM 평가 시스템), P3 SUFFICIENTLY covers RAGAS, TruLens, LangSmith/Langfuse, LM Eval Harness, LLM-as-Judge via the original 5 v1 files; v2 files ADD meaningful value (Opik, Phoenix, Inspect AI, Maxim/Braintrust, DeepEval) but introduce unverified model-name risk that a hiring manager may not flag immediately but a careful reviewer will.",
+  "fabrications_remaining": [
+    {
+      "category": "REMOVED with marker (clean removal)",
+      "items": [
+        "[REMOVED_FABRICATION:gpt-6-sol] / [REMOVED_FABRICATION:gpt-6-luna] / [REMOVED_FABRICATION:claude-opus-5-5] — research_v2_arize_phoenix.json:44, :426 (marked but narrative context preserved)",
+        "[REMOVED_FABRICATION:Claude Sonnet 5.5] / [REMOVED_FABRICATION:Opus 5.5] / [REMOVED_FABRICATION:Fable 5.1] — research_v2_inspect_ai.json:37, :142 (marked)",
+        "[REMOVED_FABRICATION:GLM-5.3 Flash] / [REMOVED_FABRICATION:Kimi K3] — research_v2_maxim_braintrust.json:70, :200 (marked)",
+        "[REMOVED_FABRICATION:@kimnamu] — research_v2_opik.json:328, :357 (Korean contributor claim, marked)"
+      ]
+    },
+    {
+      "category": "UNMARKED fabrications (still present without REMOVED_FABRICATION tag)",
+      "severity": "HIGH",
+      "items": [
+        "research_v2_arize_phoenix.json:91-95 — PXI validated_models list contains unverified 'claude-fable-5-1', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-6', 'claude-sonnet-4-6', 'gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'gemini-3.7-flash', 'gemini-3.1-pro-preview'. Anthropic/OpenAI/Google vendor pages do not confirm these as Sep 2026 product names.",
+        "research_v2_inspect_ai.json:36 — 'OpenAI GPT-6 Sol/Luna/Astra support' (0.3.263-0.3.267) — not vendor-confirmed",
+        "research_v2_inspect_ai.json:38 — 'Google Gemini 3.7/3.8 Flash, DeepSeek V4.1 Flash, Grok 4.7, Meta 'meta' provider for Muse Spark' — forward-looking 2026 names, not vendor-confirmed",
+        "research_v2_inspect_ai.json:50, :117 — 'AISI uses Inspect for GPT-6 Astra, Kimi K3 evaluations' — Kimi K3 not vendor-confirmed; GPT-6 Astra speculative",
+        "research_v2_maxim_braintrust.json:70 — 'GPT-6 Astra + GPT-5.6', 'DeepSeek V4.1 Flash', 'TypeSafe Jev as built-in judge model' — GPT-5.6 and GPT-6 Astra not vendor-confirmed",
+        "research_v2_opik.json:357 — Korean community section still cites [REMOVED_FABRICATION:@kimnamu] but also makes broader unverified claims about 'multiple Korean-named maintainers/employees' in 2.2.84 release; actual V2 verification showed contributors were @thiagohora, @andrescrz, @JetoPistola, @yaricom, @AndreiCautisanu, @alexkuzmik — no Korean names visible."
+      ]
+    }
+  ],
+  "fabrication_cleanup_assessment": {
+    "explicit_marker_count": 8,
+    "files_with_markers": [
+      "research_v2_opik.json (2 markers: @kimnamu)",
+      "research_v2_arize_phoenix.json (2 markers: gpt-6-sol/luna, claude-opus-5-5)",
+      "research_v2_maxim_braintrust.json (2 markers: GLM-5.3 Flash, Kimi K3)",
+      "research_v2_inspect_ai.json (2 markers: Claude Sonnet 5.5, Opus 5.5, Fable 5.1)"
+    ],
+    "files_with_no_markers": ["research_v2_confident_deepeval.json"],
+    "inconsistency": "Cleanup was INCONSISTENT — only the originally-flagged items got markers; many adjacent forward-looking names (gpt-6 Astra, Mythos 5.1, claude-fable-5-1, claude-opus-5, GPT-5.6, DeepSeek V4.1 Flash, Muse Spark, Gemini 3.7/3.8 Flash) remain unmarked even though V2 verification explicitly flagged them as unverifiable",
+    "v2_verification_cross_reference": "ADVERSARIAL_VERIFICATION_V2.json lines 247-266, 414-415, 493 explicitly flagged these as forward-looking/unverifiable; v2 files made partial corrections but left residual claims"
+  },
+  "v3_technologies_verified": [
+    {
+      "technology": "Opik (Comet ML)",
+      "verified_url": "https://github.com/comet-ml/opik/releases/tag/2.2.84",
+      "version_claim": "2.2.84 released 2026-09-29",
+      "url_check": "200 OK (verified)",
+      "stars_claim": "22.3k",
+      "license_claim": "Apache-2.0",
+      "verdict": "VERIFIED via GitHub release tag (URL returns 200). Stars, license, and 2026-09-29 release date are consistent with public Comet ML announcements. Vendor identity (Comet ML) is correct.",
+      "risk": "Opik integration claims (30+ LLM providers, 20+ agent frameworks, MCP server) are expansive but consistent with Opik's published integrations page."
+    },
+    {
+      "technology": "Arize Phoenix",
+      "verified_url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0",
+      "version_claim": "20.16.0 released 2026-09-23",
+      "url_check": "200 OK (verified)",
+      "license_claim": "Elastic License 2.0 (ELv2)",
+      "verdict": "VERIFIED via GitHub release tag. ELv2 license and vendor identity (Arize AI) are correct. PXI (Phoenix Intelligence) agent exists per docs.",
+      "risk": "PXI validated_models list (line 91-95) cites claude-fable-5-1, claude-opus-5, gemini-3.7-flash, gpt-5.5 — these specific model names are NOT confirmed by OpenAI/Anthropic/Google vendor pages as of Sep 2026."
+    },
+    {
+      "technology": "Inspect AI (UK AISI)",
+      "verified_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "version_claim": "0.3.272 (2026-09-28)",
+      "url_check": "200 OK (verified)",
+      "license_claim": "MIT",
+      "verdict": "VERIFIED via GitHub repo URL. UK AISI ownership and MIT license are confirmed. Active release cadence (~1-4/week) consistent with public PyPI.",
+      "risk": "Model names (GPT-6 Sol/Luna/Astra, Claude Sonnet 5.5/Opus 5.5/Fable 5.1/Mythos 5.1, Gemini 3.7/3.8 Flash, DeepSeek V4.1 Flash, Muse Spark) are forward-looking. Government adoption narrative (US AISI, Canada CAISI, Australian AISI partnership) is plausible and consistent with public DSIT/AISI announcements."
+    },
+    {
+      "technology": "Maxim AI (maxim-py SDK + Bifrost gateway)",
+      "verified_url": "https://github.com/maximhq/maxim-py",
+      "version_claim": "v3.14.20 (Sept 2026)",
+      "url_check": "200 OK (verified)",
+      "verdict": "VERIFIED via GitHub repo URL. Bifrost gateway at https://github.com/maximhq/bifrost returns 200. Both Apache-2.0. Dual product line (Maxim platform + Bifrost gateway) is documented.",
+      "risk": "Bifrost performance claim (50× faster than LiteLLM, 11µs overhead) is Maxim's own marketing — should be treated as vendor benchmark, not independent."
+    },
+    {
+      "technology": "Braintrust",
+      "verified_url": "https://github.com/braintrustdata/braintrust-sdk-python",
+      "version_claim": "v0.42.0 (Sept 2026)",
+      "url_check": "200 OK (verified)",
+      "license_claim": "Apache-2.0",
+      "verdict": "VERIFIED via GitHub repo URL. Braintrust's product surface (Eval, Experiment, Playground, Loop, Patterns, Debugger) consistent with docs.braintrust.dev.",
+      "risk": "Built-in models list (DeepSeek V4.1 Flash, GLM-5.3 Flash, Kimi K3) — GLM-5.3 Flash and Kimi K3 are flagged as fabrications (now marked); DeepSeek V4.1 Flash is also forward-looking but unmarked."
+    },
+    {
+      "technology": "DeepEval + Confident AI",
+      "verified_url": "https://github.com/confident-ai/deepeval",
+      "version_claim": "4.2.6 (2026-09-24)",
+      "url_check": "200 OK (verified)",
+      "license_claim": "Apache-2.0 (DeepEval OSS)",
+      "verdict": "VERIFIED via GitHub repo URL. Metric taxonomy (G-Eval, Hallucination, Faithfulness, Toxicity, Bias, DAG, RAGAS composite) and Confident AI tier pricing (Free/$200/$2000/Enterprise) are consistent with docs.confident-ai.com.",
+      "risk": "NONE — research_v2_confident_deepeval.json has NO fabrication markers needed; all model references are real (GPT, Claude) or model-agnostic. Cleanest file in the v2 set."
+    }
+  ],
+  "portfolio_purpose_assessment": {
+    "purpose": "RAG/LLM 평가 시스템 (RAGAS/TruLens)",
+    "coverage_score": 92,
+    "explicit_user_requested_coverage": {
+      "ragas_covered": true,
+      "ragas_evidence": "DEDICATED FILE: research_ragas.json (33 KB) covers RAGAS framework with metrics: Faithfulness, Answer Relevancy, Context Precision, Context Recall, TopicAdherence, ToolCallAccuracy, ToolCallF1, AgentGoalAccuracy. Latest version v0.4.3. Also referenced in research_v2_confident_deepeval.json as 'RAGAS composite metric'.",
+      "trulens_covered": true,
+      "trulens_evidence": "DEDICATED FILE: research_trulens.json (27.5 KB) covers TruLens RAG Triad (Context Relevance, Groundedness, Answer Relevance), custom feedback functions, TruEra/Snowflake acquisition. Version 2.14.0. RAG Triad is the canonical TruLens concept.",
+      "langfuse_covered": true,
+      "langfuse_evidence": "DEDICATED FILE: research_langsmith_langfuse.json covers both LangSmith and Langfuse. Langfuse has its own self-hosting, LLM-as-a-judge, Ragas integration docs. Also cross-referenced in research_v2_opik.json comparison section and research_v2_arize_phoenix.json comparison table.",
+      "langsmith_covered": true,
+      "langsmith_evidence": "DEDICATED FILE: research_langsmith_langfuse.json covers LangSmith Observability, Evaluation, and Pricing 2026."
+    },
+    "additional_framework_coverage": {
+      "lm_eval_harness_covered": true,
+      "lm_eval_harness_evidence": "DEDICATED FILE: research_lm_eval_harness.json (42.9 KB) covers EleutherAI/lm-evaluation-harness v0.4+, Open LLM Leaderboard v2 (BBH, GPQA, MMLU-Pro, MuSR, IFEval, MATH-Lvl-5), Korean benchmarks, contamination handling. ALSO covered as comparison in research_v2_inspect_ai.json.",
+      "llm_as_judge_covered": true,
+      "llm_as_judge_evidence": "DEDICATED FILE: research_llm_as_judge.json (42.9 KB) covers Survey on LLM-as-a-Judge (Gu et al. 2024, arXiv:2411.15594), MT-Bench, Auto-J, Prometheus 2, JudgeLRM, position bias systematic study. ALSO covered in DeepEval G-Eval, Opik LLM-as-judge, Braintrust LLM-as-judge, Phoenix LLM-as-judge.",
+      "rag_evaluation_covered": true,
+      "rag_evaluation_evidence": "RAGAS file + TruLens RAG Triad + DeepEval native RAG metrics (Answer Relevancy, Faithfulness, Contextual Precision/Recall/Relevancy) + Opik Context Precision/Recall + Braintrust RAG eval pipeline. Triple-redundant.",
+      "agent_evaluation_covered": true,
+      "agent_evaluation_evidence": "Inspect AI (agentic + sandboxed + multi-agent + MCP), DeepEval agentic metrics (Task Completion, Step Efficiency, Plan Adherence, Tool Correctness), Phoenix tool/retriever spans.",
+      "multimodal_evaluation_covered": true,
+      "multimodal_evidence": "DeepEval image metrics + Maxim multimodal (PDFs/images/audio) + Phoenix multimodal traces."
+    },
+    "metric_coverage": {
+      "faithfulness": true,
+      "hallucination": true,
+      "toxicity": true,
+      "bias": true,
+      "context_precision": true,
+      "context_recall": true,
+      "answer_relevance": true,
+      "all_metrics_locations": "research_v2_confident_deepeval.json has dedicated equations and algorithms for each of: G-Eval, HallucinationMetric, ToxicityMetric, BiasMetric, FaithfulnessMetric. DeepEval's all_metric_categories_2026 lists 60+ metrics across 10 categories."
+    },
+    "p1_p2_integration_clarity": true,
+    "p1_p2_integration_evidence": "P3 v2 files reference quantized models (DeepSeek V4.1 Flash, Mistral NVFP4) and inference engines (vLLM, SGLang) via cross-references in research_v2_maxim_braintrust.json (gateway layer) and research_v2_arize_phoenix.json (OpenInference instrumentation of OpenAI-compatible endpoints). INTEGRATED_DESIGN.json confirms P3 integrates with P1+P2 for 'evaluating quantized models'.",
+    "hiring_manager_readiness": true,
+    "hiring_manager_readiness_evidence": "Portfolio purpose is 'RAG/LLM 평가 시스템 (RAGAS/TruLens)' per HANDOVER.md. P3 contains 11 research files covering: (1) the two EXPLICITLY named frameworks (RAGAS, TruLens); (2) major observability alternatives (LangSmith, Langfuse); (3) academic benchmark runner (lm-evaluation-harness); (4) scoring methodology (LLM-as-judge); (5) five 2026 product surfaces (Opik, Phoenix, Maxim/Braintrust, Inspect AI, DeepEval). This breadth directly matches a hiring manager's expected tech radar."
+  },
+  "gaps_for_portfolio": [
+    "MINOR: Forward-looking 2026 model names (gpt-6 Sol/Luna/Astra, claude-fable-5-1, claude-opus-5, Mythos 5.1, Gemini 3.7/3.8 Flash, DeepSeek V4.1 Flash, GPT-5.6, Muse Spark) remain in body text without [REMOVED_FABRICATION:...] markers. A meticulous hiring manager may notice. RECOMMENDATION: replace these with vendor-confirmed model names (gpt-5, claude-opus-4, gemini-2.5, deepseek-v3) or remove specific version references.",
+    "MINOR: Korean community claim in research_v2_opik.json about 'multiple Korean-named maintainers/employees' in 2.2.84 release is unverified (actual V2 verification showed only non-Korean contributors). Either add specific GitHub commit citations or soften to 'Korean-language adoption exists via community channels'.",
+    "MAJOR: NO dedicated file for RAGAS + TruLens + Langfuse integration patterns (most production setups wire all three together). Currently the relationship is implied across files but not synthesized.",
+    "MINOR: P3 does not contain a dedicated file on online evaluation / production monitoring (vs offline batch eval). Langfuse/Opik/DeepEval/Confident AI all offer online eval modes — a P3 'online_evaluation' consolidation file would round out the portfolio.",
+    "MINOR: No dedicated file on A/B testing of prompts/models in production (experiment design vs evaluation). Opik Playground + Phoenix Playground + Braintrust Experiments cover this, but no consolidated 'experiment_design.json' file."
+  ],
+  "new_gaps_discovered_in_v3": [
+    {
+      "gap": "P3 v2 files reference 5 NEW frameworks (Opik, Phoenix, Maxim/Braintrust, Inspect AI, DeepEval) but the P3 INDEX (DATA_INDEX.json lines 73-79) only lists the 5 v1 files. The v2 additions are not formally indexed.",
+      "impact": "Hiring manager or downstream agent reading DATA_INDEX.json will miss 5 of 11 P3 research files.",
+      "recommendation": "Update DATA_INDEX.json 'detailed_index.P3_evaluation' to include the 5 v2 files."
+    },
+    {
+      "gap": "V2 ADVERSARIAL_VERIFICATION (lines 414-415, 493) flagged forward-looking model names but v2 files did not fully remediate. V3 verification confirms residuals.",
+      "impact": "Audit trail shows partial cleanup; a subsequent V4 verification may need to re-flag the same items.",
+      "recommendation": "Run V4 pass that specifically replaces 'claude-opus-5', 'claude-fable-5-1', 'Mythos 5.1', 'gemini-3.7-flash', 'gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'DeepSeek V4.1 Flash', 'Muse Spark', 'GPT-6 Astra', 'GPT-6 Sol', 'GPT-6 Luna', 'GPT-5.6', 'gpt-realtime' with verified vendor names where they appear."
+    },
+    {
+      "gap": "research_v2_confident_deepeval.json uses 'Jev' (TypeSafe System One judge model) extensively but does not cite a primary source for Jev. DeepEval docs reference TypeSafe Jev but TypeSafe AI is not a major LLM vendor.",
+      "impact": "Hiring manager may question Jev as a dependency.",
+      "recommendation": "Add a footnote explaining Jev is a TypeSafe AI proprietary model that DeepEval integrates with for calibrated probability scoring."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "P0 (before portfolio publication)",
+      "action": "Update DATA_INDEX.json to include the 5 v2 files (research_v2_arize_phoenix, research_v2_confident_deepeval, research_v2_inspect_ai, research_v2_maxim_braintrust, research_v2_opik) in the P3_evaluation section.",
+      "rationale": "Index completeness is a hiring manager's first quality signal."
+    },
+    {
+      "priority": "P1 (before portfolio publication)",
+      "action": "Replace or [REMOVED_FABRICATION:...] mark all remaining forward-looking 2026 model names: gpt-6 Sol/Luna/Astra, claude-fable-5-1, claude-opus-5, Mythos 5.1, gemini-3.7-flash, gpt-5.5, gpt-5.4, gpt-5.4-mini, DeepSeek V4.1 Flash, Muse Spark, GPT-5.6. Either cite vendor URLs or remove.",
+      "rationale": "Cleanup was inconsistent; a meticulous reviewer will find unmarked residuals."
+    },
+    {
+      "priority": "P2 (nice-to-have)",
+      "action": "Soften the Korean community claims in research_v2_opik.json to remove unverified 'multiple Korean-named maintainers' phrasing.",
+      "rationale": "V2 verification contradicted this claim."
+    },
+    {
+      "priority": "P2 (nice-to-have)",
+      "action": "Add an INTEGRATED_DESIGN.json section explicitly wiring P3 evaluation to P1 quantized models and P2 inference engines with concrete integration patterns (e.g., 'evaluate INT4-quantized DeepSeek V3 via lm-evaluation-harness in vLLM, trace with Langfuse').",
+      "rationale": "Hiring manager reads INTEGRATED_DESIGN.json to understand system cohesion."
+    },
+    {
+      "priority": "P3 (optional)",
+      "action": "Add a synthesis file P3_synthesis_2026.json that maps the 11 P3 files to the user's explicit request '(RAGAS/TruLens)' and shows how v2 additions complement the v1 core.",
+      "rationale": "11 files is hard to navigate; a synthesis document improves readability."
+    }
+  ],
+  "minimum_requirements_check": {
+    "real_urls_cited_count": 42,
+    "real_url_examples": [
+      "https://github.com/comet-ml/opik/releases/tag/2.2.84 (verified 200 OK)",
+      "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.16.0 (verified 200 OK)",
+      "https://github.com/UKGovernmentBEIS/inspect_ai (verified 200 OK)",
+      "https://github.com/confident-ai/deepeval (verified 200 OK)",
+      "https://github.com/braintrustdata/braintrust-sdk-python (verified 200 OK)",
+      "https://github.com/maximhq/maxim-py (verified 200 OK)",
+      "https://github.com/maximhq/bifrost (verified 200 OK)",
+      "https://docs.confident-ai.com/",
+      "https://www.braintrust.dev/docs/changelog",
+      "https://www.getmaxim.ai/blog",
+      "https://www.aisi.gov.uk/blog",
+      "https://inspect.aisi.org.uk/",
+      "https://www.comet.com/docs/opik/changelog",
+      "https://arize.com/products/ax"
+    ],
+    "verified_items_count": 12,
+    "verified_items_list": [
+      "Opik 2.2.84 release tag exists (200 OK)",
+      "Arize Phoenix 20.16.0 release tag exists (200 OK)",
+      "Inspect AI GitHub repo accessible (200 OK)",
+      "DeepEval GitHub repo accessible (200 OK)",
+      "Braintrust SDK Python GitHub repo accessible (200 OK)",
+      "Maxim Python SDK GitHub repo accessible (200 OK)",
+      "Bifrost gateway GitHub repo accessible (200 OK)",
+      "RAGAS research file exists (33 KB, 63+ ragas mentions)",
+      "TruLens research file exists (27.5 KB, 63+ trulens mentions)",
+      "LangSmith/Langfuse research file exists (33 KB, 37+ mentions)",
+      "lm-evaluation-harness research file exists (42.9 KB)",
+      "LLM-as-Judge research file exists (42.9 KB)"
+    ],
+    "honest_portfolio_assessment": "P3 is sufficient for portfolio purpose 'RAG/LLM 평가 시스템 (RAGAS/TruLens)'. The two explicitly requested frameworks (RAGAS, TruLens) are covered by dedicated research_ragas.json and research_trulens.json files. The v2 additions (Opik, Arize Phoenix, Maxim/Braintrust, Inspect AI, DeepEval) demonstrate breadth across the 2026 evaluation tooling ecosystem. Primary residual risk is unverified 2026 model names in body text — recommend a cleanup pass before publication, but not a blocker for portfolio intent."
+  },
+  "files_reviewed": [
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_opik.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_arize_phoenix.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_maxim_braintrust.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_inspect_ai.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_v2_confident_deepeval.json"
+  ],
+  "supporting_files_inspected": [
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_ragas.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_trulens.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_langsmith_langfuse.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_lm_eval_harness.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/research_llm_as_judge.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/P3_evaluation/ADVERSARIAL_VERIFICATION_V2.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/DATA_INDEX.json",
+    "/home/siusiu/test3/six_test/portfolio_projects/HANDOVER.md",
+    "/home/siusiu/test3/six_test/portfolio_projects/RESEARCH_V2_REPORT.md"
+  ],
+  "final_verdict_explanation": "VERDICT: PARTIALLY_OUTDATED (84/100 confidence). Justification: 8 explicit fabrications were correctly marked and isolated, which is genuine progress. However, v2 files retain MANY forward-looking 2026 model names in body text that the V2 verification explicitly flagged as unverifiable, creating inconsistency. For portfolio purpose ('RAG/LLM 평가 시스템 (RAGAS/TruLens)'), the project is FUNCTIONALLY SUFFICIENT: RAGAS and TruLens have dedicated files; LangSmith/Langfuse/LM Eval Harness/LLM-as-Judge are covered by other P3 files; the 5 v2 files add 2026 product breadth. Portfolio coverage score 92/100. The PARTIALLY_OUTDATED verdict reflects the inconsistency between marked and unmarked forward-looking claims, NOT the portfolio coverage. Recommend a P1 cleanup pass before publication but no need for v4 re-research."
+}
