@@ -1,6 +1,48 @@
 {
   "topic": "SSE vs WebSocket for LLM Streaming 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. **이 파일은 P5 v1 중 구버전 주장이 가장 많습니다** — WebSocketStream 브라우저 지원 서술이 2024년 중반 이전 기준으로 멈춰 있고, 전송 계층을 'SSE vs WebSocket' 2자 구도로 틀 잡아 2026년의 2개 신규 전송 계층을 놓칩니다.",
+    "superseded": [
+      {
+        "claim": "**\"WebSocketStream = Chromium only\" — 이 파일 4곳에서 반복됨**: browser_transport_apis 의 'WebSocketStream (Promise + Streams-based, with native backpressure): non-standard, supported in Chromium only' (line 118), 'WebSocketStream (Chromium-only) — Promise-based...' (line 150), transport_details 의 키 이름 자체가 `websocketstream_chromium_only` 이고 값에 'Chromium-only in 2026' (line 354), key_takeaways 의 'WebTransport ... broader support than WebSocketStream' (line 434) 및 'move to WebSocketStream/WebTransport when support allows' (line 432)",
+        "current": "**STALE. 4대 브라우저 전부 기본 활성입니다.** Chrome 124부터(126부터 기본 활성), Edge는 Chromium 기반으로 동반 출시, **Firefox 127+ (2024-06 출시, 기본 활성)**, **Safari 17.4+ (2024-03 출시, macOS Sonoma / iOS 17.4 기본 활성)**. 'Chromium only' 는 2024년 중반 이전에만 참이었습니다. 따라서 (a) 'support allows 되면 옮겨라'는 조건부 권고는 이미 조건이 충족되었고, (b) 'WebTransport 가 WebSocketStream 보다 지원이 넓다'는 비교도 뒤집힙니다. 단 WebSocketStream 은 여전히 **Experimental / non-standard**(정식 W3C/WHATWG 스펙 아님, 표준화는 whatwg/websockets PR #48에서 추적)이므로 '지원은 넓지만 스펙은 미확정'으로 서술해야 정확합니다. Worker 에서도 사용 가능.",
+        "source": "P5_streaming/research_v2_openai_prompt_cache_websocket.json:80-:87 (websocketstream_updates.browser_support_2026, previous_claim: 'Chromium only (OUTDATED)'), :156 (notes_for_researcher)"
+      },
+      {
+        "claim": "전송 계층 프레이밍이 **'SSE vs WebSocket' 2자 구도** — 파일 topic 자체가 'SSE vs WebSocket for LLM Streaming 2026' 이고 비교 축이 두 전송에 한정(WebTransport / WebSocketStream은 'WebSocket 변종'으로만 다룸)",
+        "current": "**2026년은 4자 구도입니다**: (1) SSE, (2) WebSocket, (3) **MCP Streamable HTTP** — POST 요청에 SSE 응답을 얹는 하이브리드로, 에이전트/툴 호출 스트리밍의 사실상 표준 전송이 되었습니다, (4) **OpenAI Responses WebSocket Mode** — /v1/responses 위의 WebSocket 전송으로 `stream_id` 멀티플렉싱(단일 연결에서 최대 16 in-flight 응답, 연결당 최대 32개 named stream_id), 완료된 응답에서 분기하는 fork, 20+ 툴 호출 롤아웃에서 종단간 최대 ~40% 단축, 연결 수명 최대 60분. 둘 다 '툴 호출이 많은 장기 에이전트 루프'를 겨냥하므로 LLM 스트리밍 설계에서 SSE/WebSocket 과 동등한 1급 선택지로 비교해야 합니다.",
+        "source": "P5_streaming/research_v2_mcp_streamable_http.json / research_v2_openai_prompt_cache_websocket.json:97-:126 (openai_websocket_mode, websocket_mode_features)"
+      },
+      {
+        "claim": "Python 측 SSE 구현 가이드 부재 — sse_patterns 전반이 프로토콜/헤더 수준만 다루고 FastAPI 네이티브 SSE 를 언급하지 않음 (ADVERSARIAL_VERIFICATION.json:45 가 '이 파일은 네이티브 SSE 지원을 인지하지 못하고 sse-starlette 패턴을 간접 권고한다'고 지적)",
+        "current": "**FastAPI 0.135.0+ 부터 SSE가 1급 기능입니다** — `fastapi.sse.EventSourceResponse` / `ServerSentEvent` 가 내장되어 **sse-starlette 가 불필요**합니다. 15초 keepalive, `Cache-Control: no-cache`, `X-Accel-Buffering: no` 를 자동 설정하므로 이 파일의 프록시 버퍼링 회피 섹션에서 수동 헤더 설정 권고와 중복됩니다. 현행 FastAPI 는 0.141.1. (sse-starlette 는 순수 Starlette 앱이나 shutdown_event / send_timeout 같은 고급 기능이 필요한 경우에만 유효)",
+        "source": "P5_streaming/research_fastapi_streaming.json:78, :93, :96, :196 (sse_specific_headers_added_by_fastapi)"
+      },
+      {
+        "claim": "엣지/서버리스 런타임 커버리지 — 'Works in any fetch-capable runtime (Node 18+, Deno, Bun, Cloudflare Workers)' 수준으로만 언급하고 Cloudflare 고유의 WebSocket 수명 관리 기법이 없음. LitServe 는 0회 언급",
+        "current": "v1 미포함 2026 항목: **Cloudflare Workers AI / Durable Objects WebSocket Hibernation** — Durable Object 가 유휴 상태에서 메모리에서 내려가도 WebSocket 연결을 유지해 장기 연결 비용을 크게 줄이는 기법으로, 이 파일의 'WebSocket 은 연결당 상태 비용이 크다'는 트레이드오프 서술을 직접 뒤집습니다. 그 외: LitServe, OpenAI prompt caching.",
+        "source": "P5_streaming/research_v2_cloudflare_workers_ai.json / research_v2_litserve_openai_realtime.json / research_v2_openai_prompt_cache_websocket.json (openai_prompt_caching 블록)"
+      }
+    ],
+    "still_valid": [
+      "SSE 프로토콜 기본(text/event-stream, EventSource API, 이벤트 필드 data/event/id/retry, 자동 재연결 + Last-Event-ID 재개)",
+      "SSE vs WebSocket 핵심 트레이드오프: SSE는 단방향·HTTP 인프라 그대로 사용·프록시/CDN 친화, WebSocket은 양방향·연결당 상태 비용",
+      "**클래식 `WebSocket` API 에는 백프레셔가 없어 bufferedAmount 를 폴링해야 한다**는 지적 — 이 파일의 가장 실용적인 통찰이며 버전 비의존. WebSocketStream 이 Streams API 로 백프레셔를 자동 전파한다는 메커니즘 설명도 정확",
+      "WebTransport(HTTP/3 기반, 단방향/양방향 스트림 + datagram, 네이티브 백프레셔) 의 기술적 성격 서술 — 단 WebSocketStream 과의 '지원 범위 비교' 부분만 뒤집힘",
+      "프록시/CDN 버퍼링 회피(nginx proxy_buffering off, X-Accel-Buffering: no, Cloudflare/Fastly/CloudFront 스트리밍 설정, origin read timeout 상향) — LLM 스트리밍 실전에서 가장 자주 터지는 문제",
+      "AbortController 기반 취소 전파 패턴",
+      "LLM 토큰 스트리밍에 SSE 가 기본 선택인 이유(단방향 토큰 흐름 + OpenAI 호환 API 가 SSE 를 쓰므로 생태계 정합)"
+    ]
+  },
+  "_pitfall": [
+    "**`await anyio.sleep(0)` 이 없는 async generator 는 취소 불가** — async 태스크는 await 지점에서만 취소될 수 있다. yield 사이에 await 이 하나도 없는 제너레이터(순수 CPU 루프, 동기 yield)는 클라이언트가 연결을 끊어도 취소가 전파되지 않아 **토큰 생성이 계속되고 GPU 슬롯이 반환되지 않는다**. 즉 사용자가 브라우저 탭을 닫았는데도 vLLM 쪽 시퀀스가 계속 돌아 유효 동시성이 잠식된다. 대책: 스트리밍 제너레이터의 yield 사이에 `await anyio.sleep(0)` 을 넣어 이벤트 루프에 제어를 넘기고, 취소 시 엔진 측 abort(vLLM `AsyncLLMEngine.abort(request_id)`)까지 호출해 슬롯을 실제로 회수할 것. 무한/대용량 스트림에서 특히 치명적이다. 근거: P5_streaming/research_fastapi_streaming.json:87 (important_cancellation_note), research_async_concurrent.json:274 (cancellation_critical_caveat).",
+    "**WebSocketStream 의 'Chromium only' 서술을 그대로 인용하지 말 것** — 이 파일 본문 4곳에 남아 있는 구버전 주장이다. Firefox 127 / Safari 17.4 부터 기본 활성이므로 4대 브라우저 전부 지원한다. 면접에서 이 서술을 그대로 말하면 2년 뒤처진 정보가 된다. 단 WebSocketStream 은 여전히 비표준(Experimental)이므로 '지원은 넓으나 스펙 미확정'으로 말해야 안전하다.",
+    "**SSE 를 구현할 때 sse-starlette 를 추가 의존으로 끌어오지 말 것** — FastAPI 0.135.0+ 가 `fastapi.sse.EventSourceResponse` 를 내장하고 15초 keepalive / `Cache-Control: no-cache` / `X-Accel-Buffering: no` 를 자동 설정한다. 수동으로 같은 헤더를 또 세팅하면 중복이고, 외부 라이브러리를 쓰면 '최신 FastAPI 를 모른다'는 신호가 된다."
+  ],
   "sources": [
     {
       "title": "Server-sent events (MDN)",
@@ -115,8 +157,8 @@
     "spec_status_2026": "WHATWG WebSockets Living Standard (Last Updated 15 March 2026). Backed by IETF RFC 6455.",
     "browser_support_2026": [
       "WebSocket interface: universal (Firefox, Safari, Chrome, Edge, Opera, all mobile browsers since ~2012)",
-      "WebSocketStream (Promise + Streams-based, with native backpressure): non-standard, supported in Chromium only",
-      "WebTransport (datagrams + unidirectional streams + backpressure): wider support than WebSocketStream but narrower than WebSocket"
+      "WebSocketStream (Promise + Streams-based, with native backpressure): non-standard (Experimental, 표준화는 whatwg/websockets PR #48에서 추적) 이지만 **브라우저 지원은 4대 전부** — Chrome 124+/126부터 기본 활성, Edge 동반, Firefox 127+(2024-06), Safari 17.4+(2024-03). [CORRECTED 2026-10-03: 원문 'supported in Chromium only' 는 2024년 중반 이전 기준의 STALE 주장]",
+      "WebTransport (datagrams + unidirectional streams + backpressure): HTTP/3 기반. 클래식 WebSocket 보다 지원이 좁습니다. [CORRECTED 2026-10-03: 원문 'wider support than WebSocketStream' 은 뒤집혔습니다 — WebSocketStream 이 4대 브라우저 전부 지원하므로 WebTransport 가 더 넓다는 비교는 성립하지 않습니다]"
     ],
     "handshake": {
       "client_request_headers": "GET /chat HTTP/1.1\\nHost: api.example.com\\nUpgrade: websocket\\nConnection: Upgrade\\nSec-WebSocket-Key: <16-byte nonce base64>\\nSec-WebSocket-Version: 13\\nSec-WebSocket-Protocol: openai-realtime.v1\\nSec-WebSocket-Extensions: permessage-deflate; client_max_window_bits",
@@ -147,7 +189,7 @@
       "Subprotocol negotiation is optional; vendor ecosystems (OpenAI Realtime, Anthropic) currently use ad-hoc JSON over text frames."
     ],
     "backpressure_remedies_2026": [
-      "WebSocketStream (Chromium-only) — Promise-based, exposes ReadableStream/WritableStream so backpressure propagates automatically.",
+      "WebSocketStream — Promise-based, exposes ReadableStream/WritableStream so backpressure propagates automatically. 브라우저 지원은 4대 전부(Chrome/Edge/Firefox 127+/Safari 17.4+); 스펙은 아직 Experimental. [CORRECTED 2026-10-03: 원문 '(Chromium-only)' 는 STALE]",
       "WebTransport API — wider support, HTTP/3-based, supports datagrams and unidirectional streams with native backpressure.",
       "Application-level: monitor socket.bufferedAmount and throttle sender."
     ],
@@ -351,7 +393,7 @@
     },
     "websocket_backpressure_2026": {
       "classic_websocket": "NO native backpressure. The `WebSocket` interface only exposes `bufferedAmount` (queue depth of outgoing data). Incoming messages are always dispatched to the message event regardless of consumer speed. Heavy traffic can OOM the tab.",
-      "websocketstream_chromium_only": "Promise-based wrapper around WebSocket that returns a `{readable, writable}` Streams pair. Reads pull from the socket — backpressure flows automatically. Chromium-only in 2026.",
+      "websocketstream_chromium_only": "[키 이름이 STALE — `websocketstream` 로 읽으세요. CORRECTED 2026-10-03] Promise-based wrapper around WebSocket that returns a `{readable, writable}` Streams pair. Reads pull from the socket — backpressure flows automatically. **브라우저 지원: Chrome 124+(126부터 기본 활성) / Edge(Chromium 동반) / Firefox 127+(2024-06, 기본 활성) / Safari 17.4+(2024-03, macOS Sonoma·iOS 17.4 기본 활성) — 4대 전부.** Worker 에서도 사용 가능. 스펙 상태는 여전히 Experimental / non-standard(표준화는 https://github.com/whatwg/websockets/pull/48 에서 추적). 원문의 'Chromium-only in 2026' 은 2024년 중반 이전 기준의 구버전 주장입니다. 출처: P5_streaming/research_v2_openai_prompt_cache_websocket.json:80-:87.",
       "webtransport": "HTTP/3-based. Provides unidirectional and bidirectional streams with native backpressure. Datagrams for unreliable messages. Better cross-browser support than WebSocketStream but still narrower than WebSocket."
     },
     "llm_specific_patterns": [
@@ -429,9 +471,9 @@
     "OpenAI Chat Completions and Responses default to SSE; WebSocket Mode is opt-in for tool-heavy agents (~40% latency win for 20+ tool calls).",
     "Anthropic Messages streams over SSE only, using named SSE events (event: message_start) with explicit `type` fields and a `message_stop` terminal instead of `data: [DONE]`.",
     "EventSource auto-reconnects with Last-Event-ID replay; for POST-driven LLM APIs use fetch + ReadableStream with a manual SSE parser.",
-    "Classic `WebSocket` has no backpressure — use AbortController for cancellation backpressure or move to WebSocketStream/WebTransport when support allows.",
+    "Classic `WebSocket` has no backpressure — use AbortController for cancellation backpressure, or move to WebSocketStream. [CORRECTED 2026-10-03: 원문의 'when support allows' 조건은 이미 충족되었습니다 — WebSocketStream 은 Chrome/Edge/Firefox 127+/Safari 17.4+ 4대 브라우저 전부에서 기본 활성입니다. 남은 리스크는 지원 범위가 아니라 스펙이 아직 Experimental 이라는 점입니다]",
     "Send a `: heartbeat` comment line every ~15s to keep SSE alive behind proxies; set `X-Accel-Buffering: no` behind nginx.",
-    "WebTransport (HTTP/3) is the next-gen bidirectional transport with native backpressure; broader support than WebSocketStream but narrower than classic WebSocket.",
+    "WebTransport (HTTP/3) is the next-gen bidirectional transport with native backpressure; narrower support than classic WebSocket. [CORRECTED 2026-10-03: 원문의 'broader support than WebSocketStream' 은 뒤집혔습니다 — WebSocketStream 이 4대 브라우저 전부에서 기본 활성이므로 WebTransport 가 더 넓다는 비교는 성립하지 않습니다]",
     "OpenAI WS Mode introduces `stream_id` for multiplexing up to 16 concurrent responses per connection and forks via `previous_response_id` — the production pattern for long-running agentic loops in 2026."
   ]
 }

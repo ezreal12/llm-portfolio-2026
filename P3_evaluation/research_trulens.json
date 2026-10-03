@@ -1,6 +1,51 @@
 {
   "topic": "TruLens 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. TruLens 버전과 API 마이그레이션은 이미 최신입니다('TruLens 2.x' 같은 모호한 메이저 표기나 레거시 FeedbackFunction 권장은 이 파일에 없음).",
+    "superseded": [
+      {
+        "claim": "feedback_functions / rag_triad 코드 예제의 심판 모델: `provider = OpenAI(model_engine=\"gpt-4o\")`",
+        "current": "심판 모델 세대가 구버전입니다. 2026년 세대로 교체 필요. 인용 안전선은 gpt-5.6까지이며, 그보다 상위(gpt-6 계열, Claude Opus/Sonnet 5.5 등)는 OpenAI/Anthropic API model id로 직접 인용하지 말고 Braintrust 내장 목록 / Phoenix 릴리즈 노트 / Inspect AI CHANGELOG 출처로만 인용할 것. TruLens 자체는 metric_api_anatomy.judge_models_swap_in 대로 Endpoint 교체만으로 심판을 바꿀 수 있으므로 코드 구조 변경은 불필요.",
+        "source": "ERRATA_V4_1.md, P3_evaluation/research_v2_maxim_braintrust.json:200, P3_evaluation/research_v2_inspect_ai.json:37"
+      },
+      {
+        "claim": "version_info.current_status: '3.6k GitHub stars, 348 forks'",
+        "current": "2026-09-29 시점 스냅샷. 2026-10-03 기준 재확인하지 않았으므로 숫자를 단독 근거로 인용하지 말 것. 참고 비교군(research_v2_arize_phoenix.json:385 기준): Langfuse 35.2k★, Opik 22.3k★, Phoenix 11.7k★ — TruLens는 이 카테고리에서 커뮤니티 규모가 가장 작은 편이라는 점을 포지셔닝에 반영할 것.",
+        "source": "미검증 (point-in-time snapshot) / 비교군은 P3_evaluation/research_v2_arize_phoenix.json:385"
+      },
+      {
+        "claim": "vs_competitors 블록의 경쟁사 서술 전반 (DeepEval 10회 언급 등)",
+        "current": "1차 출처 미확인 서술이므로 신뢰 금지. 같은 P3 묶음의 research_ragas.json에서 DeepEval 관련 경쟁사 서술이 실제로 틀린 것이 확인되었습니다(합성 테스트셋 생성 기능 부재 주장 → DeepEval에는 Golden Synthesizer가 있음). 경쟁 도구는 각 도구의 research_v2_*.json을 1차 출처로 쓰세요.",
+        "source": "P3_evaluation/research_v2_confident_deepeval.json:47 / research_ragas.json 의 _corrected_2026_10_03"
+      },
+      {
+        "claim": "2026년 평가/관측 도구 커버리지 누락 — Arize Phoenix / Opik / Inspect AI / Braintrust / Maxim AI / MCP 평가 서버가 0회 언급 (MCP는 4회 나오지만 평가 서버 맥락이 아님)",
+        "current": "2026 경쟁 지형: Arize Phoenix v20.16.0(ELv2), Opik 2.2.84(Apache-2.0 전체), Confident AI DeepEval, Inspect AI 0.3.272(MIT), Braintrust, Maxim AI, MCP 평가 서버. TruLens의 실질 포지션은 'Snowflake 생태계 + OTel 네이티브 계측 우선'으로 좁게 서술해야 정확합니다.",
+        "source": "P3_evaluation/research_v2_arize_phoenix.json, research_v2_opik.json, research_v2_inspect_ai.json, research_v2_maxim_braintrust.json, research_v3_mcp_evaluation_servers.json"
+      },
+      {
+        "claim": "vs_competitors 하단의 AIMultiple 독립 벤치마크 문맥: 'GPT-4o judge, default configs' (1,460 질문 / 14,600+ 스코어 컨텍스트, 2026-03-23)",
+        "current": "이것은 **인용된 외부 연구의 실험 설정**이므로 그 자체로는 수정 대상이 아님(당시 설정을 바꿔 쓰면 오히려 왜곡). 다만 '2026년 현재 권장 심판'으로 오독되지 않게 '해당 벤치마크 당시 설정'임을 명시해 인용할 것.",
+        "source": "https://aimultiple.com/rag-evaluation-tools (본 파일 vs_competitors.context)"
+      }
+    ],
+    "still_valid": [
+      "latest_version 2.14.0 (2026-09-03) 및 2.5.3 → 2.14.0 릴리즈 타임라인 — 이 파일은 이미 최신. 메이저 라인(2.x)도 일치",
+      "v1 `FeedbackFunction` API deprecated → 현행 `trulens.core.Metric` + `Selector` + `Provider` 조합 (version_info.v1_migration_note, feedback_functions.overview, metric_api_anatomy)",
+      "MIT 라이선스, Snowflake 유지관리(2024-05 인수 후), OpenTelemetry 네이티브",
+      "패키지 분할 구조(trulens-providers-*, trulens-apps-langchain / llamaindex)",
+      "RAG Triad (Context Relevance / Groundedness / Answer Relevance) 정의와 TruEra 기원",
+      "stock metrics 카테고리: agentic(LogicalConsistency, ExecutionEfficiency, PlanAdherence, PlanQuality, ToolSelection, ToolCalling, ToolQuality), rag_retrieval, safety, quality, groundtruth",
+      "groundedness 성능 근거(LLM-AggreFact holdout 11k, F1 0.81, Bespoke-MiniCheck-7B 대비 우위) — Snowflake 엔지니어링 블로그 출처",
+      "0-3 Likert → 0.0-1.0 정규화 스코어링 체계"
+    ]
+  },
+  "_hardware_reality": "P3(평가)는 하드웨어 제약이 사실상 0이다. 로컬 심판은 Prometheus 2 7B(16GB 소비자 GPU), M-Prometheus 3B/7B, JudgeLRM 3B, HHEM-2.1(T5급, CPU 가능)로 전부 단일 GPU 또는 CPU에서 돌아간다. TruLens 자체는 평가 오케스트레이터이므로 GPU가 전혀 필요 없고, trulens-providers-huggingface로 로컬 심판을 붙이거나 trulens-providers-litellm으로 원격 심판을 붙이면 된다. 자가호스팅 플랫폼도 동일하다: Opik `./opik.sh`(Apache-2.0, 전체 플랫폼), Phoenix(WASM + Deno 샌드박스로 외부 크레덴셜 없이 에어갭 가능), Langfuse(Docker Compose 단일 VM). 따라서 P3의 유일한 실질 제약은 LLM 심판 API 비용이다.",
+  "_license_warning": "Arize Phoenix는 Elastic License 2.0(ELv2)이다 — OSI 승인 오픈소스가 아니며, 소프트웨어 자체를 Arize AX와 경쟁하는 호스팅/관리형 서비스로 제공하는 것을 금지하는 조항이 있다(사내 내부 SaaS 사용은 허용). 한국 기업 법무/오픈소스 심사에서 마찰 요인이 된다. 자가호스팅이 필요하면 Opik(Apache-2.0, 전체 플랫폼) 또는 Langfuse(MIT core)를 권장한다. TruLens 자체는 MIT이므로 마찰이 없다(본 파일 version_info.license). 근거: P3_evaluation/research_v2_arize_phoenix.json:37, :371, :404 / research_v2_opik.json:284.",
   "sources": [
     {
       "url": "https://www.trulens.org/",

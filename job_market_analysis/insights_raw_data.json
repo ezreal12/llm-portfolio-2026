@@ -1,580 +1,1012 @@
 {
-  "generated_at": "2026-09-29T17:55:01.611523",
+ "_regenerated": "2026-10-03",
+ "_regeneration_reason": "구 파일은 total_jds_analyzed=64 였다. 다른 파일은 전부 76 이며, 차이 12 는 잡코리아 12건이 추가되기 전 시점에 생성된 데이터임을 뜻한다(76-12=64). 그 결과 tech_stack_insights 가 64건 기준이었고 Agent/RAG/MCP 수요가 과소 집계됐다. 또한 hard_constraint_analysis.코테_명시 가 0 이었으나 실제로는 (주)에너자이 3건에 코딩테스트가 명시되어 있다.",
+ "_previous_values": {
   "total_jds_analyzed": 64,
-  "top_skills_demanded": {
-    "Python": 30,
-    "Agent": 17,
-    "Java": 16,
-    "Go": 15,
-    "RAG": 14,
-    "AWS": 13,
-    "PyTorch": 9,
-    "TypeScript": 8,
-    "MySQL": 7,
-    "OpenAI": 7,
-    "Claude": 6,
-    "Spring": 6,
-    "TensorFlow": 6,
-    "MLOps": 6,
-    "Azure": 5,
-    "GPT": 5,
-    "NLP": 5,
-    "JavaScript": 5,
-    "Kubernetes": 5,
-    "GCP": 4,
-    "MCP": 3,
-    "FastAPI": 3,
-    "LangChain": 3,
-    "LangGraph": 3,
-    "CI/CD": 3,
-    "React": 2,
-    "Vector DB": 2,
-    "PostgreSQL": 2,
-    "C++": 2,
-    "Docker": 2
+  "hard_constraint_analysis.코테_명시": 0,
+  "hard_constraint_analysis.코테_명시_없음": 64
+ },
+ "generated_at": "2026-10-03",
+ "total_files": 76,
+ "duplicates_excluded": 11,
+ "noise_excluded": 6,
+ "total_jds_analyzed": 59,
+ "_counting_basis": "모든 집계는 '유효 유니크 59건'(중복 11건·노이즈 6건 제외) 기준 공고 수다. 구 파일처럼 키워드 목록 길이를 세지 않는다.",
+ "top_skills_demanded": {
+  "LLM/생성형 AI": {
+   "jd_count": 40,
+   "direct_required": 26,
+   "preferred_only": 3,
+   "body_mention_only": 11,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
   },
-  "category_distribution": {
-    "기타": 36,
-    "Backend": 2,
-    "Data": 1,
-    "FDE (Applied AI)": 11,
-    "AI Product Engineer": 1,
-    "AI Infra": 2,
-    "AI Engineer": 3,
-    "Research": 1,
-    "LLM/NLP": 3,
-    "ML Engineer": 1,
-    "AI Agent": 3
+  "Python": {
+   "jd_count": 32,
+   "direct_required": 31,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "inferred"
   },
-  "company_size_distribution": {
-    "미상": 52,
-    "중소기업": 8,
-    "대기업": 4
+  "Agent (일반)": {
+   "jd_count": 29,
+   "direct_required": 15,
+   "preferred_only": 5,
+   "body_mention_only": 9,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
   },
-  "hard_constraint_analysis": {
-    "학사_OK": 21,
-    "학력_요구_불명": 41,
-    "석사_요구": 2,
-    "코테_없음_또는_약함": 0,
-    "코테_명시": 0,
-    "코테_명시_없음": 64,
-    "2년_매치": 11,
-    "3년↑_시니어": 12,
-    "경력무관": 2
+  "RAG": {
+   "jd_count": 20,
+   "direct_required": 17,
+   "preferred_only": 1,
+   "body_mention_only": 2,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
   },
-  "user_skill_match": {
-    "Python": {
-      "count": 30,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "TypeScript": {
-      "count": 8,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "Java": {
-      "count": 16,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Go": {
-      "count": 15,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Rust": {
-      "count": 1,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "PyTorch": {
-      "count": 9,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "Hugging Face": {
-      "count": 0,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "LangChain": {
-      "count": 3,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "LangGraph": {
-      "count": 3,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "RAG": {
-      "count": 14,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "Agent": {
-      "count": 17,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "MCP": {
-      "count": 3,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "vLLM": {
-      "count": 0,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "Triton": {
-      "count": 0,
-      "level": "약함",
-      "competitive": "보완 필요"
-    },
-    "LangSmith": {
-      "count": 1,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Langfuse": {
-      "count": 1,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "FastAPI": {
-      "count": 3,
-      "level": "매우 강함",
-      "competitive": "★★★"
-    },
-    "Spring": {
-      "count": 6,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Node.js": {
-      "count": 1,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "PostgreSQL": {
-      "count": 2,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "MongoDB": {
-      "count": 1,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Redis": {
-      "count": 1,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Kubernetes": {
-      "count": 5,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "Docker": {
-      "count": 2,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "AWS": {
-      "count": 13,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "GCP": {
-      "count": 4,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "React": {
-      "count": 2,
-      "level": "강함",
-      "competitive": "★★"
-    },
-    "MLOps": {
-      "count": 6,
-      "level": "있음",
-      "competitive": "★"
-    },
-    "Ray": {
-      "count": 0,
-      "level": "약함",
-      "competitive": "보완 필요"
-    },
-    "Spark": {
-      "count": 1,
-      "level": "약함",
-      "competitive": "보완 필요"
-    },
-    "Kafka": {
-      "count": 1,
-      "level": "있음",
-      "competitive": "★"
-    }
+  "Cloud (AWS/GCP/Azure)": {
+   "jd_count": 19,
+   "direct_required": 10,
+   "preferred_only": 5,
+   "body_mention_only": 4,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "inferred"
   },
-  "top_companies_by_count": [
-    {
-      "company": "OpenAI",
-      "jobs": [
-        {
-          "title": "Forward Deployed Engineer - Seoul",
-          "career": "5+ years of engineering or technical deployment experience",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        },
-        {
-          "title": "Applied AI Architect",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        },
-        {
-          "title": "Applied AI Engineer",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        },
-        {
-          "title": "Forward Deployed Engineer - Seoul",
-          "career": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "BJAK",
-      "jobs": [
-        {
-          "title": "Applied AI Engineer - AI Finance Agent",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        },
-        {
-          "title": "Applied AI Engineer - AI Finance Agent",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        },
-        {
-          "title": "Applied AI Engineer",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "(주)에너자이",
-      "jobs": [
-        {
-          "title": "AI 최적화 Researcher",
-          "career": "경력 1~15년",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        },
-        {
-          "title": "AI 컴파일러 엔지니어 (경력)",
-          "career": "경력 1~15년",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        },
-        {
-          "title": "ML Engineer/Researcher",
-          "career": "경력 1~15년",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "micro1",
-      "jobs": [
-        {
-          "title": "Backend C#/.NET Developer",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        },
-        {
-          "title": "AI Engineer",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "연합인포맥스",
-      "jobs": [
-        {
-          "title": "IT/AI부문(전문연구요원 포함)신입",
-          "career": "신입",
-          "education": "대학교졸업(4년) 이상",
-          "match_score": 0,
-          "site": "점핏"
-        }
-      ]
-    },
-    {
-      "company": "지엔에이컴퍼니",
-      "jobs": [
-        {
-          "title": "Backend Engineer (Python)",
-          "career": "경력 2~5년",
-          "education": "무관",
-          "match_score": 0,
-          "site": "점핏"
-        }
-      ]
-    },
-    {
-      "company": "파인우드리빙",
-      "jobs": [
-        {
-          "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
-          "career": "경력 1~10년",
-          "education": "무관",
-          "match_score": 0,
-          "site": "점핏"
-        }
-      ]
-    },
-    {
-      "company": "넥서스커뮤니티",
-      "jobs": [
-        {
-          "title": "Web 개발자 채용",
-          "career": "경력 8~15년",
-          "education": "대학졸업(2,3년) 이상",
-          "match_score": 0,
-          "site": "점핏"
-        }
-      ]
-    },
-    {
-      "company": "Mistral",
-      "jobs": [
-        {
-          "title": "Applied AI, Machine Learning Engineer, South Korea",
-          "career": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "WeWork India",
-      "jobs": [
-        {
-          "title": "Senior Lead, Interior Design",
-          "career": "",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "Enhans",
-      "jobs": [
-        {
-          "title": "Product Engineer (AgentOS)",
-          "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "Anthropic",
-      "jobs": [
-        {
-          "title": "Applied AI Architect",
-          "career": "5+ years of relevant experience",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "모레 (Moreh)",
-      "jobs": [
-        {
-          "title": "LLM Platform Engineer",
-          "career": "경력 2-8년",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
-      "jobs": [
-        {
-          "title": "[현대카드] AI Engineer",
-          "career": "데이터 기반 비즈니스 문제 해결 실무 경험 3년 이상",
-          "education": "학사 이상, AI 및 데이터 분석 관련 전공 (컴퓨터공학, 산업공학, 통계학, 수학 등) / 석박사 우대",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "TVING 티빙",
-      "jobs": [
-        {
-          "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
-          "career": "서버 개발 및 운영 경력 3년 이상",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "imweb (아임웹)",
-      "jobs": [
-        {
-          "title": "Back-end Engineer (Core)",
-          "career": "5년 이상의 백엔드 개발 경력",
-          "education": "",
-          "match_score": 0,
-          "site": "LinkedIn"
-        }
-      ]
-    },
-    {
-      "company": "(주)팜스코",
-      "jobs": [
-        {
-          "title": "2026년 팜스코 신입/경력 공개채용",
-          "career": "신입·경력",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "(주)하이텔레서비스",
-      "jobs": [
-        {
-          "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
-          "career": "경력 5년 ↑",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "한국쓰리엠(주)",
-      "jobs": [
-        {
-          "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
-          "career": "신입·경력",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "(주)세종분석연구원",
-      "jobs": [
-        {
-          "title": "Senior AI Engineer/머신러닝 엔지니어 채용",
-          "career": "경력",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "(주)유인시스",
-      "jobs": [
-        {
-          "title": "쌍용건설 ERP 운영 및 Java 웹개발",
-          "career": "경력(년수무관)",
-          "education": "대졸(4년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "다겸(주)",
-      "jobs": [
-        {
-          "title": "[병역특례]비전 AI 개발자 전문연구요원",
-          "career": "경력무관(신입포함)",
-          "education": "대졸(4년제) 이상 석사 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "(주)동일캔바스엔지니어링",
-      "jobs": [
-        {
-          "title": "하반기 신입/경력 수시채용",
-          "career": "신입·경력",
-          "education": "대졸(2,3년제) 이상",
-          "match_score": 0,
-          "site": "사람인"
-        }
-      ]
-    },
-    {
-      "company": "케인앤클루컨설팅",
-      "jobs": [
-        {
-          "title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
-          "career": "사원 모집",
-          "education": "대졸↑",
-          "match_score": 0,
-          "site": "인크루트"
-        }
-      ]
-    },
-    {
-      "company": "넥스트증권",
-      "jobs": [
-        {
-          "title": "ML엔지니어(NLP·LLM)",
-          "career": "별로 얼마나 받을까?",
-          "education": "무관 정규직",
-          "match_score": 0,
-          "site": "인크루트"
-        }
-      ]
-    }
-  ]
+  "도메인 (금융/의료/제조)": {
+   "jd_count": 18,
+   "direct_required": 1,
+   "preferred_only": 3,
+   "body_mention_only": 14,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "LLM 평가/Evaluation": {
+   "jd_count": 17,
+   "direct_required": 8,
+   "preferred_only": 2,
+   "body_mention_only": 7,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "inferred"
+  },
+  "Observability": {
+   "jd_count": 16,
+   "direct_required": 6,
+   "preferred_only": 2,
+   "body_mention_only": 8,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "inferred"
+  },
+  "Claude API": {
+   "jd_count": 13,
+   "direct_required": 9,
+   "preferred_only": 0,
+   "body_mention_only": 4,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
+  },
+  "FDE/고객대면·제안": {
+   "jd_count": 13,
+   "direct_required": 6,
+   "preferred_only": 1,
+   "body_mention_only": 6,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "Kubernetes": {
+   "jd_count": 12,
+   "direct_required": 8,
+   "preferred_only": 1,
+   "body_mention_only": 3,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "user_given"
+  },
+  "Prompt Engineering": {
+   "jd_count": 12,
+   "direct_required": 7,
+   "preferred_only": 1,
+   "body_mention_only": 4,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "inferred"
+  },
+  "MySQL/RDB": {
+   "jd_count": 11,
+   "direct_required": 10,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "inferred"
+  },
+  "Agent Orchestration": {
+   "jd_count": 10,
+   "direct_required": 6,
+   "preferred_only": 1,
+   "body_mention_only": 3,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
+  },
+  "Function Calling/Tool Use": {
+   "jd_count": 10,
+   "direct_required": 5,
+   "preferred_only": 3,
+   "body_mention_only": 2,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "inferred"
+  },
+  "Java": {
+   "jd_count": 10,
+   "direct_required": 5,
+   "preferred_only": 0,
+   "body_mention_only": 5,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Docker": {
+   "jd_count": 9,
+   "direct_required": 8,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "user_given"
+  },
+  "MSA/대규모 트래픽": {
+   "jd_count": 9,
+   "direct_required": 2,
+   "preferred_only": 2,
+   "body_mention_only": 5,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Multimodal": {
+   "jd_count": 9,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 6,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "inferred"
+  },
+  "OpenAI API": {
+   "jd_count": 9,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 6,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
+  },
+  "PyTorch": {
+   "jd_count": 9,
+   "direct_required": 7,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
+  },
+  "React/Frontend": {
+   "jd_count": 9,
+   "direct_required": 7,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "inferred"
+  },
+  "TypeScript": {
+   "jd_count": 9,
+   "direct_required": 8,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
+  },
+  "리더십/멘토링": {
+   "jd_count": 9,
+   "direct_required": 4,
+   "preferred_only": 4,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "보안/컴플라이언스": {
+   "jd_count": 9,
+   "direct_required": 2,
+   "preferred_only": 2,
+   "body_mention_only": 5,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "C/C++": {
+   "jd_count": 8,
+   "direct_required": 5,
+   "preferred_only": 0,
+   "body_mention_only": 3,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "CI/CD": {
+   "jd_count": 7,
+   "direct_required": 6,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "inferred"
+  },
+  "FastAPI": {
+   "jd_count": 7,
+   "direct_required": 6,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "SQL": {
+   "jd_count": 7,
+   "direct_required": 6,
+   "preferred_only": 1,
+   "body_mention_only": 0,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "inferred"
+  },
+  "TensorFlow/Keras": {
+   "jd_count": 7,
+   "direct_required": 5,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "업무 자동화/반자동화": {
+   "jd_count": 7,
+   "direct_required": 3,
+   "preferred_only": 1,
+   "body_mention_only": 3,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "GPU 최적화 (CUDA/Triton/TensorRT)": {
+   "jd_count": 6,
+   "direct_required": 3,
+   "preferred_only": 1,
+   "body_mention_only": 2,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Go": {
+   "jd_count": 6,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 3,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Knowledge Graph/Ontology": {
+   "jd_count": 6,
+   "direct_required": 2,
+   "preferred_only": 0,
+   "body_mention_only": 4,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "LangChain": {
+   "jd_count": 6,
+   "direct_required": 4,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "LangGraph": {
+   "jd_count": 6,
+   "direct_required": 5,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "MCP": {
+   "jd_count": 6,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "body_mention_only": 3,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "Agent Harness": {
+   "jd_count": 5,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "body_mention_only": 2,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "ERP/SI 운영": {
+   "jd_count": 5,
+   "direct_required": 0,
+   "preferred_only": 2,
+   "body_mention_only": 3,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "MLOps/Kubeflow": {
+   "jd_count": 5,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "AIRGAP/On-prem Local LLM": {
+   "jd_count": 4,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "Computer Vision": {
+   "jd_count": 4,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Node.js": {
+   "jd_count": 4,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "inferred"
+  },
+  "PostgreSQL": {
+   "jd_count": 4,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "user_given"
+  },
+  "Quantization/경량화": {
+   "jd_count": 4,
+   "direct_required": 0,
+   "preferred_only": 4,
+   "body_mention_only": 0,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Spring": {
+   "jd_count": 4,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Vector DB": {
+   "jd_count": 4,
+   "direct_required": 4,
+   "preferred_only": 0,
+   "body_mention_only": 0,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "user_given"
+  },
+  "영어 업무 수행": {
+   "jd_count": 4,
+   "direct_required": 1,
+   "preferred_only": 3,
+   "body_mention_only": 0,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Elasticsearch/OpenSearch": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "LLM Fine-tuning": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "Multi-Agent": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 3,
+   "user_level_label": "★★★",
+   "user_level_source": "user_given"
+  },
+  "Ray/Spark/Kafka/Airflow": {
+   "jd_count": 3,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 0,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Terraform/IaC": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "WebRTC/VoIP/실시간": {
+   "jd_count": 3,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "body_mention_only": 0,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "추천시스템": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "C#/.NET": {
+   "jd_count": 2,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Kotlin": {
+   "jd_count": 2,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Scala": {
+   "jd_count": 2,
+   "direct_required": 0,
+   "preferred_only": 0,
+   "body_mention_only": 2,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "생산/품질관리": {
+   "jd_count": 2,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "NLP 전통기법": {
+   "jd_count": 1,
+   "direct_required": 0,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "PHP": {
+   "jd_count": 1,
+   "direct_required": 0,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Rust": {
+   "jd_count": 1,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 0,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "Stable Diffusion/이미지생성": {
+   "jd_count": 1,
+   "direct_required": 0,
+   "preferred_only": 0,
+   "body_mention_only": 1,
+   "user_level": 2,
+   "user_level_label": "★★",
+   "user_level_source": "user_given"
+  }
+ },
+ "category_distribution": {
+  "AI Agent 엔지니어": 16,
+  "FDE / Applied AI": 12,
+  "AI Engineer (일반)": 5,
+  "AI 인프라/최적화": 5,
+  "LLM/NLP 엔지니어": 4,
+  "일반 백엔드/웹": 4,
+  "Vision/멀티모달": 3,
+  "AI 서비스 기획/품질": 2,
+  "AI 인접 백엔드": 2,
+  "분류 불가": 2,
+  "데이터 분석": 1,
+  "보안 AI": 1,
+  "AI Research": 1,
+  "AI 아티스트/콘텐츠": 1
+ },
+ "company_size_distribution": {
+  "INSUFFICIENT_DATA": 26,
+  "국내 중견기업": 7,
+  "국내 중소기업": 7,
+  "글로벌 빅테크/프런티어 AI 랩": 4,
+  "글로벌 스타트업 (말레이시아)": 2,
+  "국내 대기업 계열사": 2,
+  "글로벌 스타트업 (미국)": 2,
+  "국내 스케일업 (KOSDAQ 상장)": 1,
+  "국내 대기업 (금융지주 계열)": 1,
+  "국내 대기업 (KOSPI 상장)": 1,
+  "국내 스케일업 (글로벌 MSP)": 1,
+  "국내 소기업/스타트업": 1,
+  "국내 대기업 (금융/증권 라이선스)": 1,
+  "국내 스케일업 (AI 인프라 SW)": 1,
+  "글로벌 유니콘/프런티어 AI 랩": 1,
+  "국내 중소기업 (학술DB)": 1
+ },
+ "hard_constraint_analysis": {
+  "코테_명시": {
+   "count": 3,
+   "companies": [
+    "(주)에너자이"
+   ],
+   "evidence": "본문 '전형절차 : 서류 심사 -> 코딩테스트 -> 1차 면접(Tech) -> 2차 면접(Culture-Fit)' (JD 확인)"
+  },
+  "과제형_전형": {
+   "count": 5,
+   "companies": [
+    "BJAK",
+    "imweb (아임웹)",
+    "더블유매치그룹"
+   ]
+  },
+  "서류_면접만_확인": {
+   "count": 7,
+   "companies": [
+    "TVING 티빙",
+    "[주요SI업체]",
+    "넥서스커뮤니티",
+    "다겸(주)",
+    "복스에이아이",
+    "파인우드리빙"
+   ]
+  },
+  "전형정보_없음": {
+   "count": 44
+  },
+  "학력": {
+   "학사OK": 34,
+   "학력요건_불명_추정": 19,
+   "석사/박사_필수_탈락": 4,
+   "학사OK_석박사우대": 2
+  },
+  "경력": {
+   "6년_정확매치_100": 32,
+   "연차부족_감점": 15,
+   "경력무관_70": 5,
+   "전연차오픈_92": 3,
+   "신입전용_30": 3,
+   "연차미명시_65": 1
+  }
+ },
+ "user_skill_match": {
+  "LLM/생성형 AI": {
+   "jd_count": 40,
+   "direct_required": 26,
+   "preferred_only": 3,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "Python": {
+   "jd_count": 32,
+   "direct_required": 31,
+   "preferred_only": 0,
+   "competitive": "★★★",
+   "level_source": "inferred"
+  },
+  "Agent (일반)": {
+   "jd_count": 29,
+   "direct_required": 15,
+   "preferred_only": 5,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "RAG": {
+   "jd_count": 20,
+   "direct_required": 17,
+   "preferred_only": 1,
+   "competitive": "★★",
+   "level_source": "user_given"
+  },
+  "Cloud (AWS/GCP/Azure)": {
+   "jd_count": 19,
+   "direct_required": 10,
+   "preferred_only": 5,
+   "competitive": "★",
+   "level_source": "inferred"
+  },
+  "LLM 평가/Evaluation": {
+   "jd_count": 17,
+   "direct_required": 8,
+   "preferred_only": 2,
+   "competitive": "★★",
+   "level_source": "inferred"
+  },
+  "Observability": {
+   "jd_count": 16,
+   "direct_required": 6,
+   "preferred_only": 2,
+   "competitive": "★",
+   "level_source": "inferred"
+  },
+  "Claude API": {
+   "jd_count": 13,
+   "direct_required": 9,
+   "preferred_only": 0,
+   "competitive": "★★",
+   "level_source": "user_given"
+  },
+  "FDE/고객대면·제안": {
+   "jd_count": 13,
+   "direct_required": 6,
+   "preferred_only": 1,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "Kubernetes": {
+   "jd_count": 12,
+   "direct_required": 8,
+   "preferred_only": 1,
+   "competitive": "★",
+   "level_source": "user_given"
+  },
+  "Prompt Engineering": {
+   "jd_count": 12,
+   "direct_required": 7,
+   "preferred_only": 1,
+   "competitive": "★★★",
+   "level_source": "inferred"
+  },
+  "MySQL/RDB": {
+   "jd_count": 11,
+   "direct_required": 10,
+   "preferred_only": 0,
+   "competitive": "★",
+   "level_source": "inferred"
+  },
+  "Agent Orchestration": {
+   "jd_count": 10,
+   "direct_required": 6,
+   "preferred_only": 1,
+   "competitive": "★★",
+   "level_source": "user_given"
+  },
+  "Function Calling/Tool Use": {
+   "jd_count": 10,
+   "direct_required": 5,
+   "preferred_only": 3,
+   "competitive": "★★★",
+   "level_source": "inferred"
+  },
+  "Docker": {
+   "jd_count": 9,
+   "direct_required": 8,
+   "preferred_only": 0,
+   "competitive": "★",
+   "level_source": "user_given"
+  },
+  "Multimodal": {
+   "jd_count": 9,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "competitive": "★★",
+   "level_source": "inferred"
+  },
+  "OpenAI API": {
+   "jd_count": 9,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "competitive": "★★",
+   "level_source": "user_given"
+  },
+  "PyTorch": {
+   "jd_count": 9,
+   "direct_required": 7,
+   "preferred_only": 1,
+   "competitive": "★★",
+   "level_source": "user_given"
+  },
+  "React/Frontend": {
+   "jd_count": 9,
+   "direct_required": 7,
+   "preferred_only": 1,
+   "competitive": "★★",
+   "level_source": "inferred"
+  },
+  "TypeScript": {
+   "jd_count": 9,
+   "direct_required": 8,
+   "preferred_only": 0,
+   "competitive": "★★",
+   "level_source": "user_given"
+  },
+  "CI/CD": {
+   "jd_count": 7,
+   "direct_required": 6,
+   "preferred_only": 0,
+   "competitive": "★",
+   "level_source": "inferred"
+  },
+  "FastAPI": {
+   "jd_count": 7,
+   "direct_required": 6,
+   "preferred_only": 0,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "SQL": {
+   "jd_count": 7,
+   "direct_required": 6,
+   "preferred_only": 1,
+   "competitive": "★★",
+   "level_source": "inferred"
+  },
+  "업무 자동화/반자동화": {
+   "jd_count": 7,
+   "direct_required": 3,
+   "preferred_only": 1,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "LangChain": {
+   "jd_count": 6,
+   "direct_required": 4,
+   "preferred_only": 0,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "LangGraph": {
+   "jd_count": 6,
+   "direct_required": 5,
+   "preferred_only": 0,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "MCP": {
+   "jd_count": 6,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "Agent Harness": {
+   "jd_count": 5,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "AIRGAP/On-prem Local LLM": {
+   "jd_count": 4,
+   "direct_required": 2,
+   "preferred_only": 1,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "Node.js": {
+   "jd_count": 4,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "competitive": "★★",
+   "level_source": "inferred"
+  },
+  "PostgreSQL": {
+   "jd_count": 4,
+   "direct_required": 3,
+   "preferred_only": 0,
+   "competitive": "★",
+   "level_source": "user_given"
+  },
+  "Vector DB": {
+   "jd_count": 4,
+   "direct_required": 4,
+   "preferred_only": 0,
+   "competitive": "★",
+   "level_source": "user_given"
+  },
+  "LLM Fine-tuning": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "Multi-Agent": {
+   "jd_count": 3,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "competitive": "★★★",
+   "level_source": "user_given"
+  },
+  "Stable Diffusion/이미지생성": {
+   "jd_count": 1,
+   "direct_required": 0,
+   "preferred_only": 0,
+   "competitive": "★★",
+   "level_source": "user_given"
+  }
+ },
+ "top_companies_by_count": [
+  {
+   "company": "OpenAI",
+   "jd_count": 3
+  },
+  {
+   "company": "(주)에너자이",
+   "jd_count": 3
+  },
+  {
+   "company": "복스에이아이",
+   "jd_count": 2
+  },
+  {
+   "company": "BJAK",
+   "jd_count": 2
+  },
+  {
+   "company": "더블유매치그룹",
+   "jd_count": 2
+  },
+  {
+   "company": "주식회사 스페이스에이아이",
+   "jd_count": 2
+  },
+  {
+   "company": "micro1",
+   "jd_count": 2
+  },
+  {
+   "company": "KRAFTON",
+   "jd_count": 1
+  },
+  {
+   "company": "알프레드",
+   "jd_count": 1
+  },
+  {
+   "company": "마드라스체크(플로우)",
+   "jd_count": 1
+  },
+  {
+   "company": "애자일소다",
+   "jd_count": 1
+  },
+  {
+   "company": "어쎈드",
+   "jd_count": 1
+  },
+  {
+   "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+   "jd_count": 1
+  },
+  {
+   "company": "[주요SI업체]",
+   "jd_count": 1
+  },
+  {
+   "company": "퀀텀에이아이",
+   "jd_count": 1
+  },
+  {
+   "company": "신약개발",
+   "jd_count": 1
+  },
+  {
+   "company": "Enhans",
+   "jd_count": 1
+  },
+  {
+   "company": "오토메타",
+   "jd_count": 1
+  },
+  {
+   "company": "NHN",
+   "jd_count": 1
+  },
+  {
+   "company": "데이원컴퍼니",
+   "jd_count": 1
+  },
+  {
+   "company": "Anthropic",
+   "jd_count": 1
+  },
+  {
+   "company": "(주)하이텔레서비스",
+   "jd_count": 1
+  },
+  {
+   "company": "베스핀글로벌(Bespin)",
+   "jd_count": 1
+  },
+  {
+   "company": "케인앤클루컨설팅",
+   "jd_count": 1
+  },
+  {
+   "company": "다키클라우드코리아",
+   "jd_count": 1
+  }
+ ]
 }

@@ -1,4 +1,38 @@
 {
+  "_hardware_reality": {
+    "scope": "개인 단일 GPU(소비자용 RTX) 환경에서 이 파일의 기법을 실제로 돌릴 수 있는지에 대한 제약",
+    "nvfp4_mxfp4_native": {
+      "requires": "Blackwell — RTX 5090 (SM120), B100 / B200 (SM100)",
+      "not_possible": "RTX 4090 (Ada, SM89) 불가. RTX 3090 (Ampere, SM86) 불가",
+      "fallback": "vLLM Marlin FP4 fallback은 메모리 이득만 있고 속도 이득은 0 (FP4 텐서코어가 없어 dequant 후 연산)",
+      "workaround": "FP-Quant의 pseudoquantization 모드를 쓰면 Blackwell 없이도 NVFP4/MXFP4의 *품질*(퍼플렉시티/정확도)만은 검증 가능. 속도 측정은 불가."
+    },
+    "flashattention_3": {
+      "requires": "Hopper (sm_90) 전용 — WGMMA / TMA 기반",
+      "not_possible": "RTX 4090 (Ada sm_89) 불가, RTX 5090 (Blackwell sm_120) 도 불가"
+    },
+    "tensorrt_llm": {
+      "official_support": "RTX 5090 (sm_120) / DGX Spark 이상, 그리고 Ada 데이터센터 카드(L20/L40/L40S)",
+      "not_listed": "RTX 4090 (sm_89), RTX 3090 (sm_86) 은 공식 supported-hardware 목록에 없음 — best-effort",
+      "practical": "RTX 4090/3090에서는 vLLM / SGLang / llama.cpp / exllamav2 가 현실적인 경로"
+    },
+    "multi_gpu_only": {
+      "features": [
+        "MegaMoE",
+        "NCCL-EP",
+        "NIXL (disaggregated KV transfer)",
+        "DeepEP",
+        "Wide-EP"
+      ],
+      "requires": "8xB200 또는 GB200 NVL72 급 노드",
+      "not_possible": "단일 GPU 불가. 단일 GPU에서는 코드 리딩/설계 이해까지만 가능"
+    },
+    "mig": "MIG는 소비자용 RTX에서 불가 (A100 / H100 / H200 / B200 전용)",
+    "portfolio_implication": "이 파일의 Blackwell/멀티노드 전용 수치는 개인 환경에서 재현할 수 없습니다. 포트폴리오에는 (a) 재현 가능한 단일 GPU 실험(INT4/AWQ/GPTQ/FP8-on-Ada, FP-Quant pseudoquant 품질 검증)과 (b) 재현 불가한 인용 수치를 명확히 분리해 기술하세요.",
+    "reviewed": "2026-10-03",
+    "authority": "ERRATA_V4_1.md",
+    "file_specific": "NVGEMM의 NVFP4 block-scaled GEMM 경로는 Blackwell(B200 sm_100 / RTX 5090 sm_120) 전용입니다. H100 기준 수치는 Hopper 전용이고, RTX 4090(sm_89)에서는 NVGEMM이 BF16/FP16 일반 GEMM 경로로만 동작합니다. 더불어 이 파일의 성능 비교표는 공식 벤치가 아닌 directional 추정치입니다(_corrected_2026_10_03 참조)."
+  },
   "topic": "PyTorch 2.14 NVGEMM (Sep 2 2026)",
   "research_date": "2026-09-29",
   "version": "v2 (re-research)",
@@ -49,7 +83,16 @@
   "pytorch_214": {
     "release_date": "2026-09-02",
     "released_by": "ethche (commit 2b3ec34829036a65cd9d1398ea72a0167dc37470)",
-    "commits_since_prev_NOT_VERIFIED": 2995,
+    "commits_since_prev_NOT_VERIFIED": 2740,
+    "_corrected_2026_10_03": {
+      "field": "commits_since_prev_NOT_VERIFIED",
+      "was": 2995,
+      "now": 2740,
+      "reason": "적대적 검증에서 2995가 오기로 확인됨. ERRATA_V4_1 재검토 지시에 따라 2740으로 정정.",
+      "authority": "ERRATA_V4_1.md",
+      "release_date_check": "release_date는 이미 올바른 2026-09-02였으므로 변경하지 않았음(2026-09-17 오기는 이 파일에 존재하지 않음).",
+      "residual_uncertainty": "커밋 수 자체는 여전히 1차 출처로 재확인되지 않았음 — 키 이름의 NOT_VERIFIED 표기를 그대로 유지함."
+    },
     "contributors": 487,
     "release_codename_relationship": "Matures the CuTeDSL \"Native DSL\" prototype from PyTorch 2.13 (Jul 2026) into a full production GEMM backend named NVGEMM",
     "features": [
@@ -155,6 +198,13 @@
       "memory_bandwidth": "HBM3e, ~8 TB/s on B200, ~8 TB/s on B300.",
       "tensor_core_throughput": "FP4 / FP8 dense peak roughly 2x Hopper per SM times more SMs. NVGEMM unlocks NVFP4 dense and block-scaled GEMM that no Triton autotune config could match.",
       "rubin_readiness": "PyTorch 2.14 Inductor targets Rubin sm_107; NVGEMM kernels compiled via CuTeDSL use Rubin-specific MMA_K=64 (FP8) / MMA_K=128 (FP4) Tensor Core instructions and 328KB shared memory."
+    },
+    "_corrected_2026_10_03": {
+      "field": "summary_table",
+      "warning": "PyTorch 공식 벤치 표는 미발표이며 아래 Triton ~85% / NVGEMM ~92% / ATen ~95% 류의 수치는 directional 추정치입니다. 측정값으로 인용하지 마세요.",
+      "basis": "PyTorch 2.14 릴리스 노트/블로그에는 NVGEMM-vs-Triton-vs-ATen 정식 벤치마크 표가 없습니다. 아래 수치는 CUTLASS README의 'near-peak' 서술과 아키텍처 특성에서 역산한 방향성 추정입니다.",
+      "action_for_portfolio": "포트폴리오에 넣을 경우 반드시 '추정치, 공식 벤치 미발표'로 명시하거나 직접 측정한 수치로 대체할 것.",
+      "authority": "ERRATA_V4_1.md"
     },
     "summary_table": [
       ["Workload", "GPU", "Triton", "NVGEMM (CuTeDSL)", "ATen (cuBLAS)", "Winner"],

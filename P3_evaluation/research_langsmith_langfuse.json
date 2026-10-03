@@ -1,6 +1,44 @@
 {
   "topic": "LangSmith & Langfuse 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 서버 버전 정보는 이미 최신이지만 SDK 계층과 경쟁 도구 커버리지가 비어 있습니다.",
+    "superseded": [
+      {
+        "claim": "langfuse 섹션 전체에 Python SDK 버전이 없음. evaluation_features.offline_eval은 'run_experiment in Python SDK v4'라고만 쓰고 메이저 라인만 언급",
+        "current": "Langfuse Python SDK는 v4.15.6 (PyPI 2026-09-24). 서버 v4.47.0과 SDK 버전은 별개로 핀해야 합니다.",
+        "source": "P4_mlops/research_v2_helicone_langfuse_v447.json (python_sdk.current_version 4.15.6, pypi_release_date 2026-09-24)"
+      },
+      {
+        "claim": "v2 SDK API deprecation이 전혀 언급되지 않음 — integration_with_ragas_trulens.ragas.langfuse는 `create_score`를, llm_as_judge는 observation-level 평가를 설명하면서도 v2 클라이언트 API의 폐기 사실을 다루지 않음",
+        "current": "레거시 v2 클라이언트 API(trace(), span(), generation(), api.trace.list)는 deprecated. 신규 계측은 get_client() + @observe 데코레이터 / start_as_current_observation 을 사용해야 합니다. SDK 아키텍처는 OpenTelemetry 기반 v4 재작성(2026-03).",
+        "source": "P4_mlops/research_v2_helicone_langfuse_v447.json (python_sdk.key_api, python_sdk.deprecated_apis, sdk_architecture)"
+      },
+      {
+        "claim": "comparison 블록에 GitHub 스타수/커뮤니티 규모 지표가 전혀 없음 (open_source, self_host 등 정성 비교만)",
+        "current": "Langfuse는 35.2k★ / 3.9k forks (MIT). 참고로 Opik 22.3k★(Apache-2.0), Arize Phoenix 11.7k★(ELv2). 다른 파일(research_v2_opik.json)이 Langfuse를 '약 16k★, Opik보다 뒤'로 잘못 서술했으므로 이 수치를 기준으로 쓰세요.",
+        "source": "P3_evaluation/research_v2_arize_phoenix.json:381, :385, :387, :401"
+      },
+      {
+        "claim": "2026년 주요 평가/관측 도구 커버리지 누락 — 이 파일은 LangSmith/Langfuse 2자 비교에 한정되며 Braintrust는 비용 비교 각주로만 2회, Phoenix는 1회, DeepEval은 1회 언급, Opik / Inspect AI / Maxim AI / MCP 평가 서버는 0회",
+        "current": "2026 경쟁 지형에는 Arize Phoenix v20.16.0, Opik 2.2.84(Apache-2.0 전체 플랫폼), Confident AI DeepEval, Inspect AI 0.3.272, Braintrust, Maxim AI, MCP 평가 서버가 포함됩니다.",
+        "source": "P3_evaluation/research_v2_arize_phoenix.json, research_v2_opik.json, research_v2_confident_deepeval.json, research_v2_inspect_ai.json, research_v2_maxim_braintrust.json, research_v3_mcp_evaluation_servers.json"
+      }
+    ],
+    "still_valid": [
+      "Langfuse 서버 v4.47.0 (2026-09-29) — 이 파일은 이미 최신. 'Langfuse 3.x' 같은 구버전 표기는 이 파일에 없음",
+      "Langfuse v4 events-first / observation-level 데이터 모델; trace-level evaluator deprecated (Cloud cutover 2026-11-16, self-host events_only 모드)",
+      "Langfuse 자가호스팅 스택(web + worker / PostgreSQL / ClickHouse / Redis-Valkey / S3)과 Enterprise 라이선스 게이트 기능 목록",
+      "Langfuse / LangSmith 2026 가격 체계(LCU+LSU 두 미터, Langfuse graduated unit pricing), 데이터 리전",
+      "LangSmith Tuned Evaluators(public beta), LangSmith Engine, annotation queue / pairwise 평가 기법 분류",
+      "운영 베스트프랙티스(10-20 curated 예제 시작, 1-10% 샘플링, Cohen's Kappa 추적, CI 게이팅)와 anti_patterns — 버전 비의존"
+    ]
+  },
+  "_hardware_reality": "P3(평가)는 하드웨어 제약이 사실상 0이다. 로컬 심판은 Prometheus 2 7B(16GB 소비자 GPU), M-Prometheus 3B/7B, JudgeLRM 3B, HHEM-2.1(T5급, CPU 가능)로 전부 단일 GPU 또는 CPU에서 돌아간다. 자가호스팅 플랫폼도 동일하다: Opik `./opik.sh`(Apache-2.0, 전체 플랫폼), Phoenix(WASM + Deno 샌드박스로 외부 크레덴셜 없이 에어갭 가능), Langfuse(Docker Compose 단일 VM). 따라서 P3의 유일한 실질 제약은 LLM 심판 API 비용이며, 비용 설계(tiered cascade, Panel-of-Small-LLMs, 프롬프트 캐싱)가 하드웨어 설계보다 중요하다.",
+  "_license_warning": "Arize Phoenix는 Elastic License 2.0(ELv2)이다 — OSI 승인 오픈소스가 아니며, 소프트웨어 자체를 Arize AX와 경쟁하는 호스팅/관리형 서비스로 제공하는 것을 금지하는 조항이 있다(사내 내부 SaaS 사용은 허용). 한국 기업 법무/오픈소스 심사에서 마찰 요인이 된다. 자가호스팅이 필요하면 Opik(Apache-2.0, 전체 플랫폼) 또는 Langfuse(MIT core)를 권장한다. 근거: P3_evaluation/research_v2_arize_phoenix.json:37, :371, :404 / research_v2_opik.json:284.",
   "sources": [
     {
       "url": "https://docs.smith.langchain.com/observability",

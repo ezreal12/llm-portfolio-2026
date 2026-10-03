@@ -1,6 +1,58 @@
 {
   "topic": "LLM Serving Observability 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 가장 큰 결함은 **관측 스택의 모든 컴포넌트에 버전이 없다는 것**입니다 — Prometheus / Grafana / Tempo / Loki / Mimir / OTel Collector 중 어느 것도 버전이 명시되지 않아, 2.x→3.x 같은 메이저 전환과 BREAKING 변경, 보안 패치를 전혀 반영하지 못합니다.",
+    "superseded": [
+      {
+        "claim": "prometheus 섹션 전체 — 버전 표기가 전혀 없음. 'Prometheus는 LLM 서빙의 de-facto pull 기반 메트릭 백엔드' 수준의 버전 비의존 서술만 존재",
+        "current": "Prometheus v3.15.0. **2.x → 3.x 메이저 전환**이 일어났습니다. LLM 관측에 결정적인 변화는 **Native Histograms 안정화**로, TTFT/TPOT 같은 지연 분포를 고정 버킷 경계 없이 정확한 분위수로 측정할 수 있게 됩니다. 이 파일의 latency 섹션(line 332 부근)이 '2026년 정확한 tail latency에는 Native Histograms를 선호'라고 이미 권고하고 있으므로, 그 권고를 실행하려면 3.x 핀이 전제입니다.",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 본 저장소 내 research_v2_*/v3_* 에 Prometheus 전용 문서가 없어 레포 내부 교차 출처가 없음 — 인용 전 upstream 릴리즈 노트 재확인 필요."
+      },
+      {
+        "claim": "Grafana 관련 서술 전체 — dashboards(Grafana ID 12239 / 1860) 와 'Grafana 패널' 권고만 있고 Grafana 자체 버전·보안 권고가 없음",
+        "current": "Grafana v13.2.3. **CVE-2026-13719 / CVE-2026-13720 / CVE-2026-81841 수정본이며 `>=13.2.3` 핀을 권고**합니다. 관측 대시보드를 외부에 노출하는 구성에서는 이 핀이 필수입니다.",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 레포 내부 교차 출처 없음 — 인용 전 Grafana 보안 공지 재확인 필요."
+      },
+      {
+        "claim": "분산 트레이싱 / 로그 백엔드 커버리지 누락 — Tempo / Loki / Mimir 가 이 파일에 0회 언급. distributed_tracing 섹션은 OpenLLMetry·OTel 계측 쪽만 다루고 trace **저장** 백엔드를 다루지 않음",
+        "current": "Tempo v3.0.3 — **BREAKING 2건: vParquet5가 기본 블록 포맷, Redis Cluster가 기본 캐시 모드**. 업그레이드 시 블록 포맷 호환성과 캐시 토폴로지를 먼저 확인해야 합니다. Loki v3.7.8. Mimir 3.2.1(장기 메트릭 보관).",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 레포 내부 교차 출처 없음 — 인용 전 Grafana Labs 릴리즈 노트 재확인 필요."
+      },
+      {
+        "claim": "OpenTelemetry Collector 서술 — prometheus_sources 와 distributed_tracing 에서 'OpenTelemetry Collector (with prometheus exporter)' 로만 언급하고 버전 및 설정 BREAKING 변경이 없음",
+        "current": "OTel Collector v0.162.0. **BREAKING: `queuebatch` → `queue_batch` 로 설정 키가 변경**되었습니다. 기존 Collector 설정 YAML을 그대로 올리면 기동 실패하므로 업그레이드 시 반드시 키 이름을 바꿔야 합니다. 또한 OpenLLMetry가 OpenInference로 통합되는 흐름이 있어 LLM 시맨틱 컨벤션 쪽도 재확인이 필요합니다.",
+        "source": "2026-10-03 전수 재검토 지침 / OpenLLMetry→OpenInference 통합 관련: P4_mlops/ADVERSARIAL_VERIFICATION_V2.json:248"
+      },
+      {
+        "claim": "MLflow 섹션 — 'MLflow (Linux Foundation, Apache 2.0)' 와 'MLflow Model Registry: versioned, stage-promotable (Staging/Production/Archived)' 로 서술, 버전 없음",
+        "current": "MLflow 2.20.x. 또한 Staging/Production/Archived **stage** 모델은 구버전 패러다임이고, 현행은 **alias(champion/challenger)** 기반입니다 — 같은 폴더 research_mlops_cicd.json 이 이미 alias 방식을 쓰고 있어 파일 간 불일치가 있습니다. 추가로 RAGAS v0.4부터 MLflow가 필수 의존으로 승격되었으므로 P3 평가 파이프라인과 버전 정합을 맞춰야 합니다.",
+        "source": "2026-10-03 전수 재검토 지침 (MLflow 2.20.x) / alias 패러다임: P4_mlops/research_mlops_cicd.json (@champion alias) / MLflow 필수 승격: P3_evaluation/research_ragas.json breaking_changes_v04"
+      },
+      {
+        "claim": "KEDA 언급 — dcgm_exporter 섹션의 'GPU_UTIL, MEM_COPY_UTIL, FB_USED for HPA/KEDA scaling signals' 에서 버전·보안 권고 없이 KEDA를 스케일 시그널 소비자로 전제",
+        "current": "KEDA v2.21.0. CVE-2026-77524 / GHSA-637c-6jxx-4rwm (TriggerAuthentication 권한상승) 때문에 보안상 필수 업그레이드 대상입니다.",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 레포 내부 교차 출처 없음 — 인용 전 KEDA GHSA 재확인 필요."
+      },
+      {
+        "claim": "ab_testing 섹션의 LLM 관측/평가 도구 목록: 'Phoenix Experiments, MLflow shadow mode, Helicone' — Opik / Langfuse / Braintrust / Maxim AI 누락",
+        "current": "2026 LLM 관측·평가 지형에는 Langfuse v4.47.0 서버 / Python SDK v4.15.6, Opik 2.2.84 (Apache-2.0 전체 플랫폼, 40M+ traces/day), Arize Phoenix v20.16.0 (ELv2 — 라이선스 주의), Braintrust, Maxim AI 가 포함됩니다. 또한 Langfuse SDK는 레거시 v2 API(trace(), span())가 deprecated 되어 get_client() + @observe 로 이행해야 합니다.",
+        "source": "P4_mlops/research_v2_helicone_langfuse_v447.json (python_sdk 블록) / P3_evaluation/research_v2_opik.json / research_v2_arize_phoenix.json / research_v2_maxim_braintrust.json"
+      }
+    ],
+    "still_valid": [
+      "Prometheus 계측 베스트프랙티스(Histogram=지연, Counter=rate(), Gauge=스냅샷; 메트릭명 대신 라벨로 model/version/tenant 구분; 카디널리티 라벨당 10 이하; SLO용 명시적 버킷 경계) — 버전 비의존",
+      "latency 섹션의 'Prometheus Native Histograms(OpenMetrics 2.0) 선호' 권고 — 방향은 정확. 단 이를 실행하려면 Prometheus 3.x 핀이 전제",
+      "NVIDIA DCGM Exporter 필드 체계와 프로파일링 메트릭(DCGM_FI_PROF_GR_ENGINE_ACTIVE, PIPE_TENSOR_ACTIVE, DRAM_ACTIVE) 및 Grafana 대시보드 ID(12239 GPU, 1860 node-exporter)",
+      "vLLM / TGI / SGLang / Triton / LMDeploy / Ollama / OpenLLM 이 대부분 /metrics 를 Prometheus 텍스트 포맷으로 노출한다는 사실",
+      "OpenLLMetry(Traceloop) 의 프로바이더/프레임워크/백엔드 매트릭스 — 범위 자체는 유효(단 OpenInference 통합 흐름 반영 필요)",
+      "LLM 고유 지표 정의(TTFT, TPOT, 토큰 처리량, 큐 깊이, KV-cache 사용률)와 비용 귀속 방법론(토큰 단가 × 모델/테넌트 조인 + GPU-hour)",
+      "드리프트 탐지 및 레퍼런스셋 버전닝, A/B 테스트 라우팅 레이어 분류(LiteLLM Proxy / KServe / 서비스 메시)와 실험 플랫폼 목록(Statsig, Eppo, GrowthBook, Optimizely)"
+    ]
+  },
   "sources": [
     {
       "url": "https://prometheus.io/docs/practices/instrumentation/",

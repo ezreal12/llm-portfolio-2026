@@ -1,6 +1,54 @@
 {
   "topic": "Kubernetes + GPU for LLM 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 Kubernetes 코어 버전과 DRA 서술은 이미 최신이지만, 생태계 컴포넌트 버전(Karpenter, KServe, KEDA, Kueue)과 보안 권고가 비어 있습니다.",
+    "superseded": [
+      {
+        "claim": "kubernetes_versions.eol_near_future: ['1.34 (EOL 2026-10-27)', '1.33 (EOL 2026-06-28)'] — 1.33을 'near future EOL'로 분류",
+        "current": "1.33은 2026-06-28에 이미 EOL이 지났으므로 'near future'가 아니라 'EOL 경과'입니다. 더 넓게는 v1.30~1.33이 모두 EOL이므로 하한을 최소 v1.34로 잡아야 하고, 1.34 자체도 2026-10-27 EOL이라 실질 하한은 v1.35입니다. 코어 최신은 v1.37 라인(본 파일 latest 1.37.1).",
+        "source": "본 파일 kubernetes_versions 자체 데이터의 날짜 산술 (research_date 2026-09-29 → review 2026-10-03)"
+      },
+      {
+        "claim": "autoscaling.karpenter.v1_release: 'Karpenter v1.0 GA in 2024; v1.x line current in 2026 with DRA-aware scheduling, kwok-based testing harness' — 구체 패치 버전 없이 2024년 GA 이정표만 명시",
+        "current": "Karpenter v1.14.1 LTS. DRA allocator가 GA 되었고 CapacityBuffer API는 v1beta1입니다. 'v1.0 GA (2024)'는 2년 전 이정표일 뿐 현재 핀할 버전이 아닙니다.",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 본 저장소 내 research_v2_*/v3_* 에 Karpenter 전용 문서가 없어 레포 내부 교차 출처가 없음 — 인용 전 upstream 릴리즈 노트 재확인 필요."
+      },
+      {
+        "claim": "serving_stacks 구성이 'vLLM on K8s' + 'NVIDIA Triton Inference Server'를 1급 배포 경로로 서술하고, kserve 항목은 'KServe v0.13+ added dedicated LLM serving (LLMInferenceService / llmisvc controller)'로 구버전 기재",
+        "current": "KServe v0.21.0 (2026-09-25)이 현행이며 `LLMInferenceService` CRD는 v1alpha2입니다(PR #5804에서 문서가 v1alpha1 → v1alpha2로 갱신, promotion_status는 GA-in-progress). 구조 변경 주의: UDS tokenizer 사이드카가 vLLM render deployment로 대체되었습니다(PR #5712, 생략 가능 PR #5913). rolloutStrategy 롤링 업데이트(PR #5916), 분리형 prefill 워커 spec(--kv-transfer-config 생성, PR #5880) 추가. 또한 llm-d (v0.10.0, 2026-09-29)가 지능형 라우팅 / PD 분리 / KV-cache 티어링 레이어로 함께 서술되어야 합니다.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json:17, :25-:27, :45, :48, :50"
+      },
+      {
+        "claim": "autoscaling.other_mechanisms.KEDA: 'Event-driven autoscaling — scales on external metrics (Kafka lag, Redis streams, RabbitMQ, Prometheus) — useful for LLM request burst absorption' — 버전 없음, 보안 권고 없음",
+        "current": "KEDA v2.21.0. CVE-2026-77524 / GHSA-637c-6jxx-4rwm (TriggerAuthentication 권한상승) 때문에 보안상 필수 업그레이드 대상입니다. KEDA를 LLM 버스트 흡수에 쓰겠다고 서술하면서 이 CVE를 모르면 면접 감점 요인입니다.",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 본 저장소 내 교차 출처 없음 — 인용 전 KEDA 릴리즈 노트 / GHSA 재확인 필요."
+      },
+      {
+        "claim": "배치/큐잉 커버리지 부족 — scheduling_patterns.pod_group_with_gang_scheduling이 'Volcano / Kueue / Scheduler Plugins'를 한 줄로 병렬 나열하고 Kueue에 버전·API 정보가 없음. Argo Workflows / Cilium / NVIDIA Dynamo / LMCache는 0회 언급",
+        "current": "Kueue v0.20.0에서 v1beta1 → v1beta2 승격이 일어났습니다(v0.20에서 v1beta1 served=false, 마이그레이션 스크립트 hack/migrate-to-v1beta2.sh). DynamicQuotaOrchestration API(v1beta2, effectiveQuotas)가 추가. Argo Workflows v4.1.4. 그 외 v1 미포함: Cilium v1.18~1.20, NVIDIA Dynamo v1.5.0, LMCache.",
+        "source": "P4_mlops/research_v3_kueue_argo_workflows.json:64, :78, :93, :140 / research_v3_nvidia_dynamo_lmcache.json"
+      },
+      {
+        "claim": "monitoring_and_observability 섹션이 Prometheus Operator / Grafana 대시보드를 권장하면서 Prometheus·Grafana 버전을 전혀 명시하지 않음",
+        "current": "Prometheus v3.15.0 (2.x → 3.x 메이저 전환. Native Histograms 안정화가 TTFT/TPOT 분포 측정에 결정적), Grafana v13.2.3 (CVE-2026-13719 / 13720 / 81841 수정 — `>=13.2.3` 핀 권고). 상세 교정은 같은 폴더 research_observability.json 의 _staleness 참조.",
+        "source": "2026-10-03 전수 재검토 지침 / P4_mlops/research_observability.json 의 _staleness"
+      }
+    ],
+    "still_valid": [
+      "kubernetes_versions.latest 1.37.1 및 supported_branches_2026 ['1.37','1.36','1.35'] — 코어 버전은 이미 최신이며 '1.30+' 같은 구버전 하한 표기는 이 파일에 없음",
+      "DRA (Dynamic Resource Allocation, KEP-1287)가 Kubernetes 1.32 GA라는 사실이 이미 정확히 기재됨(version_highlights.1_32, gpu_sharing.dra, notes). 2026년 LLM 관련 k8s 기능 중 가장 중요한 항목이 v1에 이미 반영되어 있으므로, 'DRA가 v1에 없다'는 일반 지침은 이 파일에는 해당하지 않음",
+      "NVIDIA DRA Driver (github.com/NVIDIA/k8s-dra-driver-gpu)가 GPU Operator의 관리형 컴포넌트로 통합된다는 서술",
+      "recommended_for_llm_serving '1.35+ (GA DRA 활용 최소선), 1.36/1.37 프로덕션 권장' — 지침 하한(v1.34)보다 보수적이므로 그대로 유효",
+      "GPU 공유 기법 분류(MIG / time-slicing / fractional / DRA ResourceClaims)와 멀티노드 TP 배포 패턴(--tensor-parallel-size, NCCL rendezvous, anti-affinity)",
+      "gang scheduling 필요성(TP 그룹 전원 동시 기동), Gateway API가 Ingress 후속이며 NIM / KServe LLMInferenceService가 이를 통해 추론 라우팅한다는 서술",
+      "Helm 차트 / 오퍼레이터 인벤토리(GPU Operator, dcgm-exporter, KServe, kube-prometheus-stack, NIM)",
+      "네트워크 보안(LLM 게이트웨이 ↔ vLLM/Triton 파드 간 mTLS), DCGM 기반 HPA/KEDA 스케일 시그널"
+    ]
+  },
   "sources": [
     {
       "title": "Kubernetes Releases",
@@ -423,7 +471,7 @@
       "kube-prometheus-stack Helm chart — full stack including Grafana, node-exporter, kube-state-metrics",
       "NVIDIA DCGM-Exporter (https://github.com/NVIDIA/dcgm-exporter) — Prometheus exporter for ~140 GPU metrics",
       "vLLM /metrics endpoint — request latency, tokens/sec, KV cache utilization",
-      "Triton metrics endpoint (http://<pod>:8002/metrics) — request count, latency, GPU utilization",
+      "Triton metrics endpoint (http://<pod>:8002/metrics) — request count, latency, GPU utilization [_url_note: non-TLS — 클러스터 내부 파드 간 스크레이프 경로이므로 평문 자체는 통상적이나, 이 파일의 security 섹션이 LLM 게이트웨이↔파드 간 mTLS를 권고하는 것과 일관되게 메트릭 경로도 서비스 메시(Istio/Linkerd) 또는 Prometheus Operator의 TLS 스크레이프 설정으로 감싸는 것이 권장됩니다]",
       "TensorRT-LLM built-in metrics via Triton's metrics service",
       "Plausible-2026: OpenTelemetry Collector with GPU-aware receivers (otelcol-contrib)"
     ],

@@ -1,6 +1,64 @@
 {
   "topic": "FastAPI LLM Streaming 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. **이 파일은 P5 v1 중 가장 최신 상태입니다** — FastAPI 0.141.1, SSE 1급 지원(0.135.0+), `await anyio.sleep(0)` 취소 주의가 모두 이미 반영되어 있습니다. 교체 대상은 서버 비교 축(Granian 버전 누락 + RSGI 오해 유발 서술)과 전송 계층 커버리지입니다.",
+    "superseded": [
+      {
+        "claim": "asgi_servers.granian 블록에 **버전이 없음** (github_stars 5700 만 있고 패치 버전 미명시). comparison_table 의 'throughput: granian > uvicorn[standard] > hypercorn > uvicorn[minimal]' 와 recommendation_for_llm_streaming 의 'high_throughput_or_http2: granian --interface asgi' 도 체제(regime) 구분 없이 단일 순위로 서술",
+        "current": "Granian **2.8.1** (벤치마크 기준판, 2026-08). 더 중요한 것은 **순위가 워크로드 체제에 따라 뒤집힌다는 점**입니다: 짧은 요청에서는 Granian이 1.25x~17x 우위지만, **long-I/O(100ms, c=512) 체제에서는 Granian RSGI 5,015 / Granian ASGI 5,067 / uvicorn+httptools 5,053 / hypercorn 4,977 / gunicorn ASGI 4,898 rps 로 전부 ~5000 rps 로 수렴**합니다. LLM 토큰 스트리밍은 정확히 long-I/O 체제이므로 서버 선택이 처리량을 결정하지 않습니다. 자세한 함정은 이 파일의 `_pitfall` 참조.",
+        "source": "P5_streaming/research_v2_granian_freethreaded_python.json:101 (test_setup — Granian 2.8.1), :155-:165 (long_io_100ms_concurrency_512 수치 및 interpretation)"
+      },
+      {
+        "claim": "granian.protocols_supported 가 'ASGI/RSGI/WSGI' 를 한 줄로 병렬 나열하고 run_command 는 `granian --interface asgi` 를 쓰지만, **RSGI 와 ASGI 가 별개 프로토콜이며 FastAPI 로는 RSGI 이점을 얻을 수 없다는 사실이 설명되지 않음**. key_features 의 'backpressure control' 과 comparison_table 의 'websocket_concurrency: granian > uvicorn' 은 상당 부분 RSGI 측정값에 기댄 특성이라 ASGI 사용자에게 오해를 줍니다",
+        "current": "RSGI(Rust Server Gateway Interface, spec v1.6)는 Rust 측이 I/O와 스레딩을 소유하고 Python은 연결당 1회 호출되는 async callable 이 되는 **ASGI와 별개 프로토콜**입니다. FastAPI 는 ASGI 앱이므로 Granian 에서 `--interface asgi` 로만 동작하고 RSGI 의 핵심 이점(연결당 1회 호출, Python/Rust 경계 왕복 제거)을 얻지 못합니다. RSGI 는 'ASGI/WSGI 상호운용을 위해 설계된 것이 아니라 Granian 이 나란히 서빙하는 별도 경로'입니다.",
+        "source": "P5_streaming/research_v2_granian_freethreaded_python.json:60-:63 (RSGI motivation), :77 ('Not designed for ASGI/WSGI interop'), :41 / :226 (vLLM 은 FastAPI+uvicorn+uvloop 사용, RSGI 통합 없음)"
+      },
+      {
+        "claim": "asgi_servers.granian.best_for 의 'HTTP/2 streaming' 및 comparison_table 의 'http3_support: hypercorn > granian (planned) > uvicorn (no)'",
+        "current": "Granian 2.8.1 기준 **HTTP/3 는 미구현**이며 README 의 방향 언급('eventually 3')과 RSGI 스펙의 in-scope 표기만 존재합니다 — 'planned' 가 아니라 '로드맵, 미출시'로 읽어야 합니다. HTTP/2 는 지원.",
+        "source": "P5_streaming/research_v2_granian_freethreaded_python.json:86 (http3_status: 'Treat HTTP/3 as roadmap, not shipped')"
+      },
+      {
+        "claim": "전송 계층 커버리지 — sse / websocket 섹션은 있으나 MCP Streamable HTTP 와 OpenAI Responses WebSocket Mode 가 0회. sse.use_cases 에 'agent event streams (e.g. MCP protocol over POST)' 라고 한 줄 스치듯 언급되는 것이 전부",
+        "current": "2026년 LLM 스트리밍 전송은 4자 구도입니다: SSE / WebSocket / **MCP Streamable HTTP**(POST + SSE 응답 하이브리드, 에이전트·툴 호출의 사실상 표준) / **OpenAI Responses WebSocket Mode**(`stream_id` 멀티플렉싱 — 단일 연결 최대 16 in-flight 응답, 연결당 최대 32 named stream_id, fork, 20+ 툴 호출에서 ~40% 단축, 연결 수명 60분). 자세한 비교는 research_sse_websocket.json 의 _staleness 참조.",
+        "source": "P5_streaming/research_v2_mcp_streamable_http.json / research_v2_openai_prompt_cache_websocket.json:97-:126"
+      },
+      {
+        "claim": "서빙 프레임워크 / 런타임 대안 커버리지 — LitServe, Cloudflare Workers AI / Durable Objects WebSocket Hibernation, OpenAI prompt caching 이 모두 0회 언급",
+        "current": "v1 미포함 2026 항목: **LitServe**(FastAPI 기반 추론 서버로 배칭/멀티 GPU를 내장 — FastAPI 직접 작성의 대안), **Cloudflare Workers AI / Durable Objects WebSocket Hibernation**(유휴 시 DO 가 메모리에서 내려가도 WebSocket 연결을 유지해 장기 연결 비용 절감), **OpenAI prompt caching**(gpt-5.6+ 에서 explicit cache breakpoint, prompt_cache_options.ttl '30m', prewarm, 쓰기 1.25x / 읽기 0.1x — TTFT 단축에 직결되므로 스트리밍 설계의 일부).",
+        "source": "P5_streaming/research_v2_litserve_openai_realtime.json / research_v2_cloudflare_workers_ai.json / research_v2_openai_prompt_cache_websocket.json:14-:78"
+      },
+      {
+        "claim": "라이브러리 버전 공백 — FastAPI(0.141.1)는 핀되어 있으나 uvicorn / hypercorn / Granian / Pydantic / anyio 의 버전이 없음 (uvicorn 은 install 명령만, pydantic_v2 는 메이저만)",
+        "current": "핀할 버전이 없으면 재현성 서술이 약합니다. Granian 은 2.8.1(벤치마크 기준판)이 확인되었고, 나머지(uvicorn / hypercorn / Pydantic / anyio)는 **2026-10-03 재검토에서 확인하지 않았으므로 추측하지 않고 미확인으로 남깁니다** — 인용 전 PyPI 에서 직접 확인하세요.",
+        "source": "Granian 2.8.1: P5_streaming/research_v2_granian_freethreaded_python.json:101 / 나머지: UNRESOLVED (미확인)"
+      }
+    ],
+    "still_valid": [
+      "FastAPI **0.141.1** (2026-07-29 현행 프로덕션 릴리즈) — 이미 최신이며 '0.115+' 같은 구버전 하한 표기는 이 파일에 없음",
+      "**SSE 가 FastAPI 0.135.0+ 부터 1급 기능**이라는 사실이 이미 정확히 기재됨: `fastapi.sse.EventSourceResponse` / `ServerSentEvent` 내장, `Cache-Control: no-cache` 와 `X-Accel-Buffering: no` 자동 설정(sse_specific_headers_added_by_fastapi). 따라서 **sse-starlette 불필요** — 이 파일은 외부 SSE 라이브러리를 권고하지 않으므로 올바름",
+      "`await anyio.sleep(0)` 취소 주의(important_cancellation_note)가 이미 정확히 기재됨 — await 지점이 없는 async generator 는 취소 전파가 안 된다는 핵심 함정. 자세한 운영 영향은 이 파일의 `_pitfall` 참조",
+      "EventSourceResponse 코드 패턴: AsyncIterable[ServerSentEvent] 반환 타입, Pydantic 모델 직접 yield(Rust 측 직렬화), event/id/retry 필드, `Last-Event-ID` 헤더 기반 재개",
+      "POST + SSE 조합으로 LLM 채팅 스트리밍을 구현하는 패턴(`response_class=EventSourceResponse` + `[DONE]` 종료 이벤트) — OpenAI 호환 API 관행과 일치",
+      "Pydantic v2 (pydantic-core Rust) 가 토큰마다 검증/직렬화되는 스트리밍 경로에서 중요하다는 지적과 `AsyncIterable[YourModel]` 반환 타입 패턴",
+      "nginx `limit_req zone=llm_zone burst=20 nodelay` 인그레스 레벨 레이트 리밋 — Python 에 닿기 전에 차단",
+      "**컨테이너당 ASGI 프로세스 1개, 스케일은 Kubernetes/ECS 레플리카로** (`--workers` 를 컨테이너 내부에서 쓰지 않음) — 롤링 배포/HPA/리소스 리밋을 깔끔하게 만드는 권고. LLM 서빙 운영의 핵심 원칙",
+      "Granian 멀티워커 + respawn 이 Linux 커널 >= 5.14 와 net.ipv4.tcp_migrate_req 를 요구한다는 운영 제약",
+      "uvicorn/hypercorn/Granian 의 질적 성격 구분(순수 Python 정도, trio 지원은 hypercorn 전용, 생태계 성숙도 uvicorn 압도)"
+    ]
+  },
+  "_url_note": "non-TLS",
+  "_url_note_detail": "이 파일의 코드 스니펫에 비-TLS(`http://`) URL이 3곳 있습니다: (1) cors.minimum_for_streaming_cors 의 `http://localhost:3000` — Next.js 로컬 개발 오리진, (2) reverse_proxy.nginx_streaming_config 의 `proxy_pass http://fastapi_backend` — nginx 업스트림(프록시가 TLS를 종단하고 백엔드로는 평문 전달하는 통상 구성), (3) docker.env_template_recommended 의 `OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317` — 클러스터 내부 OTLP gRPC 엔드포인트. 세 경우 모두 개발/클러스터 내부 경로이므로 평문 자체는 통상적입니다. 다만 주의: (2)는 외부에서 들어오는 트래픽을 nginx가 HTTPS로 받는다는 전제이며, allow_credentials=True 와 조합된 CORS 설정에서 운영 오리진에 `http://`가 섞이면 쿠키/인증 헤더가 평문 노출됩니다 — 운영 오리진 목록에는 `https://`만 두세요. (3)의 OTLP 페이로드에는 프롬프트/응답 본문이 스팬 속성으로 실릴 수 있어, 클러스터를 넘어가는 구간이라면 TLS 또는 mTLS(서비스 메시)가 필요합니다.",
+  "_pitfall": [
+    "**Granian RSGI 는 ASGI 와 별개 프로토콜** — FastAPI 는 ASGI 앱이므로 Granian 에서 `--interface asgi` 로만 동작하고, **RSGI 의 성능 이점(연결당 1회 호출, Python/Rust 경계 왕복 제거)을 얻을 수 없다.** 벤치마크에서 'Granian 이 빠르다'로 인용되는 수치 중 상당수(특히 WebSocket 브로드캐스트)는 RSGI 모드 측정값이므로, FastAPI 사용자에게는 그대로 적용되지 않는다. RSGI 이점을 쓰려면 애플리케이션을 RSGI 인터페이스로 다시 써야 하며 FastAPI 를 버려야 한다. 근거: P5_streaming/research_v2_granian_freethreaded_python.json:60-:63, :77.",
+    "**long-I/O 체제에서는 서버 선택이 처리량을 결정하지 않는다** — 100ms I/O, 동시성 512 조건에서 Granian RSGI 5,015 / Granian ASGI 5,067 / Granian WSGI 5,066 / uvicorn+httptools 5,053 / hypercorn 4,977 / gunicorn ASGI 4,898 rps 로 **모두 ~5000 rps 에 수렴**한다(uwsgi 만 54 rps 로 탈락). 병목이 서버 오버헤드가 아니라 대기 시간이기 때문이다. **LLM 토큰 스트리밍은 정확히 이 long-I/O 체제**이므로, 실질적으로 `uvicorn[standard]` + uvloop 로 충분하다. 참고로 vLLM 자체도 FastAPI + uvicorn + uvloop 를 쓰며 Granian/RSGI 통합이 없다. '처리량을 위해 Granian 을 골랐다'고 말하려면 짧은 요청 체제(짧은 비-LLM 엔드포인트, 정적 파일, 고팬아웃 WebSocket 브로드캐스트)라는 전제를 명시해야 한다. 근거: P5_streaming/research_v2_granian_freethreaded_python.json:155-:165, :41, :226.",
+    "**`await anyio.sleep(0)` 이 없는 async generator 는 취소 불가** — async 태스크는 await 지점에서만 취소된다. yield 사이에 await 이 하나도 없는 스트리밍 제너레이터는 **클라이언트가 끊어져도 취소가 전파되지 않아 토큰 생성이 계속되고 GPU 슬롯이 반환되지 않는다.** 사용자가 탭을 닫았는데 vLLM 시퀀스가 계속 돌아 유효 동시성이 잠식되는 형태로 나타난다. 대책: yield 사이에 `await anyio.sleep(0)` 을 넣어 이벤트 루프에 제어를 넘기고, 취소 감지 시 엔진 측 abort(예: vLLM `AsyncLLMEngine.abort(request_id)`)까지 호출해 슬롯을 실제로 회수할 것. 무한/대용량 스트림에서 특히 치명적이다. 근거: 본 파일 streaming_response.important_cancellation_note, P5_streaming/research_async_concurrent.json:274.",
+    "**Granian HTTP/3 는 미출시** — 2.8.1 기준 구현되어 있지 않다. comparison_table 의 'granian (planned)' 표기를 '곧 쓸 수 있다'로 읽지 말 것. HTTP/3 가 실제로 필요하면 hypercorn[h3](aioquic) 이 유일한 선택지다."
+  ],
   "sources": [
     {
       "title": "FastAPI Custom Response - StreamingResponse",

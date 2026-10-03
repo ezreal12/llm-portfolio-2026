@@ -1,4 +1,34 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다. 참고: 이 파일은 v1 묶음 중 툴체인 서술이 가장 정확합니다(bitsandbytes 0.50.0, AutoAWQ/AutoGPTQ 아카이브, llm-compressor/GPTQModel canonical, NVFP4/MXFP4 포함). research_huggingface_quantization_api.json과 충돌할 때는 이 파일을 채택하세요.",
+    "superseded": [
+      {
+        "claim": "AWQ format and kernels remain first-class in vLLM 0.29.0 and SGLang / \"--quantization awq ... at vLLM 0.29.0\" / vllm_hardware_support_v0_29",
+        "current": "vLLM v0.30.0 (2026-09-22) 및 SGLang v0.5.20",
+        "source": "P2_gpu_optimization/research_vllm_sglang.json"
+      },
+      {
+        "claim": "new AWQ quantization should target llm-compressor (llmcompressor 0.13.0, 2026-08-11)",
+        "current": "llm-compressor 0.14.0 (2026-09-22)",
+        "source": "P1_quantization/research_v2_llm_compressor_v014.json"
+      },
+      {
+        "claim": "GPTQModel v7.4.0 (2026-09-07) 을 최신으로 기재",
+        "current": "GPTQModel 7.5.0",
+        "source": "ERRATA_V4_1.md 재검토 지시 (이 저장소 내 1차 릴리스 노트 근거 없음 — 버전 숫자만 반영)"
+      }
+    ],
+    "still_valid": [
+      "GPTQ / AWQ / SmoothQuant / QuIP# / SpQR 알고리즘 원리와 상호 비교 — 이 파일의 고유 주제",
+      "bitsandbytes 0.50.0, AutoAWQ 아카이브(0.2.9, 2025-05-11), AutoGPTQ 아카이브(2025-04) 라이프사이클 서술 (정확)",
+      "NVFP4 / MXFP4 / compressed-tensors 포맷 서술 (이미 포함)",
+      "transformers가 지원하는 전체 백엔드 목록과 status_of_key_backends 표",
+      "desc_act / group_size / 대칭·비대칭 양자화의 품질-속도 트레이드오프"
+    ]
+  },
   "topic": "LLM Quantization Techniques 2026",
   "research_date": "2026-09-29",
   "sources": [

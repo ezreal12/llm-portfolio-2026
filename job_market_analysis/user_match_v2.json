@@ -1,0 +1,5388 @@
+{
+ "_schema": "user_match_v2",
+ "generated_at": "2026-10-03",
+ "replaces": "user_match_detailed.json",
+ "metadata": {
+  "user_profile": {
+   "career_years_total": 6,
+   "career_years_ai": 2,
+   "career_breakdown": "풀스택 4년 + AI 에이전트 2년",
+   "education": "학사 (4년제). 대학원 없음",
+   "education_level": 2,
+   "location": "한국 거주",
+   "constraints": [
+    "코딩테스트 회피 (전형에 코테가 있으면 사실상 지원 불가 수준의 기피)",
+    "연봉 중심 (연봉 시그널이 없는 공고는 우선순위 하락)",
+    "한국 거주 (국내 근무 또는 원격 가능 포지션만)",
+    "대학원 학위 없음 (석사 이상 필수 요건은 통과 불가)"
+   ],
+   "_source": "user_given"
+  },
+  "formula": "match_pct = (0.35*기술스택매칭 + 0.25*직무카테고리 + 0.20*경력적합 + 0.10*학력통과 + 0.10*전형적합) * gate_multiplier",
+  "weights": {
+   "skill": 0.35,
+   "category": 0.25,
+   "career": 0.2,
+   "education": 0.1,
+   "process": 0.1
+  },
+  "weight_rationale": {
+   "기술스택매칭 0.35": "사용자의 실제 경쟁력은 전부 기술·포트폴리오에 있다. 구 공식은 이 항목이 0% 였고 그 결과 형식요건만 통과한 일반 공채가 최상위를 점령했다. 단일 최대 가중치를 부여한다.",
+   "직무카테고리 0.25": "AI Agent / FDE 라는 좌석의 종류가 연봉·커리어 궤적을 결정한다. 제조·CAD 공고가 52% 를 받던 구 로직의 핵심 결함을 여기서 차단한다.",
+   "경력적합 0.20": "AI 2년 / 전체 6년 이중 카드로 판정. 구 로직은 career_years=2 로 오설정되어 '3년↑/5년↑' 공고가 전부 0점이었다.",
+   "학력통과 0.10": "학사 통과 여부는 사실상 이진 통과/탈락 신호이므로 변별력 기여가 낮다. 석사 필수는 가중치가 아니라 gate_multiplier 로 처리한다. (구 공식은 30% 를 배정해 '학력무관' 공고를 과대평가했다)",
+   "전형적합 0.10": "코테 회피는 강한 제약이지만 JD에 명시된 경우가 소수(3건)다. 구 공식은 25% 를 배정하고 전원 90점(상수)을 넣어 변별력이 정확히 0이었다."
+  },
+  "gate_multiplier_policy": {
+   "석사/박사 필수": 0.25,
+   "병역특례 전용": 0.5,
+   "미보유 언어 필수": 0.6,
+   "코딩테스트 명시": 0.8,
+   "고용형태 경고(계약직·신입·저연봉 등)": 0.75,
+   "노이즈(직무 무관)": 0.35
+  },
+  "skill_zone_weights": {
+   "must": 1.0,
+   "nice": 0.5,
+   "body": 0.3
+  },
+  "skill_user_factors": {
+   "★★★": 1.0,
+   "★★": 0.85,
+   "★": 0.55,
+   "미보유": 0.0
+  },
+  "linkedin_tech_stack_policy": "LinkedIn 의 tech_stack 필드는 LinkedIn 자동 추출값으로 신뢰할 수 없다 (예: WeWork India 인테리어 디자인 공고에 'GPT, Go, R' 이 붙어 있음 — 원본 확인). 따라서 LinkedIn 은 본문(responsibilities/qualifications)을 1차 근거로 쓰고 tech_stack 은 body 구역(가중 0.30)으로 강등해 교차검증용으로만 사용한다.",
+  "no_floor": "하한을 두지 않는다. 실제 최저점은 5.9% (누리미디어), 최고점은 95.7% (KRAFTON).",
+  "counts": {
+   "total_files": 76,
+   "duplicates": 11,
+   "noise": 6,
+   "valid_unique_jds": 59
+  }
+ },
+ "distribution_valid_unique": {
+  "excellent_80_plus": 21,
+  "strong_65_80": 17,
+  "moderate_50_65": 10,
+  "weak_35_50": 6,
+  "reject_below_35": 5
+ },
+ "top20_valid_unique": [
+  {
+   "rank": 1,
+   "company": "KRAFTON",
+   "title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+   "path": "incruit/2608080000053.json",
+   "match_pct": 95.7,
+   "old_match_pct": 60.0,
+   "delta": 35.7,
+   "salary_signal": ""
+  },
+  {
+   "rank": 2,
+   "company": "알프레드",
+   "title": "AI Agent Engineer (5년+)",
+   "path": "wanted/376493.json",
+   "match_pct": 95.0,
+   "old_match_pct": 52.0,
+   "delta": 43.0,
+   "salary_signal": "스톡옵션"
+  },
+  {
+   "rank": 3,
+   "company": "마드라스체크(플로우)",
+   "title": "[AI Work Agent 플로우] FDE (Forward Deployed Engineer)",
+   "path": "wanted/379774.json",
+   "match_pct": 94.4,
+   "old_match_pct": 52.0,
+   "delta": 42.4,
+   "salary_signal": "연봉상위6~10%"
+  },
+  {
+   "rank": 4,
+   "company": "애자일소다",
+   "title": "AI Agent Platform Engineer",
+   "path": "wanted/374789.json",
+   "match_pct": 91.6,
+   "old_match_pct": 52.0,
+   "delta": 39.6,
+   "salary_signal": "스톡옵션, 연봉상위6~10%"
+  },
+  {
+   "rank": 5,
+   "company": "어쎈드",
+   "title": "AI Engineer ㅣ Research Agent Systems",
+   "path": "wanted/372407.json",
+   "match_pct": 90.6,
+   "old_match_pct": 52.0,
+   "delta": 38.6,
+   "salary_signal": ""
+  },
+  {
+   "rank": 6,
+   "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+   "title": "[현대카드] AI Engineer",
+   "path": "linkedin/4468708238.json",
+   "match_pct": 89.9,
+   "old_match_pct": 52.0,
+   "delta": 37.9,
+   "salary_signal": ""
+  },
+  {
+   "rank": 7,
+   "company": "OpenAI",
+   "title": "Forward Deployed Engineer - Seoul",
+   "path": "linkedin/4431428608.json",
+   "match_pct": 88.2,
+   "old_match_pct": 62.0,
+   "delta": 26.2,
+   "salary_signal": ""
+  },
+  {
+   "rank": 8,
+   "company": "[주요SI업체]",
+   "title": "[주요SI업체] Forward Deployed Engineer",
+   "path": "incruit/2609180003857.json",
+   "match_pct": 87.8,
+   "old_match_pct": 80.0,
+   "delta": 7.8,
+   "salary_signal": "회사내규"
+  },
+  {
+   "rank": 9,
+   "company": "복스에이아이",
+   "title": "Forward Deployed Engineer",
+   "path": "rocketpunch/voxai-forward-deployed-engineer.json",
+   "match_pct": 87.5,
+   "old_match_pct": 80.0,
+   "delta": 7.5,
+   "salary_signal": "회사 내규에 따름 (내부 언급 없음)"
+  },
+  {
+   "rank": 10,
+   "company": "퀀텀에이아이",
+   "title": "테크니컬 프리세일즈 엔지니어",
+   "path": "rocketpunch/quantumai-technical-presales-engineer.json",
+   "match_pct": 86.9,
+   "old_match_pct": 62.5,
+   "delta": 24.4,
+   "salary_signal": "회사 내규에 따름 (내부 명시 없음)"
+  },
+  {
+   "rank": 11,
+   "company": "신약개발",
+   "title": "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용",
+   "path": "incruit/2609240000368.json",
+   "match_pct": 86.5,
+   "old_match_pct": 71.5,
+   "delta": 15.0,
+   "salary_signal": "회사내규"
+  },
+  {
+   "rank": 12,
+   "company": "Enhans",
+   "title": "Product Engineer (AgentOS)",
+   "path": "linkedin/4464447291.json",
+   "match_pct": 86.5,
+   "old_match_pct": 52.5,
+   "delta": 34.0,
+   "salary_signal": ""
+  },
+  {
+   "rank": 13,
+   "company": "오토메타",
+   "title": "AI Agent Engineer (AI 에이전트 엔지니어)",
+   "path": "wanted/384691.json",
+   "match_pct": 86.5,
+   "old_match_pct": 52.0,
+   "delta": 34.5,
+   "salary_signal": "연봉상위6~10%"
+  },
+  {
+   "rank": 14,
+   "company": "NHN",
+   "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+   "path": "incruit/2609140000544.json",
+   "match_pct": 85.2,
+   "old_match_pct": 96.5,
+   "delta": -11.3,
+   "salary_signal": "회사내규"
+  },
+  {
+   "rank": 15,
+   "company": "데이원컴퍼니",
+   "title": "Industrial & Manufacturing AX Principal",
+   "path": "rocketpunch/dayonecompany-industrial-manufacturing-ax-principal.json",
+   "match_pct": 84.0,
+   "old_match_pct": 62.5,
+   "delta": 21.5,
+   "salary_signal": "회사 내규에 따름 (내부 명시 없음)"
+  },
+  {
+   "rank": 16,
+   "company": "BJAK",
+   "title": "Applied AI Engineer - AI Finance Agent",
+   "path": "linkedin/4429347091.json",
+   "match_pct": 83.7,
+   "old_match_pct": 62.0,
+   "delta": 21.7,
+   "salary_signal": ""
+  },
+  {
+   "rank": 17,
+   "company": "Anthropic",
+   "title": "Applied AI Architect",
+   "path": "linkedin/4455600944.json",
+   "match_pct": 82.5,
+   "old_match_pct": 62.0,
+   "delta": 20.5,
+   "salary_signal": ""
+  },
+  {
+   "rank": 18,
+   "company": "(주)하이텔레서비스",
+   "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+   "path": "saramin/55110284.json",
+   "match_pct": 81.7,
+   "old_match_pct": 71.5,
+   "delta": 10.2,
+   "salary_signal": "면접 후 결정"
+  },
+  {
+   "rank": 19,
+   "company": "베스핀글로벌(Bespin)",
+   "title": "AI Agent 개발자",
+   "path": "wanted/382243.json",
+   "match_pct": 81.1,
+   "old_match_pct": 52.0,
+   "delta": 29.1,
+   "salary_signal": "연봉상위2~5%"
+  },
+  {
+   "rank": 20,
+   "company": "OpenAI",
+   "title": "Applied AI Engineer",
+   "path": "linkedin/4418857631.json",
+   "match_pct": 80.5,
+   "old_match_pct": 62.0,
+   "delta": 18.5,
+   "salary_signal": ""
+  }
+ ],
+ "all_matches": [
+  {
+   "site": "incruit",
+   "file": "2608080000053.json",
+   "path": "incruit/2608080000053.json",
+   "job_id": "2608080000053",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2608080000053&src=etc*search",
+   "company": "KRAFTON",
+   "title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+   "career_req": "경력 2년 이상",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 95.7,
+   "match_pct_before_gate": 95.7,
+   "old_match_pct": 60.0,
+   "delta": 35.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 94.8,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Claude API",
+      "LLM 평가/Evaluation",
+      "Multimodal"
+     ],
+     "missing_required": [],
+     "demand_weight": 5.1,
+     "covered_weight": 4.53,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "Agent Harness",
+     "zone": "우대사항",
+     "quote": "'harness' 10회. KRAFTON AI Research Div.",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "wanted",
+   "file": "376493.json",
+   "path": "wanted/376493.json",
+   "job_id": "376493",
+   "url": "https://www.wanted.co.kr/wd/376493",
+   "company": "알프레드",
+   "title": "AI Agent Engineer (5년+)",
+   "career_req": "경력 5-11년",
+   "education_req": "",
+   "salary_signal": "스톡옵션",
+   "match_pct": 95.0,
+   "match_pct_before_gate": 95.0,
+   "old_match_pct": 52.0,
+   "delta": 43.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 97.1,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "MCP",
+      "FastAPI",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "Agent Orchestration",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Observability"
+     ],
+     "missing_required": [],
+     "demand_weight": 8.2,
+     "covered_weight": 7.72,
+     "rare_bonus": 3.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5~11년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "본문",
+     "quote": "MCP 2회",
+     "strength": "medium"
+    }
+   ],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "wanted",
+   "file": "379774.json",
+   "path": "wanted/379774.json",
+   "job_id": "379774",
+   "url": "https://www.wanted.co.kr/wd/379774",
+   "company": "마드라스체크(플로우)",
+   "title": "[AI Work Agent 플로우] FDE (Forward Deployed Engineer)",
+   "career_req": "경력 4년 이상",
+   "education_req": "",
+   "salary_signal": "연봉상위6~10%",
+   "match_pct": 94.4,
+   "match_pct_before_gate": 94.4,
+   "old_match_pct": 52.0,
+   "delta": 42.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 95.4,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "MCP",
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "RAG",
+      "TypeScript",
+      "React/Frontend",
+      "Node.js"
+     ],
+     "missing_required": [],
+     "demand_weight": 7.9,
+     "covered_weight": 7.3,
+     "rare_bonus": 3.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 4년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "본문",
+     "quote": "MCP 2회 (포지션 상세 본문)",
+     "strength": "medium"
+    }
+   ],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4469947626.json",
+   "path": "linkedin/4469947626.json",
+   "job_id": "4469947626",
+   "url": "https://www.linkedin.com/jobs/view/4431428608/",
+   "company": "OpenAI",
+   "title": "Forward Deployed Engineer - Seoul",
+   "career_req": "5+ years of engineering or technical deployment experience",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 92.4,
+   "match_pct_before_gate": 92.4,
+   "old_match_pct": 62.0,
+   "delta": 30.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 93.3,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "Python",
+      "OpenAI API",
+      "React/Frontend",
+      "LLM 평가/Evaluation"
+     ],
+     "missing_required": [],
+     "demand_weight": 3.6,
+     "covered_weight": 3.36,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "linkedin/4431428608.json",
+   "_duplicate_reason": "해당 파일의 source_note 가 'LinkedIn job 4469947626 redirected to actual listing 4431428608' 로 명시. 본문 904B vs 8712B"
+  },
+  {
+   "site": "wanted",
+   "file": "374789.json",
+   "path": "wanted/374789.json",
+   "job_id": "374789",
+   "url": "https://www.wanted.co.kr/wd/374789",
+   "company": "애자일소다",
+   "title": "AI Agent Platform Engineer",
+   "career_req": "경력 3년 이상",
+   "education_req": "",
+   "salary_signal": "스톡옵션, 연봉상위6~10%",
+   "match_pct": 91.6,
+   "match_pct_before_gate": 91.6,
+   "old_match_pct": 52.0,
+   "delta": 39.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 87.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FastAPI",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Python",
+      "RAG",
+      "React/Frontend",
+      "PostgreSQL",
+      "Kubernetes",
+      "MySQL/RDB"
+     ],
+     "missing_required": [],
+     "demand_weight": 7.2,
+     "covered_weight": 5.86,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "본문(팀 소개·주요업무)",
+     "quote": "'AgentX팀은 온프레미스·폐쇄망(air-gapped) 환경에서 AI Agent를 개발하고 안정적으로 운영할 수 있는 플랫폼을 책임지는 팀' / '폐쇄망 환경에서 안정적으로 동작하도록 개선'",
+     "strength": "strong"
+    }
+   ],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "wanted",
+   "file": "372407.json",
+   "path": "wanted/372407.json",
+   "job_id": "372407",
+   "url": "https://www.wanted.co.kr/wd/372407",
+   "company": "어쎈드",
+   "title": "AI Engineer ㅣ Research Agent Systems",
+   "career_req": "경력 2-7년",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 90.6,
+   "match_pct_before_gate": 90.6,
+   "old_match_pct": 52.0,
+   "delta": 38.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 84.6,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "TypeScript",
+      "Observability"
+     ],
+     "missing_required": [],
+     "demand_weight": 3.9,
+     "covered_weight": 3.3,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2~7년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(2~7년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4468708238.json",
+   "path": "linkedin/4468708238.json",
+   "job_id": "4468708238",
+   "url": "https://www.linkedin.com/jobs/view/4468708238/",
+   "company": "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)",
+   "title": "[현대카드] AI Engineer",
+   "career_req": "데이터 기반 비즈니스 문제 해결 실무 경험 3년 이상",
+   "education_req": "학사 이상, AI 및 데이터 분석 관련 전공 (컴퓨터공학, 산업공학, 통계학, 수학 등) / 석박사 우대",
+   "salary_signal": "",
+   "match_pct": 89.9,
+   "match_pct_before_gate": 89.9,
+   "old_match_pct": 52.0,
+   "delta": 37.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 90.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "업무 자동화/반자동화",
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "RAG",
+      "SQL"
+     ],
+     "missing_required": [],
+     "demand_weight": 8.4,
+     "covered_weight": 7.6,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 82,
+     "category": "AI Engineer (일반)",
+     "note": "AI 엔지니어 일반 (LLM 특화 여부 불명)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 92,
+     "note": "학사 요건 + 석박사는 우대 (통과 가능, 우대 경쟁에서만 불리)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "linkedin",
+   "file": "4431428608.json",
+   "path": "linkedin/4431428608.json",
+   "job_id": "4431428608",
+   "url": "https://www.linkedin.com/jobs/view/4431428608/",
+   "company": "OpenAI",
+   "title": "Forward Deployed Engineer - Seoul",
+   "career_req": "Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 88.2,
+   "match_pct_before_gate": 88.2,
+   "old_match_pct": 62.0,
+   "delta": 26.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 81.3,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "LLM/생성형 AI",
+      "Python",
+      "OpenAI API",
+      "React/Frontend",
+      "LLM 평가/Evaluation"
+     ],
+     "missing_required": [],
+     "demand_weight": 4.5,
+     "covered_weight": 3.66,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "incruit",
+   "file": "2609180003857.json",
+   "path": "incruit/2609180003857.json",
+   "job_id": "2609180003857",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
+   "company": "[주요SI업체]",
+   "title": "[주요SI업체] Forward Deployed Engineer",
+   "career_req": "경력 3~16년",
+   "education_req": "대졸↑",
+   "salary_signal": "회사내규",
+   "match_pct": 87.8,
+   "match_pct_before_gate": 87.8,
+   "old_match_pct": 80.0,
+   "delta": 7.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 68.7,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FDE/고객대면·제안",
+      "Python",
+      "SQL",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [
+      "보안/컴플라이언스"
+     ],
+     "demand_weight": 5.9,
+     "covered_weight": 3.7,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3~16년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "지원자격",
+     "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "rocketpunch",
+   "file": "voxai-forward-deployed-engineer.json",
+   "path": "rocketpunch/voxai-forward-deployed-engineer.json",
+   "job_id": "voxai-forward-deployed-engineer",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158488",
+   "company": "복스에이아이",
+   "title": "Forward Deployed Engineer",
+   "career_req": "주니어, 미들, 시니어",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
+   "match_pct": 87.5,
+   "match_pct_before_gate": 87.5,
+   "old_match_pct": 80.0,
+   "delta": 7.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 67.8,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Claude API",
+      "Agent Orchestration",
+      "LLM 평가/Evaluation",
+      "Observability"
+     ],
+     "missing_required": [
+      "WebRTC/VoIP/실시간"
+     ],
+     "demand_weight": 6.1,
+     "covered_weight": 4.13,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "rocketpunch",
+   "file": "quantumai-technical-presales-engineer.json",
+   "path": "rocketpunch/quantumai-technical-presales-engineer.json",
+   "job_id": "quantumai-technical-presales-engineer",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%ED%80%80%ED%85%80%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4+%ED%85%8C%ED%81%AC%EB%8B%88%EC%BB%AC+%ED%94%84%EB%A6%AC%EC%84%B8%EC%9D%BC%EC%A6%88&selectedJobId=159049",
+   "company": "퀀텀에이아이",
+   "title": "테크니컬 프리세일즈 엔지니어",
+   "career_req": "주니어, 미들, 시니어 (경력 5년 이상)",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름 (내부 명시 없음)",
+   "match_pct": 86.9,
+   "match_pct_before_gate": 86.9,
+   "old_match_pct": 62.5,
+   "delta": 24.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 70.3,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FDE/고객대면·제안",
+      "LLM/생성형 AI",
+      "Multimodal"
+     ],
+     "missing_required": [
+      "보안/컴플라이언스"
+     ],
+     "demand_weight": 4.9,
+     "covered_weight": 3.15,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "우대사항",
+     "quote": "'금융권의 엄격한 보안 컴플라이언스를 충족하는 폐쇄망(On-premise) 시스템 아키텍처 설계 역량 보유자'",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "incruit",
+   "file": "2609240000368.json",
+   "path": "incruit/2609240000368.json",
+   "job_id": "2609240000368",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609240000368&src=etc*search",
+   "company": "신약개발",
+   "title": "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용",
+   "career_req": "경력 8~15년",
+   "education_req": "대졸↑",
+   "salary_signal": "회사내규",
+   "match_pct": 86.5,
+   "match_pct_before_gate": 86.5,
+   "old_match_pct": 71.5,
+   "delta": 15.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 88.5,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Multi-Agent",
+      "Agent (일반)",
+      "LLM/생성형 AI"
+     ],
+     "missing_required": [],
+     "demand_weight": 2.6,
+     "covered_weight": 2.3,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "요구 하한 8년 > 전체 6년 (부족 2년)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "linkedin",
+   "file": "4464447291.json",
+   "path": "linkedin/4464447291.json",
+   "job_id": "4464447291",
+   "url": "https://www.linkedin.com/jobs/view/4464447291/",
+   "company": "Enhans",
+   "title": "Product Engineer (AgentOS)",
+   "career_req": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 86.5,
+   "match_pct_before_gate": 86.5,
+   "old_match_pct": 52.5,
+   "delta": 34.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 73.0,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "Multi-Agent",
+      "MCP",
+      "FastAPI",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "OpenAI API",
+      "Claude API",
+      "Agent Orchestration",
+      "SQL",
+      "PostgreSQL",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "Spring",
+      "Ray/Spark/Kafka/Airflow",
+      "MSA/대규모 트래픽"
+     ],
+     "demand_weight": 15.4,
+     "covered_weight": 10.78,
+     "rare_bonus": 3.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "본문",
+     "quote": "MCP 2회",
+     "strength": "medium"
+    }
+   ]
+  },
+  {
+   "site": "wanted",
+   "file": "384691.json",
+   "path": "wanted/384691.json",
+   "job_id": "384691",
+   "url": "https://www.wanted.co.kr/wd/384691",
+   "company": "오토메타",
+   "title": "AI Agent Engineer (AI 에이전트 엔지니어)",
+   "career_req": "경력 3-10년",
+   "education_req": "",
+   "salary_signal": "연봉상위6~10%",
+   "match_pct": 86.5,
+   "match_pct_before_gate": 86.5,
+   "old_match_pct": 52.0,
+   "delta": 34.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 72.9,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Python",
+      "Agent Orchestration",
+      "RAG",
+      "TypeScript",
+      "Cloud (AWS/GCP/Azure)",
+      "CI/CD",
+      "Observability"
+     ],
+     "missing_required": [
+      "WebRTC/VoIP/실시간"
+     ],
+     "demand_weight": 9.9,
+     "covered_weight": 7.22,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3~10년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "incruit",
+   "file": "2609140000544.json",
+   "path": "incruit/2609140000544.json",
+   "job_id": "2609140000544",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609140000544&src=etc*search",
+   "company": "NHN",
+   "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+   "career_req": "경력 2년↑",
+   "education_req": "학력무관",
+   "salary_signal": "회사내규",
+   "match_pct": 85.2,
+   "match_pct_before_gate": 85.2,
+   "old_match_pct": 96.5,
+   "delta": -11.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI"
+     ],
+     "missing_required": [],
+     "demand_weight": 0.6,
+     "covered_weight": 0.6,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "jobkorea",
+   "file": "49941022.json",
+   "path": "jobkorea/49941022.json",
+   "job_id": "49941022",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49941022?Oem_Code=C1",
+   "company": "엔에이치엔㈜",
+   "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
+   "career_req": "경력 2년 이상",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름",
+   "match_pct": 85.2,
+   "match_pct_before_gate": 85.2,
+   "old_match_pct": 70.0,
+   "delta": 15.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI"
+     ],
+     "missing_required": [],
+     "demand_weight": 0.6,
+     "covered_weight": 0.6,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "incruit/2609140000544.json",
+   "_duplicate_reason": "동일 공고 '[NHN] LLM 기술 개발 (LLM / Agent)'. jobkorea 본문에는 요건 원문이 없고 incruit 쪽이 더 완전",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "rocketpunch",
+   "file": "dayonecompany-industrial-manufacturing-ax-principal.json",
+   "path": "rocketpunch/dayonecompany-industrial-manufacturing-ax-principal.json",
+   "job_id": "dayonecompany-industrial-manufacturing-ax-principal",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EB%8D%B0%EC%9D%B4%EC%9B%90%EC%BB%B4%ED%8D%BC%EB%8B%88+Industrial&selectedJobId=159255",
+   "company": "데이원컴퍼니",
+   "title": "Industrial & Manufacturing AX Principal",
+   "career_req": "시니어, 미들 (제조 AX/DX 실무 경력 약 5~10년)",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름 (내부 명시 없음)",
+   "match_pct": 84.0,
+   "match_pct_before_gate": 84.0,
+   "old_match_pct": 62.5,
+   "delta": 21.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "FDE/고객대면·제안"
+     ],
+     "missing_required": [],
+     "demand_weight": 1.0,
+     "covered_weight": 1.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5~10년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "linkedin",
+   "file": "4429347091.json",
+   "path": "linkedin/4429347091.json",
+   "job_id": "4429347091",
+   "url": "https://www.linkedin.com/jobs/view/4440938650/",
+   "company": "BJAK",
+   "title": "Applied AI Engineer - AI Finance Agent",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 83.7,
+   "match_pct_before_gate": 83.7,
+   "old_match_pct": 62.0,
+   "delta": 21.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 89.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Observability"
+     ],
+     "missing_required": [],
+     "demand_weight": 7.1,
+     "covered_weight": 6.36,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 58,
+     "note": "과제형 전형 (코테는 아니지만 시간 비용 발생)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "linkedin",
+   "file": "4455600944.json",
+   "path": "linkedin/4455600944.json",
+   "job_id": "4455600944",
+   "url": "https://www.linkedin.com/jobs/view/4455600944/",
+   "company": "Anthropic",
+   "title": "Applied AI Architect",
+   "career_req": "5+ years of relevant experience",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 82.5,
+   "match_pct_before_gate": 82.5,
+   "old_match_pct": 62.0,
+   "delta": 20.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 60.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "LLM/생성형 AI",
+      "OpenAI API",
+      "Claude API",
+      "LLM 평가/Evaluation",
+      "Multimodal",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [
+      "C/C++"
+     ],
+     "demand_weight": 7.4,
+     "covered_weight": 4.49,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "saramin",
+   "file": "55110284.json",
+   "path": "saramin/55110284.json",
+   "job_id": "55110284",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55110284",
+   "company": "(주)하이텔레서비스",
+   "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
+   "career_req": "경력 5년 ↑",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 81.7,
+   "match_pct_before_gate": 81.7,
+   "old_match_pct": 71.5,
+   "delta": 10.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 81.9,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Vector DB"
+     ],
+     "missing_required": [],
+     "demand_weight": 6.5,
+     "covered_weight": 5.32,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 58,
+     "category": "AI 서비스 기획/품질",
+     "note": "LLM/RAG 서비스 기획·품질 직무 — 엔지니어 좌석이 아니므로 상한 처리"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "wanted",
+   "file": "382243.json",
+   "path": "wanted/382243.json",
+   "job_id": "382243",
+   "url": "https://www.wanted.co.kr/wd/382243",
+   "company": "베스핀글로벌(Bespin)",
+   "title": "AI Agent 개발자",
+   "career_req": "경력 9-16년",
+   "education_req": "",
+   "salary_signal": "연봉상위2~5%",
+   "match_pct": 81.1,
+   "match_pct_before_gate": 81.1,
+   "old_match_pct": 52.0,
+   "delta": 29.1,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 81.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "Multi-Agent",
+      "FastAPI",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Function Calling/Tool Use",
+      "Python",
+      "RAG",
+      "Docker",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [
+      "Java"
+     ],
+     "demand_weight": 13.6,
+     "covered_weight": 11.1,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 50,
+     "note": "요구 하한 9년 > 전체 6년 (부족 3년)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4418857631.json",
+   "path": "linkedin/4418857631.json",
+   "job_id": "4418857631",
+   "url": "https://www.linkedin.com/jobs/view/4418857631/",
+   "company": "OpenAI",
+   "title": "Applied AI Engineer",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 80.5,
+   "match_pct_before_gate": 80.5,
+   "old_match_pct": 62.0,
+   "delta": 18.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 79.2,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Python",
+      "OpenAI API",
+      "RAG",
+      "TypeScript",
+      "LLM 평가/Evaluation",
+      "Observability"
+     ],
+     "missing_required": [
+      "리더십/멘토링"
+     ],
+     "demand_weight": 9.9,
+     "covered_weight": 7.25,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "Agent Harness",
+     "zone": "주요업무",
+     "quote": "'Work hands-on in code to build prototypes, evaluation harnesses, reference implementations...' — OpenAI Applied AI Engineer. 사용자 제시 목록(4건)에는 없었으나 본문에서 확인됨",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "rocketpunch",
+   "file": "wmatchgroup-ai-native-po.json",
+   "path": "rocketpunch/wmatchgroup-ai-native-po.json",
+   "job_id": "wmatchgroup-ai-native-po",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EB%8D%94%EB%B8%94%EC%9C%A0%EB%A7%A4%EC%B9%98%EA%B7%B8%EB%A3%B9&selectedJobId=159364",
+   "company": "더블유매치그룹",
+   "title": "AI 네이티브 PO (대표 직속)",
+   "career_req": "주니어, 미들",
+   "education_req": "학력무관 (직군 무관)",
+   "salary_signal": "회사 내규에 따름 (면접 후 처우 협의)",
+   "match_pct": 80.0,
+   "match_pct_before_gate": 80.0,
+   "old_match_pct": 70.0,
+   "delta": 10.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 85.0,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Claude API",
+      "React/Frontend",
+      "Node.js"
+     ],
+     "missing_required": [],
+     "demand_weight": 3.0,
+     "covered_weight": 2.55,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 58,
+     "category": "AI 서비스 기획/품질",
+     "note": "LLM/RAG 서비스 기획·품질 직무 — 엔지니어 좌석이 아니므로 상한 처리"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 58,
+     "note": "과제형 전형 (코테는 아니지만 시간 비용 발생)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "rocketpunch",
+   "file": "spaceai-opensource-benchmark-platform-engineer.json",
+   "path": "rocketpunch/spaceai-opensource-benchmark-platform-engineer.json",
+   "job_id": "spaceai-opensource-benchmark-platform-engineer",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=159194",
+   "company": "주식회사 스페이스에이아이",
+   "title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
+   "career_req": "신입, 미들, 시니어, 주니어",
+   "education_req": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+   "salary_signal": "경력 및 역량에 따라 협의",
+   "match_pct": 79.6,
+   "match_pct_before_gate": 79.6,
+   "old_match_pct": 87.5,
+   "delta": -7.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 70.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FastAPI",
+      "Python",
+      "TypeScript",
+      "React/Frontend",
+      "LLM 평가/Evaluation",
+      "Docker",
+      "CI/CD"
+     ],
+     "missing_required": [
+      "C/C++"
+     ],
+     "demand_weight": 8.0,
+     "covered_weight": 5.65,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 72,
+     "category": "AI 인프라/최적화",
+     "note": "serving/GPU/컴파일러 — 사용자 GPU 저수준 역량 미보유로 인접 영역"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 92,
+     "note": "주니어~시니어 전 연차 오픈 — 6년 경력으로 미들/시니어 트랙 지원 가능",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "rocketpunch",
+   "file": "voxai-agent-infrastructure-engineer.json",
+   "path": "rocketpunch/voxai-agent-infrastructure-engineer.json",
+   "job_id": "voxai-agent-infrastructure-engineer",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158487",
+   "company": "복스에이아이",
+   "title": "Agent Infrastructure Engineer",
+   "career_req": "주니어, 미들, 시니어",
+   "education_req": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
+   "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
+   "match_pct": 79.5,
+   "match_pct_before_gate": 79.5,
+   "old_match_pct": 59.0,
+   "delta": 20.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 45.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Claude API",
+      "Agent Orchestration",
+      "Docker",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "Observability"
+     ],
+     "missing_required": [
+      "GPU 최적화 (CUDA/Triton/TensorRT)",
+      "Terraform/IaC",
+      "WebRTC/VoIP/실시간"
+     ],
+     "demand_weight": 10.1,
+     "covered_weight": 4.6,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "학력 요건 해석 불가 (추정 85)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "incruit",
+   "file": "2609170001053.json",
+   "path": "incruit/2609170001053.json",
+   "job_id": "2609170001053",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609170001053&src=etc*search",
+   "company": "케인앤클루컨설팅",
+   "title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+   "career_req": "사원 모집",
+   "education_req": "대졸↑",
+   "salary_signal": "연봉 7,000 ~ 9,000만원",
+   "match_pct": 79.2,
+   "match_pct_before_gate": 79.2,
+   "old_match_pct": 79.0,
+   "delta": 0.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 74.8,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangGraph",
+      "MCP",
+      "LLM Fine-tuning",
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Function Calling/Tool Use",
+      "Python",
+      "Agent Orchestration",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "SQL",
+      "Vector DB",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Observability",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "추천시스템",
+      "MLOps/Kubeflow",
+      "Knowledge Graph/Ontology",
+      "생산/품질관리",
+      "리더십/멘토링",
+      "도메인 (금융/의료/제조)"
+     ],
+     "demand_weight": 25.0,
+     "covered_weight": 15.7,
+     "rare_bonus": 12.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 90,
+     "category": "LLM/NLP 엔지니어",
+     "note": "LLM/RAG 중심 엔지니어링"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "자격요건",
+     "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+     "strength": "strong"
+    },
+    {
+     "skill": "Agent Harness",
+     "zone": "자격요건",
+     "quote": "'harness' 8회, 자격요건에 포함",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "wanted",
+   "file": "371314.json",
+   "path": "wanted/371314.json",
+   "job_id": "371314",
+   "url": "https://www.wanted.co.kr/wd/371314",
+   "company": "다키클라우드코리아",
+   "title": "시니어 엔지니어 (Agent Native Cloud / AI Agent)",
+   "career_req": "경력 7-14년",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 78.2,
+   "match_pct_before_gate": 78.2,
+   "old_match_pct": 52.0,
+   "delta": 26.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 61.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Claude API",
+      "Agent Orchestration",
+      "RAG",
+      "Docker",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "Observability"
+     ],
+     "missing_required": [
+      "Go"
+     ],
+     "demand_weight": 11.0,
+     "covered_weight": 6.78,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 78,
+     "note": "요구 하한 7년 > 전체 6년 (부족 1년)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "본문",
+     "quote": "'Hyperscale AI Private Cloud', 'Data 주권을 보장하는 소버린 환경' — Private Cloud/Sovereign 이며 '폐쇄망/air-gap' 단어는 없음",
+     "strength": "adjacent"
+    }
+   ],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4440938650.json",
+   "path": "linkedin/4440938650.json",
+   "job_id": "4440938650",
+   "url": "https://www.linkedin.com/jobs/view/4440938650/",
+   "company": "BJAK",
+   "title": "Applied AI Engineer - AI Finance Agent",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 78.1,
+   "match_pct_before_gate": 78.1,
+   "old_match_pct": 62.0,
+   "delta": 16.1,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 73.6,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "OpenAI API",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Observability"
+     ],
+     "missing_required": [],
+     "demand_weight": 3.3,
+     "covered_weight": 2.43,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 58,
+     "note": "과제형 전형 (코테는 아니지만 시간 비용 발생)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "linkedin/4429347091.json",
+   "_duplicate_reason": "동일 제목 'Applied AI Engineer - AI Finance Agent'·동일 기업. 4429347091 쪽이 자격요건/전형절차 파싱 완료"
+  },
+  {
+   "site": "wanted",
+   "file": "363748.json",
+   "path": "wanted/363748.json",
+   "job_id": "363748",
+   "url": "https://www.wanted.co.kr/wd/363748",
+   "company": "누아",
+   "title": "AI Agent 엔지니어",
+   "career_req": "경력 3-8년",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 77.7,
+   "match_pct_before_gate": 77.7,
+   "old_match_pct": 52.0,
+   "delta": 25.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 47.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "OpenAI API",
+      "Claude API",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [
+      "Go",
+      "Java",
+      "C/C++"
+     ],
+     "demand_weight": 7.3,
+     "covered_weight": 3.47,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3~8년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "incruit",
+   "file": "2608080000050.json",
+   "path": "incruit/2608080000050.json",
+   "job_id": "2608080000050",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2608080000050&src=etc*search",
+   "company": "넥스트증권",
+   "title": "ML엔지니어(NLP·LLM)",
+   "career_req": "경력 (연차 미명시)",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 77.3,
+   "match_pct_before_gate": 77.3,
+   "old_match_pct": 61.0,
+   "delta": 16.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 69.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM Fine-tuning",
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Python",
+      "RAG",
+      "PyTorch",
+      "LLM 평가/Evaluation",
+      "SQL",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [],
+     "demand_weight": 9.7,
+     "covered_weight": 6.45,
+     "rare_bonus": 3.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 90,
+     "category": "LLM/NLP 엔지니어",
+     "note": "LLM/RAG 중심 엔지니어링"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "Agent Harness",
+     "zone": "본문",
+     "quote": "'harness' 2회. 넥스트증권 ML엔지니어",
+     "strength": "medium"
+    }
+   ]
+  },
+  {
+   "site": "jobkorea",
+   "file": "50033675.json",
+   "path": "jobkorea/50033675.json",
+   "job_id": "50033675",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50033675?Oem_Code=C1",
+   "company": "㈜메타넷글로벌",
+   "title": "Forward Deployed Engineer",
+   "career_req": "경력 (연차 미명시)",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 77.0,
+   "match_pct_before_gate": 77.0,
+   "old_match_pct": 70.0,
+   "delta": 7.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "FDE/고객대면·제안"
+     ],
+     "missing_required": [],
+     "demand_weight": 0.3,
+     "covered_weight": 0.3,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4429651249.json",
+   "path": "linkedin/4429651249.json",
+   "job_id": "4429651249",
+   "url": "https://www.linkedin.com/jobs/view/4429651249/",
+   "company": "OpenAI",
+   "title": "Applied AI Architect",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 76.9,
+   "match_pct_before_gate": 76.9,
+   "old_match_pct": 62.0,
+   "delta": 14.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 69.0,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Python",
+      "OpenAI API",
+      "Claude API",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [
+      "리더십/멘토링"
+     ],
+     "demand_weight": 9.8,
+     "covered_weight": 6.76,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "saramin",
+   "file": "54588288.json",
+   "path": "saramin/54588288.json",
+   "job_id": "54588288",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=54588288",
+   "company": "(주)세종분석연구원",
+   "title": "Senior AI Engineer/머신러닝 엔지니어 채용",
+   "career_req": "경력",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 76.7,
+   "match_pct_before_gate": 76.7,
+   "old_match_pct": 70.0,
+   "delta": 6.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 50.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FastAPI",
+      "Python",
+      "PyTorch",
+      "Docker",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "TensorFlow/Keras",
+      "MLOps/Kubeflow"
+     ],
+     "demand_weight": 7.8,
+     "covered_weight": 3.95,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 82,
+     "category": "AI Engineer (일반)",
+     "note": "AI 엔지니어 일반 (LLM 특화 여부 불명)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "incruit",
+   "file": "2609220003255.json",
+   "path": "incruit/2609220003255.json",
+   "job_id": "2609220003255",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609220003255&src=etc*search",
+   "company": "핀커스코리아",
+   "title": "Forward Deployed Engineer(AI Engineer)",
+   "career_req": "경력 8년↑",
+   "education_req": "대졸↑",
+   "salary_signal": "회사내규",
+   "match_pct": 76.4,
+   "match_pct_before_gate": 76.4,
+   "old_match_pct": 80.0,
+   "delta": -3.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 63.3,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "LLM/생성형 AI",
+      "Python",
+      "Agent Orchestration",
+      "RAG",
+      "TypeScript",
+      "React/Frontend",
+      "SQL",
+      "Vector DB",
+      "Cloud (AWS/GCP/Azure)",
+      "Observability"
+     ],
+     "missing_required": [
+      "Elasticsearch/OpenSearch",
+      "Knowledge Graph/Ontology"
+     ],
+     "demand_weight": 10.8,
+     "covered_weight": 6.83,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "요구 하한 8년 > 전체 6년 (부족 2년)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "주요업무",
+     "quote": "'Cloud 및 On-Premise 환경의 AI 솔루션 배포·구축 및 최적화' — 'On-Premise' 명시이며 '폐쇄망/air-gap' 단어는 없음",
+     "strength": "adjacent"
+    }
+   ]
+  },
+  {
+   "site": "jobkorea",
+   "file": "49972963.json",
+   "path": "jobkorea/49972963.json",
+   "job_id": "49972963",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49972963?Oem_Code=C1",
+   "company": "아이에프에이 주식회사",
+   "title": "RAG 기반 AI 백엔드 개발자 (경력 3년 이상)",
+   "career_req": "경력 3년 이상",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름 (면접 후 결정)",
+   "match_pct": 74.9,
+   "match_pct_before_gate": 74.9,
+   "old_match_pct": 70.0,
+   "delta": 4.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 42.5,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "RAG"
+     ],
+     "missing_required": [],
+     "demand_weight": 0.6,
+     "covered_weight": 0.26,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 90,
+     "category": "LLM/NLP 엔지니어",
+     "note": "LLM/RAG 중심 엔지니어링"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "jumpit",
+   "file": "55010143.json",
+   "path": "jumpit/55010143.json",
+   "job_id": "55010143",
+   "url": "https://jumpit.saramin.co.kr/position/55010143",
+   "company": "파인우드리빙",
+   "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+   "career_req": "경력 1~10년",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 74.8,
+   "match_pct_before_gate": 74.8,
+   "old_match_pct": 44.5,
+   "delta": 30.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.1,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "업무 자동화/반자동화",
+      "Prompt Engineering",
+      "Python",
+      "OpenAI API",
+      "Claude API",
+      "PyTorch",
+      "SQL",
+      "Docker",
+      "PostgreSQL",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "Observability",
+      "MySQL/RDB"
+     ],
+     "missing_required": [],
+     "demand_weight": 10.6,
+     "covered_weight": 6.91,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 48,
+     "category": "데이터 분석",
+     "note": "분석 직무 — 사용자의 Agent 엔지니어링 축과 다름 (단 'AI 활용 자동화' 요소는 기술점수에 반영됨)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1~10년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(1~10년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "jumpit",
+   "file": "_raw_55010143.json",
+   "path": "jumpit/_raw_55010143.json",
+   "job_id": "55010143",
+   "url": "https://jumpit.saramin.co.kr/position/55010143",
+   "company": "파인우드리빙",
+   "title": "무브먼트랩 | Data Analyst (AI 활용 · 데이터 자동화)",
+   "career_req": "경력 1~10년",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 74.8,
+   "match_pct_before_gate": 74.8,
+   "old_match_pct": 52.0,
+   "delta": 22.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.1,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "업무 자동화/반자동화",
+      "Prompt Engineering",
+      "Python",
+      "OpenAI API",
+      "Claude API",
+      "PyTorch",
+      "SQL",
+      "Docker",
+      "PostgreSQL",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "Observability",
+      "MySQL/RDB"
+     ],
+     "missing_required": [],
+     "demand_weight": 10.6,
+     "covered_weight": 6.91,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 48,
+     "category": "데이터 분석",
+     "note": "분석 직무 — 사용자의 Agent 엔지니어링 축과 다름 (단 'AI 활용 자동화' 요소는 기술점수에 반영됨)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1~10년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(1~10년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "jumpit/55010143.json",
+   "_duplicate_reason": "동일 position_id·동일 full_body",
+   "_recovery": "INHERITED_FROM_CANONICAL"
+  },
+  {
+   "site": "linkedin",
+   "file": "4440954072.json",
+   "path": "linkedin/4440954072.json",
+   "job_id": "4440954072",
+   "url": "https://www.linkedin.com/jobs/view/4440954072/",
+   "company": "BJAK",
+   "title": "Applied AI Engineer",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 74.6,
+   "match_pct_before_gate": 74.6,
+   "old_match_pct": 62.0,
+   "delta": 12.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 67.3,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Python",
+      "OpenAI API",
+      "RAG",
+      "TypeScript",
+      "LLM 평가/Evaluation"
+     ],
+     "missing_required": [],
+     "demand_weight": 3.3,
+     "covered_weight": 2.22,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 58,
+     "note": "과제형 전형 (코테는 아니지만 시간 비용 발생)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "rocketpunch",
+   "file": "wmatchgroup-ai-product-engineer-backend.json",
+   "path": "rocketpunch/wmatchgroup-ai-product-engineer-backend.json",
+   "job_id": "wmatchgroup-ai-product-engineer-backend",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EB%8D%94%EB%B8%94%EC%9C%A0%EB%A7%A4%EC%B9%98%EA%B7%B8%EB%A3%B9&selectedJobId=159363",
+   "company": "더블유매치그룹",
+   "title": "AI 프로덕트 엔지니어 (백엔드 포함)",
+   "career_req": "미들, 시니어",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름 (면접 후 처우 협의)",
+   "match_pct": 74.5,
+   "match_pct_before_gate": 74.5,
+   "old_match_pct": 70.0,
+   "delta": 4.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 71.4,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Claude API",
+      "TypeScript",
+      "React/Frontend",
+      "Node.js",
+      "CI/CD",
+      "Observability"
+     ],
+     "missing_required": [],
+     "demand_weight": 6.3,
+     "covered_weight": 4.5,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 55,
+     "category": "AI 인접 백엔드",
+     "note": "백엔드 직무지만 AI/LLM/Agent 업무가 실제로 포함됨"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 58,
+     "note": "과제형 전형 (코테는 아니지만 시간 비용 발생)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "rocketpunch",
+   "file": "spaceai-data-multimodal-gpu-infra-engineer.json",
+   "path": "rocketpunch/spaceai-data-multimodal-gpu-infra-engineer.json",
+   "job_id": "spaceai-data-multimodal-gpu-infra-engineer",
+   "url": "https://www.rocketpunch.com/jobs?keyword=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=159189",
+   "company": "주식회사 스페이스에이아이",
+   "title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
+   "career_req": "신입, 주니어, 미들, 시니어",
+   "education_req": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+   "salary_signal": "경력 및 역량에 따라 협의",
+   "match_pct": 74.3,
+   "match_pct_before_gate": 74.3,
+   "old_match_pct": 94.5,
+   "delta": -20.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 55.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Python",
+      "PyTorch",
+      "LLM 평가/Evaluation",
+      "Multimodal",
+      "Docker",
+      "Kubernetes",
+      "Observability"
+     ],
+     "missing_required": [
+      "Ray/Spark/Kafka/Airflow",
+      "MLOps/Kubeflow"
+     ],
+     "demand_weight": 7.6,
+     "covered_weight": 4.22,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 72,
+     "category": "AI 인프라/최적화",
+     "note": "serving/GPU/컴파일러 — 사용자 GPU 저수준 역량 미보유로 인접 영역"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 92,
+     "note": "주니어~시니어 전 연차 오픈 — 6년 경력으로 미들/시니어 트랙 지원 가능",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "jobkorea",
+   "file": "49951775.json",
+   "path": "jobkorea/49951775.json",
+   "job_id": "49951775",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49951775?Oem_Code=C1",
+   "company": "엔에이치엔클라우드㈜",
+   "title": "[NHN Cloud] 보안 AI엔지니어.",
+   "career_req": "경력 5년 이상",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름 (면접 후 결정)",
+   "match_pct": 72.8,
+   "match_pct_before_gate": 72.8,
+   "old_match_pct": 70.0,
+   "delta": 2.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [],
+     "demand_weight": 1.6,
+     "covered_weight": 1.17,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 50,
+     "category": "보안 AI",
+     "note": "AI 인접하나 보안 도메인 전문성 요구"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "jumpit",
+   "file": "54973704.json",
+   "path": "jumpit/54973704.json",
+   "job_id": "54973704",
+   "url": "https://jumpit.saramin.co.kr/position/54973704",
+   "company": "지엔에이컴퍼니",
+   "title": "Backend Engineer (Python)",
+   "career_req": "경력 2~5년",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 70.3,
+   "match_pct_before_gate": 70.3,
+   "old_match_pct": 48.5,
+   "delta": 21.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 77.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FastAPI",
+      "Python",
+      "Cloud (AWS/GCP/Azure)",
+      "MySQL/RDB"
+     ],
+     "missing_required": [],
+     "demand_weight": 4.0,
+     "covered_weight": 3.1,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "일반 백엔드/웹",
+     "note": "AI 무관 일반 개발 직무"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 92,
+     "note": "요구 상한 5년 < 전체 6년 (경력 초과, 소폭 감점)",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(2~5년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "jumpit",
+   "file": "_raw_54973704.json",
+   "path": "jumpit/_raw_54973704.json",
+   "job_id": "54973704",
+   "url": "https://jumpit.saramin.co.kr/position/54973704",
+   "company": "지엔에이컴퍼니",
+   "title": "Backend Engineer (Python)",
+   "career_req": "경력 2~5년",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 70.3,
+   "match_pct_before_gate": 70.3,
+   "old_match_pct": 56.0,
+   "delta": 14.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 77.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FastAPI",
+      "Python",
+      "Cloud (AWS/GCP/Azure)",
+      "MySQL/RDB"
+     ],
+     "missing_required": [],
+     "demand_weight": 4.0,
+     "covered_weight": 3.1,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "일반 백엔드/웹",
+     "note": "AI 무관 일반 개발 직무"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 92,
+     "note": "요구 상한 5년 < 전체 6년 (경력 초과, 소폭 감점)",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(2~5년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "jumpit/54973704.json",
+   "_duplicate_reason": "동일 position_id·동일 full_body",
+   "_recovery": "INHERITED_FROM_CANONICAL"
+  },
+  {
+   "site": "saramin",
+   "file": "55077460.json",
+   "path": "saramin/55077460.json",
+   "job_id": "55077460",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55077460",
+   "company": "(주)에너자이",
+   "title": "ML Engineer/Researcher",
+   "career_req": "경력 1~15년",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 57.1,
+   "match_pct_before_gate": 71.4,
+   "old_match_pct": 69.5,
+   "delta": -12.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 56.8,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Python",
+      "PyTorch",
+      "Multimodal"
+     ],
+     "missing_required": [
+      "TensorFlow/Keras"
+     ],
+     "demand_weight": 6.0,
+     "covered_weight": 3.4,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 82,
+     "category": "AI Engineer (일반)",
+     "note": "AI 엔지니어 일반 (LLM 특화 여부 불명)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1~15년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(1~15년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 10,
+     "note": "코딩테스트 전형 명시 — 사용자 최대 기피 요건",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.8,
+   "gate_multiplier_reasons": [
+    "코테 명시 ×0.8 (전형 점수와 별도 반영)"
+   ],
+   "_hard_gate": [
+    {
+     "type": "coding_test",
+     "detail": "'전형절차 : 서류 심사 -> 코딩테스트 -> 1차 면접(Tech) -> 2차 면접(Culture-Fit)'",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ]
+  },
+  {
+   "site": "linkedin",
+   "file": "4462795110.json",
+   "path": "linkedin/4462795110.json",
+   "job_id": "4462795110",
+   "url": "https://www.linkedin.com/jobs/view/4462795110/",
+   "company": "imweb (아임웹)",
+   "title": "Back-end Engineer (Core)",
+   "career_req": "5년 이상의 백엔드 개발 경력",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 56.3,
+   "match_pct_before_gate": 56.3,
+   "old_match_pct": 44.5,
+   "delta": 11.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 36.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Claude API",
+      "Node.js",
+      "PostgreSQL",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "CI/CD",
+      "Observability",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "Ray/Spark/Kafka/Airflow",
+      "MSA/대규모 트래픽"
+     ],
+     "demand_weight": 8.9,
+     "covered_weight": 3.25,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "일반 백엔드/웹",
+     "note": "AI 무관 일반 개발 직무"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 88,
+     "note": "과제형 전형이지만 'AI를 자유롭게 사용' 명시 — 사용자 강점 영역",
+     "notes": [
+      "과제에서 AI 사용이 명시적으로 허용됨 → 사용자에게 오히려 유리"
+     ]
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "saramin",
+   "file": "54573076.json",
+   "path": "saramin/54573076.json",
+   "job_id": "54573076",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=54573076",
+   "company": "한국쓰리엠(주)",
+   "title": "[3M] 한국쓰리엠 신입/경력사원 모집 안내",
+   "career_req": "신입·경력",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 55.7,
+   "match_pct_before_gate": 55.7,
+   "old_match_pct": 78.5,
+   "delta": -22.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 50.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "LLM/생성형 AI"
+     ],
+     "missing_required": [],
+     "demand_weight": 1.0,
+     "covered_weight": 0.5,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 30,
+     "category": "분류 불가",
+     "note": "제목·본문에서 직무 카테고리를 특정할 수 없음 (중립값 30)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 92,
+     "note": "학사 요건 + 석박사는 우대 (통과 가능, 우대 경쟁에서만 불리)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_noise_candidate": true,
+   "_noise_candidate_reason": "한국쓰리엠(주) — 화학·소비재 제조 전직군 묶음 공채. AI/LLM 포지션이 아니며 gap_analysis 의 '영문 커뮤니케이션' 근거에서는 노이즈로 제외 처리함. 다만 사용자가 확정한 노이즈 6건 목록에 없어 _noise 로 승격하지 않음 (승격 시 valid_unique_jds 가 58이 됨)"
+  },
+  {
+   "site": "jobkorea",
+   "file": "49919535.json",
+   "path": "jobkorea/49919535.json",
+   "job_id": "49919535",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49919535?Oem_Code=C1",
+   "company": "㈜케이앤에스엉클즈",
+   "title": "[KNS Uncles] 중동 진출 K-Beauty테크 스타트업, AI 엔지니어 채용",
+   "career_req": "경력무관",
+   "education_req": "학력무관",
+   "salary_signal": "연봉 3,000만원 이상 (면접 후 결정)",
+   "match_pct": 54.8,
+   "match_pct_before_gate": 73.1,
+   "old_match_pct": 87.5,
+   "delta": -32.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 67.4,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Python",
+      "MySQL/RDB"
+     ],
+     "missing_required": [],
+     "demand_weight": 2.3,
+     "covered_weight": 1.55,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 72,
+     "category": "AI 인프라/최적화",
+     "note": "serving/GPU/컴파일러 — 사용자 GPU 저수준 역량 미보유로 인접 영역"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "급여 '연봉 3,000만원 이상 (면접 후 결정)' — 6년 경력자 기준 현저한 저연봉. ㈜케이앤에스엉클즈, 정규직(수습 2개월) (JD 확인)",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "saramin",
+   "file": "55077446.json",
+   "path": "saramin/55077446.json",
+   "job_id": "55077446",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55077446",
+   "company": "(주)에너자이",
+   "title": "AI 최적화 Researcher",
+   "career_req": "경력 1~15년",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 53.6,
+   "match_pct_before_gate": 67.0,
+   "old_match_pct": 62.5,
+   "delta": -8.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 51.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Python",
+      "PyTorch",
+      "Multimodal",
+      "Kubernetes"
+     ],
+     "missing_required": [
+      "GPU 최적화 (CUDA/Triton/TensorRT)",
+      "TensorFlow/Keras"
+     ],
+     "demand_weight": 7.1,
+     "covered_weight": 3.66,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 72,
+     "category": "AI 인프라/최적화",
+     "note": "serving/GPU/컴파일러 — 사용자 GPU 저수준 역량 미보유로 인접 영역"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1~15년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(1~15년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 10,
+     "note": "코딩테스트 전형 명시 — 사용자 최대 기피 요건",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.8,
+   "gate_multiplier_reasons": [
+    "코테 명시 ×0.8 (전형 점수와 별도 반영)"
+   ],
+   "_hard_gate": [
+    {
+     "type": "coding_test",
+     "detail": "'전형절차 : 서류 심사 -> 코딩테스트 -> 1차 면접(Tech) -> 2차 면접(Culture-Fit)'",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ]
+  },
+  {
+   "site": "jobkorea",
+   "file": "49891292.json",
+   "path": "jobkorea/49891292.json",
+   "job_id": "49891292",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49891292?Oem_Code=C1",
+   "company": "㈜네오플",
+   "title": "[네오플] [전략분석실] AI 엔지니어 (근무지: 서울)",
+   "career_req": "경력무관",
+   "education_req": "학력무관",
+   "salary_signal": "회사 내규에 따름",
+   "match_pct": 52.1,
+   "match_pct_before_gate": 69.5,
+   "old_match_pct": 87.5,
+   "delta": -35.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 50.0,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Python"
+     ],
+     "missing_required": [
+      "C/C++"
+     ],
+     "demand_weight": 2.0,
+     "covered_weight": 1.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 82,
+     "category": "AI Engineer (일반)",
+     "note": "AI 엔지니어 일반 (LLM 특화 여부 불명)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "계약직 (근무기간 12개월). ㈜네오플(넥슨 계열) 전략분석실 (JD 확인)",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "jumpit",
+   "file": "54941667.json",
+   "path": "jumpit/54941667.json",
+   "job_id": "54941667",
+   "url": "https://jumpit.saramin.co.kr/position/54941667",
+   "company": "넥서스커뮤니티",
+   "title": "Web 개발자 채용",
+   "career_req": "경력 8~15년",
+   "education_req": "대학졸업(2,3년) 이상",
+   "salary_signal": "100% 지급)",
+   "match_pct": 52.1,
+   "match_pct_before_gate": 52.1,
+   "old_match_pct": 44.5,
+   "delta": 7.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 36.8,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "React/Frontend",
+      "Cloud (AWS/GCP/Azure)",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "Java",
+      "Spring"
+     ],
+     "demand_weight": 5.3,
+     "covered_weight": 1.95,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "일반 백엔드/웹",
+     "note": "AI 무관 일반 개발 직무"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "요구 하한 8년 > 전체 6년 (부족 2년)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": []
+  },
+  {
+   "site": "jumpit",
+   "file": "_raw_54941667.json",
+   "path": "jumpit/_raw_54941667.json",
+   "job_id": "54941667",
+   "url": "https://jumpit.saramin.co.kr/position/54941667",
+   "company": "넥서스커뮤니티",
+   "title": "Web 개발자 채용",
+   "career_req": "경력 8~15년",
+   "education_req": "대학졸업(2,3년) 이상",
+   "salary_signal": "100% 지급)",
+   "match_pct": 52.1,
+   "match_pct_before_gate": 52.1,
+   "old_match_pct": 52.0,
+   "delta": 0.1,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 36.8,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "React/Frontend",
+      "Cloud (AWS/GCP/Azure)",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "Java",
+      "Spring"
+     ],
+     "demand_weight": 5.3,
+     "covered_weight": 1.95,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "일반 백엔드/웹",
+     "note": "AI 무관 일반 개발 직무"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "요구 하한 8년 > 전체 6년 (부족 2년)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "jumpit/54941667.json",
+   "_duplicate_reason": "동일 position_id·동일 full_body",
+   "_recovery": "INHERITED_FROM_CANONICAL"
+  },
+  {
+   "site": "saramin",
+   "file": "55077421.json",
+   "path": "saramin/55077421.json",
+   "job_id": "55077421",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55077421",
+   "company": "(주)에너자이",
+   "title": "AI 컴파일러 엔지니어 (경력)",
+   "career_req": "경력 1~15년",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 51.8,
+   "match_pct_before_gate": 64.8,
+   "old_match_pct": 62.5,
+   "delta": -10.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 45.0,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Python",
+      "PyTorch",
+      "Multimodal"
+     ],
+     "missing_required": [
+      "C/C++",
+      "TensorFlow/Keras"
+     ],
+     "demand_weight": 6.9,
+     "covered_weight": 3.1,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 72,
+     "category": "AI 인프라/최적화",
+     "note": "serving/GPU/컴파일러 — 사용자 GPU 저수준 역량 미보유로 인접 영역"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1~15년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(1~15년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 10,
+     "note": "코딩테스트 전형 명시 — 사용자 최대 기피 요건",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.8,
+   "gate_multiplier_reasons": [
+    "코테 명시 ×0.8 (전형 점수와 별도 반영)"
+   ],
+   "_hard_gate": [
+    {
+     "type": "coding_test",
+     "detail": "'전형절차 : 서류 심사 -> 코딩테스트 -> 1차 면접(Tech) -> 2차 면접(Culture-Fit)'",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ]
+  },
+  {
+   "site": "jumpit",
+   "file": "54917021.json",
+   "path": "jumpit/54917021.json",
+   "job_id": "54917021",
+   "url": "https://jumpit.saramin.co.kr/position/54917021",
+   "company": "연합인포맥스",
+   "title": "IT/AI부문(전문연구요원 포함)신입",
+   "career_req": "신입",
+   "education_req": "대학교졸업(4년) 이상",
+   "salary_signal": "제도",
+   "match_pct": 51.7,
+   "match_pct_before_gate": 68.9,
+   "old_match_pct": 87.5,
+   "delta": -35.8,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 93.1,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "MCP",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Python",
+      "Claude API",
+      "RAG",
+      "TypeScript",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [],
+     "demand_weight": 9.3,
+     "covered_weight": 8.1,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 62,
+     "category": "AI Research",
+     "note": "연구 중심 — 석사/논문 요구 경향"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 30,
+     "note": "신입 전용 공고 — 6년 경력자의 연봉 중심 이직에 부적합",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 48,
+     "note": "인성/적성검사 포함 — 공채형 전형",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "신입 공고 + 수습기간 6개월 (수습 우수자만 정규직 전환). 6년 경력자의 연봉 중심 이직에 부적합 (JD 확인)",
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "자격요건+우대사항",
+     "quote": "자격요건 '에이전트·LLM 시스템 감각 (MCP·Function Calling·RAG)' / 우대 '자체 에이전트·MCP 서버 설계·운영 경험'",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "linkedin",
+   "file": "4469930853.json",
+   "path": "linkedin/4469930853.json",
+   "job_id": "4469930853",
+   "url": "https://www.linkedin.com/jobs/view/4469930853/",
+   "company": "micro1",
+   "title": "AI Engineer",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 51.7,
+   "match_pct_before_gate": 68.9,
+   "old_match_pct": 52.0,
+   "delta": -0.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 55.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Python",
+      "Agent Orchestration",
+      "PyTorch",
+      "Docker",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "CI/CD"
+     ],
+     "missing_required": [
+      "Java"
+     ],
+     "demand_weight": 8.6,
+     "covered_weight": 4.77,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 82,
+     "category": "AI Engineer (일반)",
+     "note": "AI 엔지니어 일반 (LLM 특화 여부 불명)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "micro1 — 'No prior experience in AI is required — your domain knowledge is what matters' / 'help train next-generation AI systems'. 실질적으로 RL 학습데이터·환경 라벨링 계약직(Contractor) 성격 (JD 확인)"
+  },
+  {
+   "site": "jobkorea",
+   "file": "50029861.json",
+   "path": "jobkorea/50029861.json",
+   "job_id": "50029861",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50029861?Oem_Code=C1",
+   "company": "팜스코",
+   "title": "2026년 경력 공개채용 - (공통) AI엔지니어",
+   "career_req": "경력 (연차 미명시)",
+   "education_req": "대졸이상",
+   "salary_signal": "회사 내규에 따름",
+   "match_pct": 51.0,
+   "match_pct_before_gate": 51.0,
+   "old_match_pct": 70.0,
+   "delta": -19.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "none",
+     "note": "JD 본문에 기술 요구 토큰이 하나도 없음 (요건 원문 부재 또는 비기술 직무)",
+     "matched_skills": [],
+     "missing_required": [],
+     "demand_weight": 0.0,
+     "covered_weight": 0.0,
+     "rare_bonus": 0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 82,
+     "category": "AI Engineer (일반)",
+     "note": "AI 엔지니어 일반 (LLM 특화 여부 불명)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "saramin/55055044.json",
+   "_duplicate_reason": "동일 기업·동일 2026 공개채용(AI엔지니어 직군). saramin 쪽이 전체 공채 원문을 담고 있음",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "jumpit",
+   "file": "_raw_54917021.json",
+   "path": "jumpit/_raw_54917021.json",
+   "job_id": "54917021",
+   "url": "https://jumpit.saramin.co.kr/position/54917021",
+   "company": "연합인포맥스",
+   "title": "IT/AI부문(전문연구요원 포함)신입",
+   "career_req": "신입",
+   "education_req": "대학교졸업(4년) 이상",
+   "salary_signal": "제도",
+   "match_pct": 50.1,
+   "match_pct_before_gate": 66.8,
+   "old_match_pct": 52.0,
+   "delta": -1.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 87.1,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "MCP",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Python",
+      "Claude API",
+      "RAG",
+      "TypeScript",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [],
+     "demand_weight": 9.3,
+     "covered_weight": 8.1,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 62,
+     "category": "AI Research",
+     "note": "연구 중심 — 석사/논문 요구 경향"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 30,
+     "note": "신입 전용 공고 — 6년 경력자의 연봉 중심 이직에 부적합",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 48,
+     "note": "인성/적성검사 포함 — 공채형 전형",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_duplicate_of": "jumpit/54917021.json",
+   "_duplicate_reason": "동일 position_id·동일 full_body. _raw_ 는 파싱 전 원시 덤프",
+   "_employment_warning": "위와 동일 공고의 원시 덤프",
+   "_recovery": "INHERITED_FROM_CANONICAL"
+  },
+  {
+   "site": "wanted",
+   "file": "385904.json",
+   "path": "wanted/385904.json",
+   "job_id": "385904",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55077421",
+   "company": "(주)에너자이",
+   "title": "AI 컴파일러 엔지니어 (경력)",
+   "career_req": "경력 1~15년",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "",
+   "match_pct": 48.4,
+   "match_pct_before_gate": 60.5,
+   "old_match_pct": 52.0,
+   "delta": -3.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 32.9,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Python",
+      "PyTorch",
+      "Multimodal"
+     ],
+     "missing_required": [
+      "C/C++",
+      "TensorFlow/Keras"
+     ],
+     "demand_weight": 6.1,
+     "covered_weight": 2.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 72,
+     "category": "AI 인프라/최적화",
+     "note": "serving/GPU/컴파일러 — 사용자 GPU 저수준 역량 미보유로 인접 영역"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1~15년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(1~15년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 10,
+     "note": "코딩테스트 전형 명시 — 사용자 최대 기피 요건",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.8,
+   "gate_multiplier_reasons": [
+    "코테 명시 ×0.8 (전형 점수와 별도 반영)"
+   ],
+   "_duplicate_of": "saramin/55077421.json",
+   "_duplicate_reason": "url=saramin rec_idx=55077421, 본문=(주)에너자이 'AI 컴파일러 엔지니어 (경력)' 사람인 페이지. 원티드 공고가 아님",
+   "_hard_gate": [
+    {
+     "type": "coding_test",
+     "detail": "saramin/55077421 과 동일 공고 (코딩테스트 명시)",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ],
+   "_url_mismatch": true,
+   "_url_mismatch_note": "파일명 job_id=385904 와 url 필드(https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55077421) 가 불일치. 본문 기준으로 판정함",
+   "_recovery": "WRONG_SITE_PAGE",
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "incruit",
+   "file": "2609230003041.json",
+   "path": "incruit/2609230003041.json",
+   "job_id": "2609230003041",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609230003041&src=etc*search",
+   "company": "JYP/블루개러지",
+   "title": "[Blue Garage] AI Artist / AI Content Creator",
+   "career_req": "경력 (연차 미명시)",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 44.6,
+   "match_pct_before_gate": 59.5,
+   "old_match_pct": 52.0,
+   "delta": -7.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 65.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "RAG"
+     ],
+     "missing_required": [],
+     "demand_weight": 1.8,
+     "covered_weight": 1.65,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "AI 아티스트/콘텐츠",
+     "note": "엔지니어링 직무가 아님 (크리에이티브 직군)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "인턴 (education 필드 '무관 인턴'). JYP/블루개러지 (JD 확인)"
+  },
+  {
+   "site": "linkedin",
+   "file": "4416503482.json",
+   "path": "linkedin/4416503482.json",
+   "job_id": "4416503482",
+   "url": "https://www.linkedin.com/jobs/view/4416503482/",
+   "company": "모레 (Moreh)",
+   "title": "LLM Platform Engineer",
+   "career_req": "경력 2-8년",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 42.9,
+   "match_pct_before_gate": 71.5,
+   "old_match_pct": 61.0,
+   "delta": -18.1,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 37.1,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Kubernetes",
+      "CI/CD",
+      "Observability"
+     ],
+     "missing_required": [
+      "Rust",
+      "Go"
+     ],
+     "demand_weight": 6.1,
+     "covered_weight": 2.27,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 90,
+     "category": "LLM/NLP 엔지니어",
+     "note": "LLM/RAG 중심 엔지니어링"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2~8년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(2~8년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.6,
+   "gate_multiplier_reasons": [
+    "미보유 언어 필수 ×0.6"
+   ],
+   "_hard_gate": [
+    {
+     "type": "language",
+     "detail": "자격요건 'Programming: Rust 또는 Go 중 하나 이상의 언어를 사용한 소프트웨어 개발 역량' — 사용자 미보유",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ]
+  },
+  {
+   "site": "wanted",
+   "file": "375108.json",
+   "path": "wanted/375108.json",
+   "job_id": "375108",
+   "url": "https://www.wanted.co.kr/wd/375108",
+   "company": "모레",
+   "title": "LLM Platform Engineer",
+   "career_req": "경력 2-8년",
+   "education_req": "",
+   "salary_signal": "연봉상위2~5%, 스톡옵션",
+   "match_pct": 42.8,
+   "match_pct_before_gate": 71.3,
+   "old_match_pct": 52.0,
+   "delta": -9.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 36.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Kubernetes",
+      "CI/CD",
+      "Observability"
+     ],
+     "missing_required": [
+      "Rust",
+      "Go"
+     ],
+     "demand_weight": 6.5,
+     "covered_weight": 2.38,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 90,
+     "category": "LLM/NLP 엔지니어",
+     "note": "LLM/RAG 중심 엔지니어링"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 2~8년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": [
+      "AI 전담 2년 카드도 요구 범위(2~8년) 안에 들어감"
+     ]
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.6,
+   "gate_multiplier_reasons": [
+    "미보유 언어 필수 ×0.6"
+   ],
+   "_duplicate_of": "linkedin/4416503482.json",
+   "_duplicate_reason": "동일 포지션(모레 LLM Platform Engineer). linkedin 파일의 source_note 가 'LinkedIn URL redirected to Wanted 375108' 로 자기 기술. linkedin 레코드가 자격요건/우대/기술스택 파싱이 더 완전하므로 그쪽을 대표로 둠",
+   "_hard_gate": [
+    {
+     "type": "language",
+     "detail": "모레 동일 공고. Rust/Go 필수",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4468714389.json",
+   "path": "linkedin/4468714389.json",
+   "job_id": "4468714389",
+   "url": "https://www.linkedin.com/jobs/view/4468714389/",
+   "company": "TVING 티빙",
+   "title": "[티빙] Backend Engineer 집중채용 - (AI Ops Platform)",
+   "career_req": "서버 개발 및 운영 경력 3년 이상",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 42.0,
+   "match_pct_before_gate": 69.9,
+   "old_match_pct": 59.0,
+   "delta": -17.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 50.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "MCP",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Agent Orchestration",
+      "React/Frontend",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "Java",
+      "Kotlin",
+      "Spring",
+      "리더십/멘토링"
+     ],
+     "demand_weight": 10.0,
+     "covered_weight": 4.45,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 55,
+     "category": "AI 인접 백엔드",
+     "note": "백엔드 직무지만 AI/LLM/Agent 업무가 실제로 포함됨"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.6,
+   "gate_multiplier_reasons": [
+    "미보유 언어 필수 ×0.6"
+   ],
+   "_hard_gate": [
+    {
+     "type": "language",
+     "detail": "자격요건 'Kotlin/Java 기반 Backend 개발 경험', 'Spring Framework 사용 경험' — 사용자 미보유",
+     "severity": "high",
+     "_source": "jd_verified"
+    }
+   ],
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "우대사항+기술스택",
+     "quote": "'백오피스 MCP 서버 개발, 운영 도메인별 Tool 정의와 구현' / 기술스택 'MCP (Model Context Protocol)'",
+     "strength": "strong"
+    }
+   ]
+  },
+  {
+   "site": "jobkorea",
+   "file": "49834664.json",
+   "path": "jobkorea/49834664.json",
+   "job_id": "49834664",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49834664?Oem_Code=C1",
+   "company": "엑소시스템즈",
+   "title": "생체신호 AI엔지니어(병역특례/CTO레벨가능)",
+   "career_req": "경력 (연차 미명시)",
+   "education_req": "무관",
+   "salary_signal": "",
+   "match_pct": 41.8,
+   "match_pct_before_gate": 41.8,
+   "old_match_pct": 70.0,
+   "delta": -28.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "none",
+     "note": "JD 본문에 기술 요구 토큰이 하나도 없음 (요건 원문 부재 또는 비기술 직무)",
+     "matched_skills": [],
+     "missing_required": [],
+     "demand_weight": 0.0,
+     "covered_weight": 0.0,
+     "rare_bonus": 0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 45,
+     "category": "Vision/멀티모달",
+     "note": "비전 중심 — 사용자 LLM/Agent 축과 다름"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학력무관"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "jobkorea",
+   "file": "49978514.json",
+   "path": "jobkorea/49978514.json",
+   "job_id": "49978514",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49978514?Oem_Code=C1",
+   "company": "리팟인터내셔널㈜",
+   "title": "[채용] Vision AI 엔지니어 (결함 탐지 및 멀티모달 모델링)",
+   "career_req": "경력무관",
+   "education_req": "대졸이상",
+   "salary_signal": "연봉 4,000~8,000만원 (면접 후 결정)",
+   "match_pct": 37.2,
+   "match_pct_before_gate": 49.6,
+   "old_match_pct": 87.5,
+   "delta": -50.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 19.6,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "Multimodal"
+     ],
+     "missing_required": [
+      "Computer Vision"
+     ],
+     "demand_weight": 1.3,
+     "covered_weight": 0.26,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 45,
+     "category": "Vision/멀티모달",
+     "note": "비전 중심 — 사용자 LLM/Agent 축과 다름"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "정규직(수습 3개월) 또는 계약직(근무기간 3개월, 정규직 전환 가능). 리팟인터내셔널㈜ (JD 확인)",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "wanted",
+   "file": "372675.json",
+   "path": "wanted/372675.json",
+   "job_id": "372675",
+   "url": "https://www.linkedin.com/jobs/view/4468503184/",
+   "company": "Doit",
+   "title": "Product Engineer - AI Stockbroking App",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 36.5,
+   "match_pct_before_gate": 36.5,
+   "old_match_pct": 52.0,
+   "delta": -15.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "none",
+     "note": "JD 본문에 기술 요구 토큰이 하나도 없음 (요건 원문 부재 또는 비기술 직무)",
+     "matched_skills": [],
+     "missing_required": [],
+     "demand_weight": 0.0,
+     "covered_weight": 0.0,
+     "rare_bonus": 0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 30,
+     "category": "분류 불가",
+     "note": "제목·본문에서 직무 카테고리를 특정할 수 없음 (중립값 30)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_duplicate_of": "linkedin/4468503184 (데이터셋 내 파일 없음)",
+   "_duplicate_reason": "url=linkedin.com/jobs/view/4468503184, 본문='Doit — Product Engineer - AI Stockbroking App' + '채용공고 마감됨'. 요건 원문 없음",
+   "_url_mismatch": true,
+   "_url_mismatch_note": "파일명 job_id=372675 와 url 필드(https://www.linkedin.com/jobs/view/4468503184/) 가 불일치. 본문 기준으로 판정함",
+   "_recovery": "CLOSED_POSTING_NO_REQUIREMENTS",
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4469938832.json",
+   "path": "linkedin/4469938832.json",
+   "job_id": "4469938832",
+   "url": "https://www.linkedin.com/jobs/view/4469938832/",
+   "company": "micro1",
+   "title": "Backend C#/.NET Developer",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 36.0,
+   "match_pct_before_gate": 48.0,
+   "old_match_pct": 56.0,
+   "delta": -20.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 36.3,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Agent (일반)",
+      "Cloud (AWS/GCP/Azure)",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "C#/.NET"
+     ],
+     "demand_weight": 3.1,
+     "covered_weight": 1.12,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 25,
+     "category": "일반 백엔드/웹",
+     "note": "AI 무관 일반 개발 직무"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 65,
+     "note": "JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "micro1 — 동일 문구. Backend C#/.NET 라벨링 계약직 성격 (JD 확인)"
+  },
+  {
+   "site": "jobkorea",
+   "file": "49843194.json",
+   "path": "jobkorea/49843194.json",
+   "job_id": "49843194",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49843194?Oem_Code=C1",
+   "company": "㈜비아이매트릭스",
+   "title": "2026년 비아이매트릭스 하반기 신입 채용",
+   "career_req": "신입",
+   "education_req": "대졸이상",
+   "salary_signal": "회사 내규에 따름 (면접 후 결정)",
+   "match_pct": 23.2,
+   "match_pct_before_gate": 31.0,
+   "old_match_pct": 87.5,
+   "delta": -64.3,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [],
+     "missing_required": [],
+     "demand_weight": 0.3,
+     "covered_weight": 0.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 30,
+     "category": "분류 불가",
+     "note": "제목·본문에서 직무 카테고리를 특정할 수 없음 (중립값 30)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 30,
+     "note": "신입 전용 공고 — 6년 경력자의 연봉 중심 이직에 부적합",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.75,
+   "gate_multiplier_reasons": [
+    "고용형태 경고 ×0.75"
+   ],
+   "_employment_warning": "신입 공고 + 정규직(수습 3개월). ㈜비아이매트릭스 하반기 신입 채용 (JD 확인)",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "wanted",
+   "file": "376924.json",
+   "path": "wanted/376924.json",
+   "job_id": "376924",
+   "url": "https://www.wanted.co.kr/wd/372675",
+   "company": "딥파인",
+   "title": "AI Agent 개발",
+   "career_req": "경력 3-7년",
+   "education_req": "",
+   "salary_signal": "업계평균이상연봉",
+   "match_pct": 20.5,
+   "match_pct_before_gate": 81.9,
+   "old_match_pct": 52.0,
+   "delta": -31.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 83.9,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Function Calling/Tool Use",
+      "Python",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Multimodal"
+     ],
+     "missing_required": [],
+     "demand_weight": 9.0,
+     "covered_weight": 7.55,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3~7년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 0,
+     "note": "석사/박사 필수 — 사용자 학사로 통과 불가 (하드게이트)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.25,
+   "gate_multiplier_reasons": [
+    "석사/박사 필수 ×0.25"
+   ],
+   "_hard_gate": [
+    {
+     "type": "education",
+     "detail": "자격요건 '• 관련분야 석사 이상 학위 소지자'",
+     "severity": "blocking",
+     "_source": "jd_verified"
+    }
+   ],
+   "_url_mismatch": true,
+   "_url_mismatch_note": "파일명 job_id=376924 와 url 필드(https://www.wanted.co.kr/wd/372675) 가 불일치. 본문 기준으로 판정함",
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4439084546.json",
+   "path": "linkedin/4439084546.json",
+   "job_id": "4439084546",
+   "url": "https://www.linkedin.com/jobs/view/4439084546/",
+   "company": "Mistral",
+   "title": "Applied AI, Machine Learning Engineer, South Korea",
+   "career_req": "You have 5+ years as a technical individual contributor (data scientist or software engineer) on AI-based products",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 19.6,
+   "match_pct_before_gate": 78.4,
+   "old_match_pct": 62.0,
+   "delta": -42.4,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 77.5,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM Fine-tuning",
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Python",
+      "OpenAI API",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "Vector DB"
+     ],
+     "missing_required": [
+      "영어 업무 수행"
+     ],
+     "demand_weight": 7.5,
+     "covered_weight": 5.81,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 0,
+     "note": "석사/박사 필수 — 사용자 학사로 통과 불가 (하드게이트)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.25,
+   "gate_multiplier_reasons": [
+    "석사/박사 필수 ×0.25"
+   ],
+   "_hard_gate": [
+    {
+     "type": "education",
+     "detail": "'You hold a PhD / master in AI / data science.' (About You 필수)",
+     "severity": "blocking",
+     "_source": "jd_verified"
+    }
+   ]
+  },
+  {
+   "site": "saramin",
+   "file": "55055044.json",
+   "path": "saramin/55055044.json",
+   "job_id": "55055044",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55055044",
+   "company": "(주)팜스코",
+   "title": "2026년 팜스코 신입/경력 공개채용",
+   "career_req": "신입·경력",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 17.5,
+   "match_pct_before_gate": 49.9,
+   "old_match_pct": 87.5,
+   "delta": -70.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 52.6,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "Python"
+     ],
+     "missing_required": [],
+     "demand_weight": 1.9,
+     "covered_weight": 1.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 0,
+     "category": "노이즈/직무무관",
+     "note": "노이즈 플래그 (업종·직무 무관)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.35,
+   "gate_multiplier_reasons": [
+    "노이즈(직무 무관) ×0.35"
+   ],
+   "_noise": true,
+   "_noise_reason": "업종=배합 사료 제조업. 2026 공개채용 전직군 묶음 공고(영업·생산·품질 포함) (JD 확인)"
+  },
+  {
+   "site": "linkedin",
+   "file": "4470278525.json",
+   "path": "linkedin/4470278525.json",
+   "job_id": "4470278525",
+   "url": "https://www.linkedin.com/jobs/view/4470278525/",
+   "company": "WeWork India",
+   "title": "Senior Lead, Interior Design",
+   "career_req": "",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 14.8,
+   "match_pct_before_gate": 42.2,
+   "old_match_pct": 52.0,
+   "delta": -37.2,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 13.4,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [
+      "OpenAI API"
+     ],
+     "missing_required": [
+      "인테리어/공간설계"
+     ],
+     "demand_weight": 1.9,
+     "covered_weight": 0.26,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 0,
+     "category": "노이즈/직무무관",
+     "note": "노이즈 플래그 (업종·직무 무관)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.35,
+   "gate_multiplier_reasons": [
+    "노이즈(직무 무관) ×0.35"
+   ],
+   "_noise": true,
+   "_noise_reason": "Senior Lead, Interior Design (인테리어 설계). AI 직무 아님 (JD 확인)"
+  },
+  {
+   "site": "jobkorea",
+   "file": "49997142.json",
+   "path": "jobkorea/49997142.json",
+   "job_id": "49997142",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49997142?Oem_Code=C1",
+   "company": "그린테크",
+   "title": "환경/기계 CAD 설계 및 현장관리자 경력직(동종업계 최고 대우 보장)",
+   "career_req": "경력 1년 이상",
+   "education_req": "고졸이상",
+   "salary_signal": "회사 내규에 따름 (면접 후 결정)",
+   "match_pct": 13.1,
+   "match_pct_before_gate": 37.5,
+   "old_match_pct": 70.0,
+   "delta": -56.9,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [],
+     "missing_required": [
+      "CAD/기계설계"
+     ],
+     "demand_weight": 1.3,
+     "covered_weight": 0.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 0,
+     "category": "노이즈/직무무관",
+     "note": "노이즈 플래그 (업종·직무 무관)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 1년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "고졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.35,
+   "gate_multiplier_reasons": [
+    "노이즈(직무 무관) ×0.35"
+   ],
+   "_noise": true,
+   "_noise_reason": "업종=산업용 냉장/냉동 장비 제조업, 직무=환경·기계 CAD 설계 및 현장관리 (JD 확인)",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "saramin",
+   "file": "55051610.json",
+   "path": "saramin/55051610.json",
+   "job_id": "55051610",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55051610",
+   "company": "(주)동일캔바스엔지니어링",
+   "title": "하반기 신입/경력 수시채용",
+   "career_req": "신입·경력",
+   "education_req": "대졸(2,3년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 13.0,
+   "match_pct_before_gate": 37.0,
+   "old_match_pct": 87.5,
+   "delta": -74.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 13.0,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "FDE/고객대면·제안"
+     ],
+     "missing_required": [],
+     "demand_weight": 2.3,
+     "covered_weight": 0.3,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 0,
+     "category": "노이즈/직무무관",
+     "note": "노이즈 플래그 (업종·직무 무관)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "전형절차 언급은 있으나 코테/과제 흔적 없음",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.35,
+   "gate_multiplier_reasons": [
+    "노이즈(직무 무관) ×0.35"
+   ],
+   "_noise": true,
+   "_noise_reason": "엔지니어링(건설·플랜트) 신입/경력 수시채용. AI 직무 아님 (JD 확인)"
+  },
+  {
+   "site": "saramin",
+   "file": "55037890.json",
+   "path": "saramin/55037890.json",
+   "job_id": "55037890",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55037890",
+   "company": "(주)유인시스",
+   "title": "쌍용건설 ERP 운영 및 Java 웹개발",
+   "career_req": "경력(년수무관)",
+   "education_req": "대졸(4년제) 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 11.9,
+   "match_pct_before_gate": 34.0,
+   "old_match_pct": 70.0,
+   "delta": -58.1,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [],
+     "missing_required": [
+      "Java",
+      "Spring"
+     ],
+     "demand_weight": 2.6,
+     "covered_weight": 0.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 0,
+     "category": "노이즈/직무무관",
+     "note": "노이즈 플래그 (업종·직무 무관)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.35,
+   "gate_multiplier_reasons": [
+    "노이즈(직무 무관) ×0.35"
+   ],
+   "_noise": true,
+   "_noise_reason": "쌍용건설 ERP 운영 및 Java 웹개발 (건설 SI 운영). AI 직무 아님 (JD 확인)"
+  },
+  {
+   "site": "jobkorea",
+   "file": "50027373.json",
+   "path": "jobkorea/50027373.json",
+   "job_id": "50027373",
+   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50027373?Oem_Code=C1",
+   "company": "㈜뉴프린텍",
+   "title": "생산관리 사무원",
+   "career_req": "경력무관",
+   "education_req": "고졸이상",
+   "salary_signal": "월급 300만원 이상 (면접 후 결정)",
+   "match_pct": 11.0,
+   "match_pct_before_gate": 31.5,
+   "old_match_pct": 69.5,
+   "delta": -58.5,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 0.0,
+     "confidence": "low",
+     "note": "기술 요구 근거가 빈약(demand<2.0)하여 65% 로 상한 처리",
+     "matched_skills": [],
+     "missing_required": [],
+     "demand_weight": 0.3,
+     "covered_weight": 0.0,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 0,
+     "category": "노이즈/직무무관",
+     "note": "노이즈 플래그 (업종·직무 무관)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "고졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.35,
+   "gate_multiplier_reasons": [
+    "노이즈(직무 무관) ×0.35"
+   ],
+   "_noise": true,
+   "_noise_reason": "업종=인쇄회로기판용 적층판 제조업, 직무=생산관리 사무원 (JD 확인)",
+   "_recovery": "HEADER_ONLY_NO_JD_TEXT",
+   "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "wanted",
+   "file": "384653.json",
+   "path": "wanted/384653.json",
+   "job_id": "384653",
+   "url": "https://www.wanted.co.kr/wd/384653",
+   "company": "누리미디어(DBpia)",
+   "title": "[AI사업] AI Agent 개발자 (병역특례 전문연구요원)",
+   "career_req": "신입",
+   "education_req": "",
+   "salary_signal": "연봉상위2~5%",
+   "match_pct": 6.4,
+   "match_pct_before_gate": 68.7,
+   "old_match_pct": 52.0,
+   "delta": -45.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 86.2,
+     "confidence": "medium",
+     "note": "",
+     "matched_skills": [
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "LLM 평가/Evaluation"
+     ],
+     "missing_required": [],
+     "demand_weight": 2.5,
+     "covered_weight": 2.16,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 30,
+     "note": "신입 전용 공고 — 6년 경력자의 연봉 중심 이직에 부적합",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 0,
+     "note": "석사/박사 필수 — 사용자 학사로 통과 불가 (하드게이트)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.0938,
+   "gate_multiplier_reasons": [
+    "석사/박사 필수 ×0.25",
+    "병역특례 전용 ×0.5",
+    "고용형태 경고 ×0.75"
+   ],
+   "_hard_gate": [
+    {
+     "type": "education",
+     "detail": "자격요건 '• 컴퓨터 공학, 데이터 과학, AI 관련 분야 석사 졸업생 또는 졸업 예정이신 분'",
+     "severity": "blocking",
+     "_source": "jd_verified"
+    },
+    {
+     "type": "military_service",
+     "detail": "자격요건 '• 전문연구요원으로 병역 특례 신규 편입 혹은 전직이 가능하신 분'",
+     "severity": "blocking",
+     "_source": "jd_verified"
+    }
+   ],
+   "_employment_warning": "병역특례 전문연구요원 + 석사 요건. 신입 (JD 확인)",
+   "_rare_match": [
+    {
+     "skill": "Agent Harness",
+     "zone": "본문",
+     "quote": "'harness' 1회",
+     "strength": "weak",
+     "note": "석사+병역특례 하드게이트로 지원 불가"
+    }
+   ],
+   "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "saramin",
+   "file": "54983982.json",
+   "path": "saramin/54983982.json",
+   "job_id": "54983982",
+   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=54983982",
+   "company": "다겸(주)",
+   "title": "[병역특례]비전 AI 개발자 전문연구요원",
+   "career_req": "경력무관(신입포함)",
+   "education_req": "대졸(4년제) 이상 석사 이상",
+   "salary_signal": "면접 후 결정",
+   "match_pct": 5.9,
+   "match_pct_before_gate": 47.6,
+   "old_match_pct": 87.5,
+   "delta": -81.6,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 35.2,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LLM/생성형 AI",
+      "Python",
+      "PyTorch",
+      "Stable Diffusion/이미지생성",
+      "Observability"
+     ],
+     "missing_required": [
+      "GPU 최적화 (CUDA/Triton/TensorRT)",
+      "Computer Vision",
+      "TensorFlow/Keras"
+     ],
+     "demand_weight": 7.3,
+     "covered_weight": 2.57,
+     "rare_bonus": 0.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 45,
+     "category": "Vision/멀티모달",
+     "note": "비전 중심 — 사용자 LLM/Agent 축과 다름"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 70,
+     "note": "경력무관 — 지원 가능하나 연차 프리미엄을 인정받기 어려움",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 0,
+     "note": "석사/박사 필수 — 사용자 학사로 통과 불가 (하드게이트)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 0.125,
+   "gate_multiplier_reasons": [
+    "석사/박사 필수 ×0.25",
+    "병역특례 전용 ×0.5"
+   ],
+   "_hard_gate": [
+    {
+     "type": "education",
+     "detail": "자격요건 '• 대학교졸업(4년)이상 (석사 이상)' / '데이터사이언스 유사전공 석사 이상 전문연구요원 자격요건 해당자'",
+     "severity": "blocking",
+     "_source": "jd_verified"
+    },
+    {
+     "type": "military_service",
+     "detail": "병역특례 전문연구요원 전용 공고",
+     "severity": "blocking",
+     "_source": "jd_verified"
+    }
+   ]
+  }
+ ]
+}

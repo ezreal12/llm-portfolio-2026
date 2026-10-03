@@ -1,4 +1,48 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json 및 INTEGRATION_MAP.md를 우선하세요. **이 파일은 P6 폴더에서 가장 잘 버틴 리서치다.** vllm bench serve / GuideLLM / BurstGPT와 burstiness·max_concurrency 공식을 이미 담고 있었는데 INTEGRATION_MAP.md 초판이 이를 참조하지 않고 `wrk -t 8 -c 1024`를 썼던 것이 결함 8번이었다. 교정판 §N-2 검증 체크리스트는 전적으로 이 파일을 근거로 재작성됐다.",
+    "superseded": [
+      {
+        "claim": "concurrent_simulation.scales.*.topology — 100 / 1,000 / 10,000 동시 사용자 시나리오의 토폴로지를 모두 범용 도구(Locust users, k6 VUs, Vegeta -max-workers, Locust Operator, Grafana Cloud k6, Flood.io, BlazeMeter)로만 제시한다. 같은 파일 load_tools.summary가 '범용 도구는 토큰 레벨 메트릭에 커스텀 SSE 파싱이 필요하다'고 적어 둔 것과 어긋난다.",
+        "current": "동시성 시뮬레이션도 LLM 네이티브 도구로 한다: `vllm bench serve --max-concurrency <N>` 또는 GuideLLM `--profile kind=concurrent,streams=N`. 그러면 TTFT/ITL/TPOT 분포와 client_queue_time / e2el_including_client_queue가 함께 나와 커스텀 파서를 작성·검증할 필요가 없다. 같은 파일의 max_concurrency 섹션이 이미 두 파라미터를 적어 뒀다.",
+        "source": "P6_integration/research_load_testing.json 자기 참조 (load_tools.summary, concurrent_simulation.max_concurrency, load_tools.llm_native), P6_integration/INTEGRATION_MAP.md §N-2"
+      },
+      {
+        "claim": "streaming_validation.validations[0].tool — SSE 적합성 검증 도구로 'sse-starlette, eventsource-parser'를 제시한다.",
+        "current": "검증 대상인 서버 측 구현은 FastAPI 0.135.0+ 네이티브 fastapi.sse.EventSourceResponse / ServerSentEvent 이고(권장 핀 0.141.1), Cache-Control: no-cache 와 X-Accel-Buffering: no 를 자동 설정한다. sse-starlette는 순수 Starlette 앱이나 shutdown_event 같은 고급 기능에만 필요하다. 클라이언트 측 파싱 검증에는 openai SDK stream=True 또는 `curl -N`이면 충분하다.",
+        "source": "P5_streaming/research_fastapi_streaming.json (version_history['0.135.0'], sse_specific_headers_added_by_fastapi, fastapi_version_recommendation)"
+      },
+      {
+        "claim": "load_tools.llm_native.guidellm / vllm_bench_serve 에 버전 핀이 없고, 대상 서버의 vLLM 버전 기준도 없다.",
+        "current": "대상 서버 기준은 vLLM v0.30.0(llm-d v0.10.0의 vllm_base). 대안 SGLang v0.5.20 / TensorRT-LLM 1.3.0. 벤치 결과를 비교할 때는 엔진 버전을 반드시 함께 기록해야 한다 — 어텐션 백엔드 기본값과 KV 캐시 포맷이 마이너 버전 사이에 바뀐다.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json (llm_d_v010.v010_component_versions, v010_upstream_model_server_images)"
+      },
+      {
+        "claim": "(누락) 부하 테스트와 K8s 오토스케일의 연결이 없다 — 벤치 중 레플리카가 늘어날 때의 측정 왜곡을 다루지 않는다.",
+        "current": "knee of curve 탐색은 레플리카를 고정하고(HPA/KEDA 일시 정지: autoscaling.keda.sh/paused 애노테이션) 수행해야 한다. 그러지 않으면 측정 중 스케일아웃이 처리량 곡선을 평탄화해 knee를 찾을 수 없다. 스케일 동작 자체를 검증하려면 별도 시나리오로 분리한다.",
+        "source": "P6_integration/research_autoscaling.json (keda.key_features 'Pause annotations: autoscaling.keda.sh/paused')"
+      }
+    ],
+    "still_valid": [
+      "**load_tools.llm_native.vllm_bench_serve** — `vllm bench serve --backend <vllm|tgi|openai-chat|openai-audio|openai-responses> --model <model> --dataset-name <sharegpt|burstgpt|spec_bench|hf|custom> --num-prompts <N>`. 출력: 성공 요청 수, 벤치 시간, 입출력 토큰 총량, 요청 처리량(req/s), 출력 토큰 처리량(tok/s), 총 토큰 처리량(tok/s), TTFT·TPOT·ITL의 Mean/Median/P99. 독립 benchmark_serving.py는 deprecated.",
+      "**load_tools.llm_native.guidellm** — 프로파일 synchronous / concurrent / throughput / constant / poisson / **sweep**(knee of curve 자동 탐색), 백엔드 openai_http / vllm in-process / websocket audio, 데이터 소스에 트레이스 리플레이(Mooncake / WEKA / OTEL), 전체 TTFT/ITL 분포 + HDR 히스토그램, 제약(max_duration / max_requests / max_errors / over_saturation), 출력 console/json/csv/html.",
+      "**BurstGPT** — Azure OpenAI 실측 워크로드로 일/주 주기성과 급격한 버스트를 보인다. `vllm bench serve --dataset-name burstgpt` 또는 GuideLLM trace_synthetic으로 리플레이하면 합성 Poisson보다 현실에 가깝다.",
+      "**burstiness 모델링** — vllm bench serve는 Gamma 분포 shape = --burstiness, CV = 1/sqrt(burstiness). 0.1 → CV 3.16(스트레스), 1.0 → CV 1.0(자연 Poisson), 5.0 → CV 0.45(균일).",
+      "**max_concurrency 공식** — max_concurrency = kv_cache_tokens / max_model_len. vLLM이 기동 시 직접 출력한다(예: 'GPU KV cache size: 15,728,640 tokens; Maximum concurrency for 8,192 tokens per request: 1920'). INTEGRATION_MAP.md §8의 동시성 상한 유도가 이 공식을 쓴다.",
+      "**ramp_up_strategies** — `vllm bench serve --ramp-up-strategy linear|exponential --ramp-up-start-rps 1 --ramp-up-end-rps 1000`, `guidellm run --profile kind=sweep`.",
+      "**ttft.isolation_strategy** — `--probe-request-rate`로 경량 프로브 요청을 주입해 주 워크로드가 가하는 간섭을 백분위로 직접 측정.",
+      "**anti_patterns** — Coordinated Omission(open-loop arrival 사용), 단일 워크로드 형태(BurstGPT로 분포 확보), cold-start 오염(GuideLLM warmup=0.1 또는 초기 샘플 폐기), prefix-cache 오염(서버 재시작 / --seed 변경).",
+      "**SLO 기준 2026** — TTFT 대화형 P50<300ms / P95<800ms / P99<1500ms, ITL 대화형 P50<30ms / P95<80ms / P99<200ms. INTEGRATION_MAP.md 초판의 'TTFT p50<80ms, ITL p99<35ms'를 하향 교정한 근거가 이 수치다.",
+      "**throughput_metrics.typical_values_2026** — 7B급 단일 H100 500~2000 tok/s, 70B급 8×H100 100~400 tok/s. INTEGRATION_MAP.md 초판의 '12,000 tok/s on 2×H100'이 과도하게 낙관적임을 판정한 근거.",
+      "ITL vs TPOT 구분 — TPOT = (e2e - TTFT)/(출력토큰수-1)로 요청당 1회 계산, ITL은 스트림 청크 간 간격만 기록(투기적 디코딩으로 한 청크에 여러 토큰이 오면 두 값이 갈린다). 두 지표를 함께 봐야 디코딩 전략 간 비교가 성립한다.",
+      "stress_testing.methodology_steps 7단계 — SLO 정의 → 유휴 베이스라인 → 이론 최대까지 램프 → 각 동시성에서 처리량·tail·에러율·KV 사용률 측정 → knee 식별 → knee 초과 구간의 graceful degradation 특성화 → knee에서 1~24시간 소크.",
+      "streaming_validation.validations 7종 — SSE 적합성, 청크 단조성, 스트리밍/비스트리밍 등가성(temperature=0 동일 seed), 첫 청크 지연 교차검증, 연결 생존성(유휴 타임아웃), 백프레셔(느린 소비자), 취소(disconnect 시 orphan 생성 슬롯 0).",
+      "regression_detection — 베이스라인 방법론, 통계 검정, CI 통합, Prometheus 메트릭, 알림 규칙."
+    ]
+  },
   "topic": "LLM Load Testing 2026",
   "research_date": "2026-09-29",
   "sources": [

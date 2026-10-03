@@ -1,6 +1,40 @@
 {
   "topic": "LM Evaluation Harness & Benchmarks 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일은 P3 v1 중 가장 최신 상태에 가깝습니다 — Open LLM Leaderboard v2 전환, 벤치마크 포화/오염, LiveCodeBench / HumanEval+ / MBPP+ / BigCodeBench / Arena-Hard / RULER 대체재가 모두 이미 반영되어 있어 교체할 구버전 주장이 거의 없습니다.",
+    "superseded": [
+      {
+        "claim": "lm_eval_harness.current_state_2026.release_line: 'v0.4.x on main, with major 2025–2026 refactors merged' — 정확한 릴리즈 버전을 특정하지 않음. summary도 'v0.4+'로만 표기",
+        "current": "핀할 수 있는 정확한 패치 버전이 없어 재현성 서술이 약합니다. 포트폴리오에서는 lm-eval을 '정확한 릴리즈 태그 + 데이터셋 해시'로 핀해야 하며, v0.4.x 라인 내 어느 패치인지 명시 필요.",
+        "source": "미확인 (2026-10-03 시점 lm-eval 정확한 패치 버전을 재조사하지 않음 — 추측하지 않고 UNRESOLVED로 남김)"
+      },
+      {
+        "claim": "lm_eval_harness.current_state_2026.scale: github_stars 14100 / forks 3600 / commits_main 4122 (sources의 key_facts도 '14.1k stars, 3.6k forks')",
+        "current": "2026-09-29 시점 스냅샷. 2026-10-03 기준 재확인하지 않았으므로 숫자를 단독 근거로 인용하지 말 것.",
+        "source": "미검증 (point-in-time snapshot)"
+      },
+      {
+        "claim": "평가 **프레임워크** 커버리지: 이 파일은 lm-eval(학술 벤치마크 러너) 1종에 집중하며 Inspect AI는 1회 스치듯 언급, Arize Phoenix / Opik / DeepEval / Braintrust / Maxim AI / MCP 평가 서버는 0회",
+        "current": "2026년 실무 평가 스택은 학술 하네스(lm-eval)와 애플리케이션 평가 플랫폼이 분리되어 공존합니다: Inspect AI 0.3.272(태스크/솔버/스코어러 모델, Wilson-score CI, cascade() scorer, checkpoint 복구), Arize Phoenix v20.16.0, Opik 2.2.84, DeepEval, Braintrust, Maxim AI, MCP 평가 서버. lm-eval은 사전학습/일반능력 비교용이고, 제품 품질 회귀 테스트는 후자 계열이 담당합니다.",
+        "source": "P3_evaluation/research_v2_inspect_ai.json, research_v2_arize_phoenix.json, research_v2_opik.json, research_v2_confident_deepeval.json, research_v2_maxim_braintrust.json, research_v3_mcp_evaluation_servers.json"
+      }
+    ],
+    "still_valid": [
+      "Open LLM Leaderboard v1 폐기 / v2 전환이 이미 정확히 기재됨 — leaderboards 블록에 v1 태스크(ARC/HellaSwag/MMLU/TruthfulQA/Winogrande/GSM8K)는 'v1_to_v2_transition' 이력 문맥으로만 남아 있고, v2 구성(BBH / GPQA / MMLU-Pro / MuSR / IFEval / MATH-Lvl-5)과 few-shot 수가 올바르게 서술됨",
+      "벤치마크 포화 수치가 이미 반영됨: MMLU ~88-90%, HellaSwag, ARC-Challenge >96%, GSM8K, HumanEval '포화 + 부분 오염'",
+      "대체 벤치마크가 이미 반영됨: LiveCodeBench, HumanEval+, MBPP+, BigCodeBench, Arena-Hard, RULER, ARC-AGI, FrontierMath",
+      "contamination 섹션(정적 공개 벤치마크의 사전학습 유출, 동적/비공개 테스트셋, EvalPlus / contamination_checker)",
+      "한국어 벤치마크(KMMLU, KoBEST, Ko-Hellaswag, HAERAE) — 한국 취업 맥락에서 핵심 차별 자산",
+      "lm-eval 2025-2026 리팩터: 플러그인 시스템(2026/09), CLI 서브커맨드 run/ls/validate(2025/12), lighter install extras, think_end_token, SGLang 백엔드, DP/TP 백엔드 매트릭스",
+      "통계적 유의성 섹션(부트스트랩 CI, 'MMLU +0.4pp는 CI 없이 무의미')"
+    ]
+  },
+  "_hardware_reality": "P3(평가)는 하드웨어 제약이 사실상 0이다. 로컬 심판은 Prometheus 2 7B(16GB 소비자 GPU), M-Prometheus 3B/7B, JudgeLRM 3B, HHEM-2.1(T5급, CPU 가능)로 전부 단일 GPU 또는 CPU에서 돌아간다. 자가호스팅 플랫폼도 동일하다: Opik `./opik.sh`(Apache-2.0, 전체 플랫폼), Phoenix(WASM + Deno 샌드박스로 외부 크레덴셜 없이 에어갭 가능), Langfuse(Docker Compose 단일 VM). 단, 이 파일의 주제인 lm-eval 자체는 예외적으로 **평가 대상 모델**을 띄워야 하므로 GPU가 필요하다 — 다만 7B~8B급 모델 평가는 단일 16-24GB GPU로 충분하고, 더 큰 모델은 openai-api / anthropic-api / local-chat-completions 백엔드로 원격 평가하면 로컬 GPU가 아예 불필요하다. 따라서 P3의 유일한 실질 제약은 LLM 심판/추론 API 비용이다.",
+  "_license_warning": "Arize Phoenix는 Elastic License 2.0(ELv2)이다 — OSI 승인 오픈소스가 아니며, 소프트웨어 자체를 Arize AX와 경쟁하는 호스팅/관리형 서비스로 제공하는 것을 금지하는 조항이 있다(사내 내부 SaaS 사용은 허용). 한국 기업 법무/오픈소스 심사에서 마찰 요인이 된다. 자가호스팅이 필요하면 Opik(Apache-2.0, 전체 플랫폼) 또는 Langfuse(MIT core)를 권장한다. Inspect AI는 MIT이므로 마찰이 없다(research_v2_inspect_ai.json:19). 이 파일 고유의 추가 주의점: **KMMLU 데이터셋은 cc-by-nd-4.0(ND = 파생물 금지)**, Korean 서브셋 일부는 cc-by-sa-4.0이다 — ND 라이선스는 번역/리포맷/증강 같은 파생 데이터 생성을 금지하므로 한국어 평가셋을 가공해 공개 포트폴리오에 싣는 경우 실제 법적 제약이 된다(korean_benchmarks 블록의 license 필드 참조). 근거: P3_evaluation/research_v2_arize_phoenix.json:37, :371, :404 / research_v2_opik.json:284 / 본 파일 korean_benchmarks.",
   "summary": "Comprehensive research on EleutherAI's LM Evaluation Harness (v0.4+) and the academic benchmark ecosystem in 2026, with emphasis on Korean-language benchmarks, contamination concerns, the Open LLM Leaderboard (v1, v2, arena), custom dataset integration, few-shot patterns, and statistical significance testing.",
   "sources": [
     {

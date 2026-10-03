@@ -1,6 +1,42 @@
 {
   "topic": "Docker + Containers for LLM 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 컨테이너 런타임 서술(NVIDIA Container Toolkit, nvidia-docker2 아카이브)과 k8s/DRA 참조는 이미 최신입니다 — 구버전인 부분은 주변 생태계 컴포넌트의 버전 공백입니다.",
+    "superseded": [
+      {
+        "claim": "recommended_stack.orchestration: 'Docker Compose v2 for local + single-host; Kubernetes (k8s 1.32+) with NVIDIA device plugin + DRA for production' — DRA GA 기준선인 1.32를 하한으로 제시",
+        "current": "1.32는 DRA가 GA된 버전이라는 점에서는 정확하지만, **지원 수명 기준으로는 부적절한 하한**입니다. v1.30~1.33은 모두 EOL이므로 하한을 최소 v1.34로, 실질적으로는 v1.35(1.34도 2026-10-27 EOL)로 올려야 합니다. 코어 최신은 v1.37 라인.",
+        "source": "P4_mlops/research_kubernetes_gpu.json (kubernetes_versions.latest 1.37.1, eol_near_future) 의 _staleness"
+      },
+      {
+        "claim": "recommended_stack.observability: 'OpenTelemetry Collector → Prometheus + Grafana; vLLM exposes /metrics out of the box' 및 compose 스택의 'observability — Prometheus + Grafana + OpenTelemetry Collector' — 세 컴포넌트 모두 버전 없음",
+        "current": "Prometheus v3.15.0 (2.x → 3.x 메이저. Native Histograms 안정화가 TTFT/TPOT 분포에 결정적), Grafana v13.2.3 (CVE-2026-13719 / 13720 / 81841 수정 — `>=13.2.3` 핀 권고), OpenTelemetry Collector v0.162.0 (**BREAKING: 설정 키 `queuebatch` → `queue_batch`** — 기존 Collector YAML을 그대로 올리면 기동 실패). Compose 파일에 이미지 태그를 핀할 때 이 세 버전을 쓰세요.",
+        "source": "2026-10-03 전수 재검토 지침 / 상세는 P4_mlops/research_observability.json 의 _staleness"
+      },
+      {
+        "claim": "model_registry / recommended_stack 의 MLflow 서술: 'MLflow Tracking + Model Registry backed by Postgres + S3/MinIO', 'MLflow 3 introduces...' 류 — 핀할 버전 없음",
+        "current": "MLflow 2.20.x. 또한 승격 패러다임은 stage 가 아니라 alias(champion/challenger)가 현행입니다. RAGAS v0.4부터 MLflow가 필수 의존으로 승격되었으므로 P3 평가 컨테이너와 버전 정합을 맞춰야 합니다.",
+        "source": "2026-10-03 전수 재검토 지침 / P3_evaluation/research_ragas.json breaking_changes_v04 (MLflow 필수 승격)"
+      },
+      {
+        "claim": "컨테이너 오케스트레이션 주변 컴포넌트 커버리지 — KEDA / Kueue / Argo Workflows / Cilium / NVIDIA Dynamo / LMCache 가 0회 언급",
+        "current": "v1 미포함 2026 핵심: KEDA v2.21.0 (**CVE-2026-77524 / GHSA-637c-6jxx-4rwm TriggerAuthentication 권한상승 — 보안상 필수 업그레이드**), Kueue v0.20.0 (v1beta1 → v1beta2 승격, v1beta1 served=false), Argo Workflows v4.1.4, Cilium v1.18~1.20, NVIDIA Dynamo v1.5.0, LMCache. 서빙 레이어는 KServe v0.21.0 (`LLMInferenceService` v1alpha2) + llm-d v0.10.0.",
+        "source": "P4_mlops/research_v3_kueue_argo_workflows.json / research_v3_nvidia_dynamo_lmcache.json / research_v2_kserve_llmd.json / KEDA CVE는 2026-10-03 전수 재검토 지침(레포 내부 교차 출처 없음 — 인용 전 GHSA 재확인 필요)"
+      }
+    ],
+    "still_valid": [
+      "nvidia-docker2 폐기 및 **nvidia-docker GitHub 레포가 2024-01-22에 NVIDIA에 의해 아카이브**되어 NVIDIA Container Toolkit 으로 이관되었다는 사실이 이미 정확히 기재됨 (gpu_runtime.status). 'nvidia-docker2 를 쓰라'는 구버전 권고는 이 파일에 없음",
+      "Docker 19.03+ 부터 `--gpus all` 네이티브 지원으로 nvidia-docker2 래퍼가 불필요하다는 서술",
+      "VLLM_CACHE_ROOT (기본 ~/.cache/vllm) 에 torch.compile / Triton / AOT 아티팩트가 쌓이므로 named volume 으로 영속화해 콜드스타트를 단축하는 패턴 — LLM 컨테이너 실무에서 체감 효과가 큰 항목",
+      "모델 가중치를 이미지에 베이킹하지 않고 MODEL_ID / ADAPTER_URI 환경변수로 런타임 참조하는 전략(파운데이션 모델은 HF Hub, 파인튜닝 LoRA 어댑터는 DVC/MLflow)",
+      "멀티스테이지 빌드 / distroless 베이스 이미지 선택(python3-debian13 등) 과 이미지 슬림화 전략",
+      "Docker Compose v2 기반 로컬 스택 구성(serving + observability + model-registry) 패턴"
+    ]
+  },
   "sources": [
     {
       "url": "https://docs.docker.com/engine/release-notes/",

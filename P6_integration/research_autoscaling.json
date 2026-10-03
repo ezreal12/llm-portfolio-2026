@@ -1,4 +1,72 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json 및 INTEGRATION_MAP.md를 우선하세요. 이 파일은 Karpenter NodePool을 이미 karpenter.sh/v1 + limits/disruption/minValues로 올바르게 적고 있어, INTEGRATION_MAP.md §5의 Karpenter 교정(결함 3)의 근거 문서다.",
+    "superseded": [
+      {
+        "claim": "karpenter 섹션에 버전이 없다 (node_pool_template_for_llm.apiVersion은 karpenter.sh/v1로 맞지만 릴리스 버전 미표기).",
+        "current": "Karpenter v1.14.1 (2026-08-21, LTS, 2027-07까지 지원). v1.14.0에서 DRA(Dynamic Resource Allocation) allocator 구현 + consumable capacity / partitionable devices, CapacityBuffer API(v1beta1), Balanced consolidation 구현, 데몬셋 스케줄링 시 instance type 요구사항 반영이 들어왔다. 보조 LTS는 v1.9.2.",
+        "source": "P6_integration/research_v3_quantconfig_karpenter_ebpf.json (karpenter_v1.current_versions, ga_features), research_v2_precise_versions_2026.json (versions.karpenter, llm_serving_implications.karpenter_v1_14_1)"
+      },
+      {
+        "claim": "karpenter.ga 기능 목록에 DRA / CapacityBuffer가 없다 (consolidation·drift·spot만 다룬다).",
+        "current": "v1.14의 DRA allocator로 MIG/MPS/time-slicing 같은 GPU 공유가 1급 지원되고, CapacityBuffer API로 GPU 노드 용량을 사전 예열해 콜드스타트를 예측 가능하게 만든다. 이 파일 cold_start 섹션의 'pre-warm' 전략을 CRD 수준에서 구현할 수 있게 된 것이다. 참고: DRA 자체는 Kubernetes 1.32에서 GA.",
+        "source": "P6_integration/research_v2_precise_versions_2026.json (llm_serving_implications.karpenter_v1_14_1), research_v3_quantconfig_karpenter_ebpf.json (karpenter_v1.ga_features)"
+      },
+      {
+        "claim": "keda 섹션에 버전이 없다 (scalers·scalingModifiers·caveats만 서술).",
+        "current": "KEDA v2.21.0 (2026-09-23). **CVE-2026-77524 / GHSA-637c-6jxx-4rwm 보안 필수 업그레이드** — TriggerAuthentication 권한 상승 방지를 위한 service account token audience 강제. 이 파일이 권장하는 Prometheus 스케일러 + TriggerAuthentication 조합이 정확히 영향 범위다. 신규: StreamMetricSpec RPC(동적 HPA target), 외부 스케일러 gRPC 클라이언트 메트릭, Prometheus OAuth2 client credentials, 레이블 셀렉터 기반 컨트롤러 샤딩. BREAKING: Azure Pipelines scaleOnInFlight 기본 true, Temporal 스케일러 buildId/selectAllActive/selectUnversioned 제거.",
+        "source": "P6_integration/research_v2_precise_versions_2026.json (versions.keda, llm_serving_implications.keda_v2_21_0)"
+      },
+      {
+        "claim": "keda 섹션은 KEDA가 HPA를 경유해 레플리카를 움직인다고만 설명한다 (data_flow: 'metrics server exposes to HPA -> HPA drives Deployment replicas').",
+        "current": "KServe v0.21.0은 LLMInferenceService에 **직접 KEDA 스케일링**(spec.scaling.scaler: KEDA, PR #5839)을 추가해 HPA 소유권 이전 문제를 피할 수 있다. HPA / KEDA 혼용 시 ownership transfer가 필요하다는 이 파일의 caveat는 그래서 더 중요하다.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json (kserve_v021.llmisvc_api.key_spec_fields.scaling, new_features)"
+      },
+      {
+        "claim": "load_balancing.envoy / nginx_plus / haproxy에 버전이 없다.",
+        "current": "Envoy v1.39.1 (2026-08-27) — CVE 13건 수정(HTTP/3 UAF CVE-2026-73512, HTTP/2 trailers CVE-2026-73513, ext_authz UAF CVE-2026-50572, URL 정규화 CVE-2026-73511/73551, RBAC path matching CVE-2026-73553, safe_regex Latin1 CVE-2026-73552). v1.39.0부터 **MCP 필터 + OpenAI·Anthropic JSON 파서**가 L7에 들어와 툴콜 라우팅·프롬프트 레드액션·구조화 출력 검증이 프록시에서 가능하다. ext_proc 수명 버그와 HTTP/3 수정은 이 파일이 지적한 '분 단위 장수명 스트리밍 연결'의 크래시 위험을 직접 줄인다.",
+        "source": "P6_integration/research_v2_precise_versions_2026.json (versions.envoy, llm_serving_implications.envoy_v1_39_1)"
+      },
+      {
+        "claim": "recommended_architecture_summary.load_balancing — 'Envoy edge + Envoy L7 with ring-hash on session-id for KV-cache locality'. KV 캐시 지역성을 세션 ID 해시로만 달성한다.",
+        "current": "2026년 경로는 추론 인식 스케줄러다. KServe v0.21.0 LLMISvc의 router.scheduler(EPP = llm-d-router-endpoint-picker v0.11.0, GAIE ext-proc 준수)가 heuristic/precise **prefix-cache aware 라우팅**과 load-aware 밸런싱을 수행한다. 세션 해시는 멀티턴에만 듣고 공유 시스템 프롬프트에는 듣지 않는다. 실측: prefix-cache aware 라우팅으로 round-robin 대비 출력 처리량 3배 / TTFT 2배 (Llama 3.1 70B, 4×MI300X).",
+        "source": "P4_mlops/research_v2_kserve_llmd.json (llm_d_v010.inference_scheduler, kv_cache_disaggregation, performance_highlights_cumulative)"
+      },
+      {
+        "claim": "load_balancing.recommended_topology_for_llm_streaming이 Kubernetes 인그레스 선택지로 'Envoy Gateway 또는 NGINX Gateway Fabric'만 제시한다. 서비스 메시/CNI 계층은 언급이 없다.",
+        "current": "GPU 서빙에서는 Cilium(eBPF)이 CNI + Gateway API 데이터플레인 + L7 정책 + 투명 암호화(WireGuard/IPsec)를 사이드카 0으로 제공한다. 사이드카 메시는 pod당 RSS/CPU를 가져가 KV 캐시 용량을 깎는다(Istio Envoy ~50-150MB + 0.1-0.5 CPU, linkerd2-proxy ~30-50MB). 활성 릴리스 v1.20.2 / v1.19.8 / v1.18.14 (v1.17 EOL).",
+        "source": "P6_integration/research_v2_cilium_service_mesh.json (comparison.vs_istio.sidecar_overhead, gateway_api, performance_for_llm, cilium_overview.active_releases_as_of_2026_09_15)"
+      },
+      {
+        "claim": "cost_optimization.observability_for_cost / predictive_scaling.tools 가 메트릭·예측 모델 중심이고, 코드 수준 비용 귀인 수단이 없다.",
+        "current": "연속 프로파일링(Pyroscope / Parca)을 추가한다. LLM 서빙 비용은 토크나이즈·어텐션·GEMM·KV 캐시 조회·샘플링에 집중되므로 심볼 단위 CPU/GPU 분해가 곧 $/token 절감 근거가 된다. Parca는 eBPF 무계측, Pixie는 오버헤드 <5%.",
+        "source": "P6_integration/research_v2_continuous_profiling.json (executive_summary, llm_serving_use_cases), research_v3_quantconfig_karpenter_ebpf.json (ebpf_observability.pixie)"
+      },
+      {
+        "claim": "cold_start.cold_start_breakdown_for_70b_model_on_h100 등에 Kubernetes 버전 기준이 없다.",
+        "current": "Kubernetes v1.37 기준. v1.30~v1.33은 EOL, 패치 수신 브랜치는 v1.34~v1.37. DRA는 1.32 GA이므로 GPU 공유 전략의 전제 버전이 바뀐다.",
+        "source": "P6_integration/research_v2_precise_versions_2026.json (versions.kubernetes)"
+      }
+    ],
+    "still_valid": [
+      "karpenter.node_pool_template_for_llm — apiVersion: karpenter.sh/v1, requirements에 karpenter.k8s.aws/instance-category|generation|hypervisor + karpenter.sh/capacity-type + topology.kubernetes.io/zone, limits(cpu/memory/nvidia.com/gpu), disruption(consolidationPolicy/consolidateAfter/budgets with cron). 이 템플릿이 INTEGRATION_MAP.md §5 Karpenter 교정의 직접 근거다.",
+      "karpenter.vs_cluster_autoscaler 비교표 — 프로비저닝 <60s vs 3~5분, 동적 인스턴스 타입 선택, 빈패킹, GPU 네이티브 지원, consolidation, drift 감지, spot-to-spot 통합.",
+      "spot_best_practices_for_llm — minValues(instance-category>=2, instance-family>=5, instance-type>=10), SpotToSpotConsolidation + price-capacity-optimized, 인터럽션 SQS 큐, on-demand 폴백 NodePool 유지.",
+      "consolidation_policies 의미(WhenEmpty / Balanced / WhenEmptyOrUnderutilized)와 단일 노드 spot-to-spot 통합의 최소 15 인스턴스 타입 제약.",
+      "keda.production_caveats — 특히 '장수명 추론 레플리카는 preStop hook + terminationGracePeriodSeconds로 토큰 생성 중 SIGTERM을 피해야 한다'와 'scaleDown 기본 5분 안정화 창은 버스트 트래픽에 너무 느리니 behavior로 조정'.",
+      "keda.key_features — scalingModifiers 수식 언어, per-trigger fallback(`??`), useCachedMetrics 제약(지연 민감 메트릭에 금지), pause 애노테이션.",
+      "hpa_custom.recommended_metrics_for_llm — vllm:num_requests_waiting를 1순위, gpu_cache_usage_perc, TTFT p95, DCGM은 저신뢰 폴백(배칭 때문에 GPU util 단독은 오해를 유발).",
+      "hpa_custom.behavior_field_for_bursty_llm — scaleUp stabilization 0 + Percent 100/30s + Pods 4/30s, scaleDown stabilization 300s + Percent 10/60s.",
+      "load_balancing.streaming_specific_challenges — 분 단위 연결 유지, 스케일인 시 스트리밍 중 SIGTERM 금지, 클라이언트 어피니티 보존, 스트리밍 건강성을 반영한 헬스체크.",
+      "request_hedging 주의 — 멀티턴 상태형 LLM에는 쓰지 말 것(KV 캐시가 두 레플리카에 중복 생성됨). 무상태 배치 추론에만.",
+      "vpa 판단 — LLM 서빙 pod에는 쓰지 말고 보조 서비스에만 Off(recommendation) 모드로.",
+      "cold_start 완화 전략 전반(가중치 베이킹, lazy weight streaming, pause pod 오버프로비전, 이미지 최적화)과 spot interruption 2분 경고 처리 흐름.",
+      "multi_region 판단 — 대부분 단일 리전 멀티 AZ로 충분하고, 멀티 리전은 컴플라이언스나 >99.95% SLA일 때만."
+    ]
+  },
   "topic": "LLM Auto-Scaling and Load Balancing 2026",
   "research_date": "2026-09-29",
   "scope": "Production-grade auto-scaling, load balancing, and cost optimization for LLM inference serving systems on Kubernetes, with focus on GPU workloads, streaming endpoints, and multi-region patterns.",

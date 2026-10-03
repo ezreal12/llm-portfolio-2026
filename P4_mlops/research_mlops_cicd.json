@@ -1,6 +1,54 @@
 {
   "topic": "MLOps CI/CD Pipelines 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일은 CI/CD **패턴** 중심이라 버전 비의존 내용이 많지만, 언급되는 모든 도구에 버전 핀이 없어 '2026년 기준'이라고 주장하기 어렵습니다. 특히 ML 워크플로 오케스트레이터(Argo Workflows / Kueue)와 LLM 전용 평가 게이트가 비어 있습니다.",
+    "superseded": [
+      {
+        "claim": "MLflow 관련 서술 전반 — 'MLflow Model Registry는 2026년 중앙 모델 라이프사이클 허브', 'MLflow 3 introduces create_external_model()', '@champion alias 재지정으로 즉시 롤백' 등. 핀할 버전 번호가 없음",
+        "current": "MLflow 2.20.x. alias(champion/challenger) 기반 승격을 쓰는 이 파일의 서술 방향은 정확하며, stage(Staging/Production/Archived) 방식으로 서술된 같은 폴더 research_observability.json 보다 최신입니다 — 두 파일이 불일치하므로 이 파일을 기준으로 쓰세요. 'MLflow 3' 기능 언급은 메이저 라인 표기만 있고 패치가 없어 재현성 서술이 약합니다.",
+        "source": "2026-10-03 전수 재검토 지침 (MLflow 2.20.x) / 파일 간 불일치: P4_mlops/research_observability.json (stage 방식)"
+      },
+      {
+        "claim": "ML 파이프라인 오케스트레이션 섹션 — Argo CD / Flux(GitOps 동기화)와 Argo Rollouts(점진 배포)는 다루지만 **Argo Workflows**(실제 학습/평가 DAG 실행)와 **Kueue**(배치 큐/쿼터)는 0회 언급. Dagger / Terraform / Pulumi 비교로 대체되어 있음",
+        "current": "Argo Workflows v4.1.4 가 2026년 ML 파이프라인 DAG 실행의 표준 선택지입니다. GPU 학습/평가 잡의 큐잉·쿼터는 Kueue v0.20.0 이 담당하며, **v1beta1 → v1beta2 승격**이 일어나 v0.20 에서 v1beta1 이 served=false 입니다(마이그레이션 스크립트 hack/migrate-to-v1beta2.sh). DynamicQuotaOrchestration API(v1beta2, ClusterQueue/Cohort 의 effectiveQuotas)로 동적 쿼터 재배분이 가능합니다. 'GPU runner 를 띄워 학습'이라는 이 파일의 서술은 이 큐잉 계층을 생략하고 있습니다.",
+        "source": "P4_mlops/research_v3_kueue_argo_workflows.json:64, :78, :93, :140"
+      },
+      {
+        "claim": "autoscaling / 배포 대상 인프라 서술: 'Autoscaling (HPA, KEDA) with scale-to-zero for low-traffic endpoints', 'Karpenter — just-in-time, cost-optimized Kubernetes node provisioning' — 둘 다 버전 및 보안 권고 없음",
+        "current": "KEDA v2.21.0 — **CVE-2026-77524 / GHSA-637c-6jxx-4rwm (TriggerAuthentication 권한상승) 때문에 보안상 필수 업그레이드 대상**. CI/CD 파이프라인이 KEDA TriggerAuthentication 에 시크릿을 주입하는 구성이면 직접적인 공격면이 됩니다. Karpenter v1.14.1 LTS (DRA allocator GA, CapacityBuffer API v1beta1).",
+        "source": "2026-10-03 전수 재검토 지침. 주의: 두 항목 모두 레포 내부 교차 출처 없음 — 인용 전 KEDA GHSA / Karpenter 릴리즈 노트 재확인 필요."
+      },
+      {
+        "claim": "배포 대상 서빙 레이어 서술: 'KServe — InferenceService with canary traffic splitting' 및 'Drift detection for ML platform components (KServe, MLflow, Ray clusters)' — KServe 버전 없음, LLM 전용 CRD 미언급",
+        "current": "KServe v0.21.0 (2026-09-25). LLM 배포는 일반 `InferenceService` 가 아니라 **`LLMInferenceService` CRD (v1alpha2)** 를 씁니다. 카나리아는 v0.21.0 의 rolloutStrategy(PR #5916)로, 분리형 prefill 은 prefill 워커 spec(PR #5880)으로 구성합니다. UDS tokenizer 사이드카는 vLLM render deployment 로 대체(PR #5712). llm-d v0.10.0 과 조합합니다.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json:17, :25-:27, :45, :48, :50"
+      },
+      {
+        "claim": "LLM 평가 게이트 서술: 'MLflow LLM Evaluate — built-in metrics for LLMs and agents' 와 'Write metrics to MLflow run; tag model validation_status' — LLM 평가 프레임워크가 MLflow 1종에 한정",
+        "current": "2026년 CI 평가 게이트 실무 스택: RAGAS v0.4.3 (@experiment 데코레이터, **v0.4부터 MLflow가 필수 의존**), DeepEval(pytest 네이티브 — CI 게이팅에 가장 적합), Inspect AI 0.3.272(Wilson-score CI 메트릭으로 통계적 유의성 게이팅), Opik 2.2.84(PyTest 통합 + 온라인 평가 룰), Langfuse/LangSmith(실험 비교 + CI 임계값). 또한 MLflow Prometheus 노출 → Grafana 대시보드 조합에는 Prometheus v3.15.0 / Grafana v13.2.3 핀이 필요합니다.",
+        "source": "P3_evaluation/research_ragas.json (cicd_integration, breaking_changes_v04) / research_v2_confident_deepeval.json / research_v2_inspect_ai.json:41 / research_v2_opik.json (core_features.evaluation.ci_cd)"
+      },
+      {
+        "claim": "컨테이너/노드 인프라 관련 미언급 — Cilium / NVIDIA Dynamo / LMCache / OpenTelemetry Collector 가 0회",
+        "current": "v1 미포함 2026 항목: Cilium v1.18~1.20(eBPF 네트워킹), NVIDIA Dynamo v1.5.0, LMCache, OpenTelemetry Collector v0.162.0 (**BREAKING: `queuebatch` → `queue_batch`** — CI가 Collector 설정을 배포한다면 이 키 변경이 파이프라인 실패 원인이 됩니다).",
+        "source": "P4_mlops/research_v3_nvidia_dynamo_lmcache.json / OTel Collector·Cilium 버전은 2026-10-03 전수 재검토 지침(레포 내부 교차 출처 없음)"
+      }
+    ],
+    "still_valid": [
+      "CI/CD 파이프라인 단계 분해(lint → test → train → evaluate → register → package → deploy → promote/rollback)와 9단계 레퍼런스 플로우 — 버전 비의존",
+      "GitHub Actions / GitLab CI 비교와 '네이티브 실험 추적이 없으므로 MLflow/W&B/Neptune 과 통합해야 한다'는 평가",
+      "버전 관리 분리 전략: 코드=git, 데이터=DVC, 피처=Feast, 모델=MLflow, 프롬프트=프롬프트 레지스트리 ('Version everything')",
+      "DVC vs MLflow 역할 분담과 '세 가지를 함께 쓰는 것이 일반적'이라는 결론",
+      "점진적 배포 도구 분류: Argo Rollouts(메트릭 기반 자동화), Flagger(Prometheus 분석 기반 카나리아), KServe 트래픽 분할",
+      "롤백 계층 구분: 모델 롤백(@champion alias 재지정, 초 단위) vs 애플리케이션 롤백(이미지 재배포) vs GitOps 롤백(커밋 revert 후 Argo CD/Flux 재조정) — LLM 운영 면접에서 자주 묻는 구분",
+      "IaC 스택 조합 결론(Terraform/Pulumi = 클라우드 리소스, Dagger = 파이프라인 로직, Argo CD/Flux = 클러스터 매니페스트 GitOps)",
+      "모델 승격 게이트에 임계값을 두고 validation_status 태그로 차단하는 패턴, ephemeral 서비스(postgres + redis + MLflow) just-in-time 기동"
+    ]
+  },
   "sources": [
     {
       "title": "GitHub Actions Documentation",

@@ -49,7 +49,7 @@
         "description": "Request/response logging with full trace context",
         "methods": [
           "AI Gateway (proxy-based via baseURL change)",
-          "Async logging via @helicone/async (JS/TS) or helicone-async (Python)",
+          "Async logging via @helicone/async (JS/TS) or helicone-async (Python) — [_status: UNRESOLVED_PACKAGE_NAME: 레거시 패키지명입니다. 현행 정식 경로는 OpenTelemetry 네이티브로 이관된 것으로 기록되어 있으나 패키지명을 1차 출처에서 확인하지 못했습니다. openllmetry_integration._corrected_2026_10_03 참조]",
           "OpenLLMetry integration for OpenTelemetry-based async logging"
         ],
         "data_captured": [
@@ -335,6 +335,16 @@
     }
   },
   "openllmetry_integration": {
+    "_status": "UNRESOLVED_PACKAGE_NAME",
+    "_corrected_2026_10_03": {
+      "issue": "이 섹션(및 features.logging.methods line 52)이 Helicone SDK 패키지명을 **레거시 이름**으로 서술하고 있습니다: `@helicone/async` (JS/TS) / `helicone-async` (Python).",
+      "what_is_known": "1차 재검증(ADVERSARIAL_VERIFICATION_V2/V3, 2026-09-29 Helicone README 직접 열람 기준)에 따르면 Helicone 은 정식 SDK를 OpenTelemetry 네이티브 경로로 이관했고, `@helicone/async` / `helicone-async` 는 '레거시 호환 shim 으로 아직 동작하지만 권장 경로가 아니다'라고 기록되어 있습니다. 해당 기록은 현행 패키지명을 `@helicone/helicone` 으로 지목합니다.",
+      "why_unresolved": "**현행 패키지명 `@helicone/helicone` 을 npm 레지스트리 / Helicone 공식 문서에서 직접 확인하지 못했습니다.** 유일한 근거가 P4_mlops/ADVERSARIAL_VERIFICATION_V2.json:88, :204-:205 와 ADVERSARIAL_VERIFICATION_V3.json:16-:20 인데, ERRATA_V4_1.md 주의 섹션은 ADVERSARIAL_VERIFICATION* 파일의 판정을 신뢰하지 말라고 명시합니다(fabrication 오판 전력). 따라서 **추측으로 패키지명을 바꿔 쓰지 않고 UNRESOLVED 로 표기합니다.**",
+      "action_required": "포트폴리오/코드에 쓰기 전에 npm(`npm view @helicone/helicone`) 과 PyPI, 그리고 https://docs.helicone.ai/getting-started/integration-method/openllmetry 를 직접 확인해 현행 패키지명을 확정하세요.",
+      "legacy_names_as_documented": ["@helicone/async (npm, JS/TS)", "helicone-async (PyPI, Python)"],
+      "candidate_current_name_unverified": "@helicone/helicone (ADVERSARIAL_VERIFICATION_V2.json:88 / V3.json:18 기재 — 미검증)",
+      "also_affects": "features.logging.methods (line 52) 의 'Async logging via @helicone/async (JS/TS) or helicone-async (Python)' 및 아래 node_js_setup / python_setup 블록 전체. 추가로 OpenLLMetry 자체가 OpenInference 로 통합되는 흐름이 있어 'OpenLLMetry integration' 이라는 섹션 명칭도 재확인이 필요합니다(ADVERSARIAL_VERIFICATION_V2.json:248 — 동일하게 미검증)."
+    },
     "description": "Log LLM traces directly to Helicone, bypassing the proxy, with OpenLLMetry",
     "url": "https://docs.helicone.ai/getting-started/integration-method/openllmetry",
     "approach": "Asynchronous logging that keeps Helicone out of the app's critical path",

@@ -1,4 +1,68 @@
-> ⚠️ **[2026-09-29 업데이트]** 이 문서는 v1(초기 커밋) 시점 기준입니다. 이후 v2~v4 재조사·정리가 진행됐고, 그중 "fabricated" 삭제 다수가 오판이라 v4.1에서 복원했습니다. 최신 상태는 `ERRATA_V4_1.md`, `research_v2_*`/`research_v3_*`, `P6_integration/INTEGRATION_MAP.md`를 우선 참고하세요. 아래 기술 스택(§7)은 구식 버전이 남아 있습니다.
+# ⚠️ 읽기 전 경고 (2026-10-03 갱신)
+
+**이 문서는 v1(초기 커밋, 2026-09-29 20:36) 시점 기준이며, 설계 의도를 보존하는 역사적 문서로만 취급하세요.
+기술적 사실의 출처로 쓰면 안 됩니다.**
+
+## 1. 신뢰할 수 없는 파일 (중요)
+
+v2~v3 정리 단계가 "fabricated(날조)"로 판정해 `[REMOVED_FABRICATION:…]`으로 지운 항목을 재검증한 결과,
+**표시된 25건(고유 명칭 14개 항목)이 전부 실재**했고 원문으로 복원됐습니다(`ERRATA_V4_1.md`).
+
+따라서 아래 파일들의 **"fabricated" 판정과 점수(LATEST/PARTIAL, 커버리지 %)는 신뢰하지 마세요.**
+이력 보존을 위해 수정하지 않고 남겨둔 것입니다.
+
+| 신뢰 금지 파일 | 이유 |
+|:---|:---|
+| `ADVERSARIAL_VERIFICATION*.json` (루트 및 P1~P6 각 폴더) | 날조 오판에 근거한 판정·점수 포함 |
+| `ADVERSARIAL_VERIFICATION_V*_SUMMARY.json` | 동일 |
+| `RESEARCH_V2_REPORT.md` | 동일 |
+| `CLEANUP_V4_VERIFICATION.json` | 동일 |
+
+복원된 실재 항목 예: Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 (Inspect AI),
+@kimnamu (Opik 기여자), MiniMax-M3 / MiniMax-H3 / Qwen 3.6 (FlashInfer v0.7.0),
+GLM-5.3 Flash / Kimi K3 (Braintrust), gpt-5.5-pro / gpt-5.4 / gpt-5.2 / gpt-5.1-codex-max·mini,
+Qwen3.5-397B-A17B, Qwen3.6-27B. 근거 URL은 `ERRATA_V4_1.md` 참조.
+
+## 2. 기술 스택은 구버전입니다 (§7)
+
+아래 **§7 "프로젝트별 기술 스택"은 v1 시점 구버전**입니다. 예: Qwen2.5-7B, TensorRT-LLM 0.20,
+CUDA 12.4, RAGAS 0.2+, Langfuse 3.x, AutoGPTQ/AutoAWQ(둘 다 2025년 아카이브), K8s 1.30+,
+FastAPI 0.115+, 부하 테스트 Locust·k6(SSE 토큰 레벨 메트릭 불가).
+
+**`INTEGRATED_DESIGN.json`도 2026-10-03에 갱신됐습니다.** `metadata._correction`,
+`project_architecture.*.recommended_tech_stack`, `integration_plan`이 2026-09 기준으로 교체됐고
+`data_sources`(430 URL)는 원문 그대로입니다. 즉 **§7보다 `INTEGRATED_DESIGN.json`이 최신**이며,
+그보다도 `research_v2_*`/`research_v3_*`와 `P6_integration/INTEGRATION_MAP.md`가 우선입니다.
+
+## 3. 환경 요구사항 수정 (§12.3)
+
+| 항목 | §12.3 원문 | **정정** |
+|:---|:---|:---|
+| CUDA | 최소 12.4+ / 권장 12.6+ | **13.x** (13.4 Update 1 GA 2026-09-09, 드라이버 R615) |
+| GPU (NVFP4 관련) | 최소 RTX 4090 24GB | ⚠️ **NVFP4는 Blackwell(SM100/SM103/SM120 = B100/B200/GB200/RTX 50-series) 네이티브 필수이므로 RTX 4090(Ada SM89)으로는 불가능**합니다. FP8(E4M3)도 Ada에서 네이티브가 아닙니다. |
+
+NVFP4를 포트폴리오 산출물에 포함하려면 **RTX 5090 32GB(SM120) 이상**이 필요하거나, NVFP4를 범위에서
+제외하고 AWQ INT4 / GGUF로 한정해야 합니다. 축소안은 `INTEGRATED_DESIGN.json`의
+`integration_plan.recommended_scope_reduction`을 보세요.
+
+## 4. §6.3 "P1~P6가 커버하는 부족점" 표는 근거가 없습니다
+
+**§6.3의 매핑 표는 이 문서 작성자의 사후(post-hoc) 해석입니다.**
+`job_market_analysis/` 데이터(`gap_analysis.json`, `portfolio_insights.json`,
+`user_match_detailed.json`, `INTEGRATED_INSIGHTS.json`, `company_recommendations.json`,
+`insights_raw_data.json`)에는 **`P1`~`P6`에 대한 언급이 단 한 건도 없습니다**(2026-10-03 전수 확인).
+즉 "부족점 ↔ 프로젝트" 연결은 채용 시장 데이터에서 도출된 것이 아니라 나중에 붙인 것이며,
+포트폴리오가 실제로 그 갭을 메운다는 증거로 쓸 수 없습니다. 검증이 필요하면 JD 원문에서 직접 다시 매핑하세요.
+
+## 5. 참조 우선순위 (충돌 시 위쪽이 이깁니다)
+
+1. **`ERRATA_V4_1.md`** — 정정의 최종 권위
+2. **`research_v2_*.json` / `research_v3_*.json`** — 재조사된 정밀 버전·사실
+3. **`P6_integration/INTEGRATION_MAP.md`** (2026-10-03 v1.1 교정판) — 통합 설계·코드·매니페스트
+4. **`INTEGRATED_DESIGN.json`** (2026-10-03 교정판) — 프로젝트별 기술 스택·일정·범위
+5. **`HANDOVER.md`** (이 문서) — **설계 의도와 작업 이력만**. 기술 사실의 출처로 쓰지 마세요.
+
+---
 
 # 📋 인수인계 문서 (Handover Document)
 
@@ -245,6 +309,10 @@ portfolio_projects/
 
 ### 6.3 P1-P6가 커버하는 부족점
 
+> ⚠️ **[2026-10-03] 이 표는 작성자의 사후 매핑이며 근거 데이터가 없습니다.**
+> `job_market_analysis/` 6개 JSON 전수 확인 결과 `P1`~`P6` 언급이 0건입니다.
+> 상단 경고 §4 참조. 채용 갭 충족의 증거로 쓰지 마세요.
+
 | 부족점 카테고리 | 커버 프로젝트 |
 |:---|:---|
 | 실시간 시스템 | P5 + P6 |
@@ -258,6 +326,16 @@ portfolio_projects/
 ---
 
 ## 7. 📐 프로젝트별 기술 스택 (요약)
+
+> ⚠️ **[2026-10-03] 아래 §7 전체는 v1 시점 구버전입니다 (80%+ 교체됨).**
+> 최신 스택은 **`INTEGRATED_DESIGN.json` → `project_architecture.*.recommended_tech_stack`**
+> (2026-10-03 갱신) 및 `research_v2_*`/`research_v3_*`, `P6_integration/INTEGRATION_MAP.md`를 보세요.
+> 아래는 **초기 설계 의도의 기록**으로만 남깁니다. 주요 교체 내역:
+> AutoGPTQ·AutoAWQ(아카이브) → llm-compressor 0.14.0 / GPTQModel 7.5.0 ·
+> Qwen2.5-7B → Qwen3-8B / EXAONE-4.5-33B · CUDA 12.4 → 13.x · PyTorch 2.5 → 2.14.0 ·
+> TensorRT-LLM 0.20 → 1.3.0 · RAGAS 0.2 → v0.4.3 · Langfuse 3.x → app v4.47.0 / SDK 4.15.6 ·
+> K8s 1.30 → v1.37 · Karpenter → v1.14.1 · KEDA → v2.21.0 · FastAPI 0.115 → 0.141.1 ·
+> Locust·k6 → `vllm bench serve` / GuideLLM · vLLM GGUF 서빙 → FP8(E4M3) / AWQ / compressed-tensors
 
 ### P1 양자화
 - **핵심**: GGUF Q2_K~Q8_0, AWQ, GPTQ, BitsAndBytes NF4, AutoAWQ/AutoGPTQ
@@ -438,13 +516,15 @@ cat research_quantization_techniques.json | python3 -m json.tool | head -50
 
 ### 12.3 환경 요구사항
 
-| 항목 | 최소 | 권장 |
-|:---|:---|:---|
-| GPU | RTX 4090 24GB | RTX 5090 32GB / H100 80GB |
-| RAM | 32GB | 64GB |
-| 디스크 | 100GB SSD | 500GB NVMe |
-| Python | 3.11+ | 3.12 |
-| CUDA | 12.4+ | 12.6+ |
+> ⚠️ **[2026-10-03 정정]** CUDA 행과 GPU 행이 틀렸습니다. 상단 경고 §3 참조.
+
+| 항목 | 최소 | 권장 | 2026-10-03 정정 |
+|:---|:---|:---|:---|
+| GPU | ~~RTX 4090 24GB~~ | RTX 5090 32GB / H100 80GB | **NVFP4를 쓰려면 Blackwell(SM100/103/120) 필수 → RTX 4090(Ada SM89) 불가.** FP8도 Ada 네이티브 아님. NVFP4 포함 시 최소 = **RTX 5090 32GB** |
+| RAM | 32GB | 64GB | (유지) |
+| 디스크 | 100GB SSD | 500GB NVMe | (유지) |
+| Python | 3.11+ | 3.12 | (유지. 참고: KServe v0.21.0은 3.13 지원 추가) |
+| CUDA | ~~12.4+~~ | ~~12.6+~~ | **13.x** (13.4 Update 1 GA 2026-09-09, 드라이버 R615). PyTorch 2.14.0 / FlashAttention-4 cu13 전제 |
 
 ### 12.4 한국 회사 즉시 지원 가능 (Score 4, 12건)
 

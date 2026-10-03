@@ -45,3 +45,9 @@ htmlcov/
 checkpoints/
 runs/
 wandb/
+
+# 교정 스크립트 중간 산출물 (재생성 가능 / 베이스라인은 git 이력에 있음)
+job_market_analysis/scripts/_corpus.json
+job_market_analysis/scripts/_scored.json
+job_market_analysis/scripts/_report_data.txt
+job_market_analysis/scripts/_baseline/

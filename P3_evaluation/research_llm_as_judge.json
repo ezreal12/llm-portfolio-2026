@@ -1,6 +1,40 @@
 {
   "topic": "LLM-as-Judge Patterns 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 논문 기반 내용(오픈소스 심판 패밀리, position bias, PoLL, 루브릭 설계, 비용 캐스케이드)은 버전 비의존이라 그대로 유효하며, 구버전인 부분은 상용 심판 모델 명단과 도구 커버리지입니다.",
+    "superseded": [
+      {
+        "claim": "commercial_judges.providers 모델 명단: OpenAI ['gpt-5','gpt-5-mini','gpt-4.1','o3','o4-mini'], Anthropic ['claude-opus-4','claude-sonnet-4','claude-haiku-4'], Google ['gemini-2.5-pro','gemini-2.5-flash','gemini-2.5-flash-lite'], xAI ['grok-4','grok-4-mini']",
+        "current": "한 세대 뒤처진 명단입니다. 2026년 확인된 상위 세대: OpenAI gpt-5.1 / 5.2 / 5.4 / 5.5 / 5.5-pro / 5.6 계열과 gpt-6 Astra/Sol/Luna, Anthropic Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1, Google Gemini 3.7/3.8 Flash. **인용 안전선: OpenAI API model id로 직접 인용 가능한 선은 gpt-5.6까지이며, gpt-6 계열과 Claude 5.5 계열은 Braintrust 내장 모델 목록 / Phoenix 릴리즈 노트 / Inspect AI CHANGELOG를 출처로만 인용할 것.**",
+        "source": "ERRATA_V4_1.md (복원표), P3_evaluation/research_v2_inspect_ai.json:36-38, :142, P3_evaluation/research_v2_maxim_braintrust.json:200, P3_evaluation/research_v2_arize_phoenix.json:44, :91, P5_streaming/research_v2_openai_prompt_cache_websocket.json:128-148"
+      },
+      {
+        "claim": "commercial_judges.cost_2026_per_1k_judgments 표 ('gpt-4.1-mini', 'claude-haiku-4', 'gemini-2.5-flash-lite', 'deepseek-chat') 및 cost_strategies.rule_of_thumb_2026 / tiered_cascade / logprob_weighted_score 코드 예제의 'gpt-4.1', 'GPT-5 / Claude Opus' 지칭, limitations.mitigations_table.api_drift의 'gpt-4.1-2025-04-15' 핀 예시",
+        "current": "모델 ID와 단가가 모두 구세대 기준입니다. 캐스케이드 **구조**(싼 오픈 심판 1차 → 프런티어 승급)와 비용 절감률(70-85%, PoLL 7x)은 유효하지만 모델 ID와 $ 단가는 재조사 필요.",
+        "source": "미검증 (2026-10-03 시점 단가 재확인 안 함)"
+      },
+      {
+        "claim": "2026년 평가/심판 도구 커버리지 누락 — 이 파일은 DeepEval(18회)에 크게 의존하고 Braintrust/Maxim은 각 1회 언급, Arize Phoenix / Opik / Inspect AI / MCP 평가 서버는 0회",
+        "current": "2026 심판 실행 인프라에는 Arize Phoenix v20.16.0(서버사이드 code evaluator + 관리형 샌드박스), Opik 2.2.84(온라인 LLM-as-judge 룰, 프롬프트 인젝션 하드닝된 심판), Inspect AI 0.3.272(model_graded_qa, panel-of-graders strict majority, cascade() scorer, Wilson-score CI), Braintrust / Maxim AI, MCP 평가 서버가 포함됩니다. 특히 Inspect AI의 panel-of-graders와 cascade() scorer는 이 파일의 multi_judge / hierarchical_cascade 패턴의 기성 구현체입니다.",
+        "source": "P3_evaluation/research_v2_arize_phoenix.json, research_v2_opik.json:68-71, research_v2_inspect_ai.json:41, :60, research_v2_maxim_braintrust.json, research_v3_mcp_evaluation_servers.json"
+      }
+    ],
+    "still_valid": [
+      "open_source_judges 전체: Prometheus 2 (7B / 8x7B, Apache-2.0, 16GB GPU), M-Prometheus (3B/7B/14B), Prometheus 2 BGB, Auto-J 13B, JudgeLRM (3B~14B, RL 학습), PandaLM — 모델/논문 기반이라 버전 비의존",
+      "position_bias 전체 (Shi et al. 2024 arXiv:2406.07791의 repetition stability / position consistency / preference fairness, swap-and-vote, quality-gap moderation)",
+      "PoLL (Verga et al. 2024 arXiv:2404.18796) — 소형 다양성 패널이 단일 대형 심판보다 우수, 7x 저비용",
+      "G-Eval form-filling 패러다임, 루브릭 설계 원칙(disjoint levels, behaviorally anchored, 5점 Likert, 차원당 1루브릭), logprob 가중 스코어링",
+      "limitations 전체 (systematic biases 9종, capability ceilings, operational risks, when_not_to_use)",
+      "safety_detection 및 전용 할루시네이션 모델: HHEM-2.1(Vectara, CPU 가능), Lynx 8B(Patronus), FACTS Grounding",
+      "pairwise vs absolute scoring 트레이드오프, multi_judge 5개 패턴"
+    ]
+  },
+  "_hardware_reality": "P3(평가)는 하드웨어 제약이 사실상 0이다. 이 파일의 open_source_judges가 그 근거다: Prometheus 2 7B는 16GB 소비자 GPU에 들어가고(vram_requirement 명시), M-Prometheus 3B/7B와 JudgeLRM 3B는 더 작고, HHEM-2.1은 T5급 분류기로 CPU에서 돌아간다. 자가호스팅 플랫폼도 동일하다: Opik `./opik.sh`(Apache-2.0, 전체 플랫폼), Phoenix(WASM + Deno 샌드박스로 외부 크레덴셜 없이 에어갭 가능), Langfuse(Docker Compose 단일 VM). 따라서 P3의 유일한 실질 제약은 LLM 심판 API 비용이며, 이 파일의 cost_strategies(tiered cascade, Panel-of-Small-LLMs, 프롬프트 캐싱, batched rubric)가 하드웨어 설계보다 중요하다. 포트폴리오 서술 시 'GPU가 없어서 못 했다'는 변명이 성립하지 않는 영역임을 의식할 것.",
+  "_license_warning": "Arize Phoenix는 Elastic License 2.0(ELv2)이다 — OSI 승인 오픈소스가 아니며, 소프트웨어 자체를 Arize AX와 경쟁하는 호스팅/관리형 서비스로 제공하는 것을 금지하는 조항이 있다(사내 내부 SaaS 사용은 허용). 한국 기업 법무/오픈소스 심사에서 마찰 요인이 된다. 자가호스팅이 필요하면 Opik(Apache-2.0, 전체 플랫폼) 또는 Langfuse(MIT core)를 권장한다. 근거: P3_evaluation/research_v2_arize_phoenix.json:37, :371, :404 / research_v2_opik.json:284.",
   "sources": [
     {
       "title": "A Survey on LLM-as-a-Judge",

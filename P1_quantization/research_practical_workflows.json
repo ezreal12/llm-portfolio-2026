@@ -1,4 +1,39 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다.",
+    "superseded": [
+      {
+        "claim": "vLLM 0.6+ supports AWQ-Marlin, FP8, NVFP4",
+        "current": "vLLM v0.30.0 (2026-09-22)",
+        "source": "P2_gpu_optimization/research_vllm_sglang.json"
+      },
+      {
+        "claim": "workflow step의 tools 목록에 \"AutoAWQ.quantize()\"를 실행 경로로 기재",
+        "current": "llm-compressor 0.14.0 (oneshot API) 또는 GPTQModel 7.5.0. AutoAWQ는 아카이브되어 신규 작업에 사용 불가",
+        "source": "P1_quantization/research_v2_llm_compressor_v014.json"
+      },
+      {
+        "claim": "llm-compressor / GPTQModel 버전 미기재 (deprecation_warnings에는 AutoAWQ/AutoGPTQ 아카이브가 이미 정확히 적혀 있음)",
+        "current": "llm-compressor 0.14.0 (2026-09-22), GPTQModel 7.5.0",
+        "source": "P1_quantization/research_v2_llm_compressor_v014.json, P1_quantization/research_quantization_techniques.json"
+      },
+      {
+        "claim": "벤치/예시의 Qwen2.5-3B / Qwen2.5-1.5B / Qwen2.5-14B-Instruct-AWQ 기준 모델",
+        "current": "Qwen3-8B / Qwen3.6-27B / Qwen3.8-27B (단 이 파일은 이미 Qwen3.5-4B, Qwen3.5-9B, Qwen3-8B 측정치를 다수 포함)",
+        "source": "P1_quantization/research_v2_qwen3_8_and_speculative.json"
+      }
+    ],
+    "still_valid": [
+      "7단계 실전 양자화 워크플로우(모델선정→캘리브레이션셋→양자화→검증→서빙플래그→회귀테스트) — 이 파일만 가진 고유 주제",
+      "AWQ 20-40분/14B, GPTQ 1-4시간/7B 같은 소요시간 감각과 캘리브레이션 데이터 설계 지침",
+      "common_pitfalls (desc_act 트레이드오프, ExLlamaV2+PEFT 충돌, KV 캐시 단편화 등)",
+      "llama.cpp / MLX / Ollama / LM Studio 를 포함한 비-vLLM 경로 비교",
+      "deprecation_warnings 섹션 (AutoGPTQ 2025-04 아카이브, AutoAWQ 2025-05 deprecation 기술이 이미 정확)"
+    ]
+  },
   "topic": "Practical Quantization Workflows 2026",
   "research_date": "2026-09-29",
   "sources": [

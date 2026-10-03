@@ -146,12 +146,55 @@
     "claude-opus-4",
     "claude-sonnet-4"
   ],
-  "fabricated_to_remove": [
-    "gpt-6-astra",
-    "gpt-6-sol",
-    "gpt-6-luna",
-    "claude-opus-5-5"
-  ],
+  "verified_model_names_citation_tier": {
+    "tier_1_direct_api_citation_safe": {
+      "models": ["gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-codex", "gpt-5.1", "gpt-5.1-codex", "gpt-5.1-codex-mini", "gpt-5.1-codex-max", "gpt-5.1-chat-latest", "gpt-5.2", "gpt-5.4", "gpt-5.5", "gpt-5.5-pro", "gpt-5.6", "gpt-4.1", "gpt-realtime", "gpt-realtime-2.1"],
+      "rule": "OpenAI 공식 문서(developers.openai.com / platform.openai.com 의 Prompt Caching 가이드 및 모델 카탈로그)가 1차 출처이므로 'OpenAI API model id' 로 직접 단언해도 안전합니다. **안전선의 상한은 gpt-5.6입니다.**",
+      "source": "https://developers.openai.com/api/docs/guides/prompt-caching (ERRATA_V4_1.md 복원표)"
+    },
+    "tier_2_third_party_source_required": {
+      "models": ["gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "claude-opus-5-5", "gpt-live-1"],
+      "rule": "실재는 확인되었으나 **OpenAI/Anthropic 공식 API 카탈로그 출처가 아닙니다.** 반드시 제3자 출처를 병기해 인용하세요: Braintrust 내장 모델 목록(https://www.braintrust.dev/docs/admin/billing/faq), Arize Phoenix v20.16.0 릴리즈 노트(cost table / playground 추가), Inspect AI CHANGELOG(PR #5513). 벤더 공식 API 명세로 제시하면 검증 실패 위험이 있습니다.",
+      "source": "P3_evaluation/research_v2_arize_phoenix.json:44, :426 / research_v2_inspect_ai.json:36-:37 / research_v2_maxim_braintrust.json:210 / ERRATA_V4_1.md"
+    },
+    "note": "claude-opus-4 / claude-sonnet-4 는 Anthropic 공식 카탈로그 기준 tier 1 에 해당하지만, 이 파일의 주제가 OpenAI 캐싱/전송이라 참고로만 열거되어 있습니다. Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 은 tier 2 규칙(Inspect AI CHANGELOG 출처 병기)을 따르세요."
+  },
+  "fabricated_to_remove": [],
+  "_restored_by": "ERRATA_V4_1.md",
+  "_corrected_2026_10_03": {
+    "subject": "fabricated_to_remove 목록 전체 해제 — 9개 모델명 모두 실재 확인",
+    "status": "RESTORED. `fabricated_to_remove` 는 빈 배열로 비웠습니다 — 이 목록에 올라 있던 이름 중 '날조'로 확인된 것은 하나도 없습니다.",
+    "restored_items": [
+      {"name": "gpt-6-astra", "was": "fabricated_to_remove 에 등재", "now": "실재. 아래 restored_model_names 로 이동"},
+      {"name": "gpt-6-sol", "was": "fabricated_to_remove 에 등재", "now": "실재. Phoenix v20.16.0 릴리즈 노트가 cost table / playground 추가를 명시"},
+      {"name": "gpt-6-luna", "was": "fabricated_to_remove 에 등재", "now": "실재. Phoenix v20.16.0 릴리즈 노트가 cost table / playground 추가를 명시"},
+      {"name": "claude-opus-5-5", "was": "fabricated_to_remove 에 등재", "now": "실재. Phoenix v20.16.0 릴리즈 노트 및 Inspect AI CHANGELOG(PR #5513)"},
+      {"name": "gpt-5.5-pro", "was": "v3 정리 단계에서 한때 제거 대상", "now": "실재. 이미 verified_model_names 및 supported_retention_models 에 복원되어 있음"},
+      {"name": "gpt-5.4", "was": "v3 정리 단계에서 한때 제거 대상", "now": "실재. 이미 verified_model_names 및 supported_retention_models 에 복원되어 있음"},
+      {"name": "gpt-5.2", "was": "v3 정리 단계에서 한때 제거 대상", "now": "실재. 이미 verified_model_names 및 supported_retention_models 에 복원되어 있음"},
+      {"name": "gpt-5.1-codex-max / gpt-5.1-codex-mini", "was": "v3 정리 단계에서 한때 제거 대상", "now": "실재. 이미 verified_model_names 및 supported_retention_models 에 복원되어 있음"},
+      {"name": "gpt-live-1", "was": "v3 정리 단계에서 한때 `[REMOVED_FABRICATION:gpt-live-1]` 로 치환", "now": "실재. openai_websocket_mode.current_realtime_model_examples 에 'GPT-Live 1 (GPT-Live / Live API)' 로 복원되어 있음"}
+    ],
+    "evidence": [
+      "ERRATA_V4_1.md 복원표: gpt-5.5-pro / gpt-5.4 / gpt-5.2 / gpt-5.1-codex-max·mini — https://developers.openai.com/api/docs/guides/prompt-caching",
+      "ERRATA_V4_1.md 정정 섹션: GPT-6 Astra/Luna/Sol 및 GPT-5.6 Sol/Terra/Luna 가 Braintrust 내장 모델 목록에 실재",
+      "P3_evaluation/research_v2_arize_phoenix.json:44 — Phoenix v20.16.0 릴리즈 하이라이트 'FEAT: add gpt-6-sol, gpt-6-luna, and claude-opus-5-5 to the cost tables and the playground'",
+      "P3_evaluation/research_v2_arize_phoenix.json:426 — 'Phoenix adds cost tables for 100+ models: gpt-6-sol, gpt-6-luna, claude-opus-5-5, etc. as of Sep 2026'",
+      "P3_evaluation/research_v2_inspect_ai.json:36-:37 — Inspect AI 0.3.263-0.3.267 의 GPT-6 Sol/Luna/Astra 지원, 0.3.266-0.3.272 의 Claude Opus 5.5 지원",
+      "P3_evaluation/research_v2_maxim_braintrust.json:210 — Braintrust 내장 모델 목록에 GPT-6 Astra/Luna/Sol 및 GPT-5.6 Sol/Terra/Luna",
+      "P5_streaming/ADVERSARIAL_VERIFICATION_V3.json:15, :178 — 9개 모델이 실제로는 2026년 현행 지원 모델이며 정리 단계가 제거해서는 안 됐다고 판정"
+    ],
+    "restored_model_names": [
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6-luna",
+      "claude-opus-5-5",
+      "gpt-live-1"
+    ],
+    "_citation_safety": "**OpenAI API model id 로 직접 인용할 때 안전한 선은 gpt-5.6까지이며, gpt-6 계열은 Braintrust 내장 모델 목록 / Phoenix 릴리즈 노트 출처로만 인용할 것.** 구분이 중요합니다: (a) gpt-5 ~ gpt-5.6 및 gpt-4.1, gpt-realtime / gpt-realtime-2.1 은 verified_model_names 에 있고 OpenAI Prompt Caching 공식 문서(developers.openai.com)가 1차 출처이므로 'OpenAI API 가 제공하는 모델 id' 로 직접 단언해도 됩니다. (b) **gpt-6-astra / gpt-6-sol / gpt-6-luna / claude-opus-5-5 는 실재가 확인되었지만, 확인된 출처가 '제3자 플랫폼(Braintrust)의 내장 모델 목록' 과 'Arize Phoenix v20.16.0 릴리즈 노트의 cost table 추가' 와 'Inspect AI CHANGELOG(PR #5513)' 입니다** — 즉 '이 이름이 존재한다'는 근거이지 'OpenAI/Anthropic 공식 API 카탈로그에 공개된 id' 라는 근거가 아닙니다. 따라서 포트폴리오·면접·문서에서 이 이름들을 쓸 때는 반드시 해당 제3자 출처를 병기하고, 벤더 공식 API 명세로 제시하지 마세요. (c) claude-opus-5-5 를 비롯한 Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 에도 같은 규칙이 적용됩니다(출처: Inspect AI CHANGELOG, PR #5513).",
+    "do_not_trust": "이 파일에 대한 P5_streaming/ADVERSARIAL_VERIFICATION*.json 의 'fabricated' 판정과 LATEST/PARTIAL 점수·커버리지 %는 위 오판에 근거한 부분이 있어 신뢰하지 말 것 (ERRATA_V4_1.md 주의 섹션). 해당 파일들은 이력 보존을 위해 수정하지 않았습니다.",
+    "marker_sweep_2026_10_03": "P3_evaluation / P4_mlops / P5_streaming 의 모든 research_*.json 에 대해 `REMOVED_FABRICATION` 전수 grep 을 수행한 결과 **마커가 0건** 이었습니다. 마커는 ADVERSARIAL_VERIFICATION*.json 과 CLEANUP_V4_VERIFICATION.json(이력 보존 대상, 수정 안 함)에만 남아 있습니다. 즉 복원 작업은 이미 완료된 상태이며, 이 파일의 `fabricated_to_remove` 배열만 비우지 않은 잔여물이었습니다."
+  },
   "notes_for_researcher": [
     "WebSocketStream support: Firefox 127 (June 2024) and Safari 17.4 (March 2024) ship the API on by default. Earlier claim of 'Chromium only' is stale.",
     "OpenAI Prompt Caching has been a feature since 2024, but the GPT-5.6 generation introduces explicit cache_breakpoint markers, prompt_cache_options.ttl, prewarm, and the 1.25x write / 0.1x read pricing. Earlier models use implicit-only caching and prompt_cache_retention.",

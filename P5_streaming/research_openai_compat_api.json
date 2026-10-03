@@ -1,6 +1,45 @@
 {
   "topic": "OpenAI-Compatible API Servers 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일은 OpenAI API 스펙 추적이 비교적 최신입니다 — prompt_cache_options / prompt_cache_breakpoint(gpt-5.6+) 와 developer 롤 치환이 이미 반영되어 있습니다. 구버전인 부분은 전송 계층과 캐싱 상세입니다.",
+    "superseded": [
+      {
+        "claim": "전송 계층 — 스트리밍 전송이 SSE 전제로만 서술되고 **OpenAI Responses WebSocket Mode** 가 0회 언급. 또한 Realtime API 쪽 전송 구분(WebRTC vs WebSocket)과 beta → GA 전환도 다루지 않음",
+        "current": "2026년 OpenAI 전송 계층은 3층입니다: (1) 기존 SSE 스트리밍, (2) **Responses WebSocket Mode** — /v1/responses 위의 WebSocket 전송으로 `stream_id` 멀티플렉싱(단일 연결 최대 16 in-flight 응답, 연결당 최대 32 named stream_id), 완료 응답에서 분기하는 fork, 20+ 툴 호출 롤아웃에서 종단간 최대 ~40% 단축, 연결 수명 최대 60분, ZDR·store=false 호환, (3) Realtime API GA — `openai-realtime.v1` 베타 엔드포인트와 `OpenAI-Beta: realtime=v1` 헤더는 **deprecated**, 브라우저/모바일은 WebRTC(ephemeral client secret via POST /v1/realtime/client_secrets) 권장, 서버간은 WebSocket. 이벤트명도 response.output_text.delta / response.output_audio.delta 로 변경되었습니다.",
+        "source": "P5_streaming/research_v2_openai_prompt_cache_websocket.json:97-:126 (openai_websocket_mode, ga_migration_steps, websocket_mode_features)"
+      },
+      {
+        "claim": "prompt caching 커버리지 — supported_parameters 에 `prompt_cache_options (mode, ttl)` 와 `prompt_cache_breakpoint` 가 나열되고 'gpt-5.6+' 가 주석으로 언급되지만, **캐시 동작·가격·진단이 전혀 설명되지 않음**",
+        "current": "gpt-5.6+ 기준 상세: 최소 캐시 가능 prefix 1,024 visible input tokens; breakpoint 모드는 implicit(기본) / explicit(`prompt_cache_options.mode='explicit'`, 명시 breakpoint 없으면 캐싱 안 됨); 조회 경계는 첫 2개 + 최근 50개 explicit breakpoint(implicit 모드는 추가로 implicit breakpoint + 이전 eligible 메시지 끝 최대 20개); 요청당 최대 캐시 쓰기 4회; TTL 은 `prompt_cache_options.ttl='30m'`(유일 지원값, 기본값); **가격 — 캐시 읽기 0.1x, 캐시 쓰기 1.25x** (한 번 쓰고 한 번 재사용 시 1.35x vs 캐싱 없이 두 번 처리 2x; 10회면 2.15x vs 10x, 최대 90% 절감); `prewarm=true` 로 출력 생성 없이 캐시 사전 적재 가능(TTFT 단축에 직결); 캐시 무효화 요인 — model / tools(이름·설명·스키마·순서) / parallel_tool_calls / text.format / reasoning.effort / text.verbosity / context_management; 진단은 usage.input_tokens_details.cached_tokens 와 cache_write_tokens. 구세대 모델은 `prompt_cache_retention`('in_memory' 또는 '24h')과 `prompt_cache_key`(캐시당 ~15 req/min 목표로 샤딩) 사용.",
+        "source": "P5_streaming/research_v2_openai_prompt_cache_websocket.json:14-:78 (openai_prompt_caching 전체)"
+      },
+      {
+        "claim": "서버 인벤토리 — vLLM / SGLang / TGI / Ollama / LiteLLM 등 OpenAI 호환 서버를 다루지만 **LitServe** 가 0회 언급. 엣지 런타임도 'Cloudflare Access' 를 인증 수단으로만 언급",
+        "current": "v1 미포함: **LitServe**(FastAPI 기반 추론 서버, 배칭·멀티 GPU 내장 — OpenAI 호환 엔드포인트를 직접 작성하는 대안), **Cloudflare Workers AI**(엣지 OpenAI 호환 추론) 및 **Durable Objects WebSocket Hibernation**(장기 WebSocket 연결 비용 절감 — 위 WebSocket Mode 의 60분 연결 수명과 함께 고려할 주제).",
+        "source": "P5_streaming/research_v2_litserve_openai_realtime.json / research_v2_cloudflare_workers_ai.json"
+      },
+      {
+        "claim": "모델 ID 명시 — supported_parameters 주석의 'gpt-5.6+' 와 developer_vs_system_note 의 'o1 models and newer' 가 이 파일의 모델 세대 기준점",
+        "current": "'gpt-5.6+' 기준점은 정확하며 **인용 안전선으로도 적절합니다**. 주의: 2026년에 gpt-6 Astra/Sol/Luna 와 Claude Sonnet 5.5 / Opus 5.5 / Fable 5.1 / Mythos 5.1 의 실재가 확인되었으나, **OpenAI/Anthropic API model id 로 직접 인용해도 안전한 선은 gpt-5.6까지**이고 그 상위 세대는 Braintrust 내장 목록 / Phoenix 릴리즈 노트 / Inspect AI CHANGELOG 를 출처로만 인용해야 합니다.",
+        "source": "ERRATA_V4_1.md / P5_streaming/research_v2_openai_prompt_cache_websocket.json:128-:154 (verified_model_names, _citation_safety)"
+      }
+    ],
+    "still_valid": [
+      "supported_parameters 목록에 `prompt_cache_options (mode, ttl)` 와 `prompt_cache_breakpoint` 가 이미 포함되어 있고 'gpt-5.6+' 로 세대가 정확히 표기됨",
+      "developer_vs_system_note: o1 이후 모델에서 `developer` 롤이 기존 `system` 롤을 대체한다는 사실",
+      "Responses API 의 built-in tools(web_search, code_interpreter, file_search, MCP connectors) 열거",
+      "로컬/셀프호스트 서버의 OpenAI SDK 호환 클라이언트 패턴(`openai.Client(base_url=..., api_key='None')`)과 LiteLLM 경유 패턴 — 벤더 종속 없이 교체 가능한 구조",
+      "**로컬 서버는 반드시 TLS 종단 + 인증을 하는 리버스 프록시 뒤에 둘 것**(nginx + auth_request, oauth2-proxy, Cloudflare Access) — OpenAI 호환 서버가 기본적으로 인증 없이 열린다는 점을 감안한 올바른 권고",
+      "게이트웨이 계층 분류(MCP gateway / Agent gateway / A2A gateway)",
+      "Ollama 기본 엔드포인트와 OpenAI 호환 레이어의 파라미터 커버리지 차이 서술"
+    ]
+  },
+  "_url_note": "non-TLS",
+  "_url_note_detail": "이 파일에는 비-TLS(`http://`) URL이 4곳 있습니다: client_pattern 의 `openai.Client(base_url='http://HOST:PORT/v1')`, ollama default_endpoint `http://localhost:11434`, litellm sdk_usage_example 의 `api_base='http://host:port/v1'`, 그리고 각 서버의 로컬 실행 예시. 모두 로컬/셀프호스트 개발 엔드포인트이므로 평문 자체는 통상적입니다. 다만 이 파일 자신이 security 섹션에서 'Always deploy local servers behind a reverse proxy that terminates TLS and enforces auth' 를 권고하고 있으므로, **예시 URL을 그대로 운영에 복사하지 말 것**이 요점입니다 — OpenAI 호환 `/v1` 경로에는 Authorization 헤더와 프롬프트·응답 전문이 실리고, 대부분의 로컬 서버는 기본적으로 인증 없이 열립니다(예시의 `api_key='None'` / `'EMPTY'` 가 그 증거). 호스트 간 또는 클러스터 외부로 나가는 구간은 반드시 https 로 종단하세요.",
   "sources": [
     "https://platform.openai.com/docs/api-reference/chat",
     "https://platform.openai.com/docs/api-reference/embeddings",

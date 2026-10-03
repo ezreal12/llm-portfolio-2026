@@ -1,4 +1,33 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다.",
+    "superseded": [
+      {
+        "claim": "other_tools 목록에 \"AutoAWQ\" (https://github.com/casper-hansen/AutoAWQ) 를 AWQ 구현체로 아카이브 표기 없이 기재",
+        "current": "AutoAWQ는 2025-05-11 read-only 아카이브(최종 0.2.9). 측정 대상 체크포인트 생성은 llm-compressor 0.14.0으로",
+        "source": "P1_quantization/research_v2_llm_compressor_v014.json"
+      },
+      {
+        "claim": "other_tools 의 \"AutoGPTQ / GPTQModel\" 병기",
+        "current": "GPTQModel 7.5.0 단독 (AutoGPTQ는 2025-04 아카이브)",
+        "source": "P1_quantization/research_quantization_techniques.json"
+      },
+      {
+        "claim": "GGUF 처리량/메모리 측정 테이블의 기준 모델 Qwen2.5-7B-Instruct, Qwen2.5-1.5B-Instruct",
+        "current": "Qwen3-8B / Qwen3.6-27B (이 파일은 이미 Qwen3-8B W3A16 AWQ PPL / C4 PPL 수치를 별도로 포함)",
+        "source": "P1_quantization/research_v2_qwen3_8_and_speculative.json"
+      }
+    ],
+    "still_valid": [
+      "양자화 품질 메트릭 정의와 사용법 — 이 파일의 고유 핵심 주제 (perplexity, KL divergence, 다운스트림 정확도, tok/s, peak RSS, VRAM)",
+      "wikitext-2 / C4 퍼플렉시티 측정 절차와 재현 가능한 명령줄",
+      "lm-evaluation-harness 백엔드별(hf / vllm / sglang) 양자화 모델 평가 방법",
+      "recommended_pipeline (측정 순서와 합격 기준 설정법)"
+    ]
+  },
   "topic": "Quantization Quality Evaluation Metrics 2026",
   "research_date": "2026-09-29",
   "sources": [

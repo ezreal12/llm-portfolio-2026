@@ -67,7 +67,17 @@
       "url": "https://www.braintrust.dev/docs/changelog",
       "type": "changelog",
       "title": "Braintrust product updates (September 2026)",
-      "notes": "Recent 2026 additions: Python workflow evaluations (provider batch APIs with polling/webhooks), application logs with severity filtering and SQL, OpenInference tracing map, JS span plugins for local redaction, Pattern frequency with scheduled runs, AI provider setup redesign with model restrictions, Loop thread sharing, Trace Grok + Google Antigravity sessions, observability templates, Metric columnstore for faster log filtering, SQL SELECT DISTINCT, Patterns (auto-investigation with GPT-6 Astra + GPT-5.6), Debugger (failure mode analysis), Loop (Braintrust-managed runtime, cross-project, with auto-accept writes), Loop automations (scheduled runs), Blind reviews, Required scores, project groups (Enterprise). Built-in models include DeepSeek V4.1 Flash, GLM-5.3 Flash, Kimi K3, TypeSafe Jev. CLI tool bt v0.21.0."
+      "notes": "Recent 2026 additions: Python workflow evaluations (provider batch APIs with polling/webhooks), application logs with severity filtering and SQL, OpenInference tracing map, JS span plugins for local redaction, Pattern frequency with scheduled runs, AI provider setup redesign with model restrictions, Loop thread sharing, Trace Grok + Google Antigravity sessions, observability templates, Metric columnstore for faster log filtering, SQL SELECT DISTINCT, Patterns (auto-investigation with GPT-6 Astra + GPT-5.6), Debugger (failure mode analysis), Loop (Braintrust-managed runtime, cross-project, with auto-accept writes), Loop automations (scheduled runs), Blind reviews, Required scores, project groups (Enterprise). Built-in models include DeepSeek V4 Flash 0731, GLM-5.3 Flash, Kimi K3, TypeSafe Jev. CLI tool bt v0.21.0.",
+      "_corrected_2026_10_03": {
+        "field": "notes — Braintrust 내장 모델 표기",
+        "was": "DeepSeek V4.1 Flash",
+        "now": "DeepSeek V4 Flash 0731",
+        "why": "'DeepSeek V4.1 Flash'는 오기입니다. DeepSeek 공식 문서 표기는 'DeepSeek V4 Flash 0731'이며, 같은 파일의 braintrust 본문(line 200 부근, built-in models 목록)은 이미 올바른 'DeepSeek V4 Flash 0731'을 쓰고 있었습니다 — 즉 파일 내부에 표기 불일치가 있었습니다.",
+        "authority": "ERRATA_V4_1.md 정정 섹션 (\"Braintrust 내장 모델명: 'DeepSeek V4.1 Flash' → 공식 문서 표기 'DeepSeek V4 Flash 0731'\")",
+        "related": "ERRATA_V4_1.md는 DeepSeek V4 규모도 공식 카드 기준 V4-Flash 284B/13B, V4-Pro 1.6T/49B로 확정했고 291B·1.7T 병기는 삭제했습니다."
+      },
+      "_inconsistent_cleanup": true,
+      "_inconsistent_cleanup_detail": "같은 파일 안에서 동일 모델이 두 가지로 표기되어 있었습니다: sources[].notes(line 70)는 'DeepSeek V4.1 Flash'(오기), braintrust 본문 built_in_models(line 200 부근)는 'DeepSeek V4 Flash 0731'(정확). v2~v3 정리 단계가 파일 전체를 일관되게 훑지 않아 한쪽만 교정된 흔적입니다. 2026-10-03에 양쪽을 'DeepSeek V4 Flash 0731'로 통일했습니다. 동일 패턴의 미교정 사례가 P3_evaluation/research_v2_inspect_ai.json:38에 남아 있습니다('DeepSeek V4.1 Flash')."
     },
     {
       "url": "https://www.braintrust.dev/customers",
@@ -202,7 +212,28 @@
           "init_function() to invoke saved Braintrust functions as tasks or scorers"
         ],
         "playground_annotations": "Pro/Enterprise feature for ongoing prompt optimization",
-        "source": "https://www.braintrust.dev/docs/changelog"
+        "source": "https://www.braintrust.dev/docs/changelog",
+        "_restored_by": "ERRATA_V4_1.md",
+        "_corrected_2026_10_03": {
+          "subject": "Braintrust 내장 모델 목록의 '미래 모델명' 판정 해제",
+          "status": "실재 확인 — 날조 아님. 복원/유지 확정",
+          "verified_real": [
+            "GLM-5.3 Flash",
+            "Kimi K3",
+            "GLM-5.2",
+            "DeepSeek V4 Flash 0731",
+            "GPT-6 Astra",
+            "GPT-6 Luna",
+            "GPT-6 Sol",
+            "GPT-5.6 Sol",
+            "GPT-5.6 Terra",
+            "GPT-5.6 Luna"
+          ],
+          "evidence": "ERRATA_V4_1.md 복원표: GLM-5.3 Flash / Kimi K3 — https://www.braintrust.dev/docs/admin/billing/faq. ERRATA_V4_1.md 정정 섹션: 'GLM-5.2, GPT-6 Astra/Luna/Sol, GPT-5.6 Sol/Terra/Luna도 내장 목록에 있음'.",
+          "history": "v2~v3 정리 단계가 이 이름들을 'fabricated'로 오판해 `[REMOVED_FABRICATION:GLM-5.3 Flash]` / `[REMOVED_FABRICATION:Kimi K3]` 형태로 지웠던 이력이 P3_evaluation/ADVERSARIAL_VERIFICATION_V3.json:16 에 남아 있습니다. ERRATA v4.1이 웹 검증으로 전부 실재를 확인해 원문 복원했고, 2026-10-03 전수 재검토에서 이 파일에 마커가 남아 있지 않음을 확인했습니다(복원 완료 상태).",
+          "_citation_safety": "**이 이름들을 OpenAI/Anthropic/DeepSeek API의 model id로 직접 인용하지 마세요.** 검증된 출처는 'Braintrust가 자사 플랫폼에서 서빙하는 내장 모델 목록'(braintrust.dev 문서)이며, 벤더 공식 API 카탈로그에서 해당 id가 제공된다는 증거는 아닙니다. OpenAI model id로 직접 인용해도 안전한 선은 gpt-5.6까지이고, gpt-6 계열은 반드시 'Braintrust 내장 목록' 또는 'Phoenix 릴리즈 노트' 출처를 병기해 인용하세요.",
+          "do_not_trust": "이 파일의 ADVERSARIAL_VERIFICATION_V3.json 기반 'fabricated' 판정과 LATEST/PARTIAL 점수는 위 오판에 근거한 부분이 있어 신뢰하지 말 것 (ERRATA_V4_1.md 주의 섹션)."
+        }
       }
     },
     "pricing": {

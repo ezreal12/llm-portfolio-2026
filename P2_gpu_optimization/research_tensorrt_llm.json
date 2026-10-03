@@ -1,4 +1,19 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "VERIFIED_CURRENT",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료지만, 전수 재검토에서 교체 대상 구버전 주장을 찾지 못했습니다. TensorRT-LLM 1.3.0(rc29, 2026-09-29) 1.x 라인, PyTorch 2.14, Triton 3.8, CUDA Toolkit 13.2 pip wheel, NVFP4/MXFP4, NIXL, Wide-EP 가 모두 이미 반영되어 있습니다. \"TensorRT-LLM 0.20+\" 같은 0.x 계열 표기는 이 파일에 존재하지 않습니다. superseded 는 의도적으로 빈 배열입니다 — 추측으로 채우지 않았습니다.",
+    "superseded": [],
+    "still_valid": [
+      "TensorRT-LLM 1.3.0rc29 버전 정보와 1.3 사이클 breaking changes 목록",
+      "소비자 GPU 배포 현실 (RTX 4090 sm_89 / RTX 3090 sm_86 는 공식 supported-hardware 목록에 없고 best-effort, RTX 5090 sm_120 / DGX Spark 가 공식 Blackwell SKU)",
+      "양자화 하드웨어 지원 매트릭스 (NVFP4/MXFP4는 Blackwell 전용, Ada는 W4A16/W4A8/FP8 rowwise까지)",
+      "엔진 빌드 워크플로우와 컨테이너 태그",
+      "경쟁 프레임워크 비교(vLLM / SGLang / LMDeploy / exllamav2) 및 선택 가이드",
+      "speculative decoding 6종과 sparse attention 계열 정리"
+    ]
+  },
   "topic": "TensorRT-LLM 2026",
   "research_date": "2026-09-29",
   "sources": [

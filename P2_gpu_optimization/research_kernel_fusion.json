@@ -1,4 +1,34 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다. 이 파일은 FlashAttention v4(flash-attn-4, CuTeDSL, Hopper+Blackwell, cu13)를 이미 정확히 문서화했습니다. 남은 구버전 주장은 recommendations 섹션의 권장 스택뿐입니다.",
+    "superseded": [
+      {
+        "claim": "training_default.stack = \"PyTorch 2.x + torch.compile + FlashAttention-3 (Hopper) or FlashAttention-2 (Ampere/Ada) + FSDP\"",
+        "current": "PyTorch 2.14.0 + torch.compile + FlashAttention-4 (CuTeDSL, Hopper/Blackwell) + FSDP. FA-2/FA-3는 Ada/Hopper 레거시 fallback",
+        "source": "P2_gpu_optimization/research_v2_pytorch_214_nvgemm.json, 같은 파일의 flash_attention.v4 항목"
+      },
+      {
+        "claim": "inference_default.stack = \"vLLM with PagedAttention + FlashAttention-2/3 decode path + ...\"",
+        "current": "vLLM v0.30.0 + FlashInfer v0.7.0 / TRTLLM-GEN / FlashMLA / FlashAttention-3(Blackwell) 백엔드 선택",
+        "source": "P2_gpu_optimization/research_vllm_sglang.json, P2_gpu_optimization/research_v2_flashinfer_cutlass.json"
+      },
+      {
+        "claim": "sliding window 설명에서 \"FlashAttention 2.x exposes window_size=(left,right)\" 를 현행 API로 제시",
+        "current": "flash-attn-4 기준으로 재확인 필요. FA-2 API 설명 자체는 레거시로만 유효",
+        "source": "같은 파일의 flash_attention.v4 항목"
+      }
+    ],
+    "still_valid": [
+      "커널 퓨전 원리 — 이 파일의 고유 핵심 주제 (메모리 바운드 연산 묶기, HBM 왕복 제거, epilogue 퓨전)",
+      "FlashAttention v1→v2→v3→v4 계보와 각 세대의 알고리즘적 차이(타일링, 온라인 소프트맥스, WGMMA/TMA, CuTeDSL)",
+      "어텐션 변형 비교 (GQA/MQA, sliding window, linear attention)",
+      "KV 캐시 레이아웃과 PagedAttention 설계",
+      "torch.compile 이 주변 연산을 어떻게 퓨즈하는지에 대한 설명"
+    ]
+  },
   "topic": "LLM Attention Optimization & Kernel Fusion 2026",
   "research_date": "2026-09-29",
   "sources": [

@@ -211,6 +211,8 @@
     "phoenix_mcp_pkg_path": "https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-mcp",
     "endpoint_format": "<your-phoenix-base-url>/mcp — requires Phoenix 19.0.0+",
     "default_local_endpoint": "http://localhost:6006/mcp",
+    "_url_note": "non-TLS",
+    "_url_note_detail": "default_local_endpoint 는 비-TLS URL입니다. 로컬 개발 루프백 기본값이므로 정상이지만, 프로덕션/공유 Phoenix 인스턴스에서는 https:// 로 전환해야 합니다. 이 서버의 auth 는 OAuth 2.0 Bearer 토큰 또는 PHOENIX_API_KEY 를 쓰므로 평문 전송 시 크레덴셜과 트레이스 본문(프롬프트/응답 전문)이 노출됩니다 — RFC 9728 protected-resource metadata 도 TLS 전제로 설계되어 있습니다.",
     "transport": "Streamable HTTP (RFC 9728 protected-resource metadata at /.well-known/oauth-protected-resource/mcp)",
     "auth": {
       "primary": "OAuth 2.0 (authorization code + PKCE) — Phoenix acts as its own authorization server with dynamic client registration",

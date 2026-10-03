@@ -1,4 +1,56 @@
 {
+  "_known_issues": {
+    "reviewed": "2026-10-03",
+    "authority": "ERRATA_V4_1.md",
+    "issues": [
+      {
+        "id": "llm-compressor #3237",
+        "url": "https://github.com/vllm-project/llm-compressor/issues/3237",
+        "affects": "v0.14.0",
+        "severity": "HIGH — 정확성 버그",
+        "summary": "v0.14.0에서 attention 양자화를 수행하면 초기화되지 않은(uninitialized) q_scale 값이 체크포인트에 저장됩니다. 캘리브레이션 중 hooked attention이 우회되어 스케일이 채워지지 않는 것이 원인입니다.",
+        "reported_at": "2026-09-28",
+        "reported_by": "@surajsharan",
+        "expected_fix": "v0.14.1 패치 또는 v0.15.0",
+        "action": "어텐션 양자화 실험은 v0.14.1 출시를 기다릴 것. v0.14.0으로는 weight-only / W8A8 / NVFP4 weight 경로만 신뢰할 수 있습니다.",
+        "also_recorded_at": "roadmap_v015_plus.known_post_v014_bug (이 파일 내부)"
+      }
+    ]
+  },
+  "_hardware_reality": {
+    "scope": "개인 단일 GPU(소비자용 RTX) 환경에서 이 파일의 기법을 실제로 돌릴 수 있는지에 대한 제약",
+    "nvfp4_mxfp4_native": {
+      "requires": "Blackwell — RTX 5090 (SM120), B100 / B200 (SM100)",
+      "not_possible": "RTX 4090 (Ada, SM89) 불가. RTX 3090 (Ampere, SM86) 불가",
+      "fallback": "vLLM Marlin FP4 fallback은 메모리 이득만 있고 속도 이득은 0 (FP4 텐서코어가 없어 dequant 후 연산)",
+      "workaround": "FP-Quant의 pseudoquantization 모드를 쓰면 Blackwell 없이도 NVFP4/MXFP4의 *품질*(퍼플렉시티/정확도)만은 검증 가능. 속도 측정은 불가."
+    },
+    "flashattention_3": {
+      "requires": "Hopper (sm_90) 전용 — WGMMA / TMA 기반",
+      "not_possible": "RTX 4090 (Ada sm_89) 불가, RTX 5090 (Blackwell sm_120) 도 불가"
+    },
+    "tensorrt_llm": {
+      "official_support": "RTX 5090 (sm_120) / DGX Spark 이상, 그리고 Ada 데이터센터 카드(L20/L40/L40S)",
+      "not_listed": "RTX 4090 (sm_89), RTX 3090 (sm_86) 은 공식 supported-hardware 목록에 없음 — best-effort",
+      "practical": "RTX 4090/3090에서는 vLLM / SGLang / llama.cpp / exllamav2 가 현실적인 경로"
+    },
+    "multi_gpu_only": {
+      "features": [
+        "MegaMoE",
+        "NCCL-EP",
+        "NIXL (disaggregated KV transfer)",
+        "DeepEP",
+        "Wide-EP"
+      ],
+      "requires": "8xB200 또는 GB200 NVL72 급 노드",
+      "not_possible": "단일 GPU 불가. 단일 GPU에서는 코드 리딩/설계 이해까지만 가능"
+    },
+    "mig": "MIG는 소비자용 RTX에서 불가 (A100 / H100 / H200 / B200 전용)",
+    "portfolio_implication": "이 파일의 Blackwell/멀티노드 전용 수치는 개인 환경에서 재현할 수 없습니다. 포트폴리오에는 (a) 재현 가능한 단일 GPU 실험(INT4/AWQ/GPTQ/FP8-on-Ada, FP-Quant pseudoquant 품질 검증)과 (b) 재현 불가한 인용 수치를 명확히 분리해 기술하세요.",
+    "reviewed": "2026-10-03",
+    "authority": "ERRATA_V4_1.md",
+    "file_specific": "llm-compressor로 NVFP4/MXFP4 체크포인트를 *생성*하는 것은 Ada(RTX 4090)에서도 가능하지만, 그 체크포인트를 네이티브 속도로 *서빙*하려면 Blackwell이 필요합니다. REAP DDP / 대형 MoE 레시피는 다중 GPU를 전제합니다."
+  },
   "topic": "llm-compressor v0.14.0 (Sep 2026) Latest Features",
   "research_date": "2026-09-29",
   "version": "v2 (re-research)",

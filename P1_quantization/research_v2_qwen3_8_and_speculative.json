@@ -1,4 +1,38 @@
 {
+  "_hardware_reality": {
+    "scope": "개인 단일 GPU(소비자용 RTX) 환경에서 이 파일의 기법을 실제로 돌릴 수 있는지에 대한 제약",
+    "nvfp4_mxfp4_native": {
+      "requires": "Blackwell — RTX 5090 (SM120), B100 / B200 (SM100)",
+      "not_possible": "RTX 4090 (Ada, SM89) 불가. RTX 3090 (Ampere, SM86) 불가",
+      "fallback": "vLLM Marlin FP4 fallback은 메모리 이득만 있고 속도 이득은 0 (FP4 텐서코어가 없어 dequant 후 연산)",
+      "workaround": "FP-Quant의 pseudoquantization 모드를 쓰면 Blackwell 없이도 NVFP4/MXFP4의 *품질*(퍼플렉시티/정확도)만은 검증 가능. 속도 측정은 불가."
+    },
+    "flashattention_3": {
+      "requires": "Hopper (sm_90) 전용 — WGMMA / TMA 기반",
+      "not_possible": "RTX 4090 (Ada sm_89) 불가, RTX 5090 (Blackwell sm_120) 도 불가"
+    },
+    "tensorrt_llm": {
+      "official_support": "RTX 5090 (sm_120) / DGX Spark 이상, 그리고 Ada 데이터센터 카드(L20/L40/L40S)",
+      "not_listed": "RTX 4090 (sm_89), RTX 3090 (sm_86) 은 공식 supported-hardware 목록에 없음 — best-effort",
+      "practical": "RTX 4090/3090에서는 vLLM / SGLang / llama.cpp / exllamav2 가 현실적인 경로"
+    },
+    "multi_gpu_only": {
+      "features": [
+        "MegaMoE",
+        "NCCL-EP",
+        "NIXL (disaggregated KV transfer)",
+        "DeepEP",
+        "Wide-EP"
+      ],
+      "requires": "8xB200 또는 GB200 NVL72 급 노드",
+      "not_possible": "단일 GPU 불가. 단일 GPU에서는 코드 리딩/설계 이해까지만 가능"
+    },
+    "mig": "MIG는 소비자용 RTX에서 불가 (A100 / H100 / H200 / B200 전용)",
+    "portfolio_implication": "이 파일의 Blackwell/멀티노드 전용 수치는 개인 환경에서 재현할 수 없습니다. 포트폴리오에는 (a) 재현 가능한 단일 GPU 실험(INT4/AWQ/GPTQ/FP8-on-Ada, FP-Quant pseudoquant 품질 검증)과 (b) 재현 불가한 인용 수치를 명확히 분리해 기술하세요.",
+    "reviewed": "2026-10-03",
+    "authority": "ERRATA_V4_1.md",
+    "file_specific": "NVFP4 speculative 체크포인트(예: Koopah/Qwen3.6-35B-A3B-NVFP4-DSPARK)는 Blackwell 전용입니다. 반면 EAGLE3/DSpark speculative decoding 헤드 자체는 1-3B 규모라서 단일 24GB GPU에서 INT4/AWQ 양자화 실험이 가능한 드문 재현 가능 항목입니다 — 포트폴리오 실험 후보로 적합합니다."
+  },
   "topic": "Qwen3.8 Ultra-Large MoE + DSpark/EAGLE3 Speculative Decoding 2026",
   "research_date": "2026-09-29",
   "version": "v2 (re-research)",
@@ -264,7 +298,17 @@
       "restored_models": [
         "Qwen3.5-397B-A17B",
         "Qwen3.6-27B (dense, multimodal)"
-      ]
+      ],
+      "_restored_by": "ERRATA_V4_1.md",
+      "_corrected_2026_10_03": {
+        "finding": "2026-10-03 전수 재검토 시점에 이 파일의 '삭제/날조' 지시는 이미 철회되어 있었습니다. [REMOVED_FABRICATION:...] 리터럴 마커도 남아 있지 않습니다.",
+        "verified_real": [
+          "Qwen/Qwen3.5-397B-A17B — HuggingFace 체크포인트 2026-02-16, 397B total / 17B active, Apache-2.0, FP8/GPTQ-Int4 변형 존재",
+          "Qwen/Qwen3.6-27B — HuggingFace 체크포인트 2026-04-22, 27B dense multimodal, Apache-2.0, SWE-bench Verified 77.2"
+        ],
+        "action_taken": "추가 복원 작업 없음. 철회 상태 확인 및 _restored_by 출처 명시만 기록.",
+        "authority": "ERRATA_V4_1.md"
+      }
     }
   },
   "speculative_decoding": {

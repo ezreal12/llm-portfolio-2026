@@ -1,4 +1,59 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json 및 INTEGRATION_MAP.md를 우선하세요.",
+    "superseded": [
+      {
+        "claim": "frameworks.playwright — 브라우저 E2E 러너로서의 Playwright만 다루고 `playwright.dev/docs/intro`를 인용한다. Playwright **MCP** 서버는 등장하지 않는다.",
+        "current": "2026년에는 Playwright MCP 서버로 에이전트/코딩 어시스턴트가 접근성 트리 기반으로 브라우저를 구동하는 경로가 추가됐다. LLM 채팅 UI의 E2E를 사람이 작성한 셀렉터 없이 검증하거나, 에이전트형 테스트 생성에 쓴다. 같은 P6 폴더에 전용 리서치가 있다.",
+        "source": "P6_integration/research_v2_playwright_mcp.json (topic: 'Playwright MCP Server (2026)', overview, features, mcp_integration, client_integrations)"
+      },
+      {
+        "claim": "frameworks 섹션의 LLM 평가 프레임워크가 DeepEval과 LangSmith 두 개뿐이다. 이 포트폴리오 P3의 주 라이브러리인 RAGAS, 그리고 Langfuse / Opik / Arize Phoenix / Inspect AI가 없다.",
+        "current": "P3 기준 스택: RAGAS v0.4.3(⚠️ 레포가 vibrantlabsai/ragas로 이관, context_relevancy 폐기 → ragas.metrics.collections.*, MLflow 필수 의존), Langfuse app v4.47.0 / Python SDK 4.15.6(v2 API deprecated, get_client() + start_as_current_observation / @observe), TruLens 2.14.0, lm-evaluation-harness v0.4.x, Opik(Apache-2.0), Arize Phoenix v20.16.0(⚠️ Elastic License 2.0 — OSI 승인 아님), Inspect AI 0.3.272. 한국어 벤치마크는 KMMLU(35,030문항/45과목, 인간 평균 62.6%) / KMMLU-Pro / KoBEST / KLUE / Ko-LongBench.",
+        "source": "P3_evaluation/research_v2_*.json (arize_phoenix, confident_deepeval, inspect_ai, opik), P3_evaluation/research_ragas.json, P4_mlops/research_v2_helicone_langfuse_v447.json"
+      },
+      {
+        "claim": "coverage.dashboards_2026 — 'LangSmith Experiments, Confident AI, Braintrust / Helicone, Cypress UI Coverage, Codecov / SonarQube'. 오픈소스 셀프호스팅 옵션과 OTel 기반 선택지가 없다.",
+        "current": "Langfuse(OSS, OTel 네이티브, 셀프호스팅 무료), Opik(Apache-2.0), Arize Phoenix(단 Elastic License 2.0), Inspect AI를 함께 둔다. 라이선스 구분이 중요하다 — Phoenix는 OSI 오픈소스가 아니다.",
+        "source": "P3_evaluation/research_v2_arize_phoenix.json, research_v2_opik.json, P4_mlops/research_v2_helicone_langfuse_v447.json"
+      },
+      {
+        "claim": "(누락) 서비스 메시 / 네트워크 계층을 E2E 테스트 환경에서 다루지 않는다. 테스트가 네트워크 정책·mTLS 경로를 통과하는지 검증하는 항목이 없다.",
+        "current": "Cilium(eBPF, 사이드카 0)을 CNI/Gateway API 데이터플레인으로 쓸 경우, Hubble 플로우 로그로 E2E 테스트 중 실제 L7 경로·identity·HTTP 상태를 확인할 수 있다. 활성 릴리스 v1.20.2 / v1.19.8 / v1.18.14 (v1.17 EOL).",
+        "source": "P6_integration/research_v2_cilium_service_mesh.json (cilium_overview.active_releases_as_of_2026_09_15, core_capabilities, performance_for_llm)"
+      },
+      {
+        "claim": "(누락) 성능/자원 회귀를 코드 수준에서 귀인하는 수단이 없다. coverage.classic_line_coverage는 라인 커버리지 도구만 제시한다.",
+        "current": "연속 프로파일링(Pyroscope / Parca)을 CI/스테이징에 붙여 커밋 간 CPU/GPU 핫스팟 변화를 비교한다. LLM 서빙 회귀는 보통 '테스트는 통과하지만 토큰당 비용이 올라간' 형태로 나타나므로 라인 커버리지로는 잡히지 않는다. Parca는 eBPF 무계측, Pixie는 오버헤드 <5%.",
+        "source": "P6_integration/research_v2_continuous_profiling.json (executive_summary, llm_serving_use_cases), research_v3_quantconfig_karpenter_ebpf.json (ebpf_observability.pixie)"
+      },
+      {
+        "claim": "frameworks / cicd 섹션 전체에 버전 핀이 없다 (Playwright, Cypress, pytest, DeepEval, LangSmith 모두 버전 미표기).",
+        "current": "버전을 적지 않으면 '2026년 최신'이라는 주장이 검증 불가다. 최소한 P3 계열은 RAGAS v0.4.3 / Langfuse SDK 4.15.6 / Inspect AI 0.3.272 / Arize Phoenix v20.16.0 / TruLens 2.14.0로 핀을 걸고, 테스트 러너는 CI 락파일로 고정한다. KServe 측 참고: v0.21.0이 Python 3.13을 지원하기 시작했다(PR #5897).",
+        "source": "P3_evaluation/research_v2_*.json, P4_mlops/research_v2_kserve_llmd.json (kserve_v021.new_features)"
+      },
+      {
+        "claim": "(누락) 부하 테스트와의 접점이 없다. 스트리밍 E2E가 토큰 레벨 지연(TTFT/ITL)을 검증하는 항목이 없다.",
+        "current": "토큰 레벨 지연 회귀는 `vllm bench serve` / GuideLLM으로 측정한다(범용 도구로는 불가). 같은 폴더 research_load_testing.json이 도구·공식·anti-pattern을 모두 담고 있으며, INTEGRATION_MAP.md §N-2 체크리스트가 E2E와 부하 검증을 하나로 묶었다.",
+        "source": "P6_integration/research_load_testing.json (load_tools.llm_native, streaming_validation), P6_integration/INTEGRATION_MAP.md §N-2"
+      }
+    ],
+    "still_valid": [
+      "3계층 테스트 구조 — 브라우저 E2E 러너(채팅 UI) + Python 테스트 러너(백엔드·LLM 호출 코드) + LLM 평가 프레임워크(같은 러너에 플러그인). 프레임워크 버전만 갈아끼우면 그대로 유효하다.",
+      "nondeterministic_testing.patterns_2026 — 비결정성 대응 패턴들(결정적 시드·temperature=0 고정, 메트릭 기반 단정, route()/cy.intercept()로 프로바이더 응답 스터빙).",
+      "snapshot_testing — UI 스냅샷 / API 스냅샷 / 트레이스 스냅샷의 3종 구분.",
+      "contract_testing — Pact 소비자 주도 계약은 에이전트가 호출하는 HTTP 툴(검색 API, CRM, 내부 RAG 엔드포인트)에 적용하고 LLM 프로바이더 자체는 테스트 대상이므로 계약을 만들지 않는다는 판단. 모든 구조화 출력을 JSON Schema로 검증하고 PR에서 스키마 diff를 본다. Pact Broker can-i-deploy로 릴리스 게이팅.",
+      "coverage.limitations_for_llm — 100% 라인 커버리지가 LLM 호출의 엣지 입력 정확성을 전혀 보장하지 않으며, 프롬프트 로직은 제어 흐름이 아니라 문자열에 있어 브랜치 커버리지가 놓친다는 지적.",
+      "coverage.ai_specific_metrics — 프롬프트 커버리지(input_intent × prompt_variant × model_version 매트릭스), 데이터셋 커버리지(프로덕션 intent 대비 골든 데이터셋 overlap), behavior/trajectory 커버리지(에이전트 상태×툴×분기), 리스크 기반 커버리지(PII 유출·규제 주제 환각·탈옥 각각 전용 테스트), 프롬프트 변이 테스트(부정·역할 교체·순서 섞기 후 메트릭 안정성 요구).",
+      "cicd.llm_eval_jobs_in_ci — 빠른 모킹 테스트가 머지를 게이팅하고 실모델 eval은 야간/온디맨드로 분리, PR당 토큰 비용 상한, CI 저지 모델은 저렴한 것으로, 빌드 내 동일 프롬프트 응답 캐시, 게이트 로직은 '전부 통과 + 골든 데이터셋 메트릭 X% 이상 회귀 없음'.",
+      "cicd.playwright_in_ci / cypress_in_ci / pytest_in_ci 패턴(샤딩, 실패 시에만 trace/video 아티팩트, 캐시 전략, --junitxml, pytest -n auto, --lf).",
+      "test_data — PII 처리 원칙, 데이터 신선도, 저장 전략.",
+      "regression_testing.golden_datasets + experiment_loop 구조."
+    ]
+  },
   "topic": "LLM E2E Testing 2026",
   "research_date": "2026-09-29",
   "sources": [

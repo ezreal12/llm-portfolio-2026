@@ -1,4 +1,25 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다. 이 파일은 vLLM v0.30.0 과 SGLang v0.5.20 을 이미 반영하고 있어 엔진 버전 정보는 최신입니다. 구버전 주장은 AWQ 백엔드 귀속 1건뿐입니다.",
+    "superseded": [
+      {
+        "claim": "{\"name\": \"AWQ\", \"backends\": [\"AutoAWQ\"], ...} — AWQ 체크포인트 생성 백엔드를 AutoAWQ로 귀속",
+        "current": "AutoAWQ는 2025-05-11 read-only 아카이브(최종 0.2.9). 생성 경로는 llm-compressor 0.14.0이고 vLLM 측은 AWQ/AWQ-Marlin 커널로 로드",
+        "source": "P1_quantization/research_v2_llm_compressor_v014.json, P1_quantization/research_quantization_techniques.json"
+      }
+    ],
+    "still_valid": [
+      "vLLM v0.30.0 릴리스 정보(CUDA 13.0 기본 휠, CUDA 12.9/ROCm 7.0/XPU/CPU 백엔드, 0.30에서 GPTQ g_idx 제거)",
+      "SGLang v0.5.20 (CUDA 13 기본, v0.5.19 이후) — 2026 주요 엔진",
+      "두 엔진의 양자화 포맷 지원 매트릭스와 하드웨어 제약 (Marlin MXFP4 Turing 미지원, bitsandbytes AMD/Intel/CPU 미지원 등)",
+      "어텐션 백엔드 선택(FlashInfer / TRTLLM-GEN / FlashMLA / Triton / FlashAttention-3 Blackwell)",
+      "KV 캐시 포맷(FP8 / MXFP8·MXFP4 / NVFP4)",
+      "RadixAttention vs PagedAttention, 구조화 출력, 컨테이너·프로덕션 배포 구성"
+    ]
+  },
   "topic": "vLLM & SGLang 2026",
   "research_date": "2026-09-29",
   "sources": [

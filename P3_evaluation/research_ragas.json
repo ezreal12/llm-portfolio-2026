@@ -1,6 +1,45 @@
 {
   "topic": "RAGAS Framework 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 주의: 이 파일의 vs_competitors 블록(경쟁사 서술)은 신뢰 금지 — DeepEval 관련 서술에서 실제 오류가 확인되었습니다. 경쟁 도구는 반드시 해당 도구의 v2 파일(research_v2_confident_deepeval.json, research_v2_arize_phoenix.json, research_v2_opik.json, research_v2_maxim_braintrust.json, research_v2_inspect_ai.json)을 1차 출처로 쓰세요.",
+    "superseded": [
+      {
+        "claim": "vs_competitors.deepeval.weaknesses: 'No native synthetic testset generation from documents (Ragas KnowledgeGraph is unique)' (line 510) 및 decision_matrix.choose_ragas_when의 'You need synthetic testset generation from documents' 독점 함의",
+        "current": "틀림. DeepEval에는 네이티브 Golden Synthesizer가 있어 docs / contexts / scratch 로부터 goldens를 생성합니다. 합성 테스트셋 생성은 Ragas의 독점 기능이 아닙니다. Ragas의 차별점은 'KnowledgeGraph 기반' 접근(멀티홉 시나리오 합성)으로 좁혀서 서술해야 정확합니다.",
+        "source": "P3_evaluation/research_v2_confident_deepeval.json:47 (\"Golden Synthesizer: generate goldens from docs / contexts / scratch\"), :315 (\"Synthesizer 100% customizable\")"
+      },
+      {
+        "claim": "production_patterns.cost_optimization.use_cheaper_models_for_judge: 'Use gpt-4o-mini or Claude Haiku as judge LLM' 및 core_metrics / test_generation 코드 예제의 llm_factory(\"gpt-4o-mini\"), ChatOpenAI(model=\"gpt-4o\"), 'gpt-3.5-turbo'",
+        "current": "심판/생성 모델 세대가 구버전입니다. 2026년 세대로 교체 필요. 인용 안전선은 gpt-5.6까지이며, 그보다 상위(gpt-6 계열, Claude Opus/Sonnet 5.5 등)는 OpenAI/Anthropic API model id로 직접 인용하지 말고 Braintrust 내장 목록 / Phoenix 릴리즈 노트 / Inspect AI CHANGELOG 출처로만 인용할 것.",
+        "source": "ERRATA_V4_1.md (복원/정정 표), P3_evaluation/research_v2_maxim_braintrust.json:200, P3_evaluation/research_v2_inspect_ai.json:37"
+      },
+      {
+        "claim": "production_patterns.known_limitations: 'MultiModal metrics depend on vision-capable judge LLM (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro)'",
+        "current": "열거된 3개 모델 모두 구세대. 2026년 비전 심판 모델로 교체 필요(위와 동일한 인용 안전선 적용).",
+        "source": "ERRATA_V4_1.md"
+      },
+      {
+        "claim": "version_info.github_stars '15.9k' / vs_competitors.ragas.strengths 'Apache-2.0 open source, 15.9k stars'",
+        "current": "2026-09-29 시점 스냅샷. 2026-10-03 기준 재확인하지 않았으므로 숫자를 단독 근거로 인용하지 말 것.",
+        "source": "미검증 (point-in-time snapshot)"
+      }
+    ],
+    "still_valid": [
+      "latest_version v0.4.3 (2026-01-13) — 이 파일은 이미 최신. '0.2+' 같은 구버전 표기는 이 파일에 없음",
+      "레포 이관 explodinggradients/ragas → vibrantlabsai/ragas — 이미 올바르게 기재됨(version_info.repo_url, maintainer)",
+      "legacy ragas.metrics API deprecated + v1.0에서 제거 예정 → ragas.metrics.collections 마이그레이션 (breaking_changes_v04)",
+      "aspect_critic / simple_criteria / AnswerSimilarity / ground_truths 제거 (v0.3.9, v0.4.x)",
+      "MLflow가 필수 의존으로 승격 (v0.4.0, cicd_integration.mlflow_integration)",
+      "메트릭명은 이미 collections 경로(ContextPrecision / ContextRecall / ContextRelevance)로 기재 — 폐기된 context_relevancy 표기는 이 파일에 없음",
+      "experiments-first 패러다임(@experiment), KnowledgeGraph 기반 testset 생성, agent 메트릭(TopicAdherence/ToolCallAccuracy/ToolCallF1/AgentGoalAccuracy), DSPyOptimizer MIPROv2"
+    ]
+  },
+  "_hardware_reality": "P3(평가)는 하드웨어 제약이 사실상 0이다. 로컬 심판은 Prometheus 2 7B(16GB 소비자 GPU), M-Prometheus 3B/7B, JudgeLRM 3B, HHEM-2.1(T5급, CPU 가능)로 전부 단일 GPU 또는 CPU에서 돌아간다. 자가호스팅 플랫폼도 동일하다: Opik `./opik.sh`(Apache-2.0, 전체 플랫폼), Phoenix(WASM + Deno 샌드박스로 외부 크레덴셜 없이 에어갭 가능), Langfuse(Docker Compose 단일 VM). 따라서 P3의 유일한 실질 제약은 LLM 심판 API 비용이며, 비용 설계(tiered cascade, Panel-of-Small-LLMs, 프롬프트 캐싱, DiskCacheBackend)가 하드웨어 설계보다 중요하다.",
+  "_license_warning": "Arize Phoenix는 Elastic License 2.0(ELv2)이다 — OSI 승인 오픈소스가 아니며, 소프트웨어 자체를 Arize AX와 경쟁하는 호스팅/관리형 서비스로 제공하는 것을 금지하는 조항이 있다(사내 내부 SaaS 사용은 허용). 한국 기업 법무/오픈소스 심사에서 마찰 요인이 된다. 자가호스팅이 필요하면 Opik(Apache-2.0, 전체 플랫폼) 또는 Langfuse(MIT core)를 권장한다. 근거: P3_evaluation/research_v2_arize_phoenix.json:37, :371, :404 / research_v2_opik.json:284.",
   "sources": [
     {
       "url": "https://docs.ragas.io/en/stable/",
@@ -507,9 +546,16 @@
         "Research-backed LLM-as-a-Judge"
       ],
       "weaknesses": [
-        "No native synthetic testset generation from documents (Ragas KnowledgeGraph is unique)",
+        "[CORRECTED 2026-10-03 — 원문 'No native synthetic testset generation from documents (Ragas KnowledgeGraph is unique)'는 오류] DeepEval에도 네이티브 Golden Synthesizer가 있다. Ragas의 실제 차별점은 합성 기능의 유무가 아니라 KnowledgeGraph 기반 멀티홉 시나리오 합성 방식이다.",
         "Less rich RAG-specific metric set vs Ragas"
-      ]
+      ],
+      "_corrected_2026_10_03": {
+        "corrected_claim": "No native synthetic testset generation from documents (Ragas KnowledgeGraph is unique)",
+        "why_wrong": "DeepEval ships a Golden Synthesizer that generates goldens from docs / contexts / scratch, and it is documented as 100% customizable.",
+        "evidence": "P3_evaluation/research_v2_confident_deepeval.json:47, :268, :315",
+        "authority": "ERRATA_V4_1.md 재검토 (2026-10-03)",
+        "scope_warning": "이 파일의 vs_competitors 블록 전체(trulens / deepeval / phoenix)는 1차 출처 미확인 서술이므로 신뢰하지 말 것. 각 도구의 research_v2_*.json을 사용하세요."
+      }
     },
     "phoenix": {
       "url": "https://phoenix.arize.com/",

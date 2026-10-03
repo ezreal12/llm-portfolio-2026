@@ -1,4 +1,25 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다. 전수 재검토 결과 이 파일의 버전 정보는 대부분 이미 최신입니다(CUDA Toolkit 13.4 / 13.4 Update 1, Tile C++ 13.3, Tile IR 13.4, Triton 3.8, PyTorch 2.14, NVFP4/MXFP4). 구버전 주장은 아래 FlashAttention 항목 1건뿐입니다.",
+    "superseded": [
+      {
+        "claim": "학습 경로/참고자료에서 FlashAttention-3(및 \"Tri Dao's FlashAttention-3 paper (2024)\")를 최신 어텐션 커널로 제시",
+        "current": "FlashAttention-4 (CuTeDSL, Hopper+Blackwell, pip install flash-attn-4) 및 FlashInfer v0.7.0. FA-3은 Hopper(sm_90) 전용 레거시 경로",
+        "source": "P2_gpu_optimization/research_kernel_fusion.json (v4 섹션), P2_gpu_optimization/research_v2_flashinfer_cutlass.json"
+      }
+    ],
+    "still_valid": [
+      "CUDA 기초 — 이 파일의 고유 핵심 주제 (스레드/블록/워프/워프 다이버전스, 공유메모리와 뱅크 충돌, 코얼레싱, occupancy)",
+      "CUDA 스트림/비동기 복사/CUDA Graphs 설명",
+      "cuda_versions_2026 과 minor_version_compatibility (12.x는 driver >=525 <580, 13.x는 driver >=580)",
+      "gpu_architectures_2026 (Ada sm_89 / Hopper sm_90 / Blackwell sm_100·sm_120) 세대별 능력표",
+      "PyTorch C++/CUDA extension (load_inline, torch.library 등록) 실습 경로",
+      "Nsight Systems / Nsight Compute 프로파일링 워크플로우와 12주 학습 로드맵"
+    ]
+  },
   "topic": "CUDA Programming for LLM Inference 2026",
   "research_date": "2026-09-29",
   "sources": [

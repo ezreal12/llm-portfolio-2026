@@ -177,6 +177,8 @@
       "status": "Beta (Sep 2026)",
       "summary": "Streamable-HTTP MCP server built directly into the Phoenix server at `<endpoint>/mcp`. No separate install required for Phoenix ≥ 19.0.0. Lets MCP-compatible clients (Claude Code, Codex, Cursor, VS Code, OpenCode, Gemini CLI, Antigravity, Windsurf) query and operate on Phoenix data (traces, datasets, experiments, prompts, sessions, annotations) directly from the IDE / CLI.",
       "endpoint_form": "<phoenix_base_url>/mcp (e.g. http://localhost:6006/mcp or https://phoenix.example.com/mcp)",
+      "_url_note": "non-TLS",
+      "_url_note_detail": "이 섹션(mcp_server) 및 아래 claude_code / gemini_cli / inspector 항목의 http://localhost:6006/mcp 는 비-TLS URL입니다. 로컬 개발 루프백 엔드포인트이므로 그 자체로는 정상 사용이지만, 프로덕션/공유 환경에서는 반드시 https:// (TLS 종단 프록시 뒤) 로 전환해야 합니다 — MCP 트래픽에는 Bearer 토큰과 트레이스 본문(프롬프트/응답 전문)이 실려 평문 노출 시 민감정보 유출이 됩니다.",
       "minimum_server_version": "Phoenix 19.0.0",
       "authentication": {
         "default": "OAuth 2.0 authorization code + PKCE. Phoenix acts as its own authorization server and supports dynamic client registration — no pre-configuration; client opens a browser window on first use to log in with the user's Phoenix account.",

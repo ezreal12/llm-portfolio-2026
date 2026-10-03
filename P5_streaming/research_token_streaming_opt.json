@@ -1,6 +1,47 @@
 {
   "topic": "Token Streaming Optimization 2026",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 알고리즘 수준 내용(continuous batching, PagedAttention, prefix sharing, 스케줄링 트레이드오프)은 버전 비의존이라 그대로 유효합니다. 구버전인 부분은 (a) 출처가 2023년 블로그에 과도하게 의존한다는 점, (b) 2026년 vLLM/KV 계층의 신규 기법이 빠진 점, (c) 애플리케이션 계층 캐싱이 빠진 점입니다.",
+    "superseded": [
+      {
+        "claim": "sources 의 핵심 근거가 **2023년 자료에 집중** — `https://blog.vllm.ai/2023/06/20/vllm.html`(PagedAttention 발표글)이 6회, `https://blog.vllm.ai/2023/11/14/notes-vllm-vs-deepspeed.html` 가 2회 인용되며 2026년 vLLM 릴리즈를 1차 근거로 쓰지 않음",
+        "current": "2023년 PagedAttention 글은 **개념 설명으로는 여전히 정확한 정전**이지만, 2026년 성능 수치·기본값·API 를 그것으로 뒷받침할 수는 없습니다. 현행 1차 근거는 vLLM **v0.30.0**(2026-09-22, 762 commits / 315 contributors) 릴리즈 노트와 개별 PR 번호입니다. 포트폴리오에서는 'PagedAttention 개념 = 2023 논문/블로그, 성능·기능 주장 = v0.30.0 릴리즈 태그 + PR' 로 출처를 분리 인용하세요(GitHub 릴리즈/PR URL 은 영구, blog.vllm.ai 경로는 깨지기 쉬움 — 실제로 P4 에서 404 3건이 확인되었습니다).",
+        "source": "P4_mlops/research_v2_vllm_v030.json (v030_release: date 2026-09-22, tag_commit ced6857afa0ea7b2e3f0846a62e1394e90f15607, scope) 및 같은 파일의 _url_status_audit"
+      },
+      {
+        "claim": "KV 캐시 계층 — kv_cache_sharing / prefix_sharing 이 **단일 GPU 메모리 내 블록 공유**(PagedAttention, prefix caching) 범위에 머물고, 계층적 오프로딩과 분리형 서빙이 다뤄지지 않음",
+        "current": "2026년 KV 계층은 GPU 를 넘어갑니다: **LMCache** 로 CPU/디스크까지 KV 를 티어링하고 KV+token-aware 라우팅으로 재사용률을 올립니다(Ray 2.58.0 에 통합). **llm-d v0.10.0** 은 KV-cache 티어링과 **PD(prefill/decode) 분리**를 담당하며, KServe v0.21.0 은 분리형 prefill 워커 spec(`--kv-transfer-config` 생성)을 제공합니다. **NVIDIA Dynamo v1.5.0** 도 같은 계층의 선택지입니다. 이 파일의 스케줄링/배칭 논의는 'PD 가 같은 GPU 에 있다'는 암묵 전제를 깔고 있어, 분리형 구성에서는 트레이드오프가 달라집니다.",
+        "source": "P4_mlops/research_v3_nvidia_dynamo_lmcache.json / research_v2_kserve_llmd.json:48 (prefill 워커 spec, PR #5880) / research_ray_bentoml.json:125 (LMCache KV offloading, Ray 2.58.0)"
+      },
+      {
+        "claim": "애플리케이션 계층 캐싱 부재 — metrics / latency_optimization 이 TTFT 를 핵심 지표로 다루면서 **프롬프트 캐싱**(프로바이더 측)을 전혀 언급하지 않음. 서버 측 prefix caching 만 다룸",
+        "current": "상용 API 를 쓰는 경로에서는 **OpenAI prompt caching 이 TTFT 를 가장 크게 줄이는 수단**입니다(gpt-5.6+: 최소 1,024 visible input tokens prefix, explicit cache breakpoint, `prompt_cache_options.ttl='30m'`, **`prewarm=true` 로 출력 생성 없이 캐시 사전 적재** — 이것이 사실상 애플리케이션 계층의 TTFT 최적화입니다. 가격은 캐시 읽기 0.1x / 쓰기 1.25x, 최대 90% 절감). 자가호스팅 prefix caching 과 개념이 같고 계층만 다르므로 함께 서술해야 그림이 완성됩니다.",
+        "source": "P5_streaming/research_v2_openai_prompt_cache_websocket.json:14-:51 (minimum_cacheable_prefix, cache_breakpoints, cache_lifetime, pricing, prewarm)"
+      },
+      {
+        "claim": "메트릭 수집·관측 스택 — metrics 섹션이 TTFT/TPOT/처리량 지표를 정의하지만 수집 백엔드 버전과 분포 측정 방식이 명시되지 않음",
+        "current": "Prometheus **v3.15.0** (2.x → 3.x 메이저). **Native Histograms 안정화가 TTFT/TPOT 분포 측정에 결정적**입니다 — 고정 버킷 경계 없이 정확한 분위수를 얻을 수 있어, 이 파일이 정의하는 지연 지표를 제대로 추적하려면 3.x 핀이 전제입니다. Grafana **v13.2.3**(CVE-2026-13719 / 13720 / 81841 수정, `>=13.2.3` 핀 권고).",
+        "source": "2026-10-03 전수 재검토 지침 / 상세는 P4_mlops/research_observability.json 의 _staleness"
+      },
+      {
+        "claim": "전송 계층 — 토큰을 클라이언트로 내보내는 경로가 SSE 전제이고 MCP Streamable HTTP / OpenAI Responses WebSocket Mode 가 0회 언급",
+        "current": "2026년은 4자 구도(SSE / WebSocket / MCP Streamable HTTP / OpenAI Responses WebSocket Mode)입니다. 특히 WebSocket Mode 의 `stream_id` 멀티플렉싱(단일 연결 최대 16 in-flight 응답)은 이 파일의 '배치 내 다중 시퀀스 동시 스트리밍' 논의와 직접 맞물립니다. 상세 비교는 research_sse_websocket.json 의 _staleness 참조.",
+        "source": "P5_streaming/research_v2_mcp_streamable_http.json / research_v2_openai_prompt_cache_websocket.json:97-:126"
+      }
+    ],
+    "still_valid": [
+      "continuous batching(iteration-level scheduling) 의 원리와 static batching 대비 처리량 이득 — 알고리즘 수준이라 버전 비의존",
+      "PagedAttention 의 블록 단위 KV 관리와 메모리 단편화 제거 메커니즘 (개념 자체는 2023 SOSP 논문 기준으로 정확)",
+      "prefix sharing / prefix caching 으로 공통 시스템 프롬프트의 KV 를 재사용하는 원리",
+      "스케줄링 트레이드오프: prefill 우선 vs decode 우선, chunked prefill 로 TTFT 와 TPOT 사이를 조율하는 구조",
+      "throughput vs latency 긴장관계와 배치 크기·동시성 상한이 TTFT/TPOT 에 미치는 방향성",
+      "메트릭 정의 자체: TTFT(time-to-first-token), TPOT(time-per-output-token), 토큰 처리량, 큐 깊이, KV-cache 사용률 — 지표 체계는 유효(수집 백엔드 버전만 보강 필요)"
+    ]
+  },
   "sources": [
     {
       "id": 1,

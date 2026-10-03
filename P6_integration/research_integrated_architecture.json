@@ -1,4 +1,69 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json 및 INTEGRATION_MAP.md를 우선하세요. 단, 이 파일의 monolith_vs_microservices 결론은 INTEGRATION_MAP.md §7 ADR-001의 **근거 문서**이므로 그대로 유효하다.",
+    "superseded": [
+      {
+        "claim": "recommended_integration_pattern / tracing / logging에 관측성 컴포넌트 버전 핀이 없다 (Loki·Tempo·OTel Collector·Prometheus 모두 버전 미표기).",
+        "current": "최소 버전 핀: OTel Collector v0.162.0(stable 채널, contrib 아님), Tempo v3.0.3, Loki v3.7.8, Prometheus v3.15.0, Grafana v13.2.3, Mimir 3.2.1. OTel Python SDK >=1.45.0(종료 시 텔레메트리 정리 보장).",
+        "source": "P6_integration/research_v2_precise_versions_2026.json (versions.*, llm_serving_implications.p6_integration_recommendations)"
+      },
+      {
+        "claim": "tracing.trace_context_propagation — 'vLLM and Triton do not yet emit application spans, so the gateway's CLIENT span to vLLM is the leaf in vLLM-side traces'.",
+        "current": "LLM 전용 자동 계측 레이어가 그 공백을 메운다. OpenLLMetry 0.62.4는 OpenTelemetry GenAI semconv(v1.40.0 정렬)에 머지된 스팬/메트릭을 내보내며 MCP 세션 스팬까지 포함한다. OpenInference VLLMInstrumentor로 vLLM 호출 경계를 계측하면 게이트웨이 CLIENT 스팬이 leaf가 아니게 된다. 이를 전제로 INTEGRATION_MAP §4를 작성했다.",
+        "source": "P6_integration/research_v3_quantconfig_karpenter_ebpf.json (openllmetry.current_version, otel_native.semconv_status, auto_instrumentation.protocols)"
+      },
+      {
+        "claim": "inter_module_communication.patterns[0] 'Synchronous HTTP/1.1 + SSE' 가 SSE 프레이밍만 설명하고 서버 측 구현 수단을 지정하지 않는다. heartbeat / Last-Event-ID 재개 / 클라이언트 disconnect 시 업스트림 취소도 다루지 않는다.",
+        "current": "FastAPI 0.135.0부터 fastapi.sse.EventSourceResponse / ServerSentEvent가 네이티브이며 Cache-Control: no-cache 와 X-Accel-Buffering: no 를 자동 설정한다(권장 핀 0.141.1). 운영 SSE에는 heartbeat(ping), Last-Event-ID 기반 재개, request.is_disconnected() + anyio.sleep(0)로 취소 전파가 필수다(없으면 끊긴 클라이언트가 GPU 슬롯과 KV 캐시를 계속 점유).",
+        "source": "P5_streaming/research_fastapi_streaming.json (version_history['0.135.0'], sse 섹션, sse_specific_headers_added_by_fastapi, fastapi_version_recommendation), P6_integration/INTEGRATION_MAP.md §6"
+      },
+      {
+        "claim": "선택 테이블과 recommended_integration_pattern이 게이트웨이 → vLLM 사이에 라우팅 지능을 두지 않는다 (gRPC/HTTP 직결).",
+        "current": "KServe v0.21.0 LLMInferenceService v1alpha2의 router.scheduler(EPP = llm-d-router-endpoint-picker v0.11.0, GAIE ext-proc)가 prefix-cache aware 라우팅과 load-aware 밸런싱을 담당한다. 실측: prefix-cache aware 라우팅으로 round-robin 대비 출력 처리량 3배·TTFT 2배 개선, prefill/decode 분리로 최대 70% tok/s 개선.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json (kserve_v021.llmisvc_api.key_spec_fields.router, llm_d_v010.inference_scheduler, llm_d_v010.performance_highlights_cumulative)"
+      },
+      {
+        "claim": "(누락) 서비스 메시 / CNI 선택이 문서에 전혀 없다. 네트워크 계층은 Kubernetes 기본값으로 암시된다.",
+        "current": "GPU 서빙에서는 Cilium(eBPF, 사이드카 0)이 1순위다. 사이드카 메시는 pod당 RSS와 CPU를 가져가 KV 캐시 용량을 깎는다(Istio Envoy ~50-150MB + 0.1-0.5 CPU, linkerd2-proxy ~30-50MB). 활성 릴리스 v1.20.2 / v1.19.8 / v1.18.14 (v1.17은 EOL).",
+        "source": "P6_integration/research_v2_cilium_service_mesh.json (comparison.vs_istio.sidecar_overhead, performance_for_llm, cilium_overview.active_releases_as_of_2026_09_15)"
+      },
+      {
+        "claim": "(누락) 관측성 3축(로그/트레이스/메트릭)만 설계하고 연속 프로파일링이 없다.",
+        "current": "Pyroscope / Parca를 네 번째 축으로 둔다. LLM 서빙은 토크나이즈·어텐션·GEMM·KV 캐시 조회·샘플링이 CPU/GPU를 지배하므로 라인/심볼 단위 핫스팟이 곧 비용이다. Parca는 eBPF 무계측 프로파일링을 제공한다. 커널 레벨 보완: Cilium Hubble, Pixie(오버헤드 <5%), bpftrace.",
+        "source": "P6_integration/research_v2_continuous_profiling.json (executive_summary, four_pillars_context), research_v3_quantconfig_karpenter_ebpf.json (ebpf_observability)"
+      },
+      {
+        "claim": "(누락) 게이트웨이 앞단의 L7 프록시가 지정되지 않았다 (Envoy/NGINX 언급 없음).",
+        "current": "Envoy v1.39.1. CVE 13건 수정, 그리고 v1.39.0부터 MCP 필터와 OpenAI·Anthropic JSON 파서를 내장해 L7에서 LLM 프로토콜을 직접 다룬다(툴콜 라우팅, 프롬프트 레드액션, 구조화 출력 검증). HTTP/3·ext_proc 수명 수정은 장수명 SSE 연결 크래시 위험을 낮춘다.",
+        "source": "P6_integration/research_v2_precise_versions_2026.json (versions.envoy, llm_serving_implications.envoy_v1_39_1)"
+      },
+      {
+        "claim": "(누락) 추론 런타임 버전이 지정되지 않았다 ('vLLM/Triton as external inference services'로만 표기).",
+        "current": "vLLM v0.30.0 기준(llm-d v0.10.0의 vllm_base도 v0.30.0). 대안 SGLang v0.5.20, TensorRT-LLM 1.3.0. 참고: llmd-fs-connector가 vLLM의 OffloadingConnector로 v0.30.0에 흡수됐다.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json (llm_d_v010.v010_component_versions, deprecations_and_migrations_in_v010), P4_mlops/research_v2_vllm_v030.json"
+      },
+      {
+        "claim": "(누락) 모듈 경계를 import-linter로 강제한다고 적었지만 실제 설정 예시가 없다 (concrete_boundary_strategy의 'enforce with import-linter in CI' 한 줄뿐).",
+        "current": "INTEGRATION_MAP.md §7에 layers / independence / forbidden 계약 4종을 담은 .importlinter 실제 설정과 CI 게이트(lint-imports 실패 시 머지 차단)를 추가했다. 선언만으로는 리팩터링 한 번에 경계가 무너진다.",
+        "source": "P6_integration/INTEGRATION_MAP.md (§7 '독립성 강제: .importlinter')"
+      }
+    ],
+    "still_valid": [
+      "**핵심 결론 — 모듈러 모놀리스**: 모듈 ≤6개 · 엔지니어 ≤5명 · 독립 탄력 스케일이 필요한 모듈 없음 → 모듈러 모놀리스. 추론(vLLM/Triton)만 GPU를 소유하고 생애주기가 달라 별도 프로세스. 이 결론이 INTEGRATION_MAP.md §7 ADR-001의 근거이며 1인 포트폴리오 규모에 그대로 유효하다.",
+      "concrete_boundary_strategy: 모듈 경계 = Python 패키지(p1_quantization, p2_gpuopt, p3_rag_eval, p4_mlops, p5_streaming, p6_gateway), 공개 표면 = 명시적 service 클래스, 교차 import는 공개 인터페이스만, CI에서 import-linter로 강제, 모듈별 config 네임스페이스와 텔레메트리 스코프 분리.",
+      "microservices_disadvantages: 1인 규모에서 레포/파이프라인/매니페스트/관측 스택이 N배가 되는 DevOps 세금, RPC 전환 비용, 분산 데이터. Fowler 인용 포함.",
+      "health_checks: startup probe가 5분 모델 로드를 허용하고, readiness는 /v1/models 왕복 + Redis/PG ping(deep readiness), liveness는 in-process only.",
+      "graceful_shutdown: SIGTERM → readiness fail → GracefulStop → SSE 클라이언트에 종료 이벤트 후 드레인 → 풀 종료 → exit 0, terminationGracePeriodSeconds 초과 시 watchdog 강제 종료. 스트리밍 중 SIGTERM 방지는 2026년에도 동일한 요구다.",
+      "state_management: Redis(세션 히스토리, prefix-cache 힌트, rate limit, eval 잡 큐=Redis Streams) / PostgreSQL(eval 결과, 프롬프트·모델 레지스트리, 감사 로그) 분담.",
+      "trace context: 모든 크로스 프로세스 홉에서 W3C traceparent/tracestate 전파(큐는 envelope 필드에 주입). 이게 없으면 분산 트레이스가 무너진다.",
+      "logging: stdout JSON(12-Factor XI), Loki 스트림 라벨은 저카디널리티만(프롬프트 본문·user ID는 메시지 바디로), 모든 로그 라인에 trace_id/span_id 주입.",
+      "documentation: FastAPI/Pydantic에서 생성한 OpenAPI 3.1을 CI에서 동기화, 모든 Kafka/Redis-Streams 토픽에 AsyncAPI 3.0 수기 작성, ADR 유지.",
+      "inter_module_communication 선택 테이블의 프로토콜 판단 근거(SSE는 프록시 친화·디버깅 용이, gRPC는 타입·멀티플렉싱이지만 스트림 중간 LB 불가, WebSocket은 양방향이지만 재연결 처리 필요)."
+    ]
+  },
   "topic": "Integrated LLM Portfolio Architecture 2026",
   "research_date": "2026-09-29",
   "purpose": "Architecture research for the P6 integration layer that wires together P1 (Quantization), P2 (GPU Optimization), P3 (RAG/LLM Eval), P4 (MLOps/LLMOps) and P5 (Real-time Streaming) into a single portfolio product serving N concurrent real-time streaming clients.",

@@ -1,4 +1,19 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "VERIFIED_CURRENT",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료지만, 전수 재검토에서 교체 대상 구버전 주장을 찾지 못했습니다. Triton 3.8.0(2026-08-28)과 3.4→3.8 케이던스, Blackwell MMAv5/tcgen05, NVFP4/MXFP4, FlashAttention-4(CuTeDSL, 비-Triton)가 모두 이미 반영되어 있습니다. \"Triton 3.x\"라는 모호한 표기는 알고리즘 일반론 맥락에서만 쓰였습니다. superseded 는 의도적으로 빈 배열입니다 — 추측으로 채우지 않았습니다.",
+    "superseded": [],
+    "still_valid": [
+      "Triton 커널 프로그래밍 — 이 파일의 고유 핵심 주제 (tl.load/store, tl.dot, 블록 포인터, tensor descriptor/TMA, autotune)",
+      "Triton 컴파일 파이프라인 (Python → TTIR → TTGIR → LLVM-IR → PTX/cubin)과 레이아웃·파이프라이닝 설명",
+      "Triton 3.8 breaking changes 및 Gluon 저수준 경로",
+      "Triton 구현 FlashAttention-2 튜토리얼 커널의 구조와 측정 TFLOPS, FA-3 Triton 포팅이 메인라인에 없다는 사실",
+      "vLLM Triton paged attention 커널 구조와 torch.compile/Inductor 연계",
+      "Triton vs 수기 CUDA 트레이드오프와 best_practices"
+    ]
+  },
   "topic": "Triton Kernel Programming for LLMs 2026",
   "research_date": "2026-09-29",
   "sources": [

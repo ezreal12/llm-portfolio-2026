@@ -1,4 +1,75 @@
 {
+  "_hardware_reality": {
+    "scope": "개인 단일 GPU(소비자용 RTX) 환경에서 이 파일의 기법을 실제로 돌릴 수 있는지에 대한 제약",
+    "nvfp4_mxfp4_native": {
+      "requires": "Blackwell — RTX 5090 (SM120), B100 / B200 (SM100)",
+      "not_possible": "RTX 4090 (Ada, SM89) 불가. RTX 3090 (Ampere, SM86) 불가",
+      "fallback": "vLLM Marlin FP4 fallback은 메모리 이득만 있고 속도 이득은 0 (FP4 텐서코어가 없어 dequant 후 연산)",
+      "workaround": "FP-Quant의 pseudoquantization 모드를 쓰면 Blackwell 없이도 NVFP4/MXFP4의 *품질*(퍼플렉시티/정확도)만은 검증 가능. 속도 측정은 불가."
+    },
+    "flashattention_3": {
+      "requires": "Hopper (sm_90) 전용 — WGMMA / TMA 기반",
+      "not_possible": "RTX 4090 (Ada sm_89) 불가, RTX 5090 (Blackwell sm_120) 도 불가"
+    },
+    "tensorrt_llm": {
+      "official_support": "RTX 5090 (sm_120) / DGX Spark 이상, 그리고 Ada 데이터센터 카드(L20/L40/L40S)",
+      "not_listed": "RTX 4090 (sm_89), RTX 3090 (sm_86) 은 공식 supported-hardware 목록에 없음 — best-effort",
+      "practical": "RTX 4090/3090에서는 vLLM / SGLang / llama.cpp / exllamav2 가 현실적인 경로"
+    },
+    "multi_gpu_only": {
+      "features": [
+        "MegaMoE",
+        "NCCL-EP",
+        "NIXL (disaggregated KV transfer)",
+        "DeepEP",
+        "Wide-EP"
+      ],
+      "requires": "8xB200 또는 GB200 NVL72 급 노드",
+      "not_possible": "단일 GPU 불가. 단일 GPU에서는 코드 리딩/설계 이해까지만 가능"
+    },
+    "mig": "MIG는 소비자용 RTX에서 불가 (A100 / H100 / H200 / B200 전용)",
+    "portfolio_implication": "이 파일의 Blackwell/멀티노드 전용 수치는 개인 환경에서 재현할 수 없습니다. 포트폴리오에는 (a) 재현 가능한 단일 GPU 실험(INT4/AWQ/GPTQ/FP8-on-Ada, FP-Quant pseudoquant 품질 검증)과 (b) 재현 불가한 인용 수치를 명확히 분리해 기술하세요.",
+    "reviewed": "2026-10-03",
+    "authority": "ERRATA_V4_1.md",
+    "file_specific": "이 파일의 거의 모든 성능 수치는 SM100/SM103 (B200/B300) 또는 4xGB200 / 8xB200 기준입니다. MegaMoE, PcieIpcAllReduceWorkspace, NVFP4 KV cache(SM120/SM121), Rubin/SM107 경로 모두 단일 소비자 GPU에서 재현 불가입니다. FlashInfer 자체는 RTX 4090에서 설치/실행은 되지만 여기에 적힌 커널 경로 대부분은 Blackwell 전용입니다."
+  },
+  "_corrected_2026_10_03": {
+    "authority": "ERRATA_V4_1.md",
+    "finding": "2026-10-03 전수 재검토 시점에 이 파일에는 [REMOVED_FABRICATION:...] 마커도, \"Qwen 3.6은 Qwen3.5의 오타 가능\" / \"MiniMax-M3·MiniMax-H3 날조 의심\" 류의 의심 표기도 남아 있지 않았습니다. v2~v3 정리 단계가 붙였던 오판 표기는 이미 해제·복원된 상태입니다.",
+    "suspicion_flags_cleared": [
+      {
+        "term": "Qwen 3.6",
+        "verdict": "실재 (Qwen3.5의 오타가 아님)",
+        "where_in_this_file": "flashinfer_v070 > linear_attention: 'Qwen 3.6: experimental fused GDN decode steps on SM120'"
+      },
+      {
+        "term": "MiniMax-M3",
+        "verdict": "실재",
+        "where_in_this_file": "flashinfer_v070 > m3_sparse_attention: CAKE-generated kernels on SM100/SM103, 2.45x geomean speedup on B200"
+      },
+      {
+        "term": "MiniMax-H3",
+        "verdict": "실재",
+        "where_in_this_file": "flashinfer_v070: 'MiniMax-H3 gains a prepared MXFP8 pre-attention pipeline on B200/B300'"
+      },
+      {
+        "term": "nv-yunzheq (기여자)",
+        "verdict": "실재 (ERRATA에서 함께 확인된 항목)"
+      }
+    ],
+    "evidence": {
+      "release": "FlashInfer v0.7.0 릴리스 태그",
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.0",
+      "prs": [
+        "#4355",
+        "#5060",
+        "#4481",
+        "#4708"
+      ]
+    },
+    "action_taken": "의심 표기 해제 상태 확인 및 근거 주석 추가. 본문 서술은 변경하지 않음.",
+    "do_not_trust": "P2_gpu_optimization/ADVERSARIAL_VERIFICATION_V2.json 및 ADVERSARIAL_VERIFICATION_V3.json 의 'fabricated' 판정은 이 오판에 근거합니다. 이력 보존을 위해 그 파일들은 수정하지 않았습니다."
+  },
   "topic": "FlashInfer v0.7.0 & CUTLASS 4.8.0 Sep 2026",
   "research_date": "2026-09-29",
   "version": "v2 (re-research)",

@@ -1,4 +1,43 @@
 {
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "이 파일은 v1(2026-09-29) 시점 자료입니다. 아래 superseded 항목은 research_v2_*.json을 우선하세요. 그 외 내용은 유효합니다.",
+    "superseded": [
+      {
+        "claim": "Qwen2.5-7B-Instruct 계열을 \"Best 7B-class\" 기본 추천/모델표 주력으로 서술 (Qwen2.5-7B-Instruct-AWQ, -GPTQ-Int4 포함)",
+        "current": "Qwen3-8B / Qwen3.6-27B / Qwen3.8-27B (전부 Apache-2.0). 이 파일의 recommendations.best_for_24gb_gpu는 이미 Qwen3.6-27B로 갱신되어 있으나 models 섹션은 Qwen2.5 기준으로 남아 있음",
+        "source": "P1_quantization/research_v2_qwen3_8_and_speculative.json"
+      },
+      {
+        "claim": "\"awq\": \"AWQ via AutoAWQ >= 0.2.8\" (EXAONE Deep 7.8B 양자화 경로)",
+        "current": "AutoAWQ는 아카이브(최종 0.2.9, 2025-05-11). 2026 AWQ 생성 경로는 llm-compressor 0.14.0",
+        "source": "P1_quantization/research_v2_llm_compressor_v014.json"
+      },
+      {
+        "claim": "EXAONE Deep 2.4B / 7.8B / 32B 와 K-EXAONE 236B MoE / 23B active 를 LG AI 최신으로 서술",
+        "current": "EXAONE-4.5-33B (공식 FP8/AWQ/GGUF 배포) 및 K-EXAONE-2.0-750B-A37B (Apache-2.0, 750B total / 37B active, 2026-08). 236B-A23B는 K-EXAONE 2.0의 전세대",
+        "source": "P1_quantization/research_v2_exaone_korean_models.json"
+      },
+      {
+        "claim": "Mistral Large 2 / Mistral Large 3 를 Mistral 최신 라인으로 서술",
+        "current": "Mistral-Small-4-119B-2603-NVFP4 / Mistral-Large-3-675B-Instruct-2512-NVFP4 (2026-08~09 공개, Large-3-NVFP4 가중치 2026-09-09 재보정)",
+        "source": "P1_quantization/research_v2_mistral_nvfp4.json"
+      },
+      {
+        "claim": "Gemma 3 27B IT를 Google 최신 오픈웨이트로 서술",
+        "current": "Gemma 4 계열로 교체 필요 (주의: P1/P2 리서치 파일 안에 Gemma 4 1차 근거가 없어 이 항목은 ERRATA 지시만 반영하고 세부 스펙은 미검증)",
+        "source": "ERRATA_V4_1.md (지시) / 1차 근거 미확보 — UNVERIFIED"
+      }
+    ],
+    "still_valid": [
+      "모델 선정 기준 프레임(라이선스·컨텍스트·24GB 적합성·GGUF 생태계 규모 비교축)",
+      "GGUF / AWQ / GPTQ 체크포인트 가용성 조사 방법론",
+      "recommendations.best_for_24gb_gpu (이미 Qwen3.6-27B Q4_K_M 기준으로 갱신됨)",
+      "라이선스 비교(Apache-2.0 vs Gemma Terms vs MIT) 논의"
+    ]
+  },
   "topic": "Open Source LLMs for Quantization 2026",
   "research_date": "2026-09-29",
   "sources": [

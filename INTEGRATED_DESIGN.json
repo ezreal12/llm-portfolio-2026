@@ -6,32 +6,79 @@
     "total_sources": 430,
     "projects": 6,
     "research_method": "6 프로젝트 × 5 서브에이전트 병렬 웹 조사",
-    "note": "v1(2026-09-29 20:18) 시점 스냅샷. v2~v4 갱신 및 v4.1 정정은 반영되지 않음 — ERRATA_V4_1.md 참고."
+    "note": "v1(2026-09-29 20:18) 시점 스냅샷. v2~v4 갱신 및 v4.1 정정은 반영되지 않음 — ERRATA_V4_1.md 참고.",
+    "_correction": {
+      "corrected": "2026-10-03",
+      "authority": "ERRATA_V4_1.md",
+      "note": "v1(2026-09-29) 설계의 기술스택 80% 이상이 구버전이어서 2026-09 기준으로 갱신했습니다. 기술 결정은 research_v2_*/research_v3_* 및 P6_integration/INTEGRATION_MAP.md를 최종 근거로 하세요.",
+      "scope_of_this_correction": [
+        "갱신: metadata / project_architecture.*.recommended_tech_stack / integration_plan",
+        "미변경(원문 보존): data_sources (430 URL 목록), success_metrics 원문 수치"
+      ],
+      "known_limitations": [
+        "산출물(deliverables) 정의 없음",
+        "모듈별 레포 구성/패키징 전략 없음",
+        "모듈별 기간 없음",
+        "평가 데이터셋/코퍼스 미지정 → RAGAS 0.85+ 등 KPI가 검증 불가",
+        "베이스라인 측정 프로토콜 없음 (GPU/배치크기/시퀀스길이/반복횟수/신뢰구간 미정의 → '30% 향상'의 분모가 없음)",
+        "테스트/CI 전략 없음",
+        "README·데모 등 채용담당자가 실제로 보는 산출물 미정의",
+        "하드웨어/비용 조달 계획 없음",
+        "채용 JD와의 연결 전무 (job/JD/채용/gap 관련 키가 하나도 없음)"
+      ]
+    }
   },
   "project_architecture": {
     "P1_quantization": {
       "description": "오픈소스 LLM 양자화 + 모델 압축 모듈",
       "independence": true,
       "recommended_tech_stack": {
+        "_corrected": "2026-10-03",
         "core": [
-          "llama.cpp (2026 latest, GGUF Q2_K ~ Q8_0, F16)",
-          "HuggingFace transformers (BitsAndBytesConfig, GPTQConfig, AWQ via optimum)",
-          "AutoGPTQ / AutoAWQ (2026 latest)"
+          "llama.cpp (2026, GGUF Q2_K~Q8_0 + F16, 신규 초저비트 MXFP4 4.25bpw / NVFP4 / TQ1_0 / Q1_0 1.125bpw / Q2_0 2.25bpw)",
+          "llm-compressor 0.14.0 (+ compressed-tensors 0.19.0) — 2026 사실상 표준 양자화 파이프라인",
+          "GPTQModel 7.5.0 (AutoGPTQ 후속; Blackwell 'Swordfish' 커널)",
+          "bitsandbytes 0.50.0",
+          "HuggingFace transformers v5.13.0 (BitsAndBytesConfig / GPTQConfig / compressed-tensors 로딩)",
+          "NVIDIA TensorRT Model Optimizer (NVFP4 레시피)"
+        ],
+        "removed_2026": [
+          "AutoGPTQ — 2025-04 아카이브. GPTQModel 7.5.0으로 이전.",
+          "AutoAWQ — 2025-05 아카이브. llm-compressor / compressed-tensors 경로로 이전."
         ],
         "quantization_methods": [
-          "GGUF Q4_K_M (메인)",
-          "GGUF Q5_K_M (품질 우선)",
-          "AWQ (vLLM용)",
-          "BitsAndBytes NF4 (transformers용)"
+          "FP8 (E4M3) — Hopper(H100/H200) / Blackwell 기본 서빙 포맷. llm-compressor 또는 공식 FP8 체크포인트.",
+          "compressed-tensors W4A16 — llm-compressor 산출물, vLLM 1급 지원",
+          "AWQ INT4 (Ampere SM80+ 메모리 우선 경로)",
+          "NVFP4 — ⚠️ Blackwell(SM100/SM103/SM120 = B100/B200/GB200/RTX 50-series) 네이티브 필수. H100에서는 사용 불가.",
+          "MXFP4 / MXFP8 (microscale) — Blackwell",
+          "GGUF Q4_K_M / Q5_K_M — llama.cpp 로컬 추론 데모용 (vLLM 서빙 경로로는 비권장)",
+          "KV 캐시 양자화: FP8 (H100도 가능) / NVFP4 (Blackwell)"
         ],
         "models_to_use": [
-          "Qwen2.5-7B-Instruct",
-          "Llama-3.1-8B-Instruct",
-          "Mistral-7B-v0.3",
-          "Gemma-2-9B",
-          "EXAONE-3.5-7.8B (한국어)"
+          "Qwen3.8-27B (Apache-2.0)",
+          "Qwen3-8B (Apache-2.0) — 메인 서빙 타겟",
+          "Qwen3.6-27B (Apache-2.0, 2026-04-22)",
+          "EXAONE-4.5-33B (LG AI, 공식 FP8 / AWQ / GGUF 제공) — 한국어",
+          "K-EXAONE-2.0-750B-A37B (Apache-2.0, MoE) — 한국어 대형",
+          "Phi-4 14B (MIT)",
+          "Mistral-Small-4-119B (공식 FP8 / NVFP4 체크포인트)"
         ],
-        "output_format": "GGUF files + safetensors (GPTQ/AWQ)"
+        "models_removed_2026": [
+          "Qwen2.5-7B-Instruct",
+          "Gemma-2-9B",
+          "Mistral-7B-v0.3",
+          "EXAONE-3.5-7.8B",
+          "Llama-3.1-8B-Instruct (유지 가능하나 2026 기준 레퍼런스로는 구세대)"
+        ],
+        "output_format": "GGUF + safetensors + compressed-tensors",
+        "hardware_gate": {
+          "note": "포맷 선택은 GPU 아키텍처가 결정한다. 이 게이트를 무시하면 산출물을 서빙할 수 없다.",
+          "H100_H200_SM90": "FP8(E4M3) 기본 / AWQ / compressed-tensors. NVFP4 불가.",
+          "B100_B200_GB200_SM100_103": "NVFP4 / MXFP8 / FP8",
+          "RTX_5090_SM120": "NVFP4 / MXFP4 (FP-Quant + QuTLASS) / FP8",
+          "RTX_4090_SM89": "AWQ INT4 / GGUF Q4_K_M. NVFP4·FP8 네이티브 불가."
+        }
       },
       "success_metrics": [
         "메모리 사용량 FP16 대비 70% 감소",
@@ -43,25 +90,40 @@
       "description": "GPU 저수준 최적화 (CUDA/Triton/TensorRT) 모듈",
       "independence": true,
       "recommended_tech_stack": {
+        "_corrected": "2026-10-03",
         "core": [
-          "PyTorch 2.5+ with CUDA 12.6+",
-          "Triton 3.x (Triton kernels)",
-          "TensorRT-LLM 0.20+ (2026 latest)",
-          "flash-attn 2.x",
-          "vLLM 0.10+"
+          "CUDA 13.x (13.4 Update 1 GA 2026-09-09, 드라이버 R615)",
+          "PyTorch 2.14.0 (NVGEMM이 Inductor 정식 백엔드)",
+          "Triton 3.8 — ⚠️ block pointer IR 제거. tensor descriptor / TMA 기반으로 커널 이전 필수.",
+          "TensorRT-LLM 1.3.0 — ⚠️ 0.x→1.x 메이저 전환. TensorRT 엔진 빌드 경로 제거 → PyTorch 백엔드 전용.",
+          "FlashAttention-4 (베타, CuTeDSL; `pip install flash-attn-4` + cu13) — Hopper/Blackwell 타겟",
+          "FlashInfer v0.7.0 (+ CUTLASS 4.8.0)",
+          "vLLM v0.30.0",
+          "SGLang v0.5.20"
+        ],
+        "removed_2026": [
+          "PyTorch 2.5 + CUDA 12.6 조합 (CUDA 13.x로 이전)",
+          "TensorRT-LLM 0.20 (1.3.0으로 메이저 전환; 엔진 빌드 API 호출 코드는 폐기)",
+          "flash-attn 2.x 단독 기준 (FA3/FA4 병기 필요)",
+          "vLLM 0.10 기준"
         ],
         "optimizations": [
-          "Custom Triton kernels (rotary embedding, layer norm)",
-          "FlashAttention 2/3",
-          "KV cache quantization (FP8/INT4)",
+          "Custom Triton kernels (rotary embedding, RMSNorm, fused GEMM) — ⚠️ vLLM이 이미 융합 처리하는 연산은 '추가'가 아니라 custom op '치환'으로 넣어야 한다 (이중 적용 방지)",
+          "torch.library.custom_op 등록 + torch.compile 커스텀 패스로 그래프 수준 치환",
+          "커스텀 AttentionBackend 등록 (선택은 VLLM_ATTENTION_BACKEND 환경변수)",
+          "FlashAttention 3/4, FlashInfer v0.7.0 백엔드",
+          "KV cache 양자화: FP8 / MXFP8 / NVFP4(Blackwell)",
           "CUDA Graphs",
-          "torch.compile() with Triton backend"
+          "torch.compile() + Inductor(NVGEMM 백엔드)",
+          "prefill/decode 분리 서빙 (llm-d / vLLM OffloadingConnector)"
         ],
         "gpu_targets": [
-          "RTX 4090 (24GB)",
-          "RTX 5090 (32GB)",
-          "H100 (80GB)"
-        ]
+          "RTX 4090 (24GB, Ada SM89)",
+          "RTX 5090 (32GB, Blackwell consumer SM120)",
+          "H100 (80GB, Hopper SM90) — 이 설계의 서빙 기준",
+          "B200 (Blackwell SM100) — NVFP4 네이티브 경로"
+        ],
+        "integration_note": "vLLM과의 결합은 ① VLLM_ATTENTION_BACKEND 환경변수 ② torch custom op 등록 ③ torch.compile 커스텀 패스 ④ AttentionBackend 플러그인 — 이 네 곳뿐이다. register_forward_pre_hook으로 rmsnorm/rotary를 주입하면 vLLM 융합 커널과 이중 적용되어 출력이 깨진다. 상세: P6_integration/INTEGRATION_MAP.md §3"
       },
       "success_metrics": [
         "tokens/sec 30%+ 향상",
@@ -73,22 +135,36 @@
       "description": "RAG/LLM 평가 시스템 (RAGAS, TruLens, LangSmith)",
       "independence": true,
       "recommended_tech_stack": {
+        "_corrected": "2026-10-03",
         "core": [
-          "RAGAS 0.2+ (faithfulness, context_relevancy, answer_relevancy)",
-          "TruLens 2.x",
-          "Langfuse 3.x (open source observability)",
-          "LM Evaluation Harness (EleutherAI)"
+          "RAGAS v0.4.3 — ⚠️ 레포가 vibrantlabsai/ragas 로 이관. context_relevancy 폐기 → ragas.metrics.collections.*. MLflow 필수 의존.",
+          "TruLens 2.14.0",
+          "Langfuse: 애플리케이션 v4.47.0 / Python SDK 4.15.6 — ⚠️ v2 API(trace()/span()/generation()/score()) deprecated. get_client() + start_as_current_observation / @observe 사용. trace 레벨 evaluator도 deprecated(Cloud 컷오버 2026-11-16) → observation 레벨 사용.",
+          "lm-evaluation-harness v0.4.x (플러그인 시스템)",
+          "Opik (Apache-2.0)",
+          "Arize Phoenix v20.16.0 — ⚠️ Elastic License 2.0. OSI 승인 오픈소스가 아님(라이선스 검토 필요).",
+          "DeepEval (Confident AI)",
+          "Inspect AI 0.3.272 (UK AISI)"
+        ],
+        "removed_2026": [
+          "RAGAS 0.2 기준 및 context_relevancy 메트릭",
+          "Langfuse 3.x 기준 및 v2 SDK 호출 패턴",
+          "TruLens 2.x 식의 미명시 버전"
         ],
         "evaluation_metrics": [
-          "RAGAS: context_relevancy, faithfulness, answer_relevancy, context_recall",
-          "LM Eval Harness: MMLU, HellaSwag, Korean-HellaSwag",
-          "Custom: token latency, throughput, hallucination rate"
+          "RAGAS v0.4.3: faithfulness, answer_relevancy, context_precision, context_recall (ragas.metrics.collections.*)",
+          "lm-evaluation-harness v0.4.x: MMLU, HellaSwag, GSM8K 등",
+          "한국어 벤치마크: KMMLU (35,030문항 / 45과목, 인간 평균 62.6%), KMMLU-Pro, KoBEST, KLUE, Ko-LongBench",
+          "서빙 품질: TTFT / ITL / TPOT 분포, hallucination rate, PII 유출률",
+          "안전성: toxicity, jailbreak refusal rate"
         ],
         "llm_as_judge": [
-          "OpenAI GPT-4o-judge",
-          "Claude-3.5-Sonnet-judge",
-          "Custom Prometheus 2"
-        ]
+          "Inspect AI 0.3.272 기반 judge 파이프라인",
+          "Langfuse Worker 관리형 LLM-as-Judge (observation 레벨)",
+          "DeepEval G-Eval / Faithfulness / Hallucination",
+          "Prometheus 2 계열 오픈 judge 모델 (비용 절감용)"
+        ],
+        "observability_note": "OpenLLMetry(traceloop) 0.62.4가 OpenTelemetry GenAI semconv(v1.40.0 정렬)에 머지된 LLM 전용 자동 계측을 제공한다. MCP 프로토콜 계측 포함."
       },
       "success_metrics": [
         "RAGAS 점수 0.85+",
@@ -100,26 +176,49 @@
       "description": "로컬 MLOps/LLMOps 시스템 (K8s + GPU)",
       "independence": true,
       "recommended_tech_stack": {
+        "_corrected": "2026-10-03",
         "core": [
-          "Kubernetes 1.30+ with NVIDIA GPU Operator",
-          "Karpenter / Cluster Autoscaler",
-          "Ray Serve 2.x (대안 1)",
-          "BentoML 1.4+ (대안 2)",
-          "Prometheus + Grafana + DCGM exporter",
-          "MLflow 2.x (experiment tracking)"
+          "Kubernetes v1.37 — ⚠️ v1.30~v1.33은 EOL. 패치 수신 브랜치는 v1.34~v1.37.",
+          "NVIDIA GPU Operator + DCGM exporter + GPU Feature Discovery",
+          "KServe v0.21.0 — LLM 경로는 `LLMInferenceService` (LLMISvc) **v1alpha2** (v1beta1 InferenceService 아님). router.scheduler(EPP) / prefill / decode / workload.type: LeaderWorkerSet / scaling.scaler: KEDA / canaryTrafficPolicy / rolloutStrategy",
+          "llm-d v0.10.0 (CNCF Sandbox) — EPP router-endpoint-picker v0.11.0, prefix-cache aware 라우팅, KV 캐시 분리",
+          "Karpenter v1.14.1 (LTS, API `karpenter.sh/v1`) — GPU 노드 <60s vs Cluster Autoscaler 3~5분. DRA allocator / CapacityBuffer API / Balanced consolidation.",
+          "KEDA v2.21.0 — ⚠️ CVE-2026-77524 / GHSA-637c-6jxx-4rwm 보안 필수 업그레이드",
+          "Kueue v0.20.0 (배치 잡 큐잉)",
+          "Argo Workflows v4.1.4 + Argo Rollouts v1.8",
+          "Ray 2.58.0 (Ray Serve, 대안 1)",
+          "BentoML 1.4.39 (대안 2)",
+          "MLflow 2.20.x (experiment tracking)",
+          "DRA (Dynamic Resource Allocation) — Kubernetes 1.32 GA. MIG/MPS/time-slicing GPU 공유."
+        ],
+        "removed_2026": [
+          "nvidia-docker2 — 아카이브. nvidia-container-toolkit / GPU Operator 사용.",
+          "Kubernetes 1.30+ 기준 (EOL)",
+          "Cluster Autoscaler (GPU 노드용) — Karpenter로 대체",
+          "KServe v1beta1 InferenceService + Knative autoscaling.knative.dev/* 애노테이션 조합 (LLM 경로에서)",
+          "Ray Serve 2.x / BentoML 1.4+ 식의 미명시 버전"
         ],
         "deployment": [
-          "vLLM on K8s (NVIDIA GPU Operator)",
-          "Triton Inference Server",
-          "OpenAI-compatible API server"
+          "vLLM v0.30.0 on K8s via KServe LLMISvc v1alpha2",
+          "NVIDIA Dynamo v1.5.0 / LMCache (KV 캐시 오프로딩)",
+          "Triton Inference Server (대안)",
+          "OpenAI 호환 API 표면은 vLLM 런타임이 제공 — KServe protocolVersion v2(Open Inference Protocol)와 혼동 금지"
         ],
         "observability": [
-          "Prometheus",
-          "Grafana",
-          "NVIDIA DCGM",
-          "OpenTelemetry",
-          "Tempo",
-          "Loki"
+          "Prometheus v3.15.0 (Native Histograms)",
+          "Grafana v13.2.3 (CVE 수정)",
+          "Grafana Tempo v3.0.3 (traces)",
+          "Grafana Loki v3.7.8 (logs)",
+          "Grafana Mimir 3.2.1 (⚠️ 3.2.x는 3.1 선행 업그레이드 필요)",
+          "OpenTelemetry Collector v0.162.0 (stable 채널, contrib 아님)",
+          "NVIDIA DCGM exporter",
+          "Pyroscope / Parca (연속 프로파일링 — 관측성 4번째 축)",
+          "Cilium Hubble / Pixie / bpftrace (eBPF 커널 레벨)"
+        ],
+        "networking": [
+          "Envoy v1.39.1 — CVE 13건 수정, MCP 필터 + OpenAI·Anthropic JSON 파서 L7 네이티브",
+          "Cilium v1.18~v1.20 (v1.20.2 / v1.19.8 / v1.18.14) — ⚠️ v1.17 EOL. 사이드카 0 → GPU pod RAM을 KV 캐시에 양보.",
+          "Gateway API (Cilium 또는 Envoy Gateway 데이터플레인)"
         ]
       },
       "success_metrics": [
@@ -132,25 +231,36 @@
       "description": "실시간 LLM 스트리밍 시스템 (SSE/WebSocket + FastAPI)",
       "independence": true,
       "recommended_tech_stack": {
+        "_corrected": "2026-10-03",
         "core": [
-          "FastAPI 0.115+ (StreamingResponse + async generators)",
-          "Uvicorn / Granian (ASGI server)",
-          "Pydantic v2",
-          "asyncio with semaphores for backpressure",
-          "SSE (Server-Sent Events) for one-way streaming",
-          "WebSocket for bidirectional chat"
+          "FastAPI 0.141.1 — ⚠️ SSE는 0.135.0+ 네이티브 `fastapi.sse.EventSourceResponse` / `ServerSentEvent`. Cache-Control: no-cache 와 X-Accel-Buffering: no 를 자동 설정하므로 **sse-starlette 불필요**.",
+          "Granian 2.8.1 — ⚠️ RSGI는 ASGI와 **별개 프로토콜**. FastAPI는 `--interface asgi`만 사용 가능.",
+          "uvicorn[standard] + uvloop (대안 ASGI 서버)",
+          "Pydantic v2 (>=2.8, FailFast 어노테이션)",
+          "asyncio + anyio (취소 전파에는 `anyio.sleep(0)`; `asyncio.sleep(0)`은 취소 체크포인트가 아니다)",
+          "MCP Streamable HTTP (툴/컨텍스트 전송)",
+          "OpenAI Responses WebSocket Mode",
+          "LitServe (대안 서빙 레이어)"
+        ],
+        "removed_2026": [
+          "sse-starlette — FastAPI 0.135.0+ 네이티브 SSE로 대체 (순수 Starlette 앱에만 필요)",
+          "FastAPI 0.115+ 식의 구버전 기준",
+          "litellm (게이트웨이 용도로는 유지 가능하나 2026 스트리밍 핵심 경로에서는 제외)"
         ],
         "streaming_patterns": [
-          "OpenAI-compatible API format",
-          "Token-by-token streaming from vLLM",
-          "Async queue-based batching",
-          "Backpressure handling with bounded queues"
+          "OpenAI 호환 API 포맷 (/v1/chat/completions, stream=true)",
+          "vLLM 토큰 단위 스트리밍 중계",
+          "SSE heartbeat (ping) — LB/프록시 유휴 타임아웃 방지",
+          "Last-Event-ID 기반 재개 — 재연결 시 중복 토큰 방지",
+          "클라이언트 disconnect → 업스트림 생성 취소 (request.is_disconnected() + anyio.sleep(0)); 없으면 끊긴 요청이 GPU 슬롯과 KV 캐시를 계속 점유",
+          "세마포어 백프레셔를 **스트림 단위**로 획득 (연결 단위로 잡으면 유휴 연결이 슬롯을 영구 점유)",
+          "동시 스트림 상한은 `max_concurrency = kv_cache_tokens / max_model_len` 의 25~50%로 유도 (임의 상수 금지)"
         ],
         "frameworks": [
-          "FastAPI",
-          "vLLM streaming",
-          "litellm",
-          "sse-starlette"
+          "FastAPI 0.141.1",
+          "vLLM v0.30.0 streaming",
+          "Granian 2.8.1 (asgi interface)",
+          "uvicorn + uvloop"
         ]
       },
       "success_metrics": [
@@ -166,29 +276,57 @@
         "P1 + P2 + P3 + P4 + P5"
       ],
       "recommended_tech_stack": {
+        "_corrected": "2026-10-03",
         "core": [
-          "FastAPI (P5)",
-          "vLLM (P2) with GGUF quantized models (P1)",
-          "Langfuse (P3) for observability",
-          "Kubernetes (P4) deployment",
-          "asyncio (P5) for concurrent clients"
+          "FastAPI 0.141.1 (P5) — 네이티브 SSE/WebSocket 게이트웨이",
+          "vLLM v0.30.0 (P2) with **FP8(E4M3) / AWQ / compressed-tensors** 양자화 모델 (P1)",
+          "Langfuse app v4.47.0 / SDK 4.15.6 (P3) + OpenLLMetry 0.62.4 — observability",
+          "Kubernetes v1.37 + KServe v0.21.0 LLMISvc v1alpha2 (P4) 배포",
+          "asyncio + anyio (P5) — N 클라이언트 동시 처리",
+          "아키텍처: 모듈러 모놀리스(게이트웨이 앱 1개, P1~P5는 in-process Python 패키지) + vLLM 별도 프로세스. 경계는 import-linter로 CI 강제."
         ],
+        "_quantization_correction": {
+          "removed_claim": "vLLM (P2) with GGUF quantized models (P1)",
+          "why_wrong": "vLLM의 GGUF 지원은 llama.cpp 포팅 경로로 모든 양자화 타입을 지원하지 않고(일부 Q4_K_M 변형은 변환 필요) 성능도 열위다. 서빙 메인 포맷으로 쓸 수 없다.",
+          "correct_2026_path": [
+            "H100/H200 (SM90): FP8 (E4M3) — 기본",
+            "메모리 우선: AWQ INT4 또는 compressed-tensors W4A16 (llm-compressor 0.14.0 산출물)",
+            "Blackwell (B100/B200/RTX 5090): NVFP4",
+            "GGUF: P1 단독 데모(llama.cpp 로컬 추론) 전용으로 범위 한정"
+          ],
+          "source": "P1_quantization/research_practical_workflows.json, P2_gpu_optimization/research_vllm_sglang.json, P6_integration/INTEGRATION_MAP.md §2"
+        },
         "architecture": [
-          "Load balancer (Envoy/NGINX)",
-          "API gateway",
-          "vLLM inference pool (with quantized models)",
-          "Evaluation pipeline (RAGAS/Langfuse)",
-          "WebSocket/SSE streaming endpoint"
+          "Envoy v1.39.1 프론트 게이트웨이 (TLS, HTTP/2, WebSocket upgrade, rate limit, MCP 필터 네이티브)",
+          "Cilium v1.18~v1.20 (v1.20.2 / v1.19.8 / v1.18.14) — ⚠️ v1.17 EOL. 사이드카 0, eBPF 데이터패스, WireGuard/IPsec 암호화, Gateway API",
+          "KServe LLMISvc router + EPP(llm-d router-endpoint-picker v0.11.0) — prefix-cache aware / load-aware 라우팅",
+          "P6 게이트웨이 앱 (모듈러 모놀리스: P5 스트리밍 + P1 로더 + P3 관측 어댑터)",
+          "vLLM v0.30.0 추론 풀 (continuous batching, PagedAttention block=16, FP8 KV 캐시)",
+          "평가 파이프라인 (RAGAS v0.4.3 / Langfuse observation 레벨 evaluator)",
+          "WebSocket/SSE 스트리밍 엔드포인트"
         ],
         "load_testing": [
-          "Locust",
-          "k6"
+          "vllm bench serve — TTFT/TPOT/ITL의 Mean/Median/P99 + 출력·총 토큰 처리량 네이티브 출력. --burstiness(CV=1/√burstiness), --ramp-up-strategy, --probe-request-rate, --max-concurrency",
+          "GuideLLM — sweep 프로파일로 knee of curve 자동 탐색, 전체 TTFT/ITL 분포 + HDR 히스토그램",
+          "BurstGPT — Azure OpenAI 실측 트레이스 리플레이 (일/주 주기성 + 급버스트)"
+        ],
+        "load_testing_removed_2026": [
+          "Locust — SSE 토큰 레벨 메트릭 불가 (커스텀 SSE 파서를 직접 구현해야 하고 그 구현 자체가 검증 대상이 된다)",
+          "k6 — 동일 이유",
+          "wrk / JMeter / Vegeta — 동일 이유"
         ],
         "monitoring": [
-          "Prometheus + Grafana",
-          "OpenTelemetry",
-          "Tempo",
-          "Loki"
+          "Prometheus v3.15.0 + Grafana v13.2.3",
+          "OpenTelemetry Collector v0.162.0",
+          "Tempo v3.0.3 / Loki v3.7.8 / Mimir 3.2.1",
+          "Pyroscope / Parca (연속 프로파일링)",
+          "Cilium Hubble (eBPF L7 플로우)"
+        ],
+        "e2e_testing": [
+          "Playwright + Playwright MCP (채팅 UI E2E)",
+          "pytest + pytest-asyncio (백엔드 통합)",
+          "RAGAS / DeepEval / Inspect AI (LLM 품질 게이트)",
+          "import-linter (모듈 경계 CI 게이트)"
         ]
       },
       "success_metrics": [
@@ -200,37 +338,120 @@
     }
   },
   "integration_plan": {
+    "_corrected": "2026-10-03",
+    "_schedule_correction": {
+      "original_plan": "Phase 1: P1~P5 병렬 6~8주 / Phase 2: 2~3주 / Phase 3: 2주 = 총 10~13주",
+      "why_wrong": "'P1~P5 병렬'은 **5인 팀 전제**다. 이 프로젝트의 수행자는 1명이므로 병렬이 불가능하고, 원 일정은 직렬 환산 시 성립하지 않는다.",
+      "revised": {
+        "solo_fulltime": "16~24주 (1인 직렬, 풀타임 환산)",
+        "solo_while_employed": "8~12개월 (재직 중, 주 10~15시간 기준)"
+      }
+    },
+    "per_module_estimate_solo_fulltime": {
+      "P1_quantization": "2~3주",
+      "P2_gpu_optimization": "4~8주 (Triton 3.8의 block pointer IR 제거 대응 + 커널 작성·검증 비용이 변동 폭의 원인)",
+      "P3_evaluation": "2주 + 평가 데이터셋 구축 1~2주 (데이터셋이 없으면 RAGAS 0.85+ 같은 KPI를 측정조차 할 수 없다)",
+      "P4_mlops": "3~5주",
+      "P5_streaming": "1.5~2주",
+      "P6_integration": "3~4주",
+      "total_serial": "16~24주"
+    },
     "phase_1": {
-      "name": "Phase 1: 독립 모듈 개발 (P1-P5 병렬)",
-      "duration": "6-8 weeks",
+      "name": "Phase 1: 독립 모듈 개발 (1인 직렬 — 병렬 아님)",
+      "duration": "11~18 weeks (solo fulltime) / 6~9 months (while employed)",
+      "sequence_rationale": "P1 → P5 → P2 → P3 → P4 순. P5를 2순위로 두는 이유는 더미 응답으로도 즉시 데모가 되어 포트폴리오 가시성이 가장 높기 때문.",
       "deliverables": [
-        "P1: GGUF 양자화 파이프라인 + 평가 스크립트",
-        "P2: Triton 커널 + TensorRT-LLM 엔진",
-        "P3: RAGAS 평가 시스템 + Langfuse 대시보드",
-        "P4: K8s 클러스터 + vLLM 배포",
-        "P5: FastAPI 스트리밍 서버"
+        "P1 (2~3주): FP8(E4M3)/AWQ/compressed-tensors 양자화 파이프라인 (llm-compressor 0.14.0) + GGUF 보조 경로 + 평가 스크립트",
+        "P5 (1.5~2주): FastAPI 0.141.1 네이티브 SSE/WebSocket 스트리밍 서버 (heartbeat + Last-Event-ID + 취소 전파)",
+        "P2 (4~8주): Triton 3.8 커널(tensor descriptor/TMA) + FlashInfer v0.7.0 + TensorRT-LLM 1.3.0 PyTorch 백엔드",
+        "P3 (2주 + 데이터셋 1~2주): RAGAS v0.4.3 평가 시스템 + Langfuse v4 observation 레벨 대시보드 + KMMLU 한국어 벤치",
+        "P4 (3~5주): Kubernetes v1.37 클러스터 + KServe v0.21.0 LLMISvc v1alpha2 vLLM 배포 + Karpenter v1.14.1 / KEDA v2.21.0"
       ]
     },
     "phase_2": {
       "name": "Phase 2: 시스템 통합 (P6)",
-      "duration": "2-3 weeks",
+      "duration": "3~4 weeks (solo fulltime)",
       "deliverables": [
-        "P1+P2 통합: 양자화 모델 → vLLM 최적화 서빙",
-        "P4+P5 통합: K8s 배포 + FastAPI 스트리밍",
-        "P3 통합: 모든 추론 호출에 평가/관측 추가",
-        "E2E 테스트 + 부하 테스트 (100+ clients)",
-        "문서화 + README"
+        "P1+P2 통합: 양자화 모델 → vLLM v0.30.0 최적화 서빙 (하드웨어-포맷 게이트 검증 포함)",
+        "P4+P5 통합: KServe LLMISvc 배포 + FastAPI 스트리밍 게이트웨이",
+        "P3 통합: 모든 추론 호출에 Langfuse observation + RAGAS 배치 평가 부착",
+        "모듈러 모놀리스 경계 확정 + .importlinter CI 게이트 (ADR-001)",
+        "E2E 테스트 + 부하 테스트 (vllm bench serve / GuideLLM sweep로 knee of curve 식별)",
+        "문서화 + README (채용담당자가 실제로 읽는 산출물)"
       ]
     },
     "phase_3": {
       "name": "Phase 3: 최적화 + 배포",
-      "duration": "2 weeks",
+      "duration": "2 weeks (solo fulltime)",
       "deliverables": [
-        "GPU 메모리 프로파일링",
-        "TTFT/ITL 최적화",
-        "Auto-scaling 설정",
-        "Canary 배포"
+        "GPU 메모리 / KV 캐시 프로파일링 (Pyroscope·Parca 연속 프로파일링 포함)",
+        "TTFT/ITL 최적화 — 목표는 리서치 SLO 기준(TTFT P50<300ms, ITL P95<80ms)에 정렬",
+        "Auto-scaling 설정 (Karpenter NodePool + KEDA ScaledObject, 벤치 중에는 일시 정지)",
+        "Canary 배포 (LLMISvc canaryTrafficPolicy 또는 Argo Rollouts + RAGAS 게이트)"
       ]
+    },
+    "_hardware_and_cost_conflicts": {
+      "severity": "BLOCKING",
+      "note": "아래 충돌을 해소하지 않으면 설계의 핵심 산출물을 만들 수 없다. 원 설계서에는 예산 항목이 전무했다.",
+      "conflicts": [
+        {
+          "conflict": "NVFP4는 Blackwell(SM100/SM103/SM120) 네이티브 필수인데, §12.3 환경 요구사항의 **최소 GPU가 RTX 4090(Ada SM89)**이다.",
+          "impact": "P1의 핵심 산출물(NVFP4 양자화 모델)을 로컬에서 생성·검증할 수 없다. FP8조차 Ada에서 네이티브가 아니다.",
+          "options": [
+            "RTX 5090 32GB(SM120)로 업그레이드 → NVFP4/MXFP4 로컬 가능",
+            "NVFP4를 설계 범위에서 제외하고 AWQ INT4 + GGUF로 한정",
+            "클라우드 Blackwell 인스턴스를 양자화 단계에서만 시간 단위로 임대"
+          ]
+        },
+        {
+          "conflict": "INTEGRATION_MAP.md의 성능 목표치는 **H100 80GB × 2** 기준이다.",
+          "impact": "로컬 단일 24~32GB GPU에서는 해당 수치를 재현할 수 없으므로, 로컬 측정치와 목표치를 같은 표에 두면 허위가 된다.",
+          "options": [
+            "목표치를 '클라우드 H100×2 참조 측정'으로 명시 분리",
+            "로컬 단일 GPU 기준 목표치를 별도로 산정"
+          ]
+        },
+        {
+          "conflict": "Karpenter NodePool은 **AWS EC2 spot 전제**(EC2NodeClass, 인터럽션 SQS 큐, instance-family 선택자)인데, 사용자 원 요구는 '**로컬** MLOps/LLMOps'다.",
+          "impact": "로컬 클러스터(kind/k3s/단일 노드)에서는 Karpenter가 동작하지 않는다. 정면 충돌이다.",
+          "options": [
+            "로컬은 KEDA(Prometheus 스케일러)만 쓰고 Karpenter는 'AWS 배포 시나리오' 문서로 분리",
+            "노드 오토스케일 데모만 짧게 AWS에서 수행하고 증빙(로그/스크린샷)으로 남김"
+          ]
+        },
+        {
+          "conflict": "클라우드 H100 2장 ≈ 시간당 $6~8. 설계서에 예산 항목이 없다.",
+          "impact": "측정·벤치·소크 테스트(1~24시간)를 반복하면 비용이 통제 불가로 커진다.",
+          "options": [
+            "측정 세션별 예산 상한과 총 예산을 사전에 정의",
+            "소크 테스트는 단일 GPU 축소 구성에서 수행",
+            "GuideLLM sweep으로 필요한 측정 포인트를 최소화"
+          ]
+        }
+      ]
+    },
+    "recommended_scope_reduction": {
+      "goal": "단일 GPU 24~32GB로 **완결**되는 축소안. 모든 산출물을 로컬에서 만들고 검증할 수 있어야 한다.",
+      "target_hardware": "RTX 4090 24GB 또는 RTX 5090 32GB 1장 (RAM 64GB, NVMe 500GB)",
+      "model": "Qwen3-8B (Apache-2.0). 보조로 EXAONE-4.5-33B는 Q4 양자화 시만 고려.",
+      "quantization_scope": {
+        "RTX_4090_24GB": "GGUF Q4_K_M / Q5_K_M (llama.cpp) + AWQ INT4 + compressed-tensors W4A16 (vLLM 서빙). FP8·NVFP4 제외.",
+        "RTX_5090_32GB": "위 전부 + FP8 + NVFP4/MXFP4 (FP-Quant + QuTLASS). NVFP4를 포트폴리오에 넣고 싶으면 5090이 필요하다."
+      },
+      "p2_scope": "Triton 3.8 커널 2~3종(rotary, RMSNorm, fused GEMM)을 작성하고 **단일 GPU 마이크로벤치**로 증명. TensorRT-LLM 1.3.0은 '조사했고 왜 범위에서 제외했는지'를 문서화하는 선으로 한정(엔진 빌드 경로 제거로 학습 비용이 크다).",
+      "p3_scope": "RAGAS v0.4.3 + KMMLU 서브셋(과목 3~5개)으로 재현 가능한 평가. 평가 코퍼스를 레포에 커밋해 KPI를 검증 가능하게 만든다.",
+      "p4_scope": "k3s 또는 kind 단일 노드 + NVIDIA device plugin + KServe LLMISvc(단일 레플리카) + KEDA(Prometheus 스케일러) + Prometheus/Grafana/Loki/Tempo. **Karpenter는 제외**하고 'AWS 시나리오' 문서로 분리.",
+      "p5_scope": "FastAPI 0.141.1 네이티브 SSE/WebSocket, 동시 스트림 목표는 `max_concurrency = kv_cache_tokens / max_model_len` 실측값의 25~50%. 단일 GPU에서는 보통 수십~수백 수준이며, '1024 동시'는 주장하지 않는다.",
+      "p6_scope": "모듈러 모놀리스 1개 이미지 + vLLM 1개 프로세스. Envoy는 단일 노드 Gateway API로, Cilium은 선택(k3s 기본 CNI 교체 비용 고려). 부하 테스트는 vllm bench serve + GuideLLM sweep.",
+      "kpi_restated": [
+        "모든 성능 수치에 측정 프로토콜을 병기한다: GPU 모델, 배치 크기, 입력/출력 시퀀스 길이, 반복 횟수, 신뢰구간, 엔진 버전.",
+        "'30% 향상' 같은 상대 수치는 베이스라인 명세(분모) 없이는 쓰지 않는다.",
+        "TTFT/ITL 목표는 리서치 SLO(TTFT P50<300ms, ITL P95<80ms)에 정렬하고, 단일 GPU 축소 구성에서는 그보다 완화된 값을 별도 명시한다."
+      ],
+      "estimated_budget": {
+        "local_only": "GPU 구매 외 추가 비용 0 (RTX 5090 32GB 신규 구매 시 별도)",
+        "optional_cloud": "H100×2 참조 측정 및 Karpenter 데모에 한해 10~20시간 ≈ $60~160. 사전 상한 설정 필수."
+      }
     }
   },
   "data_sources": {

@@ -1,6 +1,48 @@
 {
   "topic": "Ray Serve & BentoML for LLM Deployment (2026)",
   "research_date": "2026-09-29",
+  "_staleness": {
+    "reviewed": "2026-10-03",
+    "status": "PARTIALLY_SUPERSEDED",
+    "authority": "ERRATA_V4_1.md",
+    "note": "v1(2026-09-29) 시점 자료. 아래 superseded 항목은 research_v2_*/v3_*.json을 우선하세요. 이 파일의 Ray / BentoML 버전은 이미 정확합니다('Ray Serve 2.x' / 'BentoML 1.4+' 같은 모호한 메이저 표기가 아니라 패치까지 핀되어 있음). 구버전인 부분은 KServe 쪽입니다.",
+    "superseded": [
+      {
+        "claim": "kserve 항목의 current_version: 'Latest stable KServe (CNCF Incubating, 6.0k stars, 1.7k forks on GitHub)' — **버전 번호가 아예 없음**. 또한 limitations 에 'Multi-node LLM parallelism still developing (llm-d integration ongoing)', comparison 표에 'kserve: Emerging (llm-d integration)' 으로 미성숙 평가",
+        "current": "KServe v0.21.0 (2026-09-25). `LLMInferenceService` CRD는 v1alpha2 (PR #5804에서 문서가 v1alpha1 → v1alpha2 로 갱신, promotion_status = GA-in-progress). 구조 변경 주의: **UDS tokenizer 사이드카가 vLLM render deployment 로 대체**되었습니다(PR #5712, 생략 가능 PR #5913). rolloutStrategy 롤링 업데이트(PR #5916), 분리형 prefill 워커 spec(--kv-transfer-config 생성, PR #5880) 추가. llm-d 는 'ongoing/emerging'이 아니라 **v0.10.0 (2026-09-29) 이 출시된 상태**이며 지능형 라우팅 / PD 분리 / KV-cache 티어링을 담당합니다 — 따라서 '멀티노드 병렬이 아직 개발 중'이라는 평가는 하향 편향입니다.",
+        "source": "P4_mlops/research_v2_kserve_llmd.json:2, :17, :25-:27, :45, :48, :50"
+      },
+      {
+        "claim": "kserve 항목의 'CNCF Incubating, 6.0k stars, 1.7k forks' 스냅샷",
+        "current": "2026-09-29 시점 스냅샷. 2026-10-03 기준 재확인하지 않았으므로 숫자를 단독 근거로 인용하지 말 것.",
+        "source": "미검증 (point-in-time snapshot)"
+      },
+      {
+        "claim": "MLflow 연계 서술 — integrations 목록과 best practices 의 'Combine with MLflow or Weights & Biases for model registry / experiment tracking', 'No built-in model registry (you wire that yourself or use MLflow alongside)' 에서 MLflow 버전 미명시",
+        "current": "MLflow 2.20.x. 또한 현행 승격 패러다임은 stage(Staging/Production/Archived)가 아니라 alias(champion/challenger)입니다. 같은 폴더 research_observability.json 은 아직 stage 방식으로 서술되어 있어 파일 간 불일치가 있습니다.",
+        "source": "2026-10-03 전수 재검토 지침 / P4_mlops/research_mlops_cicd.json (@champion alias 패턴)"
+      },
+      {
+        "claim": "Prometheus / Grafana 관측 서술 — observability 필드들이 '내장 Prometheus/Grafana 대시보드', 'Prometheus 메트릭 엔드포인트' 수준으로만 기술되고 버전이 없음",
+        "current": "Prometheus v3.15.0 (2.x → 3.x 메이저. Native Histograms 안정화가 이 파일이 추적을 권고하는 TTFT / tokens-per-sec / KV 사용률 분포 측정에 결정적), Grafana v13.2.3 (CVE-2026-13719 / 13720 / 81841 수정, `>=13.2.3` 핀 권고). 상세는 research_observability.json 의 _staleness 참조.",
+        "source": "2026-10-03 전수 재검토 지침 / P4_mlops/research_observability.json 의 _staleness"
+      },
+      {
+        "claim": "경쟁 서빙 레이어 커버리지 — NVIDIA Dynamo 와 LMCache 가 독립 항목으로 비교되지 않음 (LMCache는 Ray Serve 의 KV offloading 백엔드로 1회 스치듯 언급)",
+        "current": "NVIDIA Dynamo v1.5.0 과 LMCache 는 2026년 독립적인 LLM 서빙/KV 계층 선택지입니다 — Ray Serve LLM / BentoML / KServe+llm-d 와 나란히 비교되어야 합니다.",
+        "source": "P4_mlops/research_v3_nvidia_dynamo_lmcache.json"
+      }
+    ],
+    "still_valid": [
+      "ray_serve.current_version 'Ray 2.58.0 (2026-08-23)' — 이미 최신이며 패치까지 정확. 'Ray Serve 2.x' 같은 모호한 표기 아님",
+      "bentoml.current_version 'BentoML 1.4.39 (PyPI 2026-05-07)' — 이미 최신이며 패치까지 정확. 'BentoML 1.4+' 같은 모호한 표기 아님",
+      "Ray 2.58.0 고유 기능: ray.serve.llm 프리미티브, LMCache 기반 KV cache offloading + KV/token-aware 라우팅, vLLM 0.26.0 번들, SGLang 메트릭 대시보드, KV offload/reload 대시보드",
+      "BentoML 서비스 모델(@bentoml.service / @bentoml.api / bentoml.depends(), Bento = OCI 이미지), __command__ 로 `vllm serve` 위임하여 OpenAI 호환 /v1 엔드포인트 확보하는 패턴, adaptive batching, /livez · /readyz 프로브",
+      "Ray Serve 아키텍처(controller / proxy / replica actor), 오토스케일링과 동적 요청 배칭, KubeRay 프로덕션 가이드",
+      "세 플랫폼 간 트레이드오프 축: 멀티노드 TP/PP/EP 병렬은 Ray Serve LLM 우위, 운영 경량성은 BentoML 우위, Kubernetes 네이티브 표준화는 KServe 우위 (단 KServe 의 llm-d 성숙도 평가는 상향 조정 필요)",
+      "BentoML 1.2 의 클래스 기반 Service API 가 레거시 Service+Runner 분리를 대체했다는 이력"
+    ]
+  },
   "sources": [
     {
       "url": "https://docs.ray.io/en/latest/serve/llm/index.html",
@@ -112,7 +154,9 @@
         "LLMConfig": "Declarative config object specifying model_id, model_source, accelerator_type, engine_kwargs (e.g. tensor_parallel_size), placement, and autoscaling.",
         "LLMServer": "A serve.Deployment wrapping a single inference engine instance. Replicas may be isolated (horizontal scale), coordinated within (data-parallel attention), or coordinated across deployments (prefill-decode disaggregation). Uses {CPU:1} for the actor and {GPU:1} × world_size bundles for workers.",
         "OpenAiIngress": "FastAPI ingress exposing /v1/chat/completions, /v1/completions, /v1/embeddings, etc., with custom routing policies (prefix-aware, session-aware, KV-aware).",
-        "build_openai_app": "Helper builder that wires LLMConfig → LLMServer → OpenAiIngress into a single serve application. Endpoints exposed at http://host:8000/v1."
+        "build_openai_app": "Helper builder that wires LLMConfig → LLMServer → OpenAiIngress into a single serve application. Endpoints exposed at http://host:8000/v1.",
+        "_url_note": "non-TLS",
+        "_url_note_detail": "http://host:8000/v1 은 비-TLS URL입니다. Ray Serve 가 자체 노출하는 개발 기본값이므로 로컬에서는 정상이지만, 프로덕션에서는 반드시 TLS 종단 프록시(Ingress / Gateway API / 서비스 메시) 뒤에 두어야 합니다 — OpenAI 호환 /v1 경로에는 Authorization 헤더와 프롬프트·응답 전문이 실립니다."
       },
       "openai_compatibility": "Compatible with the official openai Python client; supports chat.completions (with streaming), completions, embeddings, and OpenAI-style response formats. Tools/function-calling depends on the underlying engine (vLLM)."
     },
