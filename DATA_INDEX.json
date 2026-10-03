@@ -33,7 +33,8 @@
     "job_market_analysis/jd_backups/**  (PRIMARY_SOURCE)",
     "job_market_analysis/CORRECTIONS_2026-10-03.md + user_match_v2.json  (DERIVED_CORRECTED)",
     "JOB_CHANGE_INSIGHTS_2026-10-03.html  (최종 인사이트 보고서)",
-    "PORTFOLIO_PROJECTS.md  (실행 계획)"
+    "PORTFOLIO_PROJECTS.md  (실행 계획)",
+    "PORTFOLIO_PROJECTS_EXPLAINED.md  (판단 근거 해설)"
   ],
   "modules": {
     "P1_quantization": {
@@ -575,6 +576,11 @@
       "trust": "DERIVED_CORRECTED",
       "bytes": 39384,
       "note": "근거 기반 포트폴리오 프로젝트안 8개 (Tier S 3 / A 3 / B 2) + 기각 9건 + 14주 로드맵 + 기업별 매핑."
+    },
+    "PORTFOLIO_PROJECTS_EXPLAINED.md": {
+      "trust": "DERIVED_CORRECTED",
+      "bytes": 60804,
+      "note": "프로젝트 상세 해설판. 용어 정리 + 판정 기준 4개 + 기각 9건 근거 + 채택 8건 근거(JD 원문 인용) + 비교표. 초보자용 설명."
     }
   },
   "job_market_analysis": {
