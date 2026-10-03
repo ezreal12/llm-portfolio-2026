@@ -27,6 +27,7 @@
   },
   "read_order": [
     "ERRATA_V4_1.md  (AUTHORITATIVE)",
+    "WORKLOG.md  (작업 과정·오류·미결 사항 — 세션 시작 시 먼저 읽을 것)",
     "P*/research_v2_*.json, P*/research_v3_*.json  (CURRENT)",
     "P6_integration/INTEGRATION_MAP.md  (CURRENT_WITH_CAVEATS — 0.1절 미검증 항목 표를 먼저 읽을 것)",
     "P*/research_*.json  (PARTIALLY_SUPERSEDED — 각 파일 _staleness 확인)",
@@ -581,6 +582,11 @@
       "trust": "DERIVED_CORRECTED",
       "bytes": 60804,
       "note": "프로젝트 상세 해설판. 용어 정리 + 판정 기준 4개 + 기각 9건 근거 + 채택 8건 근거(JD 원문 인용) + 비교표. 초보자용 설명."
+    },
+    "WORKLOG.md": {
+      "trust": "AUTHORITATIVE",
+      "bytes": 27419,
+      "note": "작업 일지. 세션 과정 + 서브에이전트 13개 운용 내역 + 내가 틀린 것 6건과 교정 + 확인불가 13건 + 사용자 관심 표명 기록. runs/ 세션 로그가 리댁션되어 복원 불가하므로 이것이 유일한 과정 기록."
     }
   },
   "job_market_analysis": {
