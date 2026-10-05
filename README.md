@@ -1,6 +1,6 @@
 # LLM 포트폴리오 · 이직 리서치
 
-**최종 교정**: 2026-10-03 · **리서치 수집**: 2026-09-29
+**최종 교정**: 2026-10-05 (채용 집계 재교정 · 포트폴리오 v2) · **리서치 수집**: 2026-09-29
 **목적**: 한국 거주 개발자(풀스택 4년 + AI 에이전트 2년)의 LLM/AI 이직 준비
 
 ---
@@ -17,9 +17,11 @@
 | 3 | **`P6_integration/INTEGRATION_MAP.md`** | `CURRENT_WITH_CAVEATS` — **§0.1 미검증 항목 표를 먼저 읽을 것** |
 | 4 | `P*/research_*.json` (v1 30개) | `PARTIALLY_SUPERSEDED` — 각 파일 `_staleness` 블록 확인 |
 | 5 | `job_market_analysis/jd_backups/**` | `PRIMARY_SOURCE` — 채용 판단의 유일한 근거, 수정 금지 |
-| 6 | `job_market_analysis/CORRECTIONS_2026-10-03.md` + `user_match_v2.json` | `DERIVED_CORRECTED` |
+| 6 | `job_market_analysis/CORRECTIONS_2026-10-03.md` (**§0 = 2026-10-05 추가 교정, 본문보다 우선**) + `user_match_v2.json` | `DERIVED_CORRECTED` |
 | — | **`DATA_INDEX.json`** | 전 자산의 등급 색인. **파일을 열기 전에 여기서 등급 확인** |
-| — | **`JOB_CHANGE_INSIGHTS_2026-10-03.html`** | 최종 인사이트 보고서(브라우저에서 바로 열림) |
+| — | **`PORTFOLIO_PROJECTS.md`** | 포트폴리오 프로젝트안 **v2 (2026-10-05 재판정, 정본)** |
+| — | **`WORKLOG.md`** | 작업 과정·오류·결정 기록 (최신 세션이 맨 위) |
+| — | `JOB_CHANGE_INSIGHTS_2026-10-03.html` | 인사이트 보고서(브라우저). **일부 수치 낡음 — 상단 정정 배너 참조** |
 
 ### ⛔ 사용 금지
 
@@ -74,15 +76,17 @@ v4가 GitHub API·공식 문서로 직접 교차검증해 **전부 실재(날조
 
 ---
 
-## 현재 상태 한 줄 요약
+## 현재 상태 한 줄 요약 (2026-10-05)
 
 - **리서치·설계는 완료, 코드 구현은 0%** — P1~P6 어디에도 `.py`/`Dockerfile`/`.yaml` 없음
-- **포트폴리오 설계가 시장 수요와 역방향** — P1(양자화)·P2(GPU 저수준)는 채용공고 **직접 요구 0건**
-- **최대 기회는 Evaluation** — 공고 18건 언급, 하드웨어 제약 0, 한국어 공개 데이터 전무
-- **희소 자산 3종이 공고에 단어 그대로** — MCP 6건 / AIRGAP 폐쇄망 strong 3 + adjacent 2 / Agent Harness 5건
-- **학사·코테는 실질 제약이 아님** (각 4건·3건만 차단). **진짜 제약은 영어** — 연봉 최상단 글로벌 5건이 필수
+- **GPU 커널 최적화(CUDA/Triton)·양자화는 채용 자격요건 0건** (전부 우대, 게이트 기업). 단 **LLM 추론 서빙은 자격요건 3건**(넥스트증권·세종분석연구원·모레) — 셋 다 사용자에게 경력/언어 게이트
+- **최대 기회는 여전히 Evaluation** — 자격요건 8건 / 우대 3건 / 주요업무 6건, 한국어 심판 정렬 공개 데이터 0건
+- **희소 자산은 자격요건보다 주요업무에 있다** — MCP 자격 1(신입)·주요업무 4(점수 1·3위 기업 포함) / 폐쇄망 자격 1·우대 1·주요업무 2
+- **관측·보안·감사는 자격요건에 반복 등장** — Observability 5건, audit logging·tenant 격리·governance 3~4건
+- **장비**: RTX 5060 Ti 16GB(실가용 ~13GB) + WSL2. MPS 없음, NVML 프로세스별 메모리 N/A (WDDM)
+- **학사·코테는 실질 제약이 아님.** 진짜 제약은 **영어**(글로벌 최상단 5건)와 **경력 연수**(서빙 직군 4~5년↑)
 
-자세한 내용은 `JOB_CHANGE_INSIGHTS_2026-10-03.html` 을 브라우저에서 여십시오.
+포트폴리오 실행 계획은 `PORTFOLIO_PROJECTS.md` v2를 보십시오.
 
 ---
 
@@ -91,6 +95,10 @@ v4가 GitHub API·공식 문서로 직접 교차검증해 **전부 실재(날조
 ```bash
 # 채용시장 매칭 재산출 (01~06) + 검증 (07)
 cd job_market_analysis
+# 새 환경이면 먼저 베이스라인 스냅샷 복원 (scripts/_baseline/ 은 gitignore 대상)
+mkdir -p scripts/_baseline
+for f in user_match_detailed gap_analysis INTEGRATED_INSIGHTS; do git show bf71f92:job_market_analysis/$f.json > scripts/_baseline/$f.json; done
+git show bf71f92:job_market_analysis/jd_backups/master_index.json > scripts/_baseline/master_index.json
 python scripts/01_build_corpus.py && python scripts/02_profile.py && \
 python scripts/03_score.py       && python scripts/04_company_size.py && \
 python scripts/05_regenerate.py  && python scripts/06_report_data.py

@@ -1,5 +1,12 @@
 # 포트폴리오 프로젝트 상세 해설 — 무엇을 왜 채택하고 왜 기각했는가
 
+> ⚠️ **2026-10-05: 이 문서는 v1(2026-10-03) 판정의 해설입니다.** 판정이 바뀌었습니다 — 정본은 `PORTFOLIO_PROJECTS.md` v2의 "변경 요약".
+> 이 문서의 **용어 설명(§0)과 기술 근거(리서치 인용)는 대부분 유효**하지만, 다음은 낡았습니다:
+> ① 채용 수요 숫자(집계 결함 4건 교정 — `job_market_analysis/CORRECTIONS_2026-10-03.md` §0)
+> ② JD 인용의 섹션 표기 일부(예: 퀀텀에이아이 RFP·PT는 자격요건이 아니라 주요업무, OpenAI "실시간 direct 2건"은 원문에 없음, 케인앤클루 "MCP 11회"는 본문 3회)
+> ③ 장비 전제(RTX 4090 24GB → 실제 RTX 5060 Ti 16GB·실가용 ~13GB·WSL2)
+> ④ 티어 배치(S2 MCP-Gate·S3 AirgapStack 강등, A2 AgentLedger 승격, 기각 5 MIG → A1 SharedGPU 재구성, A3 StreamGate → B3 흡수 권고)
+
 **작성**: 2026-10-03
 **짝 문서**: `PORTFOLIO_PROJECTS.md` (요약 계획서) — 이 문서는 그 **판단 근거를 전부 풀어 쓴 해설판**입니다.
 **근거 자료**: 채용공고 유효 59건 전수 (`job_market_analysis/jd_backups/`) + 기술 리서치 64개 파일 전수 (`P*/research_*.json`)

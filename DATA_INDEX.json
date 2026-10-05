@@ -27,16 +27,16 @@
   },
   "read_order": [
     "ERRATA_V4_1.md  (AUTHORITATIVE)",
-    "HANDOFF_2026-10-03.md  (세션 인수인계서 — 대기 중인 질문 포함, 가장 먼저 읽을 것)",
+    "HANDOFF_2026-10-03.md  (2026-10-03 세션 인수인계서 — §7의 대기 질문은 2026-10-05에 답변·처리됨. 최신 상태는 WORKLOG.md 최상단)",
     "WORKLOG.md  (작업 과정·오류·미결 사항 — 세션 시작 시 먼저 읽을 것)",
     "P*/research_v2_*.json, P*/research_v3_*.json  (CURRENT)",
     "P6_integration/INTEGRATION_MAP.md  (CURRENT_WITH_CAVEATS — 0.1절 미검증 항목 표를 먼저 읽을 것)",
     "P*/research_*.json  (PARTIALLY_SUPERSEDED — 각 파일 _staleness 확인)",
     "job_market_analysis/jd_backups/**  (PRIMARY_SOURCE)",
-    "job_market_analysis/CORRECTIONS_2026-10-03.md + user_match_v2.json  (DERIVED_CORRECTED)",
-    "JOB_CHANGE_INSIGHTS_2026-10-03.html  (최종 인사이트 보고서)",
-    "PORTFOLIO_PROJECTS.md  (실행 계획)",
-    "PORTFOLIO_PROJECTS_EXPLAINED.md  (판단 근거 해설)"
+    "job_market_analysis/CORRECTIONS_2026-10-03.md (§0 = 2026-10-05 추가 교정, 본문보다 우선) + user_match_v2.json  (DERIVED_CORRECTED)",
+    "JOB_CHANGE_INSIGHTS_2026-10-03.html  (인사이트 보고서 — 일부 수치 낡음, 상단 정정 배너 참조)",
+    "PORTFOLIO_PROJECTS.md  (실행 계획 v2, 2026-10-05 재판정 — 정본)",
+    "PORTFOLIO_PROJECTS_EXPLAINED.md  (v1 판단 근거 해설 — 용어·기술 근거만 유효, 판정·수치는 v2가 우선)"
   ],
   "modules": {
     "P1_quantization": {
@@ -576,13 +576,13 @@
     },
     "PORTFOLIO_PROJECTS.md": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 39384,
-      "note": "근거 기반 포트폴리오 프로젝트안 8개 (Tier S 3 / A 3 / B 2) + 기각 9건 + 14주 로드맵 + 기업별 매핑."
+      "bytes": 40718,
+      "note": "v2 (2026-10-05 재판정): Tier S 2(K-AgentEval·AgentLedger) / A 3(SharedGPU·MCP-Gate·AirgapStack) / B 3 + 기각 8건 + 16주 로드맵. 수요는 원문 섹션 대조(자격/우대/주요업무) + 사용자 게이트 표기, 장비는 RTX 5060 Ti 16GB·WSL2 실측 기준. v1은 git 31403be."
     },
     "PORTFOLIO_PROJECTS_EXPLAINED.md": {
-      "trust": "DERIVED_CORRECTED",
-      "bytes": 60804,
-      "note": "프로젝트 상세 해설판. 용어 정리 + 판정 기준 4개 + 기각 9건 근거 + 채택 8건 근거(JD 원문 인용) + 비교표. 초보자용 설명."
+      "trust": "PARTIALLY_SUPERSEDED",
+      "bytes": 62610,
+      "note": "v1 판정 해설(2026-10-03). 용어 설명과 리서치 인용은 대부분 유효. 채용 수요 숫자·JD 섹션 표기·장비 전제·티어 배치는 PORTFOLIO_PROJECTS.md v2가 우선 (문서 상단 경고 참조)."
     },
     "WORKLOG.md": {
       "trust": "AUTHORITATIVE",
