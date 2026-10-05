@@ -49,6 +49,7 @@ NICE_HEAD = r'(우대\s*사항|우대\s*조건|우대|Preferred|Nice to have|Bon
 #   우대사항으로 집계됐다 (다키클라우드코리아·딥파인 등).
 NICE_HEAD_LINE = r'(?m)^[ \t\[\(【<■●▶◆※#*\-]*(우대\s*사항|우대\s*조건|Preferred( [Qq]ualifications?)?|' \
                  r'Nice to have|Bonus( [Pp]oints)?)[ \t\]\)】>:]*$'
+RESP_HEAD_LINE = r'(?m)^[ \t\[\(【<■●▶◆※#*\-]*(\d+\.\s*)?(부여\s*업무|주요\s*업무|담당\s*업무)[ \t\]\)】>:]*$'
 # 섹션 제목이 없는 서술형 공고(인크루트 AI 요약문 등)는 문장 단위로 판정한다 (2026-10-05 신설).
 #   예: 넥스트증권 '…모델 서빙 및 추론 성능·비용 최적화 경험 … 도 필수 조건에 포함된다.'
 #       / '… GPU 프로파일링 및 추론 최적화 경험 … 이 있는 지원자는 우대받을 수 있다.'
@@ -67,16 +68,43 @@ def prose_split(text):
     return '\n'.join(must), '\n'.join(nice)
 
 
+def split_qualifications(q):
+    """자격요건 필드 안에 섞인 우대 항목을 떼어낸다 (2026-10-05 신설).
+    예: 케인앤클루 '8) MCP 서버 구축·운영 경험 … 있으신 분 우대' (자격요건 목록 안의 우대 항목),
+        Enhans 자격요건 필드 뒤에 붙은 '[ 우대 사항 ]' 블록, 현대카드 '석박사 우대.'"""
+    must, nice, moved = q, '', []
+    # 자격요건 필드에 '주요/부여/담당 업무' 섹션이 뒤따라 붙은 경우(incruit 파서) → 그 뒤는 본문
+    m = re.search(RESP_HEAD_LINE, q)
+    if m:
+        moved.append(q[m.start():])
+        q = q[:m.start()]
+    # 자격요건 목록 안의 '기술 스택' 블록(회사 사용 스택 소개) → 다음 번호 항목 전까지 본문
+    stack_block = r'(?ms)^\s*\d+\)\s*기술\s*스택.*?(?=^\s*\d+\)|\Z)'
+    moved += re.findall(stack_block, q)
+    q = re.sub(stack_block, '', q)
+    must = q
+    m = re.search(NICE_HEAD_LINE, q)
+    if m:
+        must, nice = q[:m.start()], q[m.end():]
+    keep = []
+    for item in re.split(r'\n|(?<=\.)\s+', must):
+        if re.search(PROSE_NICE, item):
+            nice += '\n' + item
+        else:
+            keep.append(item)
+    return '\n'.join(keep), nice, '\n'.join(moved)
+
+
 def split_zones(e):
     """JD 를 must / nice / body 세 구역 텍스트로 나눈다."""
     site = e['site']
-    must = e.get('qualifications') or ''
-    nice = e.get('preferred') or ''
+    must, nice_in_q, body_in_q = split_qualifications(e.get('qualifications') or '')
+    nice = (e.get('preferred') or '') + '\n' + nice_in_q
     # full_body 에는 '다른 회사의 추천 공고' 목록이 붙어 있어 기술 수요 집계를 오염시킨다.
     # 01_build_corpus 가 사이트별 마커로 잘라낸 body_clean 을 쓴다.
     body = '\n'.join([e.get('title') or '', e.get('responsibilities') or '',
                       e.get('body_clean') if e.get('body_clean') is not None
-                      else (e.get('full_body') or '')])
+                      else (e.get('full_body') or ''), body_in_q])
 
     stack = e.get('tech_stack') or ''
     # tech_stack 은 자격요건이 아니다 (STACK_ZONE 주석 참조) → body 로 두고 교차검증만 담당

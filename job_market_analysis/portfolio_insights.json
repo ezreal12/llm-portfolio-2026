@@ -18,8 +18,8 @@
  "generated_at": "2026-10-05",
  "portfolio_match": {
   "Agent": {
-   "direct_required_jds": 13,
-   "preferred_only_jds": 5,
+   "direct_required_jds": 12,
+   "preferred_only_jds": 6,
    "body_mention_only_jds": 11,
    "total_jds": 29,
    "user_level": "★★★",
@@ -29,7 +29,6 @@
    ],
    "direct_companies": [
     "BJAK",
-    "Enhans",
     "Mistral",
     "OpenAI",
     "누리미디어(DBpia)",
@@ -43,6 +42,7 @@
    ],
    "preferred_companies": [
     "(주)하이텔레서비스",
+    "Enhans",
     "KRAFTON",
     "TVING 티빙",
     "넥스트증권",
@@ -93,8 +93,8 @@
    "preferred_companies": []
   },
   "LangChain/LangGraph": {
-   "direct_required_jds": 5,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 3,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 2,
    "total_jds": 7,
    "user_level": "★★★",
@@ -103,17 +103,18 @@
     "LangGraph"
    ],
    "direct_companies": [
-    "Enhans",
     "마드라스체크(플로우)",
     "베스핀글로벌(Bespin)",
-    "케인앤클루컨설팅",
     "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)"
    ],
-   "preferred_companies": []
+   "preferred_companies": [
+    "Enhans",
+    "케인앤클루컨설팅"
+   ]
   },
   "MCP": {
-   "direct_required_jds": 2,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 1,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 3,
    "total_jds": 6,
    "user_level": "★★★",
@@ -121,16 +122,16 @@
     "MCP"
    ],
    "direct_companies": [
-    "연합인포맥스",
-    "케인앤클루컨설팅"
+    "연합인포맥스"
    ],
    "preferred_companies": [
-    "TVING 티빙"
+    "TVING 티빙",
+    "케인앤클루컨설팅"
    ]
   },
   "Prompt Engineering": {
-   "direct_required_jds": 7,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 6,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 4,
    "total_jds": 12,
    "user_level": "★★★",
@@ -142,18 +143,18 @@
     "딥파인",
     "베스핀글로벌(Bespin)",
     "알프레드",
-    "케인앤클루컨설팅",
     "파인우드리빙",
     "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)"
    ],
    "preferred_companies": [
-    "BJAK"
+    "BJAK",
+    "케인앤클루컨설팅"
    ]
   },
   "Evaluation": {
-   "direct_required_jds": 6,
-   "preferred_only_jds": 4,
-   "body_mention_only_jds": 7,
+   "direct_required_jds": 8,
+   "preferred_only_jds": 3,
+   "body_mention_only_jds": 6,
    "total_jds": 17,
    "user_level": "★★",
    "lexicon_keys": [
@@ -163,19 +164,20 @@
     "Anthropic",
     "BJAK",
     "OpenAI",
+    "넥스트증권",
     "딥파인",
+    "복스에이아이",
     "케인앤클루컨설팅"
    ],
    "preferred_companies": [
     "(주)하이텔레서비스",
     "KRAFTON",
-    "복스에이아이",
     "주식회사 스페이스에이아이"
    ]
   },
   "Production Deploy": {
-   "direct_required_jds": 14,
-   "preferred_only_jds": 6,
+   "direct_required_jds": 13,
+   "preferred_only_jds": 7,
    "body_mention_only_jds": 7,
    "total_jds": 27,
    "user_level": "★",
@@ -197,8 +199,7 @@
     "연합인포맥스",
     "오토메타",
     "주식회사 스페이스에이아이",
-    "지엔에이컴퍼니",
-    "케인앤클루컨설팅"
+    "지엔에이컴퍼니"
    ],
    "preferred_companies": [
     "(주)세종분석연구원",
@@ -206,12 +207,13 @@
     "TVING 티빙",
     "micro1",
     "더블유매치그룹",
+    "케인앤클루컨설팅",
     "파인우드리빙"
    ]
   },
   "OpenAI API": {
-   "direct_required_jds": 3,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 2,
+   "preferred_only_jds": 1,
    "body_mention_only_jds": 6,
    "total_jds": 9,
    "user_level": "★★",
@@ -219,15 +221,16 @@
     "OpenAI API"
    ],
    "direct_companies": [
-    "Enhans",
     "OpenAI",
     "파인우드리빙"
    ],
-   "preferred_companies": []
+   "preferred_companies": [
+    "Enhans"
+   ]
   },
   "Claude/Anthropic": {
-   "direct_required_jds": 8,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 7,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 4,
    "total_jds": 13,
    "user_level": "★★",
@@ -236,7 +239,6 @@
    ],
    "direct_companies": [
     "Anthropic",
-    "Enhans",
     "imweb (아임웹)",
     "다키클라우드코리아",
     "더블유매치그룹",
@@ -244,6 +246,7 @@
     "파인우드리빙"
    ],
    "preferred_companies": [
+    "Enhans",
     "KRAFTON"
    ]
   },
@@ -283,8 +286,8 @@
    "preferred_companies": []
   },
   "Agent Orchestration": {
-   "direct_required_jds": 6,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 5,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 3,
    "total_jds": 10,
    "user_level": "★★",
@@ -296,11 +299,11 @@
     "다키클라우드코리아",
     "복스에이아이",
     "알프레드",
-    "케인앤클루컨설팅",
     "핀커스코리아"
    ],
    "preferred_companies": [
-    "TVING 티빙"
+    "TVING 티빙",
+    "케인앤클루컨설팅"
    ]
   },
   "Local LLM Hosting (AIRGAP)": {
@@ -320,8 +323,8 @@
    ]
   },
   "CI/CD": {
-   "direct_required_jds": 5,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 4,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 1,
    "total_jds": 7,
    "user_level": "★",
@@ -332,11 +335,11 @@
     "micro1",
     "모레 (Moreh)",
     "오토메타",
-    "주식회사 스페이스에이아이",
-    "케인앤클루컨설팅"
+    "주식회사 스페이스에이아이"
    ],
    "preferred_companies": [
-    "더블유매치그룹"
+    "더블유매치그룹",
+    "케인앤클루컨설팅"
    ]
   },
   "GPU Optimization": {
@@ -443,8 +446,8 @@
    ]
   },
   "Agent Harness": {
-   "direct_required_jds": 2,
-   "preferred_only_jds": 2,
+   "direct_required_jds": 1,
+   "preferred_only_jds": 3,
    "body_mention_only_jds": 1,
    "total_jds": 5,
    "user_level": "★★★",
@@ -452,12 +455,12 @@
     "Agent Harness"
    ],
    "direct_companies": [
-    "OpenAI",
-    "케인앤클루컨설팅"
+    "OpenAI"
    ],
    "preferred_companies": [
     "KRAFTON",
-    "넥스트증권"
+    "넥스트증권",
+    "케인앤클루컨설팅"
    ]
   },
   "FDE/고객대면": {
@@ -499,25 +502,25 @@
  },
  "gap_analysis": [
   "🔴 RAG: 핵심 수요 — 자격요건 16건 / 우대 0건 / 본문언급만 4건 (총 20건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🔴 Production Deploy: 핵심 수요 — 자격요건 14건 / 우대 6건 / 본문언급만 7건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
-  "🔴 Agent: 핵심 수요 — 자격요건 13건 / 우대 5건 / 본문언급만 11건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🔴 Claude/Anthropic: 핵심 수요 — 자격요건 8건 / 우대 1건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🟠 Prompt Engineering: 주요 수요 — 자격요건 7건 / 우대 1건 / 본문언급만 4건 (총 12건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟠 Evaluation: 주요 수요 — 자격요건 6건 / 우대 4건 / 본문언급만 7건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🟠 Agent Orchestration: 주요 수요 — 자격요건 6건 / 우대 1건 / 본문언급만 3건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🔴 Production Deploy: 핵심 수요 — 자격요건 13건 / 우대 7건 / 본문언급만 7건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
+  "🔴 Agent: 핵심 수요 — 자격요건 12건 / 우대 6건 / 본문언급만 11건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "🔴 Evaluation: 핵심 수요 — 자격요건 8건 / 우대 3건 / 본문언급만 6건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🟠 Claude/Anthropic: 주요 수요 — 자격요건 7건 / 우대 2건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🟠 Prompt Engineering: 주요 수요 — 자격요건 6건 / 우대 2건 / 본문언급만 4건 (총 12건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "🟠 FDE/고객대면: 주요 수요 — 자격요건 6건 / 우대 0건 / 본문언급만 7건 (총 13건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "🟠 Agent Orchestration: 주요 수요 — 자격요건 5건 / 우대 2건 / 본문언급만 3건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
   "🟠 Observability: 주요 수요 — 자격요건 5건 / 우대 2건 / 본문언급만 9건 (총 16건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
-  "🟠 CI/CD: 주요 수요 — 자격요건 5건 / 우대 1건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
-  "🟠 LangChain/LangGraph: 주요 수요 — 자격요건 5건 / 우대 0건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "🟠 CI/CD: 주요 수요 — 자격요건 4건 / 우대 2건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
   "🟠 Vector DB: 주요 수요 — 자격요건 4건 / 우대 0건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
   "🟡 LLM Serving/Inference: 보통 수요 — 자격요건 3건 / 우대 2건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
+  "🟡 LangChain/LangGraph: 보통 수요 — 자격요건 3건 / 우대 2건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "🟡 업무 자동화: 보통 수요 — 자격요건 3건 / 우대 1건 / 본문언급만 3건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟡 OpenAI API: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🟡 Agent Harness: 보통 수요 — 자격요건 2건 / 우대 2건 / 본문언급만 1건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟡 MCP: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 3건 (총 6건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "🟡 Multimodal: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 7건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🟡 OpenAI API: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
   "🟡 Fine-tuning: 보통 수요 — 자격요건 2건 / 우대 0건 / 본문언급만 1건 (총 3건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "⚪ Agent Harness: 희소 수요 — 자격요건 1건 / 우대 3건 / 본문언급만 1건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "⚪ GPU Infra Ops: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
+  "⚪ MCP: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 3건 (총 6건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "⚪ Streaming: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
   "⚪ Local LLM Hosting (AIRGAP): 희소 수요 — 자격요건 1건 / 우대 1건 / 본문언급만 2건 (총 4건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "◻ Quantization: 우대 전용 수요 — 자격요건 0건 / 우대 4건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
@@ -540,73 +543,61 @@
    "category": "Production Deploy",
    "icon": "🔴",
    "demand_level": "핵심 수요",
-   "direct_required_jds": 14,
-   "preferred_only_jds": 6,
+   "direct_required_jds": 13,
+   "preferred_only_jds": 7,
    "body_mention_only_jds": 7,
    "total_jds": 27,
    "user_level": "★",
    "action": "보유 ★ — 과장 금지, 보조 근거로만",
-   "line": "🔴 Production Deploy: 핵심 수요 — 자격요건 14건 / 우대 6건 / 본문언급만 7건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
+   "line": "🔴 Production Deploy: 핵심 수요 — 자격요건 13건 / 우대 7건 / 본문언급만 7건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
    "category": "Agent",
    "icon": "🔴",
    "demand_level": "핵심 수요",
-   "direct_required_jds": 13,
-   "preferred_only_jds": 5,
+   "direct_required_jds": 12,
+   "preferred_only_jds": 6,
    "body_mention_only_jds": 11,
    "total_jds": 29,
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🔴 Agent: 핵심 수요 — 자격요건 13건 / 우대 5건 / 본문언급만 11건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+   "line": "🔴 Agent: 핵심 수요 — 자격요건 12건 / 우대 6건 / 본문언급만 11건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
-   "category": "Claude/Anthropic",
+   "category": "Evaluation",
    "icon": "🔴",
    "demand_level": "핵심 수요",
    "direct_required_jds": 8,
-   "preferred_only_jds": 1,
+   "preferred_only_jds": 3,
+   "body_mention_only_jds": 6,
+   "total_jds": 17,
+   "user_level": "★★",
+   "action": "보유 ★★ — 구체 사례로 보강",
+   "line": "🔴 Evaluation: 핵심 수요 — 자격요건 8건 / 우대 3건 / 본문언급만 6건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+  },
+  {
+   "category": "Claude/Anthropic",
+   "icon": "🟠",
+   "demand_level": "주요 수요",
+   "direct_required_jds": 7,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 4,
    "total_jds": 13,
    "user_level": "★★",
    "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🔴 Claude/Anthropic: 핵심 수요 — 자격요건 8건 / 우대 1건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+   "line": "🟠 Claude/Anthropic: 주요 수요 — 자격요건 7건 / 우대 2건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
   },
   {
    "category": "Prompt Engineering",
    "icon": "🟠",
    "demand_level": "주요 수요",
-   "direct_required_jds": 7,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 6,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 4,
    "total_jds": 12,
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟠 Prompt Engineering: 주요 수요 — 자격요건 7건 / 우대 1건 / 본문언급만 4건 (총 12건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
-  },
-  {
-   "category": "Evaluation",
-   "icon": "🟠",
-   "demand_level": "주요 수요",
-   "direct_required_jds": 6,
-   "preferred_only_jds": 4,
-   "body_mention_only_jds": 7,
-   "total_jds": 17,
-   "user_level": "★★",
-   "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🟠 Evaluation: 주요 수요 — 자격요건 6건 / 우대 4건 / 본문언급만 7건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
-  },
-  {
-   "category": "Agent Orchestration",
-   "icon": "🟠",
-   "demand_level": "주요 수요",
-   "direct_required_jds": 6,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 3,
-   "total_jds": 10,
-   "user_level": "★★",
-   "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🟠 Agent Orchestration: 주요 수요 — 자격요건 6건 / 우대 1건 / 본문언급만 3건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+   "line": "🟠 Prompt Engineering: 주요 수요 — 자격요건 6건 / 우대 2건 / 본문언급만 4건 (총 12건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
    "category": "FDE/고객대면",
@@ -619,6 +610,18 @@
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
    "line": "🟠 FDE/고객대면: 주요 수요 — 자격요건 6건 / 우대 0건 / 본문언급만 7건 (총 13건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+  },
+  {
+   "category": "Agent Orchestration",
+   "icon": "🟠",
+   "demand_level": "주요 수요",
+   "direct_required_jds": 5,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 3,
+   "total_jds": 10,
+   "user_level": "★★",
+   "action": "보유 ★★ — 구체 사례로 보강",
+   "line": "🟠 Agent Orchestration: 주요 수요 — 자격요건 5건 / 우대 2건 / 본문언급만 3건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
   },
   {
    "category": "Observability",
@@ -636,25 +639,13 @@
    "category": "CI/CD",
    "icon": "🟠",
    "demand_level": "주요 수요",
-   "direct_required_jds": 5,
-   "preferred_only_jds": 1,
+   "direct_required_jds": 4,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 1,
    "total_jds": 7,
    "user_level": "★",
    "action": "보유 ★ — 과장 금지, 보조 근거로만",
-   "line": "🟠 CI/CD: 주요 수요 — 자격요건 5건 / 우대 1건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
-  },
-  {
-   "category": "LangChain/LangGraph",
-   "icon": "🟠",
-   "demand_level": "주요 수요",
-   "direct_required_jds": 5,
-   "preferred_only_jds": 0,
-   "body_mention_only_jds": 2,
-   "total_jds": 7,
-   "user_level": "★★★",
-   "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟠 LangChain/LangGraph: 주요 수요 — 자격요건 5건 / 우대 0건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+   "line": "🟠 CI/CD: 주요 수요 — 자격요건 4건 / 우대 2건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
    "category": "Vector DB",
@@ -681,6 +672,18 @@
    "line": "🟡 LLM Serving/Inference: 보통 수요 — 자격요건 3건 / 우대 2건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
+   "category": "LangChain/LangGraph",
+   "icon": "🟡",
+   "demand_level": "보통 수요",
+   "direct_required_jds": 3,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 2,
+   "total_jds": 7,
+   "user_level": "★★★",
+   "action": "보유 ★★★ — 이력서 전면 배치",
+   "line": "🟡 LangChain/LangGraph: 보통 수요 — 자격요건 3건 / 우대 2건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+  },
+  {
    "category": "업무 자동화",
    "icon": "🟡",
    "demand_level": "보통 수요",
@@ -691,42 +694,6 @@
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
    "line": "🟡 업무 자동화: 보통 수요 — 자격요건 3건 / 우대 1건 / 본문언급만 3건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
-  },
-  {
-   "category": "OpenAI API",
-   "icon": "🟡",
-   "demand_level": "보통 수요",
-   "direct_required_jds": 3,
-   "preferred_only_jds": 0,
-   "body_mention_only_jds": 6,
-   "total_jds": 9,
-   "user_level": "★★",
-   "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🟡 OpenAI API: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
-  },
-  {
-   "category": "Agent Harness",
-   "icon": "🟡",
-   "demand_level": "보통 수요",
-   "direct_required_jds": 2,
-   "preferred_only_jds": 2,
-   "body_mention_only_jds": 1,
-   "total_jds": 5,
-   "user_level": "★★★",
-   "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟡 Agent Harness: 보통 수요 — 자격요건 2건 / 우대 2건 / 본문언급만 1건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
-  },
-  {
-   "category": "MCP",
-   "icon": "🟡",
-   "demand_level": "보통 수요",
-   "direct_required_jds": 2,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 3,
-   "total_jds": 6,
-   "user_level": "★★★",
-   "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟡 MCP: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 3건 (총 6건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
    "category": "Multimodal",
@@ -741,6 +708,18 @@
    "line": "🟡 Multimodal: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 7건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
   },
   {
+   "category": "OpenAI API",
+   "icon": "🟡",
+   "demand_level": "보통 수요",
+   "direct_required_jds": 2,
+   "preferred_only_jds": 1,
+   "body_mention_only_jds": 6,
+   "total_jds": 9,
+   "user_level": "★★",
+   "action": "보유 ★★ — 구체 사례로 보강",
+   "line": "🟡 OpenAI API: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+  },
+  {
    "category": "Fine-tuning",
    "icon": "🟡",
    "demand_level": "보통 수요",
@@ -753,6 +732,18 @@
    "line": "🟡 Fine-tuning: 보통 수요 — 자격요건 2건 / 우대 0건 / 본문언급만 1건 (총 3건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
+   "category": "Agent Harness",
+   "icon": "⚪",
+   "demand_level": "희소 수요",
+   "direct_required_jds": 1,
+   "preferred_only_jds": 3,
+   "body_mention_only_jds": 1,
+   "total_jds": 5,
+   "user_level": "★★★",
+   "action": "보유 ★★★ — 이력서 전면 배치",
+   "line": "⚪ Agent Harness: 희소 수요 — 자격요건 1건 / 우대 3건 / 본문언급만 1건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+  },
+  {
    "category": "GPU Infra Ops",
    "icon": "⚪",
    "demand_level": "희소 수요",
@@ -763,6 +754,18 @@
    "user_level": "미보유",
    "action": "미보유 — 보완 필요 또는 해당 공고 회피",
    "line": "⚪ GPU Infra Ops: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
+  },
+  {
+   "category": "MCP",
+   "icon": "⚪",
+   "demand_level": "희소 수요",
+   "direct_required_jds": 1,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 3,
+   "total_jds": 6,
+   "user_level": "★★★",
+   "action": "보유 ★★★ — 이력서 전면 배치",
+   "line": "⚪ MCP: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 3건 (총 6건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
    "category": "Streaming",

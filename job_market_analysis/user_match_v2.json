@@ -134,9 +134,9 @@
    "company": "복스에이아이",
    "title": "Forward Deployed Engineer",
    "path": "rocketpunch/voxai-forward-deployed-engineer.json",
-   "match_pct": 89.2,
+   "match_pct": 89.6,
    "old_match_pct": 80.0,
-   "delta": 9.2,
+   "delta": 9.6,
    "salary_signal": "회사 내규에 따름 (내부 언급 없음)"
   },
   {
@@ -151,26 +151,6 @@
   },
   {
    "rank": 9,
-   "company": "[주요SI업체]",
-   "title": "[주요SI업체] Forward Deployed Engineer",
-   "path": "incruit/2609180003857.json",
-   "match_pct": 87.8,
-   "old_match_pct": 80.0,
-   "delta": 7.8,
-   "salary_signal": "회사내규"
-  },
-  {
-   "rank": 10,
-   "company": "Enhans",
-   "title": "Product Engineer (AgentOS)",
-   "path": "linkedin/4464447291.json",
-   "match_pct": 86.5,
-   "old_match_pct": 52.5,
-   "delta": 34.0,
-   "salary_signal": ""
-  },
-  {
-   "rank": 11,
    "company": "오토메타",
    "title": "AI Agent Engineer (AI 에이전트 엔지니어)",
    "path": "wanted/384691.json",
@@ -180,7 +160,17 @@
    "salary_signal": "연봉상위6~10%"
   },
   {
-   "rank": 12,
+   "rank": 10,
+   "company": "[주요SI업체]",
+   "title": "[주요SI업체] Forward Deployed Engineer",
+   "path": "incruit/2609180003857.json",
+   "match_pct": 85.7,
+   "old_match_pct": 80.0,
+   "delta": 5.7,
+   "salary_signal": "회사내규"
+  },
+  {
+   "rank": 11,
    "company": "NHN",
    "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
    "path": "incruit/2609140000544.json",
@@ -188,6 +178,16 @@
    "old_match_pct": 96.5,
    "delta": -11.3,
    "salary_signal": "회사내규"
+  },
+  {
+   "rank": 12,
+   "company": "Enhans",
+   "title": "Product Engineer (AgentOS)",
+   "path": "linkedin/4464447291.json",
+   "match_pct": 84.5,
+   "old_match_pct": 52.5,
+   "delta": 32.0,
+   "salary_signal": ""
   },
   {
    "rank": 13,
@@ -766,14 +766,14 @@
    "career_req": "주니어, 미들, 시니어",
    "education_req": "학력무관",
    "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
-   "match_pct": 89.2,
-   "match_pct_before_gate": 89.2,
+   "match_pct": 89.6,
+   "match_pct_before_gate": 89.6,
    "old_match_pct": 80.0,
-   "delta": 9.2,
+   "delta": 9.6,
    "breakdown": {
     "skill_stack": {
      "weight": 0.35,
-     "score": 72.7,
+     "score": 73.8,
      "confidence": "high",
      "note": "",
      "matched_skills": [
@@ -786,8 +786,8 @@
       "Observability"
      ],
      "missing_required": [],
-     "demand_weight": 5.1,
-     "covered_weight": 3.71,
+     "demand_weight": 5.6,
+     "covered_weight": 4.13,
      "rare_bonus": 0.0
     },
     "job_category": {
@@ -879,157 +879,6 @@
    "gate_multiplier_reasons": []
   },
   {
-   "site": "incruit",
-   "file": "2609180003857.json",
-   "path": "incruit/2609180003857.json",
-   "job_id": "2609180003857",
-   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
-   "company": "[주요SI업체]",
-   "title": "[주요SI업체] Forward Deployed Engineer",
-   "career_req": "경력 3~16년",
-   "education_req": "대졸↑",
-   "salary_signal": "회사내규",
-   "match_pct": 87.8,
-   "match_pct_before_gate": 87.8,
-   "old_match_pct": 80.0,
-   "delta": 7.8,
-   "breakdown": {
-    "skill_stack": {
-     "weight": 0.35,
-     "score": 68.7,
-     "confidence": "high",
-     "note": "",
-     "matched_skills": [
-      "AIRGAP/On-prem Local LLM",
-      "FDE/고객대면·제안",
-      "Python",
-      "SQL",
-      "Cloud (AWS/GCP/Azure)"
-     ],
-     "missing_required": [
-      "보안/컴플라이언스"
-     ],
-     "demand_weight": 5.9,
-     "covered_weight": 3.7,
-     "rare_bonus": 6.0
-    },
-    "job_category": {
-     "weight": 0.25,
-     "score": 95,
-     "category": "FDE / Applied AI",
-     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
-    },
-    "career_fit": {
-     "weight": 0.2,
-     "score": 100,
-     "note": "요구 3~16년에 전체 경력 6년이 포함 → 만점",
-     "dual_card_notes": []
-    },
-    "education_pass": {
-     "weight": 0.1,
-     "score": 100,
-     "note": "학사/대졸 이상 — 통과"
-    },
-    "process_fit": {
-     "weight": 0.1,
-     "score": 100,
-     "note": "서류 → 면접 구조만 확인 (코테 없음)",
-     "notes": []
-    }
-   },
-   "gate_multiplier": 1.0,
-   "gate_multiplier_reasons": [],
-   "_rare_match": [
-    {
-     "skill": "AIRGAP/On-prem Local LLM",
-     "zone": "지원자격",
-     "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
-     "strength": "strong"
-    }
-   ]
-  },
-  {
-   "site": "linkedin",
-   "file": "4464447291.json",
-   "path": "linkedin/4464447291.json",
-   "job_id": "4464447291",
-   "url": "https://www.linkedin.com/jobs/view/4464447291/",
-   "company": "Enhans",
-   "title": "Product Engineer (AgentOS)",
-   "career_req": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
-   "education_req": "",
-   "salary_signal": "",
-   "match_pct": 86.5,
-   "match_pct_before_gate": 86.5,
-   "old_match_pct": 52.5,
-   "delta": 34.0,
-   "breakdown": {
-    "skill_stack": {
-     "weight": 0.35,
-     "score": 73.0,
-     "confidence": "high",
-     "note": "",
-     "matched_skills": [
-      "LangChain",
-      "LangGraph",
-      "Multi-Agent",
-      "MCP",
-      "FastAPI",
-      "업무 자동화/반자동화",
-      "Agent (일반)",
-      "LLM/생성형 AI",
-      "OpenAI API",
-      "Claude API",
-      "Agent Orchestration",
-      "SQL",
-      "PostgreSQL",
-      "MySQL/RDB"
-     ],
-     "missing_required": [
-      "Spring",
-      "Ray/Spark/Kafka/Airflow",
-      "MSA/대규모 트래픽"
-     ],
-     "demand_weight": 15.4,
-     "covered_weight": 10.78,
-     "rare_bonus": 3.0
-    },
-    "job_category": {
-     "weight": 0.25,
-     "score": 100,
-     "category": "AI Agent 엔지니어",
-     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
-    },
-    "career_fit": {
-     "weight": 0.2,
-     "score": 100,
-     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
-     "dual_card_notes": []
-    },
-    "education_pass": {
-     "weight": 0.1,
-     "score": 85,
-     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
-    },
-    "process_fit": {
-     "weight": 0.1,
-     "score": 75,
-     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
-     "notes": []
-    }
-   },
-   "gate_multiplier": 1.0,
-   "gate_multiplier_reasons": [],
-   "_rare_match": [
-    {
-     "skill": "MCP",
-     "zone": "본문",
-     "quote": "MCP 2회",
-     "strength": "medium"
-    }
-   ]
-  },
-  {
    "site": "wanted",
    "file": "384691.json",
    "path": "wanted/384691.json",
@@ -1096,6 +945,76 @@
    "gate_multiplier": 1.0,
    "gate_multiplier_reasons": [],
    "_recovered_by": "wanted_value_json_loads + section_parse"
+  },
+  {
+   "site": "incruit",
+   "file": "2609180003857.json",
+   "path": "incruit/2609180003857.json",
+   "job_id": "2609180003857",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
+   "company": "[주요SI업체]",
+   "title": "[주요SI업체] Forward Deployed Engineer",
+   "career_req": "경력 3~16년",
+   "education_req": "대졸↑",
+   "salary_signal": "회사내규",
+   "match_pct": 85.7,
+   "match_pct_before_gate": 85.7,
+   "old_match_pct": 80.0,
+   "delta": 5.7,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 62.6,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FDE/고객대면·제안",
+      "Python",
+      "SQL",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required": [
+      "보안/컴플라이언스"
+     ],
+     "demand_weight": 4.9,
+     "covered_weight": 2.78,
+     "rare_bonus": 6.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 95,
+     "category": "FDE / Applied AI",
+     "note": "사용자 FDE(고객 제안서·PT) ★★★ 와 직결"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 3~16년에 전체 경력 6년이 포함 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "학사/대졸 이상 — 통과"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 100,
+     "note": "서류 → 면접 구조만 확인 (코테 없음)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "지원자격",
+     "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
+     "strength": "strong"
+    }
+   ]
   },
   {
    "site": "incruit",
@@ -1214,6 +1133,87 @@
    "_duplicate_reason": "동일 공고 '[NHN] LLM 기술 개발 (LLM / Agent)'. jobkorea 본문에는 요건 원문이 없고 incruit 쪽이 더 완전",
    "_recovery": "HEADER_ONLY_NO_JD_TEXT",
    "_recovered_by": "jobkorea_body_header_parse"
+  },
+  {
+   "site": "linkedin",
+   "file": "4464447291.json",
+   "path": "linkedin/4464447291.json",
+   "job_id": "4464447291",
+   "url": "https://www.linkedin.com/jobs/view/4464447291/",
+   "company": "Enhans",
+   "title": "Product Engineer (AgentOS)",
+   "career_req": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+   "education_req": "",
+   "salary_signal": "",
+   "match_pct": 84.5,
+   "match_pct_before_gate": 84.5,
+   "old_match_pct": 52.5,
+   "delta": 32.0,
+   "breakdown": {
+    "skill_stack": {
+     "weight": 0.35,
+     "score": 67.0,
+     "confidence": "high",
+     "note": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "Multi-Agent",
+      "MCP",
+      "FastAPI",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "OpenAI API",
+      "Claude API",
+      "Agent Orchestration",
+      "SQL",
+      "PostgreSQL",
+      "MySQL/RDB"
+     ],
+     "missing_required": [
+      "Spring",
+      "Ray/Spark/Kafka/Airflow",
+      "MSA/대규모 트래픽"
+     ],
+     "demand_weight": 12.4,
+     "covered_weight": 7.93,
+     "rare_bonus": 3.0
+    },
+    "job_category": {
+     "weight": 0.25,
+     "score": 100,
+     "category": "AI Agent 엔지니어",
+     "note": "사용자 핵심 타깃 (AI 에이전트 2년 경력의 정중앙)"
+    },
+    "career_fit": {
+     "weight": 0.2,
+     "score": 100,
+     "note": "요구 5년↑ ≤ 전체 경력 6년 → 만점",
+     "dual_card_notes": []
+    },
+    "education_pass": {
+     "weight": 0.1,
+     "score": 85,
+     "note": "JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)"
+    },
+    "process_fit": {
+     "weight": 0.1,
+     "score": 75,
+     "note": "전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)",
+     "notes": []
+    }
+   },
+   "gate_multiplier": 1.0,
+   "gate_multiplier_reasons": [],
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "본문",
+     "quote": "MCP 2회",
+     "strength": "medium"
+    }
+   ]
   },
   {
    "site": "rocketpunch",
@@ -1814,14 +1814,14 @@
    "career_req": "사원 모집",
    "education_req": "대졸↑",
    "salary_signal": "연봉 7,000 ~ 9,000만원",
-   "match_pct": 79.2,
-   "match_pct_before_gate": 79.2,
+   "match_pct": 79.0,
+   "match_pct_before_gate": 79.0,
    "old_match_pct": 79.0,
-   "delta": 0.2,
+   "delta": 0.0,
    "breakdown": {
     "skill_stack": {
      "weight": 0.35,
-     "score": 74.8,
+     "score": 74.3,
      "confidence": "high",
      "note": "",
      "matched_skills": [
@@ -1847,14 +1847,12 @@
      ],
      "missing_required": [
       "추천시스템",
-      "MLOps/Kubeflow",
       "Knowledge Graph/Ontology",
-      "생산/품질관리",
       "리더십/멘토링",
       "도메인 (금융/의료/제조)"
      ],
-     "demand_weight": 25.0,
-     "covered_weight": 15.7,
+     "demand_weight": 18.4,
+     "covered_weight": 11.47,
      "rare_bonus": 12.0
     },
     "job_category": {
@@ -2381,14 +2379,14 @@
    "career_req": "경력 (연차 미명시)",
    "education_req": "무관",
    "salary_signal": "",
-   "match_pct": 75.5,
-   "match_pct_before_gate": 75.5,
+   "match_pct": 75.9,
+   "match_pct_before_gate": 75.9,
    "old_match_pct": 61.0,
-   "delta": 14.5,
+   "delta": 14.9,
    "breakdown": {
     "skill_stack": {
      "weight": 0.35,
-     "score": 64.3,
+     "score": 65.5,
      "confidence": "high",
      "note": "",
      "matched_skills": [
@@ -2407,8 +2405,8 @@
      "missing_required": [
       "NLP 전통기법"
      ],
-     "demand_weight": 12.9,
-     "covered_weight": 7.9,
+     "demand_weight": 13.6,
+     "covered_weight": 8.5,
      "rare_bonus": 3.0
     },
     "job_category": {

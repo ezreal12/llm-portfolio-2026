@@ -161,6 +161,11 @@ srv = pm['LLM Serving/Inference']
 chk(srv['direct_required_jds'] == 3 and '넥스트증권' in srv['direct_companies'],
     'LLM Serving/Inference direct = 3, 넥스트증권(서술형 필수 문장) 포함 (실제 %d %s)' % (
         srv['direct_required_jds'], srv['direct_companies']))
+ev = pm['Evaluation']
+chk(ev['direct_required_jds'] == 8 and {'넥스트증권', '복스에이아이'} <= set(ev['direct_companies']),
+    'Evaluation direct = 8, 넥스트증권·복스에이아이 포함 (원문 수동 대조와 일치) (실제 %d)' % ev['direct_required_jds'])
+chk(pm['MCP']['direct_companies'] == ['연합인포맥스'] and '케인앤클루컨설팅' in pm['MCP']['preferred_companies'],
+    "MCP 자격요건 = 연합인포맥스 1건 (케인앤클루 '8) … 있으신 분 우대' 는 우대로 분리)")
 chk('다키클라우드코리아' not in pm['Local LLM Hosting (AIRGAP)']['preferred_companies'],
     "원티드 UI '우대 언어' 뒤 회사 소개를 우대사항으로 잡지 않음 (다키클라우드 AIRGAP 우대 제외)")
 chk(len(PI['gap_analysis']) == len(PI['gap_analysis_structured']),

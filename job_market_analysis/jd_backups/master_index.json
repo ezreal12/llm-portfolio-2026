@@ -53,7 +53,7 @@
      "salary": "회사내규",
      "salary_tags": [],
      "body_len": 3439,
-     "match_pct_v2": 87.8,
+     "match_pct_v2": 85.7,
      "_rare_match": [
       {
        "skill": "AIRGAP/On-prem Local LLM",
@@ -93,7 +93,7 @@
      "salary": "연봉 7,000 ~ 9,000만원",
      "salary_tags": [],
      "body_len": 5929,
-     "match_pct_v2": 79.2,
+     "match_pct_v2": 79.0,
      "_rare_match": [
       {
        "skill": "MCP",
@@ -163,7 +163,7 @@
      "salary": "",
      "salary_tags": [],
      "body_len": 5190,
-     "match_pct_v2": 75.5,
+     "match_pct_v2": 75.9,
      "_rare_match": [
       {
        "skill": "Agent Harness",
@@ -804,7 +804,7 @@
      "salary": "",
      "salary_tags": [],
      "body_len": 6831,
-     "match_pct_v2": 86.5,
+     "match_pct_v2": 84.5,
      "_rare_match": [
       {
        "skill": "MCP",
@@ -1090,7 +1090,7 @@
      "salary": "회사 내규에 따름 (내부 언급 없음)",
      "salary_tags": [],
      "body_len": 2001,
-     "match_pct_v2": 89.2
+     "match_pct_v2": 89.6
     },
     {
      "site": "rocketpunch",
@@ -2063,7 +2063,7 @@
    "salary": "회사 내규에 따름 (내부 언급 없음)",
    "salary_tags": [],
    "body_len": 2001,
-   "match_pct_v2": 89.2
+   "match_pct_v2": 89.6
   },
   {
    "site": "linkedin",
@@ -2080,54 +2080,6 @@
    "salary_tags": [],
    "body_len": 8712,
    "match_pct_v2": 88.2
-  },
-  {
-   "site": "incruit",
-   "file": "2609180003857.json",
-   "job_id": "2609180003857",
-   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
-   "title": "[주요SI업체] Forward Deployed Engineer",
-   "company": "[주요SI업체]",
-   "career": "경력 3~16년",
-   "education": "대졸↑",
-   "location": "서울 > 전지역",
-   "employment_type": "정규직",
-   "salary": "회사내규",
-   "salary_tags": [],
-   "body_len": 3439,
-   "match_pct_v2": 87.8,
-   "_rare_match": [
-    {
-     "skill": "AIRGAP/On-prem Local LLM",
-     "zone": "지원자격",
-     "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
-     "strength": "strong"
-    }
-   ]
-  },
-  {
-   "site": "linkedin",
-   "file": "4464447291.json",
-   "job_id": "4464447291",
-   "url": "https://www.linkedin.com/jobs/view/4464447291/",
-   "title": "Product Engineer (AgentOS)",
-   "company": "Enhans",
-   "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
-   "education": "",
-   "location": "대한민국 서울 · 1주 전 퍼감 · 지원을 클릭한 사람 8",
-   "employment_type": "",
-   "salary": "",
-   "salary_tags": [],
-   "body_len": 6831,
-   "match_pct_v2": 86.5,
-   "_rare_match": [
-    {
-     "skill": "MCP",
-     "zone": "본문",
-     "quote": "MCP 2회",
-     "strength": "medium"
-    }
-   ]
   },
   {
    "site": "wanted",
@@ -2153,6 +2105,30 @@
     "career",
     "location",
     "salary_tags"
+   ]
+  },
+  {
+   "site": "incruit",
+   "file": "2609180003857.json",
+   "job_id": "2609180003857",
+   "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
+   "title": "[주요SI업체] Forward Deployed Engineer",
+   "company": "[주요SI업체]",
+   "career": "경력 3~16년",
+   "education": "대졸↑",
+   "location": "서울 > 전지역",
+   "employment_type": "정규직",
+   "salary": "회사내규",
+   "salary_tags": [],
+   "body_len": 3439,
+   "match_pct_v2": 85.7,
+   "_rare_match": [
+    {
+     "skill": "AIRGAP/On-prem Local LLM",
+     "zone": "지원자격",
+     "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
+     "strength": "strong"
+    }
    ]
   },
   {
@@ -2202,6 +2178,30 @@
    "company_class": "중견기업 (코스피)",
    "_duplicate_of": "incruit/2609140000544.json",
    "_duplicate_reason": "동일 공고 '[NHN] LLM 기술 개발 (LLM / Agent)'. jobkorea 본문에는 요건 원문이 없고 incruit 쪽이 더 완전"
+  },
+  {
+   "site": "linkedin",
+   "file": "4464447291.json",
+   "job_id": "4464447291",
+   "url": "https://www.linkedin.com/jobs/view/4464447291/",
+   "title": "Product Engineer (AgentOS)",
+   "company": "Enhans",
+   "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+   "education": "",
+   "location": "대한민국 서울 · 1주 전 퍼감 · 지원을 클릭한 사람 8",
+   "employment_type": "",
+   "salary": "",
+   "salary_tags": [],
+   "body_len": 6831,
+   "match_pct_v2": 84.5,
+   "_rare_match": [
+    {
+     "skill": "MCP",
+     "zone": "본문",
+     "quote": "MCP 2회",
+     "strength": "medium"
+    }
+   ]
   },
   {
    "site": "rocketpunch",
@@ -2387,7 +2387,7 @@
    "salary": "연봉 7,000 ~ 9,000만원",
    "salary_tags": [],
    "body_len": 5929,
-   "match_pct_v2": 79.2,
+   "match_pct_v2": 79.0,
    "_rare_match": [
     {
      "skill": "MCP",
@@ -2577,7 +2577,7 @@
    "salary": "",
    "salary_tags": [],
    "body_len": 5190,
-   "match_pct_v2": 75.5,
+   "match_pct_v2": 75.9,
    "_rare_match": [
     {
      "skill": "Agent Harness",

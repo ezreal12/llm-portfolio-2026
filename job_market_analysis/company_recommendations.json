@@ -344,8 +344,8 @@
   {
    "company": "복스에이아이",
    "job_count": 2,
-   "max_match_pct": 89.2,
-   "avg_match_pct": 84.8,
+   "max_match_pct": 89.6,
+   "avg_match_pct": 85.0,
    "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
    "company_size": {
     "bucket": "INSUFFICIENT_DATA",
@@ -363,7 +363,7 @@
      "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
      "job_id": "voxai-forward-deployed-engineer",
      "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158488",
-     "match_pct": 89.2,
+     "match_pct": 89.6,
      "old_match_pct": 80.0,
      "career": "주니어, 미들, 시니어",
      "education": "학력무관",
@@ -380,7 +380,7 @@
      "missing_required_skills": [],
      "job_category": "FDE / Applied AI",
      "reasons": [
-      "기술 매칭 73% (high 신뢰도, 자격요건 미보유 0개)",
+      "기술 매칭 74% (high 신뢰도, 자격요건 미보유 0개)",
       "직무 FDE / Applied AI (95점)",
       "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
       "학력: 학력무관",
@@ -544,124 +544,6 @@
    ]
   },
   {
-   "company": "[주요SI업체]",
-   "job_count": 1,
-   "max_match_pct": 87.8,
-   "avg_match_pct": 87.8,
-   "best_job_file": "incruit/2609180003857.json",
-   "company_size": {
-    "bucket": "국내 대기업 (KOSPI 상장)",
-    "source": "jd_text",
-    "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
-    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
-   },
-   "jobs": [
-    {
-     "job_title": "[주요SI업체] Forward Deployed Engineer",
-     "site": "incruit",
-     "job_file": "incruit/2609180003857.json",
-     "job_id": "2609180003857",
-     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
-     "match_pct": 87.8,
-     "old_match_pct": 80.0,
-     "career": "경력 3~16년",
-     "education": "대졸↑",
-     "salary_signal": "회사내규",
-     "matched_skills": [
-      "AIRGAP/On-prem Local LLM",
-      "FDE/고객대면·제안",
-      "Python",
-      "SQL",
-      "Cloud (AWS/GCP/Azure)"
-     ],
-     "missing_required_skills": [
-      "보안/컴플라이언스"
-     ],
-     "job_category": "FDE / Applied AI",
-     "reasons": [
-      "기술 매칭 69% (high 신뢰도, 자격요건 미보유 1개)",
-      "직무 FDE / Applied AI (95점)",
-      "경력: 요구 3~16년에 전체 경력 6년이 포함 → 만점",
-      "학력: 학사/대졸 이상 — 통과",
-      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
-     ],
-     "_rare_match": [
-      {
-       "skill": "AIRGAP/On-prem Local LLM",
-       "zone": "지원자격",
-       "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
-       "strength": "strong"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "company": "Enhans",
-   "job_count": 1,
-   "max_match_pct": 86.5,
-   "avg_match_pct": 86.5,
-   "best_job_file": "linkedin/4464447291.json",
-   "company_size": {
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   "jobs": [
-    {
-     "job_title": "Product Engineer (AgentOS)",
-     "site": "linkedin",
-     "job_file": "linkedin/4464447291.json",
-     "job_id": "4464447291",
-     "url": "https://www.linkedin.com/jobs/view/4464447291/",
-     "match_pct": 86.5,
-     "old_match_pct": 52.5,
-     "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
-     "education": "",
-     "salary_signal": "",
-     "matched_skills": [
-      "LangChain",
-      "LangGraph",
-      "Multi-Agent",
-      "MCP",
-      "FastAPI",
-      "업무 자동화/반자동화",
-      "Agent (일반)",
-      "LLM/생성형 AI",
-      "OpenAI API",
-      "Claude API",
-      "Agent Orchestration",
-      "SQL",
-      "PostgreSQL",
-      "MySQL/RDB"
-     ],
-     "missing_required_skills": [
-      "Spring",
-      "Ray/Spark/Kafka/Airflow",
-      "MSA/대규모 트래픽"
-     ],
-     "job_category": "AI Agent 엔지니어",
-     "reasons": [
-      "기술 매칭 73% (high 신뢰도, 자격요건 미보유 3개)",
-      "직무 AI Agent 엔지니어 (100점)",
-      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
-      "학력: JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)",
-      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
-     ],
-     "_rare_match": [
-      {
-       "skill": "MCP",
-       "zone": "본문",
-       "quote": "MCP 2회",
-       "strength": "medium"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "company": "오토메타",
    "job_count": 1,
    "max_match_pct": 86.5,
@@ -715,6 +597,59 @@
    ]
   },
   {
+   "company": "[주요SI업체]",
+   "job_count": 1,
+   "max_match_pct": 85.7,
+   "avg_match_pct": 85.7,
+   "best_job_file": "incruit/2609180003857.json",
+   "company_size": {
+    "bucket": "국내 대기업 (KOSPI 상장)",
+    "source": "jd_text",
+    "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
+    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
+   },
+   "jobs": [
+    {
+     "job_title": "[주요SI업체] Forward Deployed Engineer",
+     "site": "incruit",
+     "job_file": "incruit/2609180003857.json",
+     "job_id": "2609180003857",
+     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
+     "match_pct": 85.7,
+     "old_match_pct": 80.0,
+     "career": "경력 3~16년",
+     "education": "대졸↑",
+     "salary_signal": "회사내규",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FDE/고객대면·제안",
+      "Python",
+      "SQL",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required_skills": [
+      "보안/컴플라이언스"
+     ],
+     "job_category": "FDE / Applied AI",
+     "reasons": [
+      "기술 매칭 63% (high 신뢰도, 자격요건 미보유 1개)",
+      "직무 FDE / Applied AI (95점)",
+      "경력: 요구 3~16년에 전체 경력 6년이 포함 → 만점",
+      "학력: 학사/대졸 이상 — 통과",
+      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
+     ],
+     "_rare_match": [
+      {
+       "skill": "AIRGAP/On-prem Local LLM",
+       "zone": "지원자격",
+       "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
+       "strength": "strong"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "company": "NHN",
    "job_count": 1,
    "max_match_pct": 85.2,
@@ -749,6 +684,71 @@
       "경력: 요구 2년↑ ≤ 전체 경력 6년 → 만점",
       "학력: 학력무관",
       "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+     ]
+    }
+   ]
+  },
+  {
+   "company": "Enhans",
+   "job_count": 1,
+   "max_match_pct": 84.5,
+   "avg_match_pct": 84.5,
+   "best_job_file": "linkedin/4464447291.json",
+   "company_size": {
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   "jobs": [
+    {
+     "job_title": "Product Engineer (AgentOS)",
+     "site": "linkedin",
+     "job_file": "linkedin/4464447291.json",
+     "job_id": "4464447291",
+     "url": "https://www.linkedin.com/jobs/view/4464447291/",
+     "match_pct": 84.5,
+     "old_match_pct": 52.5,
+     "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+     "education": "",
+     "salary_signal": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "Multi-Agent",
+      "MCP",
+      "FastAPI",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "OpenAI API",
+      "Claude API",
+      "Agent Orchestration",
+      "SQL",
+      "PostgreSQL",
+      "MySQL/RDB"
+     ],
+     "missing_required_skills": [
+      "Spring",
+      "Ray/Spark/Kafka/Airflow",
+      "MSA/대규모 트래픽"
+     ],
+     "job_category": "AI Agent 엔지니어",
+     "reasons": [
+      "기술 매칭 67% (high 신뢰도, 자격요건 미보유 3개)",
+      "직무 AI Agent 엔지니어 (100점)",
+      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+      "학력: JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)",
+      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+     ],
+     "_rare_match": [
+      {
+       "skill": "MCP",
+       "zone": "본문",
+       "quote": "MCP 2회",
+       "strength": "medium"
+      }
      ]
     }
    ]
@@ -1153,8 +1153,8 @@
   {
    "company": "케인앤클루컨설팅",
    "job_count": 1,
-   "max_match_pct": 79.2,
-   "avg_match_pct": 79.2,
+   "max_match_pct": 79.0,
+   "avg_match_pct": 79.0,
    "best_job_file": "incruit/2609170001053.json",
    "company_size": {
     "bucket": "국내 소기업/스타트업",
@@ -1169,7 +1169,7 @@
      "job_file": "incruit/2609170001053.json",
      "job_id": "2609170001053",
      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609170001053&src=etc*search",
-     "match_pct": 79.2,
+     "match_pct": 79.0,
      "old_match_pct": 79.0,
      "career": "사원 모집",
      "education": "대졸↑",
@@ -1197,15 +1197,13 @@
      ],
      "missing_required_skills": [
       "추천시스템",
-      "MLOps/Kubeflow",
       "Knowledge Graph/Ontology",
-      "생산/품질관리",
       "리더십/멘토링",
       "도메인 (금융/의료/제조)"
      ],
      "job_category": "LLM/NLP 엔지니어",
      "reasons": [
-      "기술 매칭 75% (high 신뢰도, 자격요건 미보유 6개)",
+      "기술 매칭 74% (high 신뢰도, 자격요건 미보유 4개)",
       "직무 LLM/NLP 엔지니어 (90점)",
       "경력: JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
       "학력: 학사/대졸 이상 — 통과",
@@ -1557,8 +1555,8 @@
   {
    "company": "복스에이아이",
    "job_count": 2,
-   "max_match_pct": 89.2,
-   "avg_match_pct": 84.8,
+   "max_match_pct": 89.6,
+   "avg_match_pct": 85.0,
    "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
    "company_size": {
     "bucket": "INSUFFICIENT_DATA",
@@ -1576,7 +1574,7 @@
      "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
      "job_id": "voxai-forward-deployed-engineer",
      "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158488",
-     "match_pct": 89.2,
+     "match_pct": 89.6,
      "old_match_pct": 80.0,
      "career": "주니어, 미들, 시니어",
      "education": "학력무관",
@@ -1593,7 +1591,7 @@
      "missing_required_skills": [],
      "job_category": "FDE / Applied AI",
      "reasons": [
-      "기술 매칭 73% (high 신뢰도, 자격요건 미보유 0개)",
+      "기술 매칭 74% (high 신뢰도, 자격요건 미보유 0개)",
       "직무 FDE / Applied AI (95점)",
       "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
       "학력: 학력무관",
@@ -1757,124 +1755,6 @@
    ]
   },
   {
-   "company": "[주요SI업체]",
-   "job_count": 1,
-   "max_match_pct": 87.8,
-   "avg_match_pct": 87.8,
-   "best_job_file": "incruit/2609180003857.json",
-   "company_size": {
-    "bucket": "국내 대기업 (KOSPI 상장)",
-    "source": "jd_text",
-    "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
-    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
-   },
-   "jobs": [
-    {
-     "job_title": "[주요SI업체] Forward Deployed Engineer",
-     "site": "incruit",
-     "job_file": "incruit/2609180003857.json",
-     "job_id": "2609180003857",
-     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
-     "match_pct": 87.8,
-     "old_match_pct": 80.0,
-     "career": "경력 3~16년",
-     "education": "대졸↑",
-     "salary_signal": "회사내규",
-     "matched_skills": [
-      "AIRGAP/On-prem Local LLM",
-      "FDE/고객대면·제안",
-      "Python",
-      "SQL",
-      "Cloud (AWS/GCP/Azure)"
-     ],
-     "missing_required_skills": [
-      "보안/컴플라이언스"
-     ],
-     "job_category": "FDE / Applied AI",
-     "reasons": [
-      "기술 매칭 69% (high 신뢰도, 자격요건 미보유 1개)",
-      "직무 FDE / Applied AI (95점)",
-      "경력: 요구 3~16년에 전체 경력 6년이 포함 → 만점",
-      "학력: 학사/대졸 이상 — 통과",
-      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
-     ],
-     "_rare_match": [
-      {
-       "skill": "AIRGAP/On-prem Local LLM",
-       "zone": "지원자격",
-       "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
-       "strength": "strong"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "company": "Enhans",
-   "job_count": 1,
-   "max_match_pct": 86.5,
-   "avg_match_pct": 86.5,
-   "best_job_file": "linkedin/4464447291.json",
-   "company_size": {
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   "jobs": [
-    {
-     "job_title": "Product Engineer (AgentOS)",
-     "site": "linkedin",
-     "job_file": "linkedin/4464447291.json",
-     "job_id": "4464447291",
-     "url": "https://www.linkedin.com/jobs/view/4464447291/",
-     "match_pct": 86.5,
-     "old_match_pct": 52.5,
-     "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
-     "education": "",
-     "salary_signal": "",
-     "matched_skills": [
-      "LangChain",
-      "LangGraph",
-      "Multi-Agent",
-      "MCP",
-      "FastAPI",
-      "업무 자동화/반자동화",
-      "Agent (일반)",
-      "LLM/생성형 AI",
-      "OpenAI API",
-      "Claude API",
-      "Agent Orchestration",
-      "SQL",
-      "PostgreSQL",
-      "MySQL/RDB"
-     ],
-     "missing_required_skills": [
-      "Spring",
-      "Ray/Spark/Kafka/Airflow",
-      "MSA/대규모 트래픽"
-     ],
-     "job_category": "AI Agent 엔지니어",
-     "reasons": [
-      "기술 매칭 73% (high 신뢰도, 자격요건 미보유 3개)",
-      "직무 AI Agent 엔지니어 (100점)",
-      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
-      "학력: JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)",
-      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
-     ],
-     "_rare_match": [
-      {
-       "skill": "MCP",
-       "zone": "본문",
-       "quote": "MCP 2회",
-       "strength": "medium"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "company": "오토메타",
    "job_count": 1,
    "max_match_pct": 86.5,
@@ -1928,6 +1808,59 @@
    ]
   },
   {
+   "company": "[주요SI업체]",
+   "job_count": 1,
+   "max_match_pct": 85.7,
+   "avg_match_pct": 85.7,
+   "best_job_file": "incruit/2609180003857.json",
+   "company_size": {
+    "bucket": "국내 대기업 (KOSPI 상장)",
+    "source": "jd_text",
+    "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
+    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
+   },
+   "jobs": [
+    {
+     "job_title": "[주요SI업체] Forward Deployed Engineer",
+     "site": "incruit",
+     "job_file": "incruit/2609180003857.json",
+     "job_id": "2609180003857",
+     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
+     "match_pct": 85.7,
+     "old_match_pct": 80.0,
+     "career": "경력 3~16년",
+     "education": "대졸↑",
+     "salary_signal": "회사내규",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FDE/고객대면·제안",
+      "Python",
+      "SQL",
+      "Cloud (AWS/GCP/Azure)"
+     ],
+     "missing_required_skills": [
+      "보안/컴플라이언스"
+     ],
+     "job_category": "FDE / Applied AI",
+     "reasons": [
+      "기술 매칭 63% (high 신뢰도, 자격요건 미보유 1개)",
+      "직무 FDE / Applied AI (95점)",
+      "경력: 요구 3~16년에 전체 경력 6년이 포함 → 만점",
+      "학력: 학사/대졸 이상 — 통과",
+      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
+     ],
+     "_rare_match": [
+      {
+       "skill": "AIRGAP/On-prem Local LLM",
+       "zone": "지원자격",
+       "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
+       "strength": "strong"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "company": "NHN",
    "job_count": 1,
    "max_match_pct": 85.2,
@@ -1962,6 +1895,71 @@
       "경력: 요구 2년↑ ≤ 전체 경력 6년 → 만점",
       "학력: 학력무관",
       "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+     ]
+    }
+   ]
+  },
+  {
+   "company": "Enhans",
+   "job_count": 1,
+   "max_match_pct": 84.5,
+   "avg_match_pct": 84.5,
+   "best_job_file": "linkedin/4464447291.json",
+   "company_size": {
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   "jobs": [
+    {
+     "job_title": "Product Engineer (AgentOS)",
+     "site": "linkedin",
+     "job_file": "linkedin/4464447291.json",
+     "job_id": "4464447291",
+     "url": "https://www.linkedin.com/jobs/view/4464447291/",
+     "match_pct": 84.5,
+     "old_match_pct": 52.5,
+     "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+     "education": "",
+     "salary_signal": "",
+     "matched_skills": [
+      "LangChain",
+      "LangGraph",
+      "Multi-Agent",
+      "MCP",
+      "FastAPI",
+      "업무 자동화/반자동화",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "OpenAI API",
+      "Claude API",
+      "Agent Orchestration",
+      "SQL",
+      "PostgreSQL",
+      "MySQL/RDB"
+     ],
+     "missing_required_skills": [
+      "Spring",
+      "Ray/Spark/Kafka/Airflow",
+      "MSA/대규모 트래픽"
+     ],
+     "job_category": "AI Agent 엔지니어",
+     "reasons": [
+      "기술 매칭 67% (high 신뢰도, 자격요건 미보유 3개)",
+      "직무 AI Agent 엔지니어 (100점)",
+      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+      "학력: JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)",
+      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+     ],
+     "_rare_match": [
+      {
+       "skill": "MCP",
+       "zone": "본문",
+       "quote": "MCP 2회",
+       "strength": "medium"
+      }
      ]
     }
    ]
@@ -2366,8 +2364,8 @@
   {
    "company": "케인앤클루컨설팅",
    "job_count": 1,
-   "max_match_pct": 79.2,
-   "avg_match_pct": 79.2,
+   "max_match_pct": 79.0,
+   "avg_match_pct": 79.0,
    "best_job_file": "incruit/2609170001053.json",
    "company_size": {
     "bucket": "국내 소기업/스타트업",
@@ -2382,7 +2380,7 @@
      "job_file": "incruit/2609170001053.json",
      "job_id": "2609170001053",
      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609170001053&src=etc*search",
-     "match_pct": 79.2,
+     "match_pct": 79.0,
      "old_match_pct": 79.0,
      "career": "사원 모집",
      "education": "대졸↑",
@@ -2410,15 +2408,13 @@
      ],
      "missing_required_skills": [
       "추천시스템",
-      "MLOps/Kubeflow",
       "Knowledge Graph/Ontology",
-      "생산/품질관리",
       "리더십/멘토링",
       "도메인 (금융/의료/제조)"
      ],
      "job_category": "LLM/NLP 엔지니어",
      "reasons": [
-      "기술 매칭 75% (high 신뢰도, 자격요건 미보유 6개)",
+      "기술 매칭 74% (high 신뢰도, 자격요건 미보유 4개)",
       "직무 LLM/NLP 엔지니어 (90점)",
       "경력: JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
       "학력: 학사/대졸 이상 — 통과",
@@ -2698,8 +2694,8 @@
   {
    "company": "넥스트증권",
    "job_count": 1,
-   "max_match_pct": 75.5,
-   "avg_match_pct": 75.5,
+   "max_match_pct": 75.9,
+   "avg_match_pct": 75.9,
    "best_job_file": "incruit/2608080000050.json",
    "company_size": {
     "bucket": "국내 대기업 (금융/증권 라이선스)",
@@ -2714,7 +2710,7 @@
      "job_file": "incruit/2608080000050.json",
      "job_id": "2608080000050",
      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2608080000050&src=etc*search",
-     "match_pct": 75.5,
+     "match_pct": 75.9,
      "old_match_pct": 61.0,
      "career": "경력 (연차 미명시)",
      "education": "무관",
@@ -2737,7 +2733,7 @@
      ],
      "job_category": "LLM/NLP 엔지니어",
      "reasons": [
-      "기술 매칭 64% (high 신뢰도, 자격요건 미보유 1개)",
+      "기술 매칭 66% (high 신뢰도, 자격요건 미보유 1개)",
       "직무 LLM/NLP 엔지니어 (90점)",
       "경력: JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
       "학력: 학력무관",
@@ -4618,8 +4614,8 @@
    {
     "company": "복스에이아이",
     "job_count": 2,
-    "max_match_pct": 89.2,
-    "avg_match_pct": 84.8,
+    "max_match_pct": 89.6,
+    "avg_match_pct": 85.0,
     "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
     "company_size": {
      "bucket": "INSUFFICIENT_DATA",
@@ -4637,7 +4633,7 @@
       "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
       "job_id": "voxai-forward-deployed-engineer",
       "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158488",
-      "match_pct": 89.2,
+      "match_pct": 89.6,
       "old_match_pct": 80.0,
       "career": "주니어, 미들, 시니어",
       "education": "학력무관",
@@ -4654,7 +4650,7 @@
       "missing_required_skills": [],
       "job_category": "FDE / Applied AI",
       "reasons": [
-       "기술 매칭 73% (high 신뢰도, 자격요건 미보유 0개)",
+       "기술 매칭 74% (high 신뢰도, 자격요건 미보유 0개)",
        "직무 FDE / Applied AI (95점)",
        "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
        "학력: 학력무관",
@@ -4818,124 +4814,6 @@
     ]
    },
    {
-    "company": "[주요SI업체]",
-    "job_count": 1,
-    "max_match_pct": 87.8,
-    "avg_match_pct": 87.8,
-    "best_job_file": "incruit/2609180003857.json",
-    "company_size": {
-     "bucket": "국내 대기업 (KOSPI 상장)",
-     "source": "jd_text",
-     "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
-     "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
-    },
-    "jobs": [
-     {
-      "job_title": "[주요SI업체] Forward Deployed Engineer",
-      "site": "incruit",
-      "job_file": "incruit/2609180003857.json",
-      "job_id": "2609180003857",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
-      "match_pct": 87.8,
-      "old_match_pct": 80.0,
-      "career": "경력 3~16년",
-      "education": "대졸↑",
-      "salary_signal": "회사내규",
-      "matched_skills": [
-       "AIRGAP/On-prem Local LLM",
-       "FDE/고객대면·제안",
-       "Python",
-       "SQL",
-       "Cloud (AWS/GCP/Azure)"
-      ],
-      "missing_required_skills": [
-       "보안/컴플라이언스"
-      ],
-      "job_category": "FDE / Applied AI",
-      "reasons": [
-       "기술 매칭 69% (high 신뢰도, 자격요건 미보유 1개)",
-       "직무 FDE / Applied AI (95점)",
-       "경력: 요구 3~16년에 전체 경력 6년이 포함 → 만점",
-       "학력: 학사/대졸 이상 — 통과",
-       "전형: 서류 → 면접 구조만 확인 (코테 없음)"
-      ],
-      "_rare_match": [
-       {
-        "skill": "AIRGAP/On-prem Local LLM",
-        "zone": "지원자격",
-        "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
-        "strength": "strong"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "company": "Enhans",
-    "job_count": 1,
-    "max_match_pct": 86.5,
-    "avg_match_pct": 86.5,
-    "best_job_file": "linkedin/4464447291.json",
-    "company_size": {
-     "bucket": "INSUFFICIENT_DATA",
-     "source": "none",
-     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-     "partial_signals": [],
-     "_status": "INSUFFICIENT_DATA"
-    },
-    "jobs": [
-     {
-      "job_title": "Product Engineer (AgentOS)",
-      "site": "linkedin",
-      "job_file": "linkedin/4464447291.json",
-      "job_id": "4464447291",
-      "url": "https://www.linkedin.com/jobs/view/4464447291/",
-      "match_pct": 86.5,
-      "old_match_pct": 52.5,
-      "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
-      "education": "",
-      "salary_signal": "",
-      "matched_skills": [
-       "LangChain",
-       "LangGraph",
-       "Multi-Agent",
-       "MCP",
-       "FastAPI",
-       "업무 자동화/반자동화",
-       "Agent (일반)",
-       "LLM/생성형 AI",
-       "OpenAI API",
-       "Claude API",
-       "Agent Orchestration",
-       "SQL",
-       "PostgreSQL",
-       "MySQL/RDB"
-      ],
-      "missing_required_skills": [
-       "Spring",
-       "Ray/Spark/Kafka/Airflow",
-       "MSA/대규모 트래픽"
-      ],
-      "job_category": "AI Agent 엔지니어",
-      "reasons": [
-       "기술 매칭 73% (high 신뢰도, 자격요건 미보유 3개)",
-       "직무 AI Agent 엔지니어 (100점)",
-       "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
-       "학력: JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)",
-       "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
-      ],
-      "_rare_match": [
-       {
-        "skill": "MCP",
-        "zone": "본문",
-        "quote": "MCP 2회",
-        "strength": "medium"
-       }
-      ]
-     }
-    ]
-   },
-   {
     "company": "오토메타",
     "job_count": 1,
     "max_match_pct": 86.5,
@@ -4989,6 +4867,59 @@
     ]
    },
    {
+    "company": "[주요SI업체]",
+    "job_count": 1,
+    "max_match_pct": 85.7,
+    "avg_match_pct": 85.7,
+    "best_job_file": "incruit/2609180003857.json",
+    "company_size": {
+     "bucket": "국내 대기업 (KOSPI 상장)",
+     "source": "jd_text",
+     "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
+     "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
+    },
+    "jobs": [
+     {
+      "job_title": "[주요SI업체] Forward Deployed Engineer",
+      "site": "incruit",
+      "job_file": "incruit/2609180003857.json",
+      "job_id": "2609180003857",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609180003857&src=etc*search",
+      "match_pct": 85.7,
+      "old_match_pct": 80.0,
+      "career": "경력 3~16년",
+      "education": "대졸↑",
+      "salary_signal": "회사내규",
+      "matched_skills": [
+       "AIRGAP/On-prem Local LLM",
+       "FDE/고객대면·제안",
+       "Python",
+       "SQL",
+       "Cloud (AWS/GCP/Azure)"
+      ],
+      "missing_required_skills": [
+       "보안/컴플라이언스"
+      ],
+      "job_category": "FDE / Applied AI",
+      "reasons": [
+       "기술 매칭 63% (high 신뢰도, 자격요건 미보유 1개)",
+       "직무 FDE / Applied AI (95점)",
+       "경력: 요구 3~16년에 전체 경력 6년이 포함 → 만점",
+       "학력: 학사/대졸 이상 — 통과",
+       "전형: 서류 → 면접 구조만 확인 (코테 없음)"
+      ],
+      "_rare_match": [
+       {
+        "skill": "AIRGAP/On-prem Local LLM",
+        "zone": "지원자격",
+        "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
+        "strength": "strong"
+       }
+      ]
+     }
+    ]
+   },
+   {
     "company": "NHN",
     "job_count": 1,
     "max_match_pct": 85.2,
@@ -5023,6 +4954,71 @@
        "경력: 요구 2년↑ ≤ 전체 경력 6년 → 만점",
        "학력: 학력무관",
        "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+      ]
+     }
+    ]
+   },
+   {
+    "company": "Enhans",
+    "job_count": 1,
+    "max_match_pct": 84.5,
+    "avg_match_pct": 84.5,
+    "best_job_file": "linkedin/4464447291.json",
+    "company_size": {
+     "bucket": "INSUFFICIENT_DATA",
+     "source": "none",
+     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+     "partial_signals": [],
+     "_status": "INSUFFICIENT_DATA"
+    },
+    "jobs": [
+     {
+      "job_title": "Product Engineer (AgentOS)",
+      "site": "linkedin",
+      "job_file": "linkedin/4464447291.json",
+      "job_id": "4464447291",
+      "url": "https://www.linkedin.com/jobs/view/4464447291/",
+      "match_pct": 84.5,
+      "old_match_pct": 52.5,
+      "career": "백엔드 개발 5년 이상 또는 그에 준하는 경험: Spring Boot 또는 FastAPI 중 하나 이상의 스택으로 프로덕션 서비스를 설계·개발·운영해본 경험이 있는 분",
+      "education": "",
+      "salary_signal": "",
+      "matched_skills": [
+       "LangChain",
+       "LangGraph",
+       "Multi-Agent",
+       "MCP",
+       "FastAPI",
+       "업무 자동화/반자동화",
+       "Agent (일반)",
+       "LLM/생성형 AI",
+       "OpenAI API",
+       "Claude API",
+       "Agent Orchestration",
+       "SQL",
+       "PostgreSQL",
+       "MySQL/RDB"
+      ],
+      "missing_required_skills": [
+       "Spring",
+       "Ray/Spark/Kafka/Airflow",
+       "MSA/대규모 트래픽"
+      ],
+      "job_category": "AI Agent 엔지니어",
+      "reasons": [
+       "기술 매칭 67% (high 신뢰도, 자격요건 미보유 3개)",
+       "직무 AI Agent 엔지니어 (100점)",
+       "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+       "학력: JD에 학력 요건 명시 없음 (추정 85 — 한국 AI 채용에서 학사면 대개 통과)",
+       "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+      ],
+      "_rare_match": [
+       {
+        "skill": "MCP",
+        "zone": "본문",
+        "quote": "MCP 2회",
+        "strength": "medium"
+       }
       ]
      }
     ]
@@ -5429,8 +5425,8 @@
    {
     "company": "케인앤클루컨설팅",
     "job_count": 1,
-    "max_match_pct": 79.2,
-    "avg_match_pct": 79.2,
+    "max_match_pct": 79.0,
+    "avg_match_pct": 79.0,
     "best_job_file": "incruit/2609170001053.json",
     "company_size": {
      "bucket": "국내 소기업/스타트업",
@@ -5445,7 +5441,7 @@
       "job_file": "incruit/2609170001053.json",
       "job_id": "2609170001053",
       "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609170001053&src=etc*search",
-      "match_pct": 79.2,
+      "match_pct": 79.0,
       "old_match_pct": 79.0,
       "career": "사원 모집",
       "education": "대졸↑",
@@ -5473,15 +5469,13 @@
       ],
       "missing_required_skills": [
        "추천시스템",
-       "MLOps/Kubeflow",
        "Knowledge Graph/Ontology",
-       "생산/품질관리",
        "리더십/멘토링",
        "도메인 (금융/의료/제조)"
       ],
       "job_category": "LLM/NLP 엔지니어",
       "reasons": [
-       "기술 매칭 75% (high 신뢰도, 자격요건 미보유 6개)",
+       "기술 매칭 74% (high 신뢰도, 자격요건 미보유 4개)",
        "직무 LLM/NLP 엔지니어 (90점)",
        "경력: JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
        "학력: 학사/대졸 이상 — 통과",
@@ -5761,8 +5755,8 @@
    {
     "company": "넥스트증권",
     "job_count": 1,
-    "max_match_pct": 75.5,
-    "avg_match_pct": 75.5,
+    "max_match_pct": 75.9,
+    "avg_match_pct": 75.9,
     "best_job_file": "incruit/2608080000050.json",
     "company_size": {
      "bucket": "국내 대기업 (금융/증권 라이선스)",
@@ -5777,7 +5771,7 @@
       "job_file": "incruit/2608080000050.json",
       "job_id": "2608080000050",
       "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2608080000050&src=etc*search",
-      "match_pct": 75.5,
+      "match_pct": 75.9,
       "old_match_pct": 61.0,
       "career": "경력 (연차 미명시)",
       "education": "무관",
@@ -5800,7 +5794,7 @@
       ],
       "job_category": "LLM/NLP 엔지니어",
       "reasons": [
-       "기술 매칭 64% (high 신뢰도, 자격요건 미보유 1개)",
+       "기술 매칭 66% (high 신뢰도, 자격요건 미보유 1개)",
        "직무 LLM/NLP 엔지니어 (90점)",
        "경력: JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
        "학력: 학력무관",
@@ -7373,8 +7367,8 @@
   "실제": 12,
   "구현": 12,
   "정보": 11,
-  "엔지니어링": 10,
   "보기": 10,
+  "엔지니어링": 10,
   "적용": 9,
   "Claude": 9,
   "도메인": 9,
@@ -7386,20 +7380,20 @@
   "자동화": 8,
   "모델": 8,
   "지식": 8,
-  "이해하고": 7,
   "문서": 7,
+  "이해하고": 7,
   "에이전트": 7,
   "백엔드": 7,
   "정의하고": 7,
-  "Engineering": 7,
   "학위": 7,
+  "Engineering": 7,
   "통합": 7,
   "스택": 7,
   "성능": 7,
   "석사": 7,
-  "운영해": 6,
   "FastAPI": 6,
   "빠르게": 6,
+  "운영해": 6,
   "오픈소스": 6,
   "Agent": 6,
   "Code": 6
@@ -7490,24 +7484,24 @@
   "Agent (일반)": 18,
   "RAG": 16,
   "Cloud (AWS/GCP/Azure)": 13,
-  "LLM 평가/Evaluation": 10,
+  "LLM 평가/Evaluation": 11,
   "Claude API": 9,
   "Prompt Engineering": 8,
   "TypeScript": 8,
   "Docker": 8,
-  "MySQL/RDB": 8,
   "Function Calling/Tool Use": 7,
   "Agent Orchestration": 7,
   "Kubernetes": 7,
   "Observability": 7,
+  "MySQL/RDB": 7,
   "리더십/멘토링": 7,
   "FastAPI": 6,
   "FDE/고객대면·제안": 6,
   "PyTorch": 6,
   "React/Frontend": 6,
-  "SQL": 6,
   "CI/CD": 6,
   "LangGraph": 5,
+  "SQL": 5,
   "LLM 서빙/추론 최적화": 5,
   "LangChain": 4,
   "Agent Harness": 4,
@@ -7545,8 +7539,7 @@
   "C#/.NET": 1,
   "Computer Vision": 1,
   "NLP 전통기법": 1,
-  "Terraform/IaC": 1,
-  "생산/품질관리": 1
+  "Terraform/IaC": 1
  },
  "_qual_skills_lexicon_note": "렉시콘 정규화 기준 — 자격요건(must) 또는 우대(nice)에 등장한 공고 수. 토큰 분해 노이즈가 없어 이쪽을 우선 사용할 것을 권한다."
 }

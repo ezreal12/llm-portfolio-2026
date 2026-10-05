@@ -89,7 +89,12 @@ LEXICON = [
       src="user_given", why="LLM 파인튜닝(LLaMA·Stable Diffusion) ★★★ 중 SD 부분"),
     T("LLM 평가/Evaluation", [r"[Ee]valuation", r"\beval\b", r"벤치마크", r"[Bb]enchmark",
                            r"평가 ?(체계|지표|시스템|파이프라인)", r"RAGAS", r"[Ll]angSmith",
-                           r"[Ll]angfuse"], STAR2, src="inferred",
+                           r"[Ll]angfuse",
+                           # 2026-10-05: 원문 수동 대조에서 놓친 표현 보강
+                           #   넥스트증권 필수 'LLM 산출물의 품질을 정량적으로 평가하는 체계'
+                           #   복스에이아이 FDE 자격 'LLM 프롬프팅과 출력 평가에 대한 본인만의 노하우'
+                           r"평가하는 ?체계", r"출력 ?(품질을? ?)?평가", r"품질을? ?(정량적으로 )?평가",
+                           r"\bgraders?\b"], STAR2, src="inferred",
       why="'자체 하네스 구축/배포 ★★★'은 평가 하네스를 포함"),
     T("SQL", [r"\bSQL\b", r"HiveQL", r"Text2SQL"], STAR2, src="inferred",
       why="PostgreSQL ★ + TypeScript 풀스택 ★★ 에 내포"),
