@@ -26,7 +26,8 @@ P = import_module('02_profile')
 CS = import_module('04_company_size')
 SC = import_module('03_score')
 
-TODAY = "2026-10-03"
+TODAY = "2026-10-05"   # 재산출일 (2026-10-05: tech_stack 구역·우대 fallback·서술형 판정·서빙 렉시콘 교정)
+FIRST_CORRECTION = "2026-10-03"   # 폐기 선언·노이즈 제외·JD 복구 등 최초 교정 사건의 날짜 (재산출해도 바뀌지 않음)
 
 
 BASELINE = os.path.join(HERE, '_baseline')   # 베이스라인 커밋 원본 스냅샷 (재실행 멱등성 보장)
@@ -140,11 +141,14 @@ def gen_user_match_v2():
             },
             "skill_zone_weights": SC.ZONE_W,
             "skill_user_factors": {"★★★": 1.0, "★★": 0.85, "★": 0.55, "미보유": 0.0},
-            "linkedin_tech_stack_policy": (
-                "LinkedIn 의 tech_stack 필드는 LinkedIn 자동 추출값으로 신뢰할 수 없다 "
-                "(예: WeWork India 인테리어 디자인 공고에 'GPT, Go, R' 이 붙어 있음 — 원본 확인). "
-                "따라서 LinkedIn 은 본문(responsibilities/qualifications)을 1차 근거로 쓰고 "
-                "tech_stack 은 body 구역(가중 0.30)으로 강등해 교차검증용으로만 사용한다."),
+            "tech_stack_policy": (
+                "tech_stack 필드는 사이트를 불문하고 자격요건이 아니다. LinkedIn 은 자동 추출값"
+                "(예: WeWork India 인테리어 디자인 공고에 'GPT, Go, R'), incruit 은 수집 스크립트의 "
+                "키워드 스캔값, 그 외 사이트는 기업이 고른 '사용 기술' 태그다. 2026-10-03 판은 "
+                "LinkedIn 만 body 로 강등하고 나머지는 자격요건(must)에 합산해, 원문상 '우대사항'인 "
+                "CUDA/TensorRT/vLLM(에너자이·다겸·복스에이아이)이 자격요건 3건으로 집계됐다. "
+                "2026-10-05 부터 전 사이트 tech_stack 을 body 구역(가중 0.30)으로 두고 "
+                "자격/우대 판정은 원문 섹션으로만 한다."),
             "no_floor": "하한을 두지 않는다. 실제 최저점은 %.1f%% (누리미디어), 최고점은 %.1f%% (KRAFTON)." % (
                 min(r['match_pct'] for r in SCORED), max(r['match_pct'] for r in SCORED)),
             "counts": {"total_files": len(SCORED), "duplicates": DUP_N, "noise": NOISE_N,
@@ -170,7 +174,7 @@ def deprecate_old():
     old = baseline('user_match_detailed.json')
     new = {
         "_deprecated": {
-            "deprecated_at": TODAY,
+            "deprecated_at": FIRST_CORRECTION,
             "superseded_by": "user_match_v2.json",
             "status": "DO_NOT_USE — 수치는 보존하되 의사결정에 사용하지 말 것",
             "reason_summary": "매칭 점수 산출 공식에 치명적 결함 5개가 확인됨",
@@ -369,6 +373,8 @@ PORTFOLIO_CATS = {
     "Local LLM Hosting (AIRGAP)": ["AIRGAP/On-prem Local LLM"],
     "CI/CD": ["CI/CD"],
     "GPU Optimization": ["GPU 최적화 (CUDA/Triton/TensorRT)"],
+    "LLM Serving/Inference": ["LLM 서빙/추론 최적화"],   # 2026-10-05 신설
+    "GPU Infra Ops": ["GPU 인프라 운영"],                 # 2026-10-05 신설
     "Quantization": ["Quantization/경량화"],
     "Streaming": ["WebRTC/VoIP/실시간"],
     "Observability": ["Observability"],
@@ -531,7 +537,7 @@ def gen_gap():
         item['_excluded_from_corrected'] = removed
         item['_note'] = ("원본 total/direct_count/indirect_count 는 보존했다. "
                          "corrected_* 는 노이즈 공고와 역추적 불가 레코드를 제외한 값이다.")
-    g['_corrected_at'] = TODAY
+    g['_corrected_at'] = FIRST_CORRECTION
     g['_correction_reason'] = (
         "근거 JD 에 노이즈 공고가 섞여 있었다. 원본 확인 결과: "
         "리더십/멘토링 7건 중 1건이 WeWork India 'Senior Lead, Interior Design'(인테리어 설계), "
@@ -849,7 +855,7 @@ def gen_master_index():
         }
 
     obj = {
-        "_corrected_at": TODAY,
+        "_corrected_at": FIRST_CORRECTION,
         "_correction_summary": (
             "파서 결함으로 title/company 가 공백이던 23건을 복구했다. "
             "원티드 13건은 {ok, tab_id, value} 구조의 value(JSON 문자열)를 json.loads 한 뒤 "

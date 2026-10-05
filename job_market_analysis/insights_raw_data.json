@@ -1,12 +1,12 @@
 {
- "_regenerated": "2026-10-03",
+ "_regenerated": "2026-10-05",
  "_regeneration_reason": "구 파일은 total_jds_analyzed=64 였다. 다른 파일은 전부 76 이며, 차이 12 는 잡코리아 12건이 추가되기 전 시점에 생성된 데이터임을 뜻한다(76-12=64). 그 결과 tech_stack_insights 가 64건 기준이었고 Agent/RAG/MCP 수요가 과소 집계됐다. 또한 hard_constraint_analysis.코테_명시 가 0 이었으나 실제로는 (주)에너자이 3건에 코딩테스트가 명시되어 있다.",
  "_previous_values": {
   "total_jds_analyzed": 64,
   "hard_constraint_analysis.코테_명시": 0,
   "hard_constraint_analysis.코테_명시_없음": 64
  },
- "generated_at": "2026-10-03",
+ "generated_at": "2026-10-05",
  "total_files": 76,
  "duplicates_excluded": 11,
  "noise_excluded": 6,
@@ -15,45 +15,45 @@
  "top_skills_demanded": {
   "LLM/생성형 AI": {
    "jd_count": 40,
-   "direct_required": 26,
-   "preferred_only": 3,
-   "body_mention_only": 11,
+   "direct_required": 18,
+   "preferred_only": 6,
+   "body_mention_only": 16,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "Python": {
    "jd_count": 32,
-   "direct_required": 31,
-   "preferred_only": 0,
-   "body_mention_only": 1,
+   "direct_required": 24,
+   "preferred_only": 2,
+   "body_mention_only": 6,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "inferred"
   },
   "Agent (일반)": {
    "jd_count": 29,
-   "direct_required": 15,
+   "direct_required": 13,
    "preferred_only": 5,
-   "body_mention_only": 9,
+   "body_mention_only": 11,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "RAG": {
    "jd_count": 20,
-   "direct_required": 17,
-   "preferred_only": 1,
-   "body_mention_only": 2,
+   "direct_required": 16,
+   "preferred_only": 0,
+   "body_mention_only": 4,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "user_given"
   },
   "Cloud (AWS/GCP/Azure)": {
    "jd_count": 19,
-   "direct_required": 10,
-   "preferred_only": 5,
-   "body_mention_only": 4,
+   "direct_required": 9,
+   "preferred_only": 4,
+   "body_mention_only": 6,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "inferred"
@@ -61,16 +61,16 @@
   "도메인 (금융/의료/제조)": {
    "jd_count": 18,
    "direct_required": 1,
-   "preferred_only": 3,
-   "body_mention_only": 14,
+   "preferred_only": 1,
+   "body_mention_only": 16,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "LLM 평가/Evaluation": {
    "jd_count": 17,
-   "direct_required": 8,
-   "preferred_only": 2,
+   "direct_required": 6,
+   "preferred_only": 4,
    "body_mention_only": 7,
    "user_level": 2,
    "user_level_label": "★★",
@@ -78,17 +78,17 @@
   },
   "Observability": {
    "jd_count": 16,
-   "direct_required": 6,
+   "direct_required": 5,
    "preferred_only": 2,
-   "body_mention_only": 8,
+   "body_mention_only": 9,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "inferred"
   },
   "Claude API": {
    "jd_count": 13,
-   "direct_required": 9,
-   "preferred_only": 0,
+   "direct_required": 8,
+   "preferred_only": 1,
    "body_mention_only": 4,
    "user_level": 2,
    "user_level_label": "★★",
@@ -97,17 +97,17 @@
   "FDE/고객대면·제안": {
    "jd_count": 13,
    "direct_required": 6,
-   "preferred_only": 1,
-   "body_mention_only": 6,
+   "preferred_only": 0,
+   "body_mention_only": 7,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "Kubernetes": {
    "jd_count": 12,
-   "direct_required": 8,
-   "preferred_only": 1,
-   "body_mention_only": 3,
+   "direct_required": 5,
+   "preferred_only": 2,
+   "body_mention_only": 5,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "user_given"
@@ -123,9 +123,9 @@
   },
   "MySQL/RDB": {
    "jd_count": 11,
-   "direct_required": 10,
+   "direct_required": 8,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 3,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "inferred"
@@ -142,28 +142,37 @@
   "Function Calling/Tool Use": {
    "jd_count": 10,
    "direct_required": 5,
-   "preferred_only": 3,
-   "body_mention_only": 2,
+   "preferred_only": 2,
+   "body_mention_only": 3,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "inferred"
   },
   "Java": {
    "jd_count": 10,
-   "direct_required": 5,
+   "direct_required": 4,
    "preferred_only": 0,
-   "body_mention_only": 5,
+   "body_mention_only": 6,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "Docker": {
    "jd_count": 9,
-   "direct_required": 8,
-   "preferred_only": 0,
+   "direct_required": 6,
+   "preferred_only": 2,
    "body_mention_only": 1,
    "user_level": 1,
    "user_level_label": "★",
+   "user_level_source": "user_given"
+  },
+  "GPU 인프라 운영": {
+   "jd_count": 9,
+   "direct_required": 1,
+   "preferred_only": 2,
+   "body_mention_only": 6,
+   "user_level": 0,
+   "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "MSA/대규모 트래픽": {
@@ -177,8 +186,8 @@
   },
   "Multimodal": {
    "jd_count": 9,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 2,
+   "preferred_only": 1,
    "body_mention_only": 6,
    "user_level": 2,
    "user_level_label": "★★",
@@ -195,26 +204,26 @@
   },
   "PyTorch": {
    "jd_count": 9,
-   "direct_required": 7,
-   "preferred_only": 1,
-   "body_mention_only": 1,
+   "direct_required": 3,
+   "preferred_only": 3,
+   "body_mention_only": 3,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "user_given"
   },
   "React/Frontend": {
    "jd_count": 9,
-   "direct_required": 7,
-   "preferred_only": 1,
-   "body_mention_only": 1,
+   "direct_required": 3,
+   "preferred_only": 3,
+   "body_mention_only": 3,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "inferred"
   },
   "TypeScript": {
    "jd_count": 9,
-   "direct_required": 8,
-   "preferred_only": 0,
+   "direct_required": 7,
+   "preferred_only": 1,
    "body_mention_only": 1,
    "user_level": 2,
    "user_level_label": "★★",
@@ -223,8 +232,8 @@
   "리더십/멘토링": {
    "jd_count": 9,
    "direct_required": 4,
-   "preferred_only": 4,
-   "body_mention_only": 1,
+   "preferred_only": 3,
+   "body_mention_only": 2,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -240,17 +249,17 @@
   },
   "C/C++": {
    "jd_count": 8,
-   "direct_required": 5,
-   "preferred_only": 0,
-   "body_mention_only": 3,
+   "direct_required": 3,
+   "preferred_only": 1,
+   "body_mention_only": 4,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "CI/CD": {
    "jd_count": 7,
-   "direct_required": 6,
-   "preferred_only": 0,
+   "direct_required": 5,
+   "preferred_only": 1,
    "body_mention_only": 1,
    "user_level": 1,
    "user_level_label": "★",
@@ -258,27 +267,36 @@
   },
   "FastAPI": {
    "jd_count": 7,
-   "direct_required": 6,
-   "preferred_only": 0,
+   "direct_required": 3,
+   "preferred_only": 3,
    "body_mention_only": 1,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
+  "LLM 서빙/추론 최적화": {
+   "jd_count": 7,
+   "direct_required": 3,
+   "preferred_only": 2,
+   "body_mention_only": 2,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "inferred"
+  },
   "SQL": {
    "jd_count": 7,
-   "direct_required": 6,
+   "direct_required": 5,
    "preferred_only": 1,
-   "body_mention_only": 0,
+   "body_mention_only": 1,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "inferred"
   },
   "TensorFlow/Keras": {
    "jd_count": 7,
-   "direct_required": 5,
-   "preferred_only": 1,
-   "body_mention_only": 1,
+   "direct_required": 1,
+   "preferred_only": 2,
+   "body_mention_only": 4,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -290,15 +308,6 @@
    "body_mention_only": 3,
    "user_level": 3,
    "user_level_label": "★★★",
-   "user_level_source": "user_given"
-  },
-  "GPU 최적화 (CUDA/Triton/TensorRT)": {
-   "jd_count": 6,
-   "direct_required": 3,
-   "preferred_only": 1,
-   "body_mention_only": 2,
-   "user_level": 0,
-   "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "Go": {
@@ -313,8 +322,8 @@
   "Knowledge Graph/Ontology": {
    "jd_count": 6,
    "direct_required": 2,
-   "preferred_only": 0,
-   "body_mention_only": 4,
+   "preferred_only": 1,
+   "body_mention_only": 3,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -349,8 +358,8 @@
   "Agent Harness": {
    "jd_count": 5,
    "direct_required": 2,
-   "preferred_only": 1,
-   "body_mention_only": 2,
+   "preferred_only": 2,
+   "body_mention_only": 1,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
@@ -364,28 +373,28 @@
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
-  "MLOps/Kubeflow": {
-   "jd_count": 5,
-   "direct_required": 3,
-   "preferred_only": 0,
-   "body_mention_only": 2,
-   "user_level": 0,
-   "user_level_label": "미보유",
-   "user_level_source": "user_given"
-  },
   "AIRGAP/On-prem Local LLM": {
    "jd_count": 4,
-   "direct_required": 2,
+   "direct_required": 1,
    "preferred_only": 1,
-   "body_mention_only": 1,
+   "body_mention_only": 2,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "Computer Vision": {
    "jd_count": 4,
-   "direct_required": 2,
-   "preferred_only": 1,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 3,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "MLOps/Kubeflow": {
+   "jd_count": 4,
+   "direct_required": 1,
+   "preferred_only": 2,
    "body_mention_only": 1,
    "user_level": 0,
    "user_level_label": "미보유",
@@ -393,9 +402,9 @@
   },
   "Node.js": {
    "jd_count": 4,
-   "direct_required": 3,
+   "direct_required": 2,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 2,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "inferred"
@@ -420,9 +429,9 @@
   },
   "Spring": {
    "jd_count": 4,
-   "direct_required": 3,
+   "direct_required": 2,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 2,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -448,17 +457,26 @@
   "Elasticsearch/OpenSearch": {
    "jd_count": 3,
    "direct_required": 1,
-   "preferred_only": 0,
-   "body_mention_only": 2,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "GPU 최적화 (CUDA/Triton/TensorRT)": {
+   "jd_count": 3,
+   "direct_required": 0,
+   "preferred_only": 3,
+   "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "LLM Fine-tuning": {
    "jd_count": 3,
-   "direct_required": 1,
+   "direct_required": 2,
    "preferred_only": 0,
-   "body_mention_only": 2,
+   "body_mention_only": 1,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
@@ -474,8 +492,8 @@
   },
   "Ray/Spark/Kafka/Airflow": {
    "jd_count": 3,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 2,
+   "preferred_only": 1,
    "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
@@ -492,8 +510,8 @@
   },
   "WebRTC/VoIP/실시간": {
    "jd_count": 3,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 1,
+   "preferred_only": 2,
    "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
@@ -546,9 +564,9 @@
   },
   "NLP 전통기법": {
    "jd_count": 1,
-   "direct_required": 0,
+   "direct_required": 1,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -663,71 +681,71 @@
  "user_skill_match": {
   "LLM/생성형 AI": {
    "jd_count": 40,
-   "direct_required": 26,
-   "preferred_only": 3,
+   "direct_required": 18,
+   "preferred_only": 6,
    "competitive": "★★★",
    "level_source": "user_given"
   },
   "Python": {
    "jd_count": 32,
-   "direct_required": 31,
-   "preferred_only": 0,
+   "direct_required": 24,
+   "preferred_only": 2,
    "competitive": "★★★",
    "level_source": "inferred"
   },
   "Agent (일반)": {
    "jd_count": 29,
-   "direct_required": 15,
+   "direct_required": 13,
    "preferred_only": 5,
    "competitive": "★★★",
    "level_source": "user_given"
   },
   "RAG": {
    "jd_count": 20,
-   "direct_required": 17,
-   "preferred_only": 1,
+   "direct_required": 16,
+   "preferred_only": 0,
    "competitive": "★★",
    "level_source": "user_given"
   },
   "Cloud (AWS/GCP/Azure)": {
    "jd_count": 19,
-   "direct_required": 10,
-   "preferred_only": 5,
+   "direct_required": 9,
+   "preferred_only": 4,
    "competitive": "★",
    "level_source": "inferred"
   },
   "LLM 평가/Evaluation": {
    "jd_count": 17,
-   "direct_required": 8,
-   "preferred_only": 2,
+   "direct_required": 6,
+   "preferred_only": 4,
    "competitive": "★★",
    "level_source": "inferred"
   },
   "Observability": {
    "jd_count": 16,
-   "direct_required": 6,
+   "direct_required": 5,
    "preferred_only": 2,
    "competitive": "★",
    "level_source": "inferred"
   },
   "Claude API": {
    "jd_count": 13,
-   "direct_required": 9,
-   "preferred_only": 0,
+   "direct_required": 8,
+   "preferred_only": 1,
    "competitive": "★★",
    "level_source": "user_given"
   },
   "FDE/고객대면·제안": {
    "jd_count": 13,
    "direct_required": 6,
-   "preferred_only": 1,
+   "preferred_only": 0,
    "competitive": "★★★",
    "level_source": "user_given"
   },
   "Kubernetes": {
    "jd_count": 12,
-   "direct_required": 8,
-   "preferred_only": 1,
+   "direct_required": 5,
+   "preferred_only": 2,
    "competitive": "★",
    "level_source": "user_given"
   },
@@ -740,7 +758,7 @@
   },
   "MySQL/RDB": {
    "jd_count": 11,
-   "direct_required": 10,
+   "direct_required": 8,
    "preferred_only": 0,
    "competitive": "★",
    "level_source": "inferred"
@@ -755,21 +773,21 @@
   "Function Calling/Tool Use": {
    "jd_count": 10,
    "direct_required": 5,
-   "preferred_only": 3,
+   "preferred_only": 2,
    "competitive": "★★★",
    "level_source": "inferred"
   },
   "Docker": {
    "jd_count": 9,
-   "direct_required": 8,
-   "preferred_only": 0,
+   "direct_required": 6,
+   "preferred_only": 2,
    "competitive": "★",
    "level_source": "user_given"
   },
   "Multimodal": {
    "jd_count": 9,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 2,
+   "preferred_only": 1,
    "competitive": "★★",
    "level_source": "inferred"
   },
@@ -782,42 +800,49 @@
   },
   "PyTorch": {
    "jd_count": 9,
-   "direct_required": 7,
-   "preferred_only": 1,
+   "direct_required": 3,
+   "preferred_only": 3,
    "competitive": "★★",
    "level_source": "user_given"
   },
   "React/Frontend": {
    "jd_count": 9,
-   "direct_required": 7,
-   "preferred_only": 1,
+   "direct_required": 3,
+   "preferred_only": 3,
    "competitive": "★★",
    "level_source": "inferred"
   },
   "TypeScript": {
    "jd_count": 9,
-   "direct_required": 8,
-   "preferred_only": 0,
+   "direct_required": 7,
+   "preferred_only": 1,
    "competitive": "★★",
    "level_source": "user_given"
   },
   "CI/CD": {
    "jd_count": 7,
-   "direct_required": 6,
-   "preferred_only": 0,
+   "direct_required": 5,
+   "preferred_only": 1,
    "competitive": "★",
    "level_source": "inferred"
   },
   "FastAPI": {
    "jd_count": 7,
-   "direct_required": 6,
-   "preferred_only": 0,
+   "direct_required": 3,
+   "preferred_only": 3,
    "competitive": "★★★",
    "level_source": "user_given"
   },
+  "LLM 서빙/추론 최적화": {
+   "jd_count": 7,
+   "direct_required": 3,
+   "preferred_only": 2,
+   "competitive": "★",
+   "level_source": "inferred"
+  },
   "SQL": {
    "jd_count": 7,
-   "direct_required": 6,
+   "direct_required": 5,
    "preferred_only": 1,
    "competitive": "★★",
    "level_source": "inferred"
@@ -853,20 +878,20 @@
   "Agent Harness": {
    "jd_count": 5,
    "direct_required": 2,
-   "preferred_only": 1,
+   "preferred_only": 2,
    "competitive": "★★★",
    "level_source": "user_given"
   },
   "AIRGAP/On-prem Local LLM": {
    "jd_count": 4,
-   "direct_required": 2,
+   "direct_required": 1,
    "preferred_only": 1,
    "competitive": "★★★",
    "level_source": "user_given"
   },
   "Node.js": {
    "jd_count": 4,
-   "direct_required": 3,
+   "direct_required": 2,
    "preferred_only": 0,
    "competitive": "★★",
    "level_source": "inferred"
@@ -887,7 +912,7 @@
   },
   "LLM Fine-tuning": {
    "jd_count": 3,
-   "direct_required": 1,
+   "direct_required": 2,
    "preferred_only": 0,
    "competitive": "★★★",
    "level_source": "user_given"
@@ -925,11 +950,11 @@
    "jd_count": 2
   },
   {
-   "company": "더블유매치그룹",
+   "company": "주식회사 스페이스에이아이",
    "jd_count": 2
   },
   {
-   "company": "주식회사 스페이스에이아이",
+   "company": "더블유매치그룹",
    "jd_count": 2
   },
   {
@@ -937,11 +962,11 @@
    "jd_count": 2
   },
   {
-   "company": "KRAFTON",
+   "company": "알프레드",
    "jd_count": 1
   },
   {
-   "company": "알프레드",
+   "company": "KRAFTON",
    "jd_count": 1
   },
   {
@@ -965,14 +990,6 @@
    "jd_count": 1
   },
   {
-   "company": "퀀텀에이아이",
-   "jd_count": 1
-  },
-  {
-   "company": "신약개발",
-   "jd_count": 1
-  },
-  {
    "company": "Enhans",
    "jd_count": 1
   },
@@ -993,6 +1010,10 @@
    "jd_count": 1
   },
   {
+   "company": "퀀텀에이아이",
+   "jd_count": 1
+  },
+  {
    "company": "(주)하이텔레서비스",
    "jd_count": 1
   },
@@ -1002,6 +1023,10 @@
   },
   {
    "company": "케인앤클루컨설팅",
+   "jd_count": 1
+  },
+  {
+   "company": "신약개발",
    "jd_count": 1
   },
   {

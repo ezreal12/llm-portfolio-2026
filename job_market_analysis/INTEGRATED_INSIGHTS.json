@@ -1,5 +1,5 @@
 {
- "_regenerated": "2026-10-03",
+ "_regenerated": "2026-10-05",
  "_regeneration_reason": "tier_recommendations 의 tier1 이 0건이었던 것은 시장 사실이 아니라 파서 결함이었다. 형식요건 만점이 12점이고 tier1 임계가 13점인데 스킬 매칭이 전멸해 +1점도 받지 못했다. 게다가 스킬 매칭이 동작한 공고들은 회사명 파싱이 실패해 '(회사명 미상)' 1개 기업 29건으로 뭉쳐졌고 평균 8.4점으로 tier3 로 깎여, 데이터셋 최고점 15점 공고가 tier3 에 묻혔다. 또 tier3 가 상위 15개사로 절단되어 12개사(32%)가 어떤 티어에도 없었다. company_size_insights 는 68%가 '미상'이고 요청된 빅테크/유니콘/글로벌 구분이 존재하지 않아 사용 불가였다. 전부 재산출했다.",
  "_previous_values": {
   "tier_recommendations.tier1_strongly_recommended": 0,
@@ -26,7 +26,7 @@
   ]
  },
  "metadata": {
-  "generated_at": "2026-10-03",
+  "generated_at": "2026-10-05",
   "total_files": 76,
   "duplicates": 11,
   "noise": 6,
@@ -66,6 +66,7 @@
   "Function Calling/Tool Use": 10,
   "Java": 10,
   "Docker": 9,
+  "GPU 인프라 운영": 9,
   "MSA/대규모 트래픽": 9,
   "Multimodal": 9,
   "OpenAI API": 9,
@@ -77,10 +78,10 @@
   "C/C++": 8,
   "CI/CD": 7,
   "FastAPI": 7,
+  "LLM 서빙/추론 최적화": 7,
   "SQL": 7,
   "TensorFlow/Keras": 7,
   "업무 자동화/반자동화": 7,
-  "GPU 최적화 (CUDA/Triton/TensorRT)": 6,
   "Go": 6,
   "Knowledge Graph/Ontology": 6,
   "LangChain": 6,
@@ -88,9 +89,9 @@
   "MCP": 6,
   "Agent Harness": 5,
   "ERP/SI 운영": 5,
-  "MLOps/Kubeflow": 5,
   "AIRGAP/On-prem Local LLM": 4,
   "Computer Vision": 4,
+  "MLOps/Kubeflow": 4,
   "Node.js": 4,
   "PostgreSQL": 4,
   "Quantization/경량화": 4,
@@ -98,6 +99,7 @@
   "Vector DB": 4,
   "영어 업무 수행": 4,
   "Elasticsearch/OpenSearch": 3,
+  "GPU 최적화 (CUDA/Triton/TensorRT)": 3,
   "LLM Fine-tuning": 3,
   "Multi-Agent": 3,
   "Ray/Spark/Kafka/Airflow": 3,
@@ -116,45 +118,45 @@
  "tech_stack_insights_detailed": {
   "LLM/생성형 AI": {
    "jd_count": 40,
-   "direct_required": 26,
-   "preferred_only": 3,
-   "body_mention_only": 11,
+   "direct_required": 18,
+   "preferred_only": 6,
+   "body_mention_only": 16,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "Python": {
    "jd_count": 32,
-   "direct_required": 31,
-   "preferred_only": 0,
-   "body_mention_only": 1,
+   "direct_required": 24,
+   "preferred_only": 2,
+   "body_mention_only": 6,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "inferred"
   },
   "Agent (일반)": {
    "jd_count": 29,
-   "direct_required": 15,
+   "direct_required": 13,
    "preferred_only": 5,
-   "body_mention_only": 9,
+   "body_mention_only": 11,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "RAG": {
    "jd_count": 20,
-   "direct_required": 17,
-   "preferred_only": 1,
-   "body_mention_only": 2,
+   "direct_required": 16,
+   "preferred_only": 0,
+   "body_mention_only": 4,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "user_given"
   },
   "Cloud (AWS/GCP/Azure)": {
    "jd_count": 19,
-   "direct_required": 10,
-   "preferred_only": 5,
-   "body_mention_only": 4,
+   "direct_required": 9,
+   "preferred_only": 4,
+   "body_mention_only": 6,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "inferred"
@@ -162,16 +164,16 @@
   "도메인 (금융/의료/제조)": {
    "jd_count": 18,
    "direct_required": 1,
-   "preferred_only": 3,
-   "body_mention_only": 14,
+   "preferred_only": 1,
+   "body_mention_only": 16,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "LLM 평가/Evaluation": {
    "jd_count": 17,
-   "direct_required": 8,
-   "preferred_only": 2,
+   "direct_required": 6,
+   "preferred_only": 4,
    "body_mention_only": 7,
    "user_level": 2,
    "user_level_label": "★★",
@@ -179,17 +181,17 @@
   },
   "Observability": {
    "jd_count": 16,
-   "direct_required": 6,
+   "direct_required": 5,
    "preferred_only": 2,
-   "body_mention_only": 8,
+   "body_mention_only": 9,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "inferred"
   },
   "Claude API": {
    "jd_count": 13,
-   "direct_required": 9,
-   "preferred_only": 0,
+   "direct_required": 8,
+   "preferred_only": 1,
    "body_mention_only": 4,
    "user_level": 2,
    "user_level_label": "★★",
@@ -198,17 +200,17 @@
   "FDE/고객대면·제안": {
    "jd_count": 13,
    "direct_required": 6,
-   "preferred_only": 1,
-   "body_mention_only": 6,
+   "preferred_only": 0,
+   "body_mention_only": 7,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "Kubernetes": {
    "jd_count": 12,
-   "direct_required": 8,
-   "preferred_only": 1,
-   "body_mention_only": 3,
+   "direct_required": 5,
+   "preferred_only": 2,
+   "body_mention_only": 5,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "user_given"
@@ -224,9 +226,9 @@
   },
   "MySQL/RDB": {
    "jd_count": 11,
-   "direct_required": 10,
+   "direct_required": 8,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 3,
    "user_level": 1,
    "user_level_label": "★",
    "user_level_source": "inferred"
@@ -243,28 +245,37 @@
   "Function Calling/Tool Use": {
    "jd_count": 10,
    "direct_required": 5,
-   "preferred_only": 3,
-   "body_mention_only": 2,
+   "preferred_only": 2,
+   "body_mention_only": 3,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "inferred"
   },
   "Java": {
    "jd_count": 10,
-   "direct_required": 5,
+   "direct_required": 4,
    "preferred_only": 0,
-   "body_mention_only": 5,
+   "body_mention_only": 6,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "Docker": {
    "jd_count": 9,
-   "direct_required": 8,
-   "preferred_only": 0,
+   "direct_required": 6,
+   "preferred_only": 2,
    "body_mention_only": 1,
    "user_level": 1,
    "user_level_label": "★",
+   "user_level_source": "user_given"
+  },
+  "GPU 인프라 운영": {
+   "jd_count": 9,
+   "direct_required": 1,
+   "preferred_only": 2,
+   "body_mention_only": 6,
+   "user_level": 0,
+   "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "MSA/대규모 트래픽": {
@@ -278,8 +289,8 @@
   },
   "Multimodal": {
    "jd_count": 9,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 2,
+   "preferred_only": 1,
    "body_mention_only": 6,
    "user_level": 2,
    "user_level_label": "★★",
@@ -296,26 +307,26 @@
   },
   "PyTorch": {
    "jd_count": 9,
-   "direct_required": 7,
-   "preferred_only": 1,
-   "body_mention_only": 1,
+   "direct_required": 3,
+   "preferred_only": 3,
+   "body_mention_only": 3,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "user_given"
   },
   "React/Frontend": {
    "jd_count": 9,
-   "direct_required": 7,
-   "preferred_only": 1,
-   "body_mention_only": 1,
+   "direct_required": 3,
+   "preferred_only": 3,
+   "body_mention_only": 3,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "inferred"
   },
   "TypeScript": {
    "jd_count": 9,
-   "direct_required": 8,
-   "preferred_only": 0,
+   "direct_required": 7,
+   "preferred_only": 1,
    "body_mention_only": 1,
    "user_level": 2,
    "user_level_label": "★★",
@@ -324,8 +335,8 @@
   "리더십/멘토링": {
    "jd_count": 9,
    "direct_required": 4,
-   "preferred_only": 4,
-   "body_mention_only": 1,
+   "preferred_only": 3,
+   "body_mention_only": 2,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -341,17 +352,17 @@
   },
   "C/C++": {
    "jd_count": 8,
-   "direct_required": 5,
-   "preferred_only": 0,
-   "body_mention_only": 3,
+   "direct_required": 3,
+   "preferred_only": 1,
+   "body_mention_only": 4,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "CI/CD": {
    "jd_count": 7,
-   "direct_required": 6,
-   "preferred_only": 0,
+   "direct_required": 5,
+   "preferred_only": 1,
    "body_mention_only": 1,
    "user_level": 1,
    "user_level_label": "★",
@@ -359,27 +370,36 @@
   },
   "FastAPI": {
    "jd_count": 7,
-   "direct_required": 6,
-   "preferred_only": 0,
+   "direct_required": 3,
+   "preferred_only": 3,
    "body_mention_only": 1,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
+  "LLM 서빙/추론 최적화": {
+   "jd_count": 7,
+   "direct_required": 3,
+   "preferred_only": 2,
+   "body_mention_only": 2,
+   "user_level": 1,
+   "user_level_label": "★",
+   "user_level_source": "inferred"
+  },
   "SQL": {
    "jd_count": 7,
-   "direct_required": 6,
+   "direct_required": 5,
    "preferred_only": 1,
-   "body_mention_only": 0,
+   "body_mention_only": 1,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "inferred"
   },
   "TensorFlow/Keras": {
    "jd_count": 7,
-   "direct_required": 5,
-   "preferred_only": 1,
-   "body_mention_only": 1,
+   "direct_required": 1,
+   "preferred_only": 2,
+   "body_mention_only": 4,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -391,15 +411,6 @@
    "body_mention_only": 3,
    "user_level": 3,
    "user_level_label": "★★★",
-   "user_level_source": "user_given"
-  },
-  "GPU 최적화 (CUDA/Triton/TensorRT)": {
-   "jd_count": 6,
-   "direct_required": 3,
-   "preferred_only": 1,
-   "body_mention_only": 2,
-   "user_level": 0,
-   "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "Go": {
@@ -414,8 +425,8 @@
   "Knowledge Graph/Ontology": {
    "jd_count": 6,
    "direct_required": 2,
-   "preferred_only": 0,
-   "body_mention_only": 4,
+   "preferred_only": 1,
+   "body_mention_only": 3,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -450,8 +461,8 @@
   "Agent Harness": {
    "jd_count": 5,
    "direct_required": 2,
-   "preferred_only": 1,
-   "body_mention_only": 2,
+   "preferred_only": 2,
+   "body_mention_only": 1,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
@@ -465,28 +476,28 @@
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
-  "MLOps/Kubeflow": {
-   "jd_count": 5,
-   "direct_required": 3,
-   "preferred_only": 0,
-   "body_mention_only": 2,
-   "user_level": 0,
-   "user_level_label": "미보유",
-   "user_level_source": "user_given"
-  },
   "AIRGAP/On-prem Local LLM": {
    "jd_count": 4,
-   "direct_required": 2,
+   "direct_required": 1,
    "preferred_only": 1,
-   "body_mention_only": 1,
+   "body_mention_only": 2,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
   },
   "Computer Vision": {
    "jd_count": 4,
-   "direct_required": 2,
-   "preferred_only": 1,
+   "direct_required": 1,
+   "preferred_only": 0,
+   "body_mention_only": 3,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "MLOps/Kubeflow": {
+   "jd_count": 4,
+   "direct_required": 1,
+   "preferred_only": 2,
    "body_mention_only": 1,
    "user_level": 0,
    "user_level_label": "미보유",
@@ -494,9 +505,9 @@
   },
   "Node.js": {
    "jd_count": 4,
-   "direct_required": 3,
+   "direct_required": 2,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 2,
    "user_level": 2,
    "user_level_label": "★★",
    "user_level_source": "inferred"
@@ -521,9 +532,9 @@
   },
   "Spring": {
    "jd_count": 4,
-   "direct_required": 3,
+   "direct_required": 2,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 2,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -549,17 +560,26 @@
   "Elasticsearch/OpenSearch": {
    "jd_count": 3,
    "direct_required": 1,
-   "preferred_only": 0,
-   "body_mention_only": 2,
+   "preferred_only": 1,
+   "body_mention_only": 1,
+   "user_level": 0,
+   "user_level_label": "미보유",
+   "user_level_source": "user_given"
+  },
+  "GPU 최적화 (CUDA/Triton/TensorRT)": {
+   "jd_count": 3,
+   "direct_required": 0,
+   "preferred_only": 3,
+   "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
   },
   "LLM Fine-tuning": {
    "jd_count": 3,
-   "direct_required": 1,
+   "direct_required": 2,
    "preferred_only": 0,
-   "body_mention_only": 2,
+   "body_mention_only": 1,
    "user_level": 3,
    "user_level_label": "★★★",
    "user_level_source": "user_given"
@@ -575,8 +595,8 @@
   },
   "Ray/Spark/Kafka/Airflow": {
    "jd_count": 3,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 2,
+   "preferred_only": 1,
    "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
@@ -593,8 +613,8 @@
   },
   "WebRTC/VoIP/실시간": {
    "jd_count": 3,
-   "direct_required": 3,
-   "preferred_only": 0,
+   "direct_required": 1,
+   "preferred_only": 2,
    "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
@@ -647,9 +667,9 @@
   },
   "NLP 전통기법": {
    "jd_count": 1,
-   "direct_required": 0,
+   "direct_required": 1,
    "preferred_only": 0,
-   "body_mention_only": 1,
+   "body_mention_only": 0,
    "user_level": 0,
    "user_level_label": "미보유",
    "user_level_source": "user_given"
@@ -720,21 +740,14 @@
   },
   "_basis": "중복 11건 제외한 65건 기준 (노이즈 포함 — 규모 통계는 시장 구조 파악용이므로 노이즈도 남겨 둠)",
   "_source_breakdown": {
-   "jd_text": 20,
    "none": 29,
+   "jd_text": 20,
    "company_identity": 16
   },
   "_insufficient_data_count": 29,
   "_insufficient_data_pct": 44.6,
   "_policy": "jd_text = JD 본문에 사원수/기업구분/기업규모/매출이 명시된 건. company_identity = JD 에는 없으나 기업 정체성만으로 버킷이 자명한 건 (OpenAI/Anthropic/Mistral/현대카드/TVING 등) — JD 근거가 아님을 _warning 으로 표기. 그 외는 추측하지 않고 INSUFFICIENT_DATA 로 남긴다.",
   "per_company": [
-   {
-    "company": "KRAFTON",
-    "job_file": "incruit/2608080000053.json",
-    "bucket": "국내 중견기업",
-    "source": "jd_text",
-    "evidence": "기업규모=중견기업 (사원수 1,944명) / 업종=인터넷·포털·컨텐츠·게임"
-   },
    {
     "company": "알프레드",
     "job_file": "wanted/376493.json",
@@ -746,6 +759,13 @@
      "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
     ],
     "_status": "INSUFFICIENT_DATA"
+   },
+   {
+    "company": "KRAFTON",
+    "job_file": "incruit/2608080000053.json",
+    "bucket": "국내 중견기업",
+    "source": "jd_text",
+    "evidence": "기업규모=중견기업 (사원수 1,944명) / 업종=인터넷·포털·컨텐츠·게임"
    },
    {
     "company": "마드라스체크(플로우)",
@@ -787,6 +807,17 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
+    "company": "복스에이아이",
+    "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [
+     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
+    ],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   {
     "company": "OpenAI",
     "job_file": "linkedin/4431428608.json",
     "bucket": "글로벌 빅테크/프런티어 AI 랩",
@@ -800,34 +831,6 @@
     "bucket": "국내 대기업 (KOSPI 상장)",
     "source": "jd_text",
     "evidence": "기업규모=대기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
-    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
-   },
-   {
-    "company": "복스에이아이",
-    "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [
-     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
-    ],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   {
-    "company": "퀀텀에이아이",
-    "job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   {
-    "company": "신약개발",
-    "job_file": "incruit/2609240000368.json",
-    "bucket": "국내 중견기업",
-    "source": "jd_text",
-    "evidence": "기업규모=중견기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
     "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
    },
    {
@@ -883,12 +886,40 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
+    "company": "퀀텀에이아이",
+    "job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   {
     "company": "(주)하이텔레서비스",
     "job_file": "saramin/55110284.json",
     "bucket": "INSUFFICIENT_DATA",
     "source": "none",
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
     "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   {
+    "company": "OpenAI",
+    "job_file": "linkedin/4418857631.json",
+    "bucket": "글로벌 빅테크/프런티어 AI 랩",
+    "source": "company_identity",
+    "evidence": "세계 최대 LLM 기업. JD 본문에는 규모 정보 없음",
+    "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
+   },
+   {
+    "company": "복스에이아이",
+    "job_file": "rocketpunch/voxai-agent-infrastructure-engineer.json",
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [
+     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
+    ],
     "_status": "INSUFFICIENT_DATA"
    },
    {
@@ -900,36 +931,8 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
-    "company": "OpenAI",
-    "job_file": "linkedin/4418857631.json",
-    "bucket": "글로벌 빅테크/프런티어 AI 랩",
-    "source": "company_identity",
-    "evidence": "세계 최대 LLM 기업. JD 본문에는 규모 정보 없음",
-    "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
-   },
-   {
-    "company": "더블유매치그룹",
-    "job_file": "rocketpunch/wmatchgroup-ai-native-po.json",
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   {
     "company": "주식회사 스페이스에이아이",
     "job_file": "rocketpunch/spaceai-opensource-benchmark-platform-engineer.json",
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [
-     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
-    ],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   {
-    "company": "복스에이아이",
-    "job_file": "rocketpunch/voxai-agent-infrastructure-engineer.json",
     "bucket": "INSUFFICIENT_DATA",
     "source": "none",
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
@@ -944,6 +947,14 @@
     "bucket": "국내 소기업/스타트업",
     "source": "jd_text",
     "evidence": "기업규모=소기업 (사원수 36명) / 업종=시장조사·여론조사·경영컨설팅 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
+    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
+   },
+   {
+    "company": "신약개발",
+    "job_file": "incruit/2609240000368.json",
+    "bucket": "국내 중견기업",
+    "source": "jd_text",
+    "evidence": "기업규모=중견기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
     "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
    },
    {
@@ -967,14 +978,6 @@
     "_status": "INSUFFICIENT_DATA"
    },
    {
-    "company": "넥스트증권",
-    "job_file": "incruit/2608080000050.json",
-    "bucket": "국내 대기업 (금융/증권 라이선스)",
-    "source": "jd_text",
-    "evidence": "기업규모=대기업 (사원수 123명) / 업종=증권·투신·선물 | _warning: 인크루트가 '대기업'으로 분류했으나 사원수 123명이다. 자본금/라이선스 기준 분류로 보이며 인원 규모와 불일치한다.",
-    "_warning": "인크루트가 '대기업'으로 분류했으나 사원수 123명이다. 자본금/라이선스 기준 분류로 보이며 인원 규모와 불일치한다."
-   },
-   {
     "company": "㈜메타넷글로벌",
     "job_file": "jobkorea/50033675.json",
     "bucket": "국내 중소기업",
@@ -990,13 +993,6 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
-    "company": "(주)세종분석연구원",
-    "job_file": "saramin/54588288.json",
-    "bucket": "국내 중소기업",
-    "source": "jd_text",
-    "evidence": "기업구분=중소기업 / 사원수=60명"
-   },
-   {
     "company": "핀커스코리아",
     "job_file": "incruit/2609220003255.json",
     "bucket": "국내 중견기업",
@@ -1004,22 +1000,28 @@
     "evidence": "기업규모=중견기업"
    },
    {
+    "company": "넥스트증권",
+    "job_file": "incruit/2608080000050.json",
+    "bucket": "국내 대기업 (금융/증권 라이선스)",
+    "source": "jd_text",
+    "evidence": "기업규모=대기업 (사원수 123명) / 업종=증권·투신·선물 | _warning: 인크루트가 '대기업'으로 분류했으나 사원수 123명이다. 자본금/라이선스 기준 분류로 보이며 인원 규모와 불일치한다.",
+    "_warning": "인크루트가 '대기업'으로 분류했으나 사원수 123명이다. 자본금/라이선스 기준 분류로 보이며 인원 규모와 불일치한다."
+   },
+   {
+    "company": "더블유매치그룹",
+    "job_file": "rocketpunch/wmatchgroup-ai-product-engineer-backend.json",
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   {
     "company": "아이에프에이 주식회사",
     "job_file": "jobkorea/49972963.json",
     "bucket": "국내 중소기업",
     "source": "jd_text",
     "evidence": "기업구분=중소기업 (비상장) / 사원수=51 ~ 300명 이하"
-   },
-   {
-    "company": "파인우드리빙",
-    "job_file": "jumpit/55010143.json",
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [
-     "업력"
-    ],
-    "_status": "INSUFFICIENT_DATA"
    },
    {
     "company": "BJAK",
@@ -1030,12 +1032,21 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
-    "company": "더블유매치그룹",
-    "job_file": "rocketpunch/wmatchgroup-ai-product-engineer-backend.json",
+    "company": "(주)세종분석연구원",
+    "job_file": "saramin/54588288.json",
+    "bucket": "국내 중소기업",
+    "source": "jd_text",
+    "evidence": "기업구분=중소기업 / 사원수=60명"
+   },
+   {
+    "company": "파인우드리빙",
+    "job_file": "jumpit/55010143.json",
     "bucket": "INSUFFICIENT_DATA",
     "source": "none",
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
+    "partial_signals": [
+     "업력"
+    ],
     "_status": "INSUFFICIENT_DATA"
    },
    {
@@ -1050,11 +1061,13 @@
     "_status": "INSUFFICIENT_DATA"
    },
    {
-    "company": "엔에이치엔클라우드㈜",
-    "job_file": "jobkorea/49951775.json",
-    "bucket": "국내 중견기업",
-    "source": "jd_text",
-    "evidence": "기업구분=중견기업 (비상장) / 사원수=301 ~ 500명 이하"
+    "company": "더블유매치그룹",
+    "job_file": "rocketpunch/wmatchgroup-ai-native-po.json",
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
    },
    {
     "company": "지엔에이컴퍼니",
@@ -1069,8 +1082,15 @@
     "_status": "INSUFFICIENT_DATA"
    },
    {
-    "company": "(주)에너자이",
-    "job_file": "saramin/55077460.json",
+    "company": "엔에이치엔클라우드㈜",
+    "job_file": "jobkorea/49951775.json",
+    "bucket": "국내 중견기업",
+    "source": "jd_text",
+    "evidence": "기업구분=중견기업 (비상장) / 사원수=301 ~ 500명 이하"
+   },
+   {
+    "company": "imweb (아임웹)",
+    "job_file": "linkedin/4462795110.json",
     "bucket": "INSUFFICIENT_DATA",
     "source": "none",
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
@@ -1078,8 +1098,8 @@
     "_status": "INSUFFICIENT_DATA"
    },
    {
-    "company": "imweb (아임웹)",
-    "job_file": "linkedin/4462795110.json",
+    "company": "(주)에너자이",
+    "job_file": "saramin/55077460.json",
     "bucket": "INSUFFICIENT_DATA",
     "source": "none",
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
@@ -1096,13 +1116,6 @@
     "_status": "INSUFFICIENT_DATA"
    },
    {
-    "company": "㈜케이앤에스엉클즈",
-    "job_file": "jobkorea/49919535.json",
-    "bucket": "국내 중소기업",
-    "source": "jd_text",
-    "evidence": "기업구분=중소기업 (-) / 사원수=-"
-   },
-   {
     "company": "(주)에너자이",
     "job_file": "saramin/55077446.json",
     "bucket": "INSUFFICIENT_DATA",
@@ -1117,6 +1130,28 @@
     "bucket": "국내 대기업 계열사",
     "source": "jd_text",
     "evidence": "기업구분=대기업 계열사·자회사 (비상장) / 사원수=1,001 ~ 10,000명 이하"
+   },
+   {
+    "company": "연합인포맥스",
+    "job_file": "jumpit/54917021.json",
+    "bucket": "국내 중견기업",
+    "source": "jd_text",
+    "evidence": "매출액 태그=💰 매출액 500억 기업"
+   },
+   {
+    "company": "micro1",
+    "job_file": "linkedin/4469930853.json",
+    "bucket": "글로벌 스타트업 (미국)",
+    "source": "company_identity",
+    "evidence": "미국 AI 인재 플랫폼. JD 본문에는 규모 정보 없음",
+    "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
+   },
+   {
+    "company": "㈜케이앤에스엉클즈",
+    "job_file": "jobkorea/49919535.json",
+    "bucket": "국내 중소기업",
+    "source": "jd_text",
+    "evidence": "기업구분=중소기업 (-) / 사원수=-"
    },
    {
     "company": "넥서스커뮤니티",
@@ -1139,21 +1174,6 @@
     "_status": "INSUFFICIENT_DATA"
    },
    {
-    "company": "연합인포맥스",
-    "job_file": "jumpit/54917021.json",
-    "bucket": "국내 중견기업",
-    "source": "jd_text",
-    "evidence": "매출액 태그=💰 매출액 500억 기업"
-   },
-   {
-    "company": "micro1",
-    "job_file": "linkedin/4469930853.json",
-    "bucket": "글로벌 스타트업 (미국)",
-    "source": "company_identity",
-    "evidence": "미국 AI 인재 플랫폼. JD 본문에는 규모 정보 없음",
-    "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
-   },
-   {
     "company": "JYP/블루개러지",
     "job_file": "incruit/2609230003041.json",
     "bucket": "국내 중견기업",
@@ -1169,6 +1189,13 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
+    "company": "리팟인터내셔널㈜",
+    "job_file": "jobkorea/49978514.json",
+    "bucket": "국내 중소기업",
+    "source": "jd_text",
+    "evidence": "기업구분=중소기업 (비상장) / 사원수=50명 이하"
+   },
+   {
     "company": "TVING 티빙",
     "job_file": "linkedin/4468714389.json",
     "bucket": "국내 대기업 계열사",
@@ -1179,13 +1206,6 @@
    {
     "company": "엑소시스템즈",
     "job_file": "jobkorea/49834664.json",
-    "bucket": "국내 중소기업",
-    "source": "jd_text",
-    "evidence": "기업구분=중소기업 (비상장) / 사원수=50명 이하"
-   },
-   {
-    "company": "리팟인터내셔널㈜",
-    "job_file": "jobkorea/49978514.json",
     "bucket": "국내 중소기업",
     "source": "jd_text",
     "evidence": "기업구분=중소기업 (비상장) / 사원수=50명 이하"
@@ -1225,6 +1245,14 @@
     "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
+    "company": "WeWork India",
+    "job_file": "linkedin/4470278525.json",
+    "bucket": "글로벌 대기업 현지법인 (인도)",
+    "source": "company_identity",
+    "evidence": "JD 본문에는 규모 정보 없음",
+    "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
+   },
+   {
     "company": "(주)팜스코",
     "job_file": "saramin/55055044.json",
     "bucket": "INSUFFICIENT_DATA",
@@ -1232,14 +1260,6 @@
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
     "partial_signals": [],
     "_status": "INSUFFICIENT_DATA"
-   },
-   {
-    "company": "WeWork India",
-    "job_file": "linkedin/4470278525.json",
-    "bucket": "글로벌 대기업 현지법인 (인도)",
-    "source": "company_identity",
-    "evidence": "JD 본문에는 규모 정보 없음",
-    "_warning": "JD 본문 근거가 아니라 기업 정체성 기반 분류"
    },
    {
     "company": "그린테크",
@@ -1294,9 +1314,9 @@
  },
  "portfolio_insights": {
   "Agent": {
-   "direct_required_jds": 15,
+   "direct_required_jds": 13,
    "preferred_only_jds": 5,
-   "body_mention_only_jds": 9,
+   "body_mention_only_jds": 11,
    "total_jds": 29,
    "user_level": "★★★",
    "lexicon_keys": [
@@ -1306,13 +1326,11 @@
    "direct_companies": [
     "BJAK",
     "Enhans",
-    "KRAFTON",
     "Mistral",
     "OpenAI",
     "누리미디어(DBpia)",
     "다키클라우드코리아",
     "베스핀글로벌(Bespin)",
-    "신약개발",
     "알프레드",
     "연합인포맥스",
     "오토메타",
@@ -1321,16 +1339,16 @@
    ],
    "preferred_companies": [
     "(주)하이텔레서비스",
+    "KRAFTON",
     "TVING 티빙",
     "넥스트증권",
-    "딥파인",
     "복스에이아이"
    ]
   },
   "RAG": {
-   "direct_required_jds": 17,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 2,
+   "direct_required_jds": 16,
+   "preferred_only_jds": 0,
+   "body_mention_only_jds": 4,
    "total_jds": 20,
    "user_level": "★★",
    "lexicon_keys": [
@@ -1339,7 +1357,6 @@
    "direct_companies": [
     "(주)하이텔레서비스",
     "BJAK",
-    "JYP/블루개러지",
     "Mistral",
     "OpenAI",
     "넥스트증권",
@@ -1354,20 +1371,19 @@
     "핀커스코리아",
     "현대카드·현대커머셜 (HyundaiCard·HyundaiCommercial)"
    ],
-   "preferred_companies": [
-    "다키클라우드코리아"
-   ]
+   "preferred_companies": []
   },
   "Fine-tuning": {
-   "direct_required_jds": 1,
+   "direct_required_jds": 2,
    "preferred_only_jds": 0,
-   "body_mention_only_jds": 2,
+   "body_mention_only_jds": 1,
    "total_jds": 3,
    "user_level": "★★★",
    "lexicon_keys": [
     "LLM Fine-tuning"
    ],
    "direct_companies": [
+    "넥스트증권",
     "케인앤클루컨설팅"
    ],
    "preferred_companies": []
@@ -1431,8 +1447,8 @@
    ]
   },
   "Evaluation": {
-   "direct_required_jds": 8,
-   "preferred_only_jds": 2,
+   "direct_required_jds": 6,
+   "preferred_only_jds": 4,
    "body_mention_only_jds": 7,
    "total_jds": 17,
    "user_level": "★★",
@@ -1444,19 +1460,19 @@
     "BJAK",
     "OpenAI",
     "딥파인",
-    "복스에이아이",
-    "주식회사 스페이스에이아이",
     "케인앤클루컨설팅"
    ],
    "preferred_companies": [
     "(주)하이텔레서비스",
-    "KRAFTON"
+    "KRAFTON",
+    "복스에이아이",
+    "주식회사 스페이스에이아이"
    ]
   },
   "Production Deploy": {
-   "direct_required_jds": 18,
-   "preferred_only_jds": 4,
-   "body_mention_only_jds": 5,
+   "direct_required_jds": 14,
+   "preferred_only_jds": 6,
+   "body_mention_only_jds": 7,
    "total_jds": 27,
    "user_level": "★",
    "lexicon_keys": [
@@ -1466,15 +1482,11 @@
     "Cloud (AWS/GCP/Azure)"
    ],
    "direct_companies": [
-    "(주)세종분석연구원",
-    "(주)에너자이",
     "OpenAI",
     "[주요SI업체]",
     "micro1",
-    "넥서스커뮤니티",
     "넥스트증권",
     "다키클라우드코리아",
-    "더블유매치그룹",
     "모레 (Moreh)",
     "베스핀글로벌(Bespin)",
     "복스에이아이",
@@ -1485,9 +1497,11 @@
     "케인앤클루컨설팅"
    ],
    "preferred_companies": [
+    "(주)세종분석연구원",
     "Anthropic",
     "TVING 티빙",
     "micro1",
+    "더블유매치그룹",
     "파인우드리빙"
    ]
   },
@@ -1508,8 +1522,8 @@
    "preferred_companies": []
   },
   "Claude/Anthropic": {
-   "direct_required_jds": 9,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 8,
+   "preferred_only_jds": 1,
    "body_mention_only_jds": 4,
    "total_jds": 13,
    "user_level": "★★",
@@ -1519,18 +1533,19 @@
    "direct_companies": [
     "Anthropic",
     "Enhans",
-    "KRAFTON",
     "imweb (아임웹)",
     "다키클라우드코리아",
     "더블유매치그룹",
     "연합인포맥스",
     "파인우드리빙"
    ],
-   "preferred_companies": []
+   "preferred_companies": [
+    "KRAFTON"
+   ]
   },
   "Multimodal": {
-   "direct_required_jds": 3,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 2,
+   "preferred_only_jds": 1,
    "body_mention_only_jds": 7,
    "total_jds": 10,
    "user_level": "★★",
@@ -1540,10 +1555,11 @@
    ],
    "direct_companies": [
     "딥파인",
-    "주식회사 스페이스에이아이",
-    "퀀텀에이아이"
+    "주식회사 스페이스에이아이"
    ],
-   "preferred_companies": []
+   "preferred_companies": [
+    "퀀텀에이아이"
+   ]
   },
   "Vector DB": {
    "direct_required_jds": 4,
@@ -1584,25 +1600,24 @@
    ]
   },
   "Local LLM Hosting (AIRGAP)": {
-   "direct_required_jds": 2,
+   "direct_required_jds": 1,
    "preferred_only_jds": 1,
-   "body_mention_only_jds": 1,
+   "body_mention_only_jds": 2,
    "total_jds": 4,
    "user_level": "★★★",
    "lexicon_keys": [
     "AIRGAP/On-prem Local LLM"
    ],
    "direct_companies": [
-    "[주요SI업체]",
-    "퀀텀에이아이"
+    "[주요SI업체]"
    ],
    "preferred_companies": [
-    "다키클라우드코리아"
+    "퀀텀에이아이"
    ]
   },
   "CI/CD": {
-   "direct_required_jds": 6,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 5,
+   "preferred_only_jds": 1,
    "body_mention_only_jds": 1,
    "total_jds": 7,
    "user_level": "★",
@@ -1611,30 +1626,64 @@
    ],
    "direct_companies": [
     "micro1",
-    "더블유매치그룹",
     "모레 (Moreh)",
     "오토메타",
     "주식회사 스페이스에이아이",
     "케인앤클루컨설팅"
    ],
-   "preferred_companies": []
+   "preferred_companies": [
+    "더블유매치그룹"
+   ]
   },
   "GPU Optimization": {
-   "direct_required_jds": 3,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 2,
-   "total_jds": 6,
+   "direct_required_jds": 0,
+   "preferred_only_jds": 3,
+   "body_mention_only_jds": 0,
+   "total_jds": 3,
    "user_level": "미보유",
    "lexicon_keys": [
     "GPU 최적화 (CUDA/Triton/TensorRT)"
    ],
-   "direct_companies": [
+   "direct_companies": [],
+   "preferred_companies": [
     "(주)에너자이",
-    "다겸(주)",
-    "복스에이아이"
+    "다겸(주)"
+   ]
+  },
+  "LLM Serving/Inference": {
+   "direct_required_jds": 3,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 2,
+   "total_jds": 7,
+   "user_level": "★",
+   "lexicon_keys": [
+    "LLM 서빙/추론 최적화"
+   ],
+   "direct_companies": [
+    "(주)세종분석연구원",
+    "넥스트증권",
+    "모레 (Moreh)"
    ],
    "preferred_companies": [
-    "(주)에너자이"
+    "(주)에너자이",
+    "복스에이아이"
+   ]
+  },
+  "GPU Infra Ops": {
+   "direct_required_jds": 1,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 6,
+   "total_jds": 9,
+   "user_level": "미보유",
+   "lexicon_keys": [
+    "GPU 인프라 운영"
+   ],
+   "direct_companies": [
+    "주식회사 스페이스에이아이"
+   ],
+   "preferred_companies": [
+    "(주)세종분석연구원",
+    "넥스트증권"
    ]
   },
   "Quantization": {
@@ -1653,8 +1702,8 @@
    ]
   },
   "Streaming": {
-   "direct_required_jds": 3,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 1,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 0,
    "total_jds": 3,
    "user_level": "미보유",
@@ -1662,15 +1711,16 @@
     "WebRTC/VoIP/실시간"
    ],
    "direct_companies": [
-    "복스에이아이",
     "오토메타"
    ],
-   "preferred_companies": []
+   "preferred_companies": [
+    "복스에이아이"
+   ]
   },
   "Observability": {
-   "direct_required_jds": 6,
+   "direct_required_jds": 5,
    "preferred_only_jds": 2,
-   "body_mention_only_jds": 8,
+   "body_mention_only_jds": 9,
    "total_jds": 16,
    "user_level": "★",
    "lexicon_keys": [
@@ -1679,20 +1729,19 @@
    "direct_companies": [
     "OpenAI",
     "imweb (아임웹)",
-    "더블유매치그룹",
     "복스에이아이",
     "어쎈드",
     "케인앤클루컨설팅"
    ],
    "preferred_companies": [
-    "다키클라우드코리아",
+    "더블유매치그룹",
     "복스에이아이"
    ]
   },
   "Agent Harness": {
    "direct_required_jds": 2,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 2,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 1,
    "total_jds": 5,
    "user_level": "★★★",
    "lexicon_keys": [
@@ -1703,13 +1752,14 @@
     "케인앤클루컨설팅"
    ],
    "preferred_companies": [
-    "KRAFTON"
+    "KRAFTON",
+    "넥스트증권"
    ]
   },
   "FDE/고객대면": {
    "direct_required_jds": 6,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 6,
+   "preferred_only_jds": 0,
+   "body_mention_only_jds": 7,
    "total_jds": 13,
    "user_level": "★★★",
    "lexicon_keys": [
@@ -1722,9 +1772,7 @@
     "데이원컴퍼니",
     "복스에이아이"
    ],
-   "preferred_companies": [
-    "딥파인"
-   ]
+   "preferred_companies": []
   },
   "업무 자동화": {
    "direct_required_jds": 3,
@@ -1746,89 +1794,79 @@
   }
  },
  "portfolio_gap_analysis": [
-  "🔴 Production Deploy: 핵심 수요 — 자격요건 18건 / 우대 4건 / 본문언급만 5건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
-  "🔴 RAG: 핵심 수요 — 자격요건 17건 / 우대 1건 / 본문언급만 2건 (총 20건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🔴 Agent: 핵심 수요 — 자격요건 15건 / 우대 5건 / 본문언급만 9건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🔴 Claude/Anthropic: 핵심 수요 — 자격요건 9건 / 우대 0건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🔴 Evaluation: 핵심 수요 — 자격요건 8건 / 우대 2건 / 본문언급만 7건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🔴 RAG: 핵심 수요 — 자격요건 16건 / 우대 0건 / 본문언급만 4건 (총 20건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🔴 Production Deploy: 핵심 수요 — 자격요건 14건 / 우대 6건 / 본문언급만 7건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
+  "🔴 Agent: 핵심 수요 — 자격요건 13건 / 우대 5건 / 본문언급만 11건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "🔴 Claude/Anthropic: 핵심 수요 — 자격요건 8건 / 우대 1건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
   "🟠 Prompt Engineering: 주요 수요 — 자격요건 7건 / 우대 1건 / 본문언급만 4건 (총 12건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟠 Observability: 주요 수요 — 자격요건 6건 / 우대 2건 / 본문언급만 8건 (총 16건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
+  "🟠 Evaluation: 주요 수요 — 자격요건 6건 / 우대 4건 / 본문언급만 7건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
   "🟠 Agent Orchestration: 주요 수요 — 자격요건 6건 / 우대 1건 / 본문언급만 3건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🟠 FDE/고객대면: 주요 수요 — 자격요건 6건 / 우대 1건 / 본문언급만 6건 (총 13건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟠 CI/CD: 주요 수요 — 자격요건 6건 / 우대 0건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
+  "🟠 FDE/고객대면: 주요 수요 — 자격요건 6건 / 우대 0건 / 본문언급만 7건 (총 13건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "🟠 Observability: 주요 수요 — 자격요건 5건 / 우대 2건 / 본문언급만 9건 (총 16건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
+  "🟠 CI/CD: 주요 수요 — 자격요건 5건 / 우대 1건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
   "🟠 LangChain/LangGraph: 주요 수요 — 자격요건 5건 / 우대 0건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "🟠 Vector DB: 주요 수요 — 자격요건 4건 / 우대 0건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
-  "🟡 GPU Optimization: 보통 수요 — 자격요건 3건 / 우대 1건 / 본문언급만 2건 (총 6건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
+  "🟡 LLM Serving/Inference: 보통 수요 — 자격요건 3건 / 우대 2건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만",
   "🟡 업무 자동화: 보통 수요 — 자격요건 3건 / 우대 1건 / 본문언급만 3건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟡 Multimodal: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 7건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
   "🟡 OpenAI API: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
-  "🟡 Streaming: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
-  "🟡 Agent Harness: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 2건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "🟡 Local LLM Hosting (AIRGAP): 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 1건 (총 4건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "🟡 Agent Harness: 보통 수요 — 자격요건 2건 / 우대 2건 / 본문언급만 1건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
   "🟡 MCP: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 3건 (총 6건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "⚪ Fine-tuning: 희소 수요 — 자격요건 1건 / 우대 0건 / 본문언급만 2건 (총 3건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
-  "◻ Quantization: 우대 전용 수요 — 자격요건 0건 / 우대 4건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
+  "🟡 Multimodal: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 7건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강",
+  "🟡 Fine-tuning: 보통 수요 — 자격요건 2건 / 우대 0건 / 본문언급만 1건 (총 3건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "⚪ GPU Infra Ops: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
+  "⚪ Streaming: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
+  "⚪ Local LLM Hosting (AIRGAP): 희소 수요 — 자격요건 1건 / 우대 1건 / 본문언급만 2건 (총 4건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치",
+  "◻ Quantization: 우대 전용 수요 — 자격요건 0건 / 우대 4건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피",
+  "◻ GPU Optimization: 우대 전용 수요 — 자격요건 0건 / 우대 3건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
  ],
  "portfolio_gap_analysis_structured": [
-  {
-   "category": "Production Deploy",
-   "icon": "🔴",
-   "demand_level": "핵심 수요",
-   "direct_required_jds": 18,
-   "preferred_only_jds": 4,
-   "body_mention_only_jds": 5,
-   "total_jds": 27,
-   "user_level": "★",
-   "action": "보유 ★ — 과장 금지, 보조 근거로만",
-   "line": "🔴 Production Deploy: 핵심 수요 — 자격요건 18건 / 우대 4건 / 본문언급만 5건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
-  },
   {
    "category": "RAG",
    "icon": "🔴",
    "demand_level": "핵심 수요",
-   "direct_required_jds": 17,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 2,
+   "direct_required_jds": 16,
+   "preferred_only_jds": 0,
+   "body_mention_only_jds": 4,
    "total_jds": 20,
    "user_level": "★★",
    "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🔴 RAG: 핵심 수요 — 자격요건 17건 / 우대 1건 / 본문언급만 2건 (총 20건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+   "line": "🔴 RAG: 핵심 수요 — 자격요건 16건 / 우대 0건 / 본문언급만 4건 (총 20건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+  },
+  {
+   "category": "Production Deploy",
+   "icon": "🔴",
+   "demand_level": "핵심 수요",
+   "direct_required_jds": 14,
+   "preferred_only_jds": 6,
+   "body_mention_only_jds": 7,
+   "total_jds": 27,
+   "user_level": "★",
+   "action": "보유 ★ — 과장 금지, 보조 근거로만",
+   "line": "🔴 Production Deploy: 핵심 수요 — 자격요건 14건 / 우대 6건 / 본문언급만 7건 (총 27건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
    "category": "Agent",
    "icon": "🔴",
    "demand_level": "핵심 수요",
-   "direct_required_jds": 15,
+   "direct_required_jds": 13,
    "preferred_only_jds": 5,
-   "body_mention_only_jds": 9,
+   "body_mention_only_jds": 11,
    "total_jds": 29,
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🔴 Agent: 핵심 수요 — 자격요건 15건 / 우대 5건 / 본문언급만 9건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+   "line": "🔴 Agent: 핵심 수요 — 자격요건 13건 / 우대 5건 / 본문언급만 11건 (총 29건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
    "category": "Claude/Anthropic",
    "icon": "🔴",
    "demand_level": "핵심 수요",
-   "direct_required_jds": 9,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 8,
+   "preferred_only_jds": 1,
    "body_mention_only_jds": 4,
    "total_jds": 13,
    "user_level": "★★",
    "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🔴 Claude/Anthropic: 핵심 수요 — 자격요건 9건 / 우대 0건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
-  },
-  {
-   "category": "Evaluation",
-   "icon": "🔴",
-   "demand_level": "핵심 수요",
-   "direct_required_jds": 8,
-   "preferred_only_jds": 2,
-   "body_mention_only_jds": 7,
-   "total_jds": 17,
-   "user_level": "★★",
-   "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🔴 Evaluation: 핵심 수요 — 자격요건 8건 / 우대 2건 / 본문언급만 7건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+   "line": "🔴 Claude/Anthropic: 핵심 수요 — 자격요건 8건 / 우대 1건 / 본문언급만 4건 (총 13건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
   },
   {
    "category": "Prompt Engineering",
@@ -1843,16 +1881,16 @@
    "line": "🟠 Prompt Engineering: 주요 수요 — 자격요건 7건 / 우대 1건 / 본문언급만 4건 (총 12건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
-   "category": "Observability",
+   "category": "Evaluation",
    "icon": "🟠",
    "demand_level": "주요 수요",
    "direct_required_jds": 6,
-   "preferred_only_jds": 2,
-   "body_mention_only_jds": 8,
-   "total_jds": 16,
-   "user_level": "★",
-   "action": "보유 ★ — 과장 금지, 보조 근거로만",
-   "line": "🟠 Observability: 주요 수요 — 자격요건 6건 / 우대 2건 / 본문언급만 8건 (총 16건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
+   "preferred_only_jds": 4,
+   "body_mention_only_jds": 7,
+   "total_jds": 17,
+   "user_level": "★★",
+   "action": "보유 ★★ — 구체 사례로 보강",
+   "line": "🟠 Evaluation: 주요 수요 — 자격요건 6건 / 우대 4건 / 본문언급만 7건 (총 17건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
   },
   {
    "category": "Agent Orchestration",
@@ -1871,24 +1909,36 @@
    "icon": "🟠",
    "demand_level": "주요 수요",
    "direct_required_jds": 6,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 6,
+   "preferred_only_jds": 0,
+   "body_mention_only_jds": 7,
    "total_jds": 13,
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟠 FDE/고객대면: 주요 수요 — 자격요건 6건 / 우대 1건 / 본문언급만 6건 (총 13건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+   "line": "🟠 FDE/고객대면: 주요 수요 — 자격요건 6건 / 우대 0건 / 본문언급만 7건 (총 13건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+  },
+  {
+   "category": "Observability",
+   "icon": "🟠",
+   "demand_level": "주요 수요",
+   "direct_required_jds": 5,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 9,
+   "total_jds": 16,
+   "user_level": "★",
+   "action": "보유 ★ — 과장 금지, 보조 근거로만",
+   "line": "🟠 Observability: 주요 수요 — 자격요건 5건 / 우대 2건 / 본문언급만 9건 (총 16건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
    "category": "CI/CD",
    "icon": "🟠",
    "demand_level": "주요 수요",
-   "direct_required_jds": 6,
-   "preferred_only_jds": 0,
+   "direct_required_jds": 5,
+   "preferred_only_jds": 1,
    "body_mention_only_jds": 1,
    "total_jds": 7,
    "user_level": "★",
    "action": "보유 ★ — 과장 금지, 보조 근거로만",
-   "line": "🟠 CI/CD: 주요 수요 — 자격요건 6건 / 우대 0건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
+   "line": "🟠 CI/CD: 주요 수요 — 자격요건 5건 / 우대 1건 / 본문언급만 1건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
    "category": "LangChain/LangGraph",
@@ -1915,16 +1965,16 @@
    "line": "🟠 Vector DB: 주요 수요 — 자격요건 4건 / 우대 0건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
-   "category": "GPU Optimization",
+   "category": "LLM Serving/Inference",
    "icon": "🟡",
    "demand_level": "보통 수요",
    "direct_required_jds": 3,
-   "preferred_only_jds": 1,
+   "preferred_only_jds": 2,
    "body_mention_only_jds": 2,
-   "total_jds": 6,
-   "user_level": "미보유",
-   "action": "미보유 — 보완 필요 또는 해당 공고 회피",
-   "line": "🟡 GPU Optimization: 보통 수요 — 자격요건 3건 / 우대 1건 / 본문언급만 2건 (총 6건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
+   "total_jds": 7,
+   "user_level": "★",
+   "action": "보유 ★ — 과장 금지, 보조 근거로만",
+   "line": "🟡 LLM Serving/Inference: 보통 수요 — 자격요건 3건 / 우대 2건 / 본문언급만 2건 (총 7건, 유효 59건 중) — 보유 ★ — 과장 금지, 보조 근거로만"
   },
   {
    "category": "업무 자동화",
@@ -1939,18 +1989,6 @@
    "line": "🟡 업무 자동화: 보통 수요 — 자격요건 3건 / 우대 1건 / 본문언급만 3건 (총 7건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
-   "category": "Multimodal",
-   "icon": "🟡",
-   "demand_level": "보통 수요",
-   "direct_required_jds": 3,
-   "preferred_only_jds": 0,
-   "body_mention_only_jds": 7,
-   "total_jds": 10,
-   "user_level": "★★",
-   "action": "보유 ★★ — 구체 사례로 보강",
-   "line": "🟡 Multimodal: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 7건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
-  },
-  {
    "category": "OpenAI API",
    "icon": "🟡",
    "demand_level": "보통 수요",
@@ -1963,40 +2001,16 @@
    "line": "🟡 OpenAI API: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
   },
   {
-   "category": "Streaming",
-   "icon": "🟡",
-   "demand_level": "보통 수요",
-   "direct_required_jds": 3,
-   "preferred_only_jds": 0,
-   "body_mention_only_jds": 0,
-   "total_jds": 3,
-   "user_level": "미보유",
-   "action": "미보유 — 보완 필요 또는 해당 공고 회피",
-   "line": "🟡 Streaming: 보통 수요 — 자격요건 3건 / 우대 0건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
-  },
-  {
    "category": "Agent Harness",
    "icon": "🟡",
    "demand_level": "보통 수요",
    "direct_required_jds": 2,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 2,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 1,
    "total_jds": 5,
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟡 Agent Harness: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 2건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
-  },
-  {
-   "category": "Local LLM Hosting (AIRGAP)",
-   "icon": "🟡",
-   "demand_level": "보통 수요",
-   "direct_required_jds": 2,
-   "preferred_only_jds": 1,
-   "body_mention_only_jds": 1,
-   "total_jds": 4,
-   "user_level": "★★★",
-   "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "🟡 Local LLM Hosting (AIRGAP): 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 1건 (총 4건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+   "line": "🟡 Agent Harness: 보통 수요 — 자격요건 2건 / 우대 2건 / 본문언급만 1건 (총 5건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
    "category": "MCP",
@@ -2011,16 +2025,64 @@
    "line": "🟡 MCP: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 3건 (총 6건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
+   "category": "Multimodal",
+   "icon": "🟡",
+   "demand_level": "보통 수요",
+   "direct_required_jds": 2,
+   "preferred_only_jds": 1,
+   "body_mention_only_jds": 7,
+   "total_jds": 10,
+   "user_level": "★★",
+   "action": "보유 ★★ — 구체 사례로 보강",
+   "line": "🟡 Multimodal: 보통 수요 — 자격요건 2건 / 우대 1건 / 본문언급만 7건 (총 10건, 유효 59건 중) — 보유 ★★ — 구체 사례로 보강"
+  },
+  {
    "category": "Fine-tuning",
-   "icon": "⚪",
-   "demand_level": "희소 수요",
-   "direct_required_jds": 1,
+   "icon": "🟡",
+   "demand_level": "보통 수요",
+   "direct_required_jds": 2,
    "preferred_only_jds": 0,
-   "body_mention_only_jds": 2,
+   "body_mention_only_jds": 1,
    "total_jds": 3,
    "user_level": "★★★",
    "action": "보유 ★★★ — 이력서 전면 배치",
-   "line": "⚪ Fine-tuning: 희소 수요 — 자격요건 1건 / 우대 0건 / 본문언급만 2건 (총 3건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+   "line": "🟡 Fine-tuning: 보통 수요 — 자격요건 2건 / 우대 0건 / 본문언급만 1건 (총 3건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
+  },
+  {
+   "category": "GPU Infra Ops",
+   "icon": "⚪",
+   "demand_level": "희소 수요",
+   "direct_required_jds": 1,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 6,
+   "total_jds": 9,
+   "user_level": "미보유",
+   "action": "미보유 — 보완 필요 또는 해당 공고 회피",
+   "line": "⚪ GPU Infra Ops: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 6건 (총 9건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
+  },
+  {
+   "category": "Streaming",
+   "icon": "⚪",
+   "demand_level": "희소 수요",
+   "direct_required_jds": 1,
+   "preferred_only_jds": 2,
+   "body_mention_only_jds": 0,
+   "total_jds": 3,
+   "user_level": "미보유",
+   "action": "미보유 — 보완 필요 또는 해당 공고 회피",
+   "line": "⚪ Streaming: 희소 수요 — 자격요건 1건 / 우대 2건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
+  },
+  {
+   "category": "Local LLM Hosting (AIRGAP)",
+   "icon": "⚪",
+   "demand_level": "희소 수요",
+   "direct_required_jds": 1,
+   "preferred_only_jds": 1,
+   "body_mention_only_jds": 2,
+   "total_jds": 4,
+   "user_level": "★★★",
+   "action": "보유 ★★★ — 이력서 전면 배치",
+   "line": "⚪ Local LLM Hosting (AIRGAP): 희소 수요 — 자격요건 1건 / 우대 1건 / 본문언급만 2건 (총 4건, 유효 59건 중) — 보유 ★★★ — 이력서 전면 배치"
   },
   {
    "category": "Quantization",
@@ -2033,6 +2095,18 @@
    "user_level": "미보유",
    "action": "미보유 — 보완 필요 또는 해당 공고 회피",
    "line": "◻ Quantization: 우대 전용 수요 — 자격요건 0건 / 우대 4건 / 본문언급만 0건 (총 4건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
+  },
+  {
+   "category": "GPU Optimization",
+   "icon": "◻",
+   "demand_level": "우대 전용 수요",
+   "direct_required_jds": 0,
+   "preferred_only_jds": 3,
+   "body_mention_only_jds": 0,
+   "total_jds": 3,
+   "user_level": "미보유",
+   "action": "미보유 — 보완 필요 또는 해당 공고 회피",
+   "line": "◻ GPU Optimization: 우대 전용 수요 — 자격요건 0건 / 우대 3건 / 본문언급만 0건 (총 3건, 유효 59건 중) — 미보유 — 보완 필요 또는 해당 공고 회피"
   }
  ],
  "gap_analysis": {
@@ -2423,58 +2497,6 @@
  },
  "company_recommendations": [
   {
-   "company": "KRAFTON",
-   "job_count": 1,
-   "max_match_pct": 95.7,
-   "avg_match_pct": 95.7,
-   "best_job_file": "incruit/2608080000053.json",
-   "company_size": {
-    "bucket": "국내 중견기업",
-    "source": "jd_text",
-    "evidence": "기업규모=중견기업 (사원수 1,944명) / 업종=인터넷·포털·컨텐츠·게임"
-   },
-   "jobs": [
-    {
-     "job_title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
-     "site": "incruit",
-     "job_file": "incruit/2608080000053.json",
-     "job_id": "2608080000053",
-     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2608080000053&src=etc*search",
-     "match_pct": 95.7,
-     "old_match_pct": 60.0,
-     "career": "경력 2년 이상",
-     "education": "무관",
-     "salary_signal": "",
-     "matched_skills": [
-      "Agent Harness",
-      "Agent (일반)",
-      "LLM/생성형 AI",
-      "Function Calling/Tool Use",
-      "Claude API",
-      "LLM 평가/Evaluation",
-      "Multimodal"
-     ],
-     "missing_required_skills": [],
-     "job_category": "AI Agent 엔지니어",
-     "reasons": [
-      "기술 매칭 95% (high 신뢰도, 자격요건 미보유 0개)",
-      "직무 AI Agent 엔지니어 (100점)",
-      "경력: 요구 2년↑ ≤ 전체 경력 6년 → 만점",
-      "학력: 학력무관",
-      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
-     ],
-     "_rare_match": [
-      {
-       "skill": "Agent Harness",
-       "zone": "우대사항",
-       "quote": "'harness' 10회. KRAFTON AI Research Div.",
-       "strength": "strong"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "company": "알프레드",
    "job_count": 1,
    "max_match_pct": 95.0,
@@ -2530,6 +2552,58 @@
        "zone": "본문",
        "quote": "MCP 2회",
        "strength": "medium"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "company": "KRAFTON",
+   "job_count": 1,
+   "max_match_pct": 94.8,
+   "avg_match_pct": 94.8,
+   "best_job_file": "incruit/2608080000053.json",
+   "company_size": {
+    "bucket": "국내 중견기업",
+    "source": "jd_text",
+    "evidence": "기업규모=중견기업 (사원수 1,944명) / 업종=인터넷·포털·컨텐츠·게임"
+   },
+   "jobs": [
+    {
+     "job_title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+     "site": "incruit",
+     "job_file": "incruit/2608080000053.json",
+     "job_id": "2608080000053",
+     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2608080000053&src=etc*search",
+     "match_pct": 94.8,
+     "old_match_pct": 60.0,
+     "career": "경력 2년 이상",
+     "education": "무관",
+     "salary_signal": "",
+     "matched_skills": [
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Function Calling/Tool Use",
+      "Claude API",
+      "LLM 평가/Evaluation",
+      "Multimodal"
+     ],
+     "missing_required_skills": [],
+     "job_category": "AI Agent 엔지니어",
+     "reasons": [
+      "기술 매칭 92% (medium 신뢰도, 자격요건 미보유 0개)",
+      "직무 AI Agent 엔지니어 (100점)",
+      "경력: 요구 2년↑ ≤ 전체 경력 6년 → 만점",
+      "학력: 학력무관",
+      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+     ],
+     "_rare_match": [
+      {
+       "skill": "Agent Harness",
+       "zone": "우대사항",
+       "quote": "'harness' 10회. KRAFTON AI Research Div.",
+       "strength": "strong"
       }
      ]
     }
@@ -2747,6 +2821,88 @@
    ]
   },
   {
+   "company": "복스에이아이",
+   "job_count": 2,
+   "max_match_pct": 89.2,
+   "avg_match_pct": 84.8,
+   "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
+   "company_size": {
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [
+     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
+    ],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   "jobs": [
+    {
+     "job_title": "Forward Deployed Engineer",
+     "site": "rocketpunch",
+     "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
+     "job_id": "voxai-forward-deployed-engineer",
+     "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158488",
+     "match_pct": 89.2,
+     "old_match_pct": 80.0,
+     "career": "주니어, 미들, 시니어",
+     "education": "학력무관",
+     "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
+     "matched_skills": [
+      "FDE/고객대면·제안",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Claude API",
+      "Agent Orchestration",
+      "LLM 평가/Evaluation",
+      "Observability"
+     ],
+     "missing_required_skills": [],
+     "job_category": "FDE / Applied AI",
+     "reasons": [
+      "기술 매칭 73% (high 신뢰도, 자격요건 미보유 0개)",
+      "직무 FDE / Applied AI (95점)",
+      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+      "학력: 학력무관",
+      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
+     ]
+    },
+    {
+     "job_title": "Agent Infrastructure Engineer",
+     "site": "rocketpunch",
+     "job_file": "rocketpunch/voxai-agent-infrastructure-engineer.json",
+     "job_id": "voxai-agent-infrastructure-engineer",
+     "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158487",
+     "match_pct": 80.5,
+     "old_match_pct": 59.0,
+     "career": "주니어, 미들, 시니어",
+     "education": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
+     "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
+     "matched_skills": [
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Claude API",
+      "Agent Orchestration",
+      "Docker",
+      "Kubernetes",
+      "Cloud (AWS/GCP/Azure)",
+      "Observability",
+      "LLM 서빙/추론 최적화"
+     ],
+     "missing_required_skills": [
+      "Terraform/IaC"
+     ],
+     "job_category": "AI Agent 엔지니어",
+     "reasons": [
+      "기술 매칭 49% (high 신뢰도, 자격요건 미보유 1개)",
+      "직무 AI Agent 엔지니어 (100점)",
+      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+      "학력: 학력 요건 해석 불가 (추정 85)",
+      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
+     ]
+    }
+   ]
+  },
+  {
    "company": "OpenAI",
    "job_count": 3,
    "max_match_pct": 88.2,
@@ -2915,185 +3071,6 @@
        "quote": "'팔란티어 apollo를 통해 클라우드·온프레미스·폐쇄망 어디서든 자동 배포·업데이트 가능 역량'",
        "strength": "strong"
       }
-     ]
-    }
-   ]
-  },
-  {
-   "company": "복스에이아이",
-   "job_count": 2,
-   "max_match_pct": 87.5,
-   "avg_match_pct": 83.5,
-   "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
-   "company_size": {
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [
-     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
-    ],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   "jobs": [
-    {
-     "job_title": "Forward Deployed Engineer",
-     "site": "rocketpunch",
-     "job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
-     "job_id": "voxai-forward-deployed-engineer",
-     "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158488",
-     "match_pct": 87.5,
-     "old_match_pct": 80.0,
-     "career": "주니어, 미들, 시니어",
-     "education": "학력무관",
-     "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
-     "matched_skills": [
-      "FDE/고객대면·제안",
-      "Agent (일반)",
-      "LLM/생성형 AI",
-      "Claude API",
-      "Agent Orchestration",
-      "LLM 평가/Evaluation",
-      "Observability"
-     ],
-     "missing_required_skills": [
-      "WebRTC/VoIP/실시간"
-     ],
-     "job_category": "FDE / Applied AI",
-     "reasons": [
-      "기술 매칭 68% (high 신뢰도, 자격요건 미보유 1개)",
-      "직무 FDE / Applied AI (95점)",
-      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
-      "학력: 학력무관",
-      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
-     ]
-    },
-    {
-     "job_title": "Agent Infrastructure Engineer",
-     "site": "rocketpunch",
-     "job_file": "rocketpunch/voxai-agent-infrastructure-engineer.json",
-     "job_id": "voxai-agent-infrastructure-engineer",
-     "url": "https://www.rocketpunch.com/jobs?keyword=%EB%B3%B5%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=158487",
-     "match_pct": 79.5,
-     "old_match_pct": 59.0,
-     "career": "주니어, 미들, 시니어",
-     "education": "컴퓨터 공학 전공 혹은 그에 준하는 전공 및 지식",
-     "salary_signal": "회사 내규에 따름 (내부 언급 없음)",
-     "matched_skills": [
-      "Agent (일반)",
-      "LLM/생성형 AI",
-      "Claude API",
-      "Agent Orchestration",
-      "Docker",
-      "Kubernetes",
-      "Cloud (AWS/GCP/Azure)",
-      "Observability"
-     ],
-     "missing_required_skills": [
-      "GPU 최적화 (CUDA/Triton/TensorRT)",
-      "Terraform/IaC",
-      "WebRTC/VoIP/실시간"
-     ],
-     "job_category": "AI Agent 엔지니어",
-     "reasons": [
-      "기술 매칭 46% (high 신뢰도, 자격요건 미보유 3개)",
-      "직무 AI Agent 엔지니어 (100점)",
-      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
-      "학력: 학력 요건 해석 불가 (추정 85)",
-      "전형: 서류 → 면접 구조만 확인 (코테 없음)"
-     ]
-    }
-   ]
-  },
-  {
-   "company": "퀀텀에이아이",
-   "job_count": 1,
-   "max_match_pct": 86.9,
-   "avg_match_pct": 86.9,
-   "best_job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
-   "company_size": {
-    "bucket": "INSUFFICIENT_DATA",
-    "source": "none",
-    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
-    "_status": "INSUFFICIENT_DATA"
-   },
-   "jobs": [
-    {
-     "job_title": "테크니컬 프리세일즈 엔지니어",
-     "site": "rocketpunch",
-     "job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
-     "job_id": "quantumai-technical-presales-engineer",
-     "url": "https://www.rocketpunch.com/jobs?keyword=%ED%80%80%ED%85%80%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4+%ED%85%8C%ED%81%AC%EB%8B%88%EC%BB%AC+%ED%94%84%EB%A6%AC%EC%84%B8%EC%9D%BC%EC%A6%88&selectedJobId=159049",
-     "match_pct": 86.9,
-     "old_match_pct": 62.5,
-     "career": "주니어, 미들, 시니어 (경력 5년 이상)",
-     "education": "학력무관",
-     "salary_signal": "회사 내규에 따름 (내부 명시 없음)",
-     "matched_skills": [
-      "AIRGAP/On-prem Local LLM",
-      "FDE/고객대면·제안",
-      "LLM/생성형 AI",
-      "Multimodal"
-     ],
-     "missing_required_skills": [
-      "보안/컴플라이언스"
-     ],
-     "job_category": "FDE / Applied AI",
-     "reasons": [
-      "기술 매칭 70% (high 신뢰도, 자격요건 미보유 1개)",
-      "직무 FDE / Applied AI (95점)",
-      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
-      "학력: 학력무관",
-      "전형: 전형절차 언급은 있으나 코테/과제 흔적 없음"
-     ],
-     "_rare_match": [
-      {
-       "skill": "AIRGAP/On-prem Local LLM",
-       "zone": "우대사항",
-       "quote": "'금융권의 엄격한 보안 컴플라이언스를 충족하는 폐쇄망(On-premise) 시스템 아키텍처 설계 역량 보유자'",
-       "strength": "strong"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "company": "신약개발",
-   "job_count": 1,
-   "max_match_pct": 86.5,
-   "avg_match_pct": 86.5,
-   "best_job_file": "incruit/2609240000368.json",
-   "company_size": {
-    "bucket": "국내 중견기업",
-    "source": "jd_text",
-    "evidence": "기업규모=중견기업 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
-    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
-   },
-   "jobs": [
-    {
-     "job_title": "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용",
-     "site": "incruit",
-     "job_file": "incruit/2609240000368.json",
-     "job_id": "2609240000368",
-     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609240000368&src=etc*search",
-     "match_pct": 86.5,
-     "old_match_pct": 71.5,
-     "career": "경력 8~15년",
-     "education": "대졸↑",
-     "salary_signal": "회사내규",
-     "matched_skills": [
-      "Multi-Agent",
-      "Agent (일반)",
-      "LLM/생성형 AI"
-     ],
-     "missing_required_skills": [],
-     "job_category": "AI Agent 엔지니어",
-     "reasons": [
-      "기술 매칭 88% (medium 신뢰도, 자격요건 미보유 0개)",
-      "직무 AI Agent 엔지니어 (100점)",
-      "경력: 요구 하한 8년 > 전체 6년 (부족 2년)",
-      "학력: 학사/대졸 이상 — 통과",
-      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
      ]
     }
    ]
@@ -3420,10 +3397,63 @@
    ]
   },
   {
+   "company": "퀀텀에이아이",
+   "job_count": 1,
+   "max_match_pct": 82.1,
+   "avg_match_pct": 82.1,
+   "best_job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
+   "company_size": {
+    "bucket": "INSUFFICIENT_DATA",
+    "source": "none",
+    "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
+    "partial_signals": [],
+    "_status": "INSUFFICIENT_DATA"
+   },
+   "jobs": [
+    {
+     "job_title": "테크니컬 프리세일즈 엔지니어",
+     "site": "rocketpunch",
+     "job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
+     "job_id": "quantumai-technical-presales-engineer",
+     "url": "https://www.rocketpunch.com/jobs?keyword=%ED%80%80%ED%85%80%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4+%ED%85%8C%ED%81%AC%EB%8B%88%EC%BB%AC+%ED%94%84%EB%A6%AC%EC%84%B8%EC%9D%BC%EC%A6%88&selectedJobId=159049",
+     "match_pct": 82.1,
+     "old_match_pct": 62.5,
+     "career": "주니어, 미들, 시니어 (경력 5년 이상)",
+     "education": "학력무관",
+     "salary_signal": "회사 내규에 따름 (내부 명시 없음)",
+     "matched_skills": [
+      "AIRGAP/On-prem Local LLM",
+      "FDE/고객대면·제안",
+      "LLM/생성형 AI",
+      "Multimodal"
+     ],
+     "missing_required_skills": [
+      "보안/컴플라이언스"
+     ],
+     "job_category": "FDE / Applied AI",
+     "reasons": [
+      "기술 매칭 57% (medium 신뢰도, 자격요건 미보유 1개)",
+      "직무 FDE / Applied AI (95점)",
+      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+      "학력: 학력무관",
+      "전형: 전형절차 언급은 있으나 코테/과제 흔적 없음"
+     ],
+     "_rare_match": [
+      {
+       "skill": "AIRGAP/On-prem Local LLM",
+       "zone": "우대사항",
+       "quote": "'금융권의 엄격한 보안 컴플라이언스를 충족하는 폐쇄망(On-premise) 시스템 아키텍처 설계 역량 보유자'",
+       "strength": "strong"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "company": "(주)하이텔레서비스",
    "job_count": 1,
-   "max_match_pct": 81.7,
-   "avg_match_pct": 81.7,
+   "max_match_pct": 81.1,
+   "avg_match_pct": 81.1,
    "best_job_file": "saramin/55110284.json",
    "company_size": {
     "bucket": "INSUFFICIENT_DATA",
@@ -3439,7 +3469,7 @@
      "job_file": "saramin/55110284.json",
      "job_id": "55110284",
      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55110284",
-     "match_pct": 81.7,
+     "match_pct": 81.1,
      "old_match_pct": 71.5,
      "career": "경력 5년 ↑",
      "education": "대졸(4년제) 이상",
@@ -3456,7 +3486,7 @@
      "missing_required_skills": [],
      "job_category": "AI 서비스 기획/품질",
      "reasons": [
-      "기술 매칭 82% (high 신뢰도, 자격요건 미보유 0개)",
+      "기술 매칭 80% (high 신뢰도, 자격요건 미보유 0개)",
       "직무 AI 서비스 기획/품질 (58점)",
       "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
       "학력: 학사/대졸 이상 — 통과",
@@ -3468,8 +3498,8 @@
   {
    "company": "베스핀글로벌(Bespin)",
    "job_count": 1,
-   "max_match_pct": 81.1,
-   "avg_match_pct": 81.1,
+   "max_match_pct": 80.5,
+   "avg_match_pct": 80.5,
    "best_job_file": "wanted/382243.json",
    "company_size": {
     "bucket": "국내 스케일업 (글로벌 MSP)",
@@ -3484,7 +3514,7 @@
      "job_file": "wanted/382243.json",
      "job_id": "382243",
      "url": "https://www.wanted.co.kr/wd/382243",
-     "match_pct": 81.1,
+     "match_pct": 80.5,
      "old_match_pct": 52.0,
      "career": "경력 9-16년",
      "education": "",
@@ -3510,7 +3540,7 @@
      ],
      "job_category": "AI Agent 엔지니어",
      "reasons": [
-      "기술 매칭 82% (high 신뢰도, 자격요건 미보유 1개)",
+      "기술 매칭 80% (high 신뢰도, 자격요건 미보유 1개)",
       "직무 AI Agent 엔지니어 (100점)",
       "경력: 요구 하한 9년 > 전체 6년 (부족 3년)",
       "학력: 학사/대졸 이상 — 통과",
@@ -3520,72 +3550,159 @@
    ]
   },
   {
-   "company": "더블유매치그룹",
+   "company": "주식회사 스페이스에이아이",
    "job_count": 2,
-   "max_match_pct": 80.0,
-   "avg_match_pct": 77.2,
-   "best_job_file": "rocketpunch/wmatchgroup-ai-native-po.json",
+   "max_match_pct": 80.1,
+   "avg_match_pct": 76.8,
+   "best_job_file": "rocketpunch/spaceai-opensource-benchmark-platform-engineer.json",
    "company_size": {
     "bucket": "INSUFFICIENT_DATA",
     "source": "none",
     "evidence": "JD 본문에 사원수·기업구분·상장여부·매출 신호가 없고, 기업 정체성만으로도 규모를 단정할 수 없음 (추측하지 않음)",
-    "partial_signals": [],
+    "partial_signals": [
+     "스톡옵션 제공 언급 (비상장 스타트업 신호일 수 있음)"
+    ],
     "_status": "INSUFFICIENT_DATA"
    },
    "jobs": [
     {
-     "job_title": "AI 네이티브 PO (대표 직속)",
+     "job_title": "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
      "site": "rocketpunch",
-     "job_file": "rocketpunch/wmatchgroup-ai-native-po.json",
-     "job_id": "wmatchgroup-ai-native-po",
-     "url": "https://www.rocketpunch.com/jobs?keyword=%EB%8D%94%EB%B8%94%EC%9C%A0%EB%A7%A4%EC%B9%98%EA%B7%B8%EB%A3%B9&selectedJobId=159364",
-     "match_pct": 80.0,
-     "old_match_pct": 70.0,
-     "career": "주니어, 미들",
-     "education": "학력무관 (직군 무관)",
-     "salary_signal": "회사 내규에 따름 (면접 후 처우 협의)",
+     "job_file": "rocketpunch/spaceai-opensource-benchmark-platform-engineer.json",
+     "job_id": "spaceai-opensource-benchmark-platform-engineer",
+     "url": "https://www.rocketpunch.com/jobs?keyword=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=159194",
+     "match_pct": 80.1,
+     "old_match_pct": 87.5,
+     "career": "신입, 미들, 시니어, 주니어",
+     "education": "학력무관 (오픈소스·SDK 설계 경험 중시)",
+     "salary_signal": "경력 및 역량에 따라 협의",
      "matched_skills": [
-      "Claude API",
+      "FastAPI",
+      "Python",
+      "TypeScript",
       "React/Frontend",
-      "Node.js"
+      "LLM 평가/Evaluation",
+      "Docker",
+      "CI/CD"
      ],
      "missing_required_skills": [],
-     "job_category": "AI 서비스 기획/품질",
+     "job_category": "AI 인프라/최적화",
      "reasons": [
-      "기술 매칭 85% (medium 신뢰도, 자격요건 미보유 0개)",
-      "직무 AI 서비스 기획/품질 (58점)",
-      "경력: 요구 2년↑ ≤ 전체 경력 6년 → 만점",
+      "기술 매칭 72% (high 신뢰도, 자격요건 미보유 0개)",
+      "직무 AI 인프라/최적화 (72점)",
+      "경력: 주니어~시니어 전 연차 오픈 — 6년 경력으로 미들/시니어 트랙 지원 가능",
       "학력: 학력무관",
-      "전형: 과제형 전형 (코테는 아니지만 시간 비용 발생)"
+      "전형: 전형절차 언급은 있으나 코테/과제 흔적 없음"
      ]
     },
     {
-     "job_title": "AI 프로덕트 엔지니어 (백엔드 포함)",
+     "job_title": "데이터 · 멀티모달/GPU 인프라 엔지니어",
      "site": "rocketpunch",
-     "job_file": "rocketpunch/wmatchgroup-ai-product-engineer-backend.json",
-     "job_id": "wmatchgroup-ai-product-engineer-backend",
-     "url": "https://www.rocketpunch.com/jobs?keyword=%EB%8D%94%EB%B8%94%EC%9C%A0%EB%A7%A4%EC%B9%98%EA%B7%B8%EB%A3%B9&selectedJobId=159363",
-     "match_pct": 74.5,
-     "old_match_pct": 70.0,
-     "career": "미들, 시니어",
-     "education": "학력무관",
-     "salary_signal": "회사 내규에 따름 (면접 후 처우 협의)",
+     "job_file": "rocketpunch/spaceai-data-multimodal-gpu-infra-engineer.json",
+     "job_id": "spaceai-data-multimodal-gpu-infra-engineer",
+     "url": "https://www.rocketpunch.com/jobs?keyword=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&selectedJobId=159189",
+     "match_pct": 73.6,
+     "old_match_pct": 94.5,
+     "career": "신입, 주니어, 미들, 시니어",
+     "education": "학력무관 (특정 연차보다 시스템 구축·운영 경험 중시)",
+     "salary_signal": "경력 및 역량에 따라 협의",
      "matched_skills": [
-      "Claude API",
-      "TypeScript",
-      "React/Frontend",
-      "Node.js",
-      "CI/CD",
+      "Python",
+      "PyTorch",
+      "LLM 평가/Evaluation",
+      "Multimodal",
+      "Docker",
+      "Kubernetes",
       "Observability"
      ],
-     "missing_required_skills": [],
-     "job_category": "AI 인접 백엔드",
+     "missing_required_skills": [
+      "GPU 인프라 운영"
+     ],
+     "job_category": "AI 인프라/최적화",
      "reasons": [
-      "기술 매칭 71% (high 신뢰도, 자격요건 미보유 0개)",
-      "직무 AI 인접 백엔드 (55점)",
-      "경력: 요구 5년↑ ≤ 전체 경력 6년 → 만점",
+      "기술 매칭 53% (high 신뢰도, 자격요건 미보유 1개)",
+      "직무 AI 인프라/최적화 (72점)",
+      "경력: 주니어~시니어 전 연차 오픈 — 6년 경력으로 미들/시니어 트랙 지원 가능",
       "학력: 학력무관",
-      "전형: 과제형 전형 (코테는 아니지만 시간 비용 발생)"
+      "전형: 전형절차 언급은 있으나 코테/과제 흔적 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "company": "케인앤클루컨설팅",
+   "job_count": 1,
+   "max_match_pct": 79.2,
+   "avg_match_pct": 79.2,
+   "best_job_file": "incruit/2609170001053.json",
+   "company_size": {
+    "bucket": "국내 소기업/스타트업",
+    "source": "jd_text",
+    "evidence": "기업규모=소기업 (사원수 36명) / 업종=시장조사·여론조사·경영컨설팅 | _warning: 헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값.",
+    "_warning": "헤드헌터 중개 공고로 기업규모 블록이 복수 존재한다 — 서치펌 정보를 제외한 값."
+   },
+   "jobs": [
+    {
+     "job_title": "AI Research Engineer (ML/LLM Service Engineering) 경력사원 모집",
+     "site": "incruit",
+     "job_file": "incruit/2609170001053.json",
+     "job_id": "2609170001053",
+     "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2609170001053&src=etc*search",
+     "match_pct": 79.2,
+     "old_match_pct": 79.0,
+     "career": "사원 모집",
+     "education": "대졸↑",
+     "salary_signal": "연봉 7,000 ~ 9,000만원",
+     "matched_skills": [
+      "LangGraph",
+      "MCP",
+      "LLM Fine-tuning",
+      "Agent Harness",
+      "Agent (일반)",
+      "LLM/생성형 AI",
+      "Prompt Engineering",
+      "Function Calling/Tool Use",
+      "Python",
+      "Agent Orchestration",
+      "RAG",
+      "LLM 평가/Evaluation",
+      "SQL",
+      "Vector DB",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Observability",
+      "MySQL/RDB"
+     ],
+     "missing_required_skills": [
+      "추천시스템",
+      "MLOps/Kubeflow",
+      "Knowledge Graph/Ontology",
+      "생산/품질관리",
+      "리더십/멘토링",
+      "도메인 (금융/의료/제조)"
+     ],
+     "job_category": "LLM/NLP 엔지니어",
+     "reasons": [
+      "기술 매칭 75% (high 신뢰도, 자격요건 미보유 6개)",
+      "직무 LLM/NLP 엔지니어 (90점)",
+      "경력: JD에 연차 범위 명시 없음 (중립값 65, 추정치)",
+      "학력: 학사/대졸 이상 — 통과",
+      "전형: 전형 정보 없음 (추정 75 — 코테 미명시를 '없음'으로 단정하지 않고 할인 적용)"
+     ],
+     "_rare_match": [
+      {
+       "skill": "MCP",
+       "zone": "자격요건",
+       "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+       "strength": "strong"
+      },
+      {
+       "skill": "Agent Harness",
+       "zone": "자격요건",
+       "quote": "'harness' 8회, 자격요건에 포함",
+       "strength": "strong"
+      }
      ]
     }
    ]
@@ -3608,17 +3725,6 @@
   },
   "tier1_strongly_recommended": [
    {
-    "company": "KRAFTON",
-    "max_match_pct": 95.7,
-    "avg_match_pct": 95.7,
-    "job_count": 1,
-    "best_job_file": "incruit/2608080000053.json",
-    "company_size": "국내 중견기업",
-    "titles": [
-     "[AI Research Div.] AI Agent Engineer (2년 이상)"
-    ]
-   },
-   {
     "company": "알프레드",
     "max_match_pct": 95.0,
     "avg_match_pct": 95.0,
@@ -3627,6 +3733,17 @@
     "company_size": "INSUFFICIENT_DATA",
     "titles": [
      "AI Agent Engineer (5년+)"
+    ]
+   },
+   {
+    "company": "KRAFTON",
+    "max_match_pct": 94.8,
+    "avg_match_pct": 94.8,
+    "job_count": 1,
+    "best_job_file": "incruit/2608080000053.json",
+    "company_size": "국내 중견기업",
+    "titles": [
+     "[AI Research Div.] AI Agent Engineer (2년 이상)"
     ]
    },
    {
@@ -3674,6 +3791,18 @@
     ]
    },
    {
+    "company": "복스에이아이",
+    "max_match_pct": 89.2,
+    "avg_match_pct": 84.8,
+    "job_count": 2,
+    "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
+    "company_size": "INSUFFICIENT_DATA",
+    "titles": [
+     "Forward Deployed Engineer",
+     "Agent Infrastructure Engineer"
+    ]
+   },
+   {
     "company": "OpenAI",
     "max_match_pct": 88.2,
     "avg_match_pct": 81.9,
@@ -3695,40 +3824,6 @@
     "company_size": "국내 대기업 (KOSPI 상장)",
     "titles": [
      "[주요SI업체] Forward Deployed Engineer"
-    ]
-   },
-   {
-    "company": "복스에이아이",
-    "max_match_pct": 87.5,
-    "avg_match_pct": 83.5,
-    "job_count": 2,
-    "best_job_file": "rocketpunch/voxai-forward-deployed-engineer.json",
-    "company_size": "INSUFFICIENT_DATA",
-    "titles": [
-     "Forward Deployed Engineer",
-     "Agent Infrastructure Engineer"
-    ]
-   },
-   {
-    "company": "퀀텀에이아이",
-    "max_match_pct": 86.9,
-    "avg_match_pct": 86.9,
-    "job_count": 1,
-    "best_job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
-    "company_size": "INSUFFICIENT_DATA",
-    "titles": [
-     "테크니컬 프리세일즈 엔지니어"
-    ]
-   },
-   {
-    "company": "신약개발",
-    "max_match_pct": 86.5,
-    "avg_match_pct": 86.5,
-    "job_count": 1,
-    "best_job_file": "incruit/2609240000368.json",
-    "company_size": "국내 중견기업",
-    "titles": [
-     "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용"
     ]
    },
    {
@@ -3799,9 +3894,20 @@
     ]
    },
    {
+    "company": "퀀텀에이아이",
+    "max_match_pct": 82.1,
+    "avg_match_pct": 82.1,
+    "job_count": 1,
+    "best_job_file": "rocketpunch/quantumai-technical-presales-engineer.json",
+    "company_size": "INSUFFICIENT_DATA",
+    "titles": [
+     "테크니컬 프리세일즈 엔지니어"
+    ]
+   },
+   {
     "company": "(주)하이텔레서비스",
-    "max_match_pct": 81.7,
-    "avg_match_pct": 81.7,
+    "max_match_pct": 81.1,
+    "avg_match_pct": 81.1,
     "job_count": 1,
     "best_job_file": "saramin/55110284.json",
     "company_size": "INSUFFICIENT_DATA",
@@ -3811,8 +3917,8 @@
    },
    {
     "company": "베스핀글로벌(Bespin)",
-    "max_match_pct": 81.1,
-    "avg_match_pct": 81.1,
+    "max_match_pct": 80.5,
+    "avg_match_pct": 80.5,
     "job_count": 1,
     "best_job_file": "wanted/382243.json",
     "company_size": "국내 스케일업 (글로벌 MSP)",
@@ -3821,23 +3927,9 @@
     ]
    },
    {
-    "company": "더블유매치그룹",
-    "max_match_pct": 80.0,
-    "avg_match_pct": 77.2,
-    "job_count": 2,
-    "best_job_file": "rocketpunch/wmatchgroup-ai-native-po.json",
-    "company_size": "INSUFFICIENT_DATA",
-    "titles": [
-     "AI 네이티브 PO (대표 직속)",
-     "AI 프로덕트 엔지니어 (백엔드 포함)"
-    ]
-   }
-  ],
-  "tier2_recommended": [
-   {
     "company": "주식회사 스페이스에이아이",
-    "max_match_pct": 79.6,
-    "avg_match_pct": 76.9,
+    "max_match_pct": 80.1,
+    "avg_match_pct": 76.8,
     "job_count": 2,
     "best_job_file": "rocketpunch/spaceai-opensource-benchmark-platform-engineer.json",
     "company_size": "INSUFFICIENT_DATA",
@@ -3845,7 +3937,9 @@
      "오픈소스·Benchmark 플랫폼 소프트웨어 엔지니어",
      "데이터 · 멀티모달/GPU 인프라 엔지니어"
     ]
-   },
+   }
+  ],
+  "tier2_recommended": [
    {
     "company": "케인앤클루컨설팅",
     "max_match_pct": 79.2,
@@ -3858,9 +3952,20 @@
     ]
    },
    {
-    "company": "다키클라우드코리아",
+    "company": "신약개발",
     "max_match_pct": 78.2,
     "avg_match_pct": 78.2,
+    "job_count": 1,
+    "best_job_file": "incruit/2609240000368.json",
+    "company_size": "국내 중견기업",
+    "titles": [
+     "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용"
+    ]
+   },
+   {
+    "company": "다키클라우드코리아",
+    "max_match_pct": 77.8,
+    "avg_match_pct": 77.8,
     "job_count": 1,
     "best_job_file": "wanted/371314.json",
     "company_size": "INSUFFICIENT_DATA",
@@ -3880,17 +3985,6 @@
     ]
    },
    {
-    "company": "넥스트증권",
-    "max_match_pct": 77.3,
-    "avg_match_pct": 77.3,
-    "job_count": 1,
-    "best_job_file": "incruit/2608080000050.json",
-    "company_size": "국내 대기업 (금융/증권 라이선스)",
-    "titles": [
-     "ML엔지니어(NLP·LLM)"
-    ]
-   },
-   {
     "company": "㈜메타넷글로벌",
     "max_match_pct": 77.0,
     "avg_match_pct": 77.0,
@@ -3899,17 +3993,6 @@
     "company_size": "국내 중소기업",
     "titles": [
      "Forward Deployed Engineer"
-    ]
-   },
-   {
-    "company": "(주)세종분석연구원",
-    "max_match_pct": 76.7,
-    "avg_match_pct": 76.7,
-    "job_count": 1,
-    "best_job_file": "saramin/54588288.json",
-    "company_size": "국내 중소기업",
-    "titles": [
-     "Senior AI Engineer/머신러닝 엔지니어 채용"
     ]
    },
    {
@@ -3924,6 +4007,29 @@
     ]
    },
    {
+    "company": "넥스트증권",
+    "max_match_pct": 75.5,
+    "avg_match_pct": 75.5,
+    "job_count": 1,
+    "best_job_file": "incruit/2608080000050.json",
+    "company_size": "국내 대기업 (금융/증권 라이선스)",
+    "titles": [
+     "ML엔지니어(NLP·LLM)"
+    ]
+   },
+   {
+    "company": "더블유매치그룹",
+    "max_match_pct": 75.2,
+    "avg_match_pct": 74.1,
+    "job_count": 2,
+    "best_job_file": "rocketpunch/wmatchgroup-ai-product-engineer-backend.json",
+    "company_size": "INSUFFICIENT_DATA",
+    "titles": [
+     "AI 프로덕트 엔지니어 (백엔드 포함)",
+     "AI 네이티브 PO (대표 직속)"
+    ]
+   },
+   {
     "company": "아이에프에이 주식회사",
     "max_match_pct": 74.9,
     "avg_match_pct": 74.9,
@@ -3935,9 +4041,20 @@
     ]
    },
    {
+    "company": "(주)세종분석연구원",
+    "max_match_pct": 73.9,
+    "avg_match_pct": 73.9,
+    "job_count": 1,
+    "best_job_file": "saramin/54588288.json",
+    "company_size": "국내 중소기업",
+    "titles": [
+     "Senior AI Engineer/머신러닝 엔지니어 채용"
+    ]
+   },
+   {
     "company": "파인우드리빙",
-    "max_match_pct": 74.8,
-    "avg_match_pct": 74.8,
+    "max_match_pct": 73.6,
+    "avg_match_pct": 73.6,
     "job_count": 1,
     "best_job_file": "jumpit/55010143.json",
     "company_size": "INSUFFICIENT_DATA",
@@ -3946,42 +4063,29 @@
     ]
    },
    {
-    "company": "엔에이치엔클라우드㈜",
-    "max_match_pct": 72.8,
-    "avg_match_pct": 72.8,
-    "job_count": 1,
-    "best_job_file": "jobkorea/49951775.json",
-    "company_size": "국내 중견기업",
-    "titles": [
-     "[NHN Cloud] 보안 AI엔지니어."
-    ]
-   },
-   {
     "company": "지엔에이컴퍼니",
-    "max_match_pct": 70.3,
-    "avg_match_pct": 70.3,
+    "max_match_pct": 69.2,
+    "avg_match_pct": 69.2,
     "job_count": 1,
     "best_job_file": "jumpit/54973704.json",
     "company_size": "INSUFFICIENT_DATA",
     "titles": [
      "Backend Engineer (Python)"
     ]
+   },
+   {
+    "company": "엔에이치엔클라우드㈜",
+    "max_match_pct": 68.1,
+    "avg_match_pct": 68.1,
+    "job_count": 1,
+    "best_job_file": "jobkorea/49951775.json",
+    "company_size": "국내 중견기업",
+    "titles": [
+     "[NHN Cloud] 보안 AI엔지니어."
+    ]
    }
   ],
   "tier3_consider": [
-   {
-    "company": "(주)에너자이",
-    "max_match_pct": 57.1,
-    "avg_match_pct": 54.2,
-    "job_count": 3,
-    "best_job_file": "saramin/55077460.json",
-    "company_size": "INSUFFICIENT_DATA",
-    "titles": [
-     "ML Engineer/Researcher",
-     "AI 최적화 Researcher",
-     "AI 컴파일러 엔지니어 (경력)"
-    ]
-   },
    {
     "company": "imweb (아임웹)",
     "max_match_pct": 56.3,
@@ -3991,6 +4095,19 @@
     "company_size": "INSUFFICIENT_DATA",
     "titles": [
      "Back-end Engineer (Core)"
+    ]
+   },
+   {
+    "company": "(주)에너자이",
+    "max_match_pct": 56.3,
+    "avg_match_pct": 52.3,
+    "job_count": 3,
+    "best_job_file": "saramin/55077460.json",
+    "company_size": "INSUFFICIENT_DATA",
+    "titles": [
+     "ML Engineer/Researcher",
+     "AI 최적화 Researcher",
+     "AI 컴파일러 엔지니어 (경력)"
     ]
    },
    {
@@ -4005,17 +4122,6 @@
     ]
    },
    {
-    "company": "㈜케이앤에스엉클즈",
-    "max_match_pct": 54.8,
-    "avg_match_pct": 54.8,
-    "job_count": 1,
-    "best_job_file": "jobkorea/49919535.json",
-    "company_size": "국내 중소기업",
-    "titles": [
-     "[KNS Uncles] 중동 진출 K-Beauty테크 스타트업, AI 엔지니어 채용"
-    ]
-   },
-   {
     "company": "㈜네오플",
     "max_match_pct": 52.1,
     "avg_match_pct": 52.1,
@@ -4024,17 +4130,6 @@
     "company_size": "국내 대기업 계열사",
     "titles": [
      "[네오플] [전략분석실] AI 엔지니어 (근무지: 서울)"
-    ]
-   },
-   {
-    "company": "넥서스커뮤니티",
-    "max_match_pct": 52.1,
-    "avg_match_pct": 52.1,
-    "job_count": 1,
-    "best_job_file": "jumpit/54941667.json",
-    "company_size": "INSUFFICIENT_DATA",
-    "titles": [
-     "Web 개발자 채용"
     ]
    },
    {
@@ -4059,6 +4154,28 @@
      "AI Engineer",
      "Backend C#/.NET Developer"
     ]
+   },
+   {
+    "company": "㈜케이앤에스엉클즈",
+    "max_match_pct": 50.7,
+    "avg_match_pct": 50.7,
+    "job_count": 1,
+    "best_job_file": "jobkorea/49919535.json",
+    "company_size": "국내 중소기업",
+    "titles": [
+     "[KNS Uncles] 중동 진출 K-Beauty테크 스타트업, AI 엔지니어 채용"
+    ]
+   },
+   {
+    "company": "넥서스커뮤니티",
+    "max_match_pct": 50.6,
+    "avg_match_pct": 50.6,
+    "job_count": 1,
+    "best_job_file": "jumpit/54941667.json",
+    "company_size": "INSUFFICIENT_DATA",
+    "titles": [
+     "Web 개발자 채용"
+    ]
    }
   ],
   "tier4_not_recommended": [
@@ -4075,13 +4192,24 @@
    },
    {
     "company": "모레 (Moreh)",
-    "max_match_pct": 42.9,
-    "avg_match_pct": 42.9,
+    "max_match_pct": 43.8,
+    "avg_match_pct": 43.8,
     "job_count": 1,
     "best_job_file": "linkedin/4416503482.json",
     "company_size": "국내 스케일업 (AI 인프라 SW)",
     "titles": [
      "LLM Platform Engineer"
+    ]
+   },
+   {
+    "company": "리팟인터내셔널㈜",
+    "max_match_pct": 43.2,
+    "avg_match_pct": 43.2,
+    "job_count": 1,
+    "best_job_file": "jobkorea/49978514.json",
+    "company_size": "국내 중소기업",
+    "titles": [
+     "[채용] Vision AI 엔지니어 (결함 탐지 및 멀티모달 모델링)"
     ]
    },
    {
@@ -4107,17 +4235,6 @@
     ]
    },
    {
-    "company": "리팟인터내셔널㈜",
-    "max_match_pct": 37.2,
-    "avg_match_pct": 37.2,
-    "job_count": 1,
-    "best_job_file": "jobkorea/49978514.json",
-    "company_size": "국내 중소기업",
-    "titles": [
-     "[채용] Vision AI 엔지니어 (결함 탐지 및 멀티모달 모델링)"
-    ]
-   },
-   {
     "company": "㈜비아이매트릭스",
     "max_match_pct": 23.2,
     "avg_match_pct": 23.2,
@@ -4132,8 +4249,8 @@
   "tier_excluded_hard_gate": [
    {
     "company": "딥파인",
-    "max_match_pct": 20.5,
-    "avg_match_pct": 20.5,
+    "max_match_pct": 20.6,
+    "avg_match_pct": 20.6,
     "job_count": 1,
     "best_job_file": "wanted/376924.json",
     "company_size": "INSUFFICIENT_DATA",
@@ -4165,8 +4282,8 @@
    },
    {
     "company": "다겸(주)",
-    "max_match_pct": 5.9,
-    "avg_match_pct": 5.9,
+    "max_match_pct": 6.0,
+    "avg_match_pct": 6.0,
     "job_count": 1,
     "best_job_file": "saramin/54983982.json",
     "company_size": "INSUFFICIENT_DATA",
@@ -4177,17 +4294,6 @@
   ],
   "tier_excluded_noise": [
    {
-    "company": "(주)팜스코",
-    "max_match_pct": 17.5,
-    "avg_match_pct": 17.5,
-    "job_count": 1,
-    "best_job_file": "saramin/55055044.json",
-    "company_size": "INSUFFICIENT_DATA",
-    "titles": [
-     "2026년 팜스코 신입/경력 공개채용"
-    ]
-   },
-   {
     "company": "WeWork India",
     "max_match_pct": 14.8,
     "avg_match_pct": 14.8,
@@ -4196,6 +4302,17 @@
     "company_size": "글로벌 대기업 현지법인 (인도)",
     "titles": [
      "Senior Lead, Interior Design"
+    ]
+   },
+   {
+    "company": "(주)팜스코",
+    "max_match_pct": 14.1,
+    "avg_match_pct": 14.1,
+    "job_count": 1,
+    "best_job_file": "saramin/55055044.json",
+    "company_size": "INSUFFICIENT_DATA",
+    "titles": [
+     "2026년 팜스코 신입/경력 공개채용"
     ]
    },
    {
@@ -4247,7 +4364,7 @@
  },
  "user_match_v2": {
   "_pointer": "user_match_v2.json (전체 76건 레코드)",
-  "generated_at": "2026-10-03",
+  "generated_at": "2026-10-05",
   "metadata": {
    "user_profile": {
     "career_years_total": 6,
@@ -4298,8 +4415,8 @@
     "★": 0.55,
     "미보유": 0.0
    },
-   "linkedin_tech_stack_policy": "LinkedIn 의 tech_stack 필드는 LinkedIn 자동 추출값으로 신뢰할 수 없다 (예: WeWork India 인테리어 디자인 공고에 'GPT, Go, R' 이 붙어 있음 — 원본 확인). 따라서 LinkedIn 은 본문(responsibilities/qualifications)을 1차 근거로 쓰고 tech_stack 은 body 구역(가중 0.30)으로 강등해 교차검증용으로만 사용한다.",
-   "no_floor": "하한을 두지 않는다. 실제 최저점은 5.9% (누리미디어), 최고점은 95.7% (KRAFTON).",
+   "tech_stack_policy": "tech_stack 필드는 사이트를 불문하고 자격요건이 아니다. LinkedIn 은 자동 추출값(예: WeWork India 인테리어 디자인 공고에 'GPT, Go, R'), incruit 은 수집 스크립트의 키워드 스캔값, 그 외 사이트는 기업이 고른 '사용 기술' 태그다. 2026-10-03 판은 LinkedIn 만 body 로 강등하고 나머지는 자격요건(must)에 합산해, 원문상 '우대사항'인 CUDA/TensorRT/vLLM(에너자이·다겸·복스에이아이)이 자격요건 3건으로 집계됐다. 2026-10-05 부터 전 사이트 tech_stack 을 body 구역(가중 0.30)으로 두고 자격/우대 판정은 원문 섹션으로만 한다.",
+   "no_floor": "하한을 두지 않는다. 실제 최저점은 6.0% (누리미디어), 최고점은 95.0% (KRAFTON).",
    "counts": {
     "total_files": 76,
     "duplicates": 11,
@@ -4310,23 +4427,13 @@
   "distribution_valid_unique": {
    "excellent_80_plus": 21,
    "strong_65_80": 17,
-   "moderate_50_65": 10,
-   "weak_35_50": 6,
+   "moderate_50_65": 9,
+   "weak_35_50": 7,
    "reject_below_35": 5
   },
   "top20_valid_unique": [
    {
     "rank": 1,
-    "company": "KRAFTON",
-    "title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
-    "path": "incruit/2608080000053.json",
-    "match_pct": 95.7,
-    "old_match_pct": 60.0,
-    "delta": 35.7,
-    "salary_signal": ""
-   },
-   {
-    "rank": 2,
     "company": "알프레드",
     "title": "AI Agent Engineer (5년+)",
     "path": "wanted/376493.json",
@@ -4334,6 +4441,16 @@
     "old_match_pct": 52.0,
     "delta": 43.0,
     "salary_signal": "스톡옵션"
+   },
+   {
+    "rank": 2,
+    "company": "KRAFTON",
+    "title": "[AI Research Div.] AI Agent Engineer (2년 이상)",
+    "path": "incruit/2608080000053.json",
+    "match_pct": 94.8,
+    "old_match_pct": 60.0,
+    "delta": 34.8,
+    "salary_signal": ""
    },
    {
     "rank": 3,
@@ -4377,6 +4494,16 @@
    },
    {
     "rank": 7,
+    "company": "복스에이아이",
+    "title": "Forward Deployed Engineer",
+    "path": "rocketpunch/voxai-forward-deployed-engineer.json",
+    "match_pct": 89.2,
+    "old_match_pct": 80.0,
+    "delta": 9.2,
+    "salary_signal": "회사 내규에 따름 (내부 언급 없음)"
+   },
+   {
+    "rank": 8,
     "company": "OpenAI",
     "title": "Forward Deployed Engineer - Seoul",
     "path": "linkedin/4431428608.json",
@@ -4386,7 +4513,7 @@
     "salary_signal": ""
    },
    {
-    "rank": 8,
+    "rank": 9,
     "company": "[주요SI업체]",
     "title": "[주요SI업체] Forward Deployed Engineer",
     "path": "incruit/2609180003857.json",
@@ -4396,37 +4523,7 @@
     "salary_signal": "회사내규"
    },
    {
-    "rank": 9,
-    "company": "복스에이아이",
-    "title": "Forward Deployed Engineer",
-    "path": "rocketpunch/voxai-forward-deployed-engineer.json",
-    "match_pct": 87.5,
-    "old_match_pct": 80.0,
-    "delta": 7.5,
-    "salary_signal": "회사 내규에 따름 (내부 언급 없음)"
-   },
-   {
     "rank": 10,
-    "company": "퀀텀에이아이",
-    "title": "테크니컬 프리세일즈 엔지니어",
-    "path": "rocketpunch/quantumai-technical-presales-engineer.json",
-    "match_pct": 86.9,
-    "old_match_pct": 62.5,
-    "delta": 24.4,
-    "salary_signal": "회사 내규에 따름 (내부 명시 없음)"
-   },
-   {
-    "rank": 11,
-    "company": "신약개발",
-    "title": "신약개발 AI/ML 개발 및 LLM/Agent 개발 융합 경험자 채용",
-    "path": "incruit/2609240000368.json",
-    "match_pct": 86.5,
-    "old_match_pct": 71.5,
-    "delta": 15.0,
-    "salary_signal": "회사내규"
-   },
-   {
-    "rank": 12,
     "company": "Enhans",
     "title": "Product Engineer (AgentOS)",
     "path": "linkedin/4464447291.json",
@@ -4436,7 +4533,7 @@
     "salary_signal": ""
    },
    {
-    "rank": 13,
+    "rank": 11,
     "company": "오토메타",
     "title": "AI Agent Engineer (AI 에이전트 엔지니어)",
     "path": "wanted/384691.json",
@@ -4446,7 +4543,7 @@
     "salary_signal": "연봉상위6~10%"
    },
    {
-    "rank": 14,
+    "rank": 12,
     "company": "NHN",
     "title": "[NHN] LLM 기술 개발 (LLM / Agent)",
     "path": "incruit/2609140000544.json",
@@ -4456,7 +4553,7 @@
     "salary_signal": "회사내규"
    },
    {
-    "rank": 15,
+    "rank": 13,
     "company": "데이원컴퍼니",
     "title": "Industrial & Manufacturing AX Principal",
     "path": "rocketpunch/dayonecompany-industrial-manufacturing-ax-principal.json",
@@ -4466,7 +4563,7 @@
     "salary_signal": "회사 내규에 따름 (내부 명시 없음)"
    },
    {
-    "rank": 16,
+    "rank": 14,
     "company": "BJAK",
     "title": "Applied AI Engineer - AI Finance Agent",
     "path": "linkedin/4429347091.json",
@@ -4476,7 +4573,7 @@
     "salary_signal": ""
    },
    {
-    "rank": 17,
+    "rank": 15,
     "company": "Anthropic",
     "title": "Applied AI Architect",
     "path": "linkedin/4455600944.json",
@@ -4486,27 +4583,27 @@
     "salary_signal": ""
    },
    {
-    "rank": 18,
+    "rank": 16,
+    "company": "퀀텀에이아이",
+    "title": "테크니컬 프리세일즈 엔지니어",
+    "path": "rocketpunch/quantumai-technical-presales-engineer.json",
+    "match_pct": 82.1,
+    "old_match_pct": 62.5,
+    "delta": 19.6,
+    "salary_signal": "회사 내규에 따름 (내부 명시 없음)"
+   },
+   {
+    "rank": 17,
     "company": "(주)하이텔레서비스",
     "title": "LLM/RAG 기반 상담지원 서비스 기획 및 고도화 업무 담당자 채용",
     "path": "saramin/55110284.json",
-    "match_pct": 81.7,
+    "match_pct": 81.1,
     "old_match_pct": 71.5,
-    "delta": 10.2,
+    "delta": 9.6,
     "salary_signal": "면접 후 결정"
    },
    {
-    "rank": 19,
-    "company": "베스핀글로벌(Bespin)",
-    "title": "AI Agent 개발자",
-    "path": "wanted/382243.json",
-    "match_pct": 81.1,
-    "old_match_pct": 52.0,
-    "delta": 29.1,
-    "salary_signal": "연봉상위2~5%"
-   },
-   {
-    "rank": 20,
+    "rank": 18,
     "company": "OpenAI",
     "title": "Applied AI Engineer",
     "path": "linkedin/4418857631.json",
@@ -4514,6 +4611,26 @@
     "old_match_pct": 62.0,
     "delta": 18.5,
     "salary_signal": ""
+   },
+   {
+    "rank": 19,
+    "company": "복스에이아이",
+    "title": "Agent Infrastructure Engineer",
+    "path": "rocketpunch/voxai-agent-infrastructure-engineer.json",
+    "match_pct": 80.5,
+    "old_match_pct": 59.0,
+    "delta": 21.5,
+    "salary_signal": "회사 내규에 따름 (내부 언급 없음)"
+   },
+   {
+    "rank": 20,
+    "company": "베스핀글로벌(Bespin)",
+    "title": "AI Agent 개발자",
+    "path": "wanted/382243.json",
+    "match_pct": 80.5,
+    "old_match_pct": 52.0,
+    "delta": 28.5,
+    "salary_signal": "연봉상위2~5%"
    }
   ]
  },

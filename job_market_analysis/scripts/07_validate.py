@@ -56,7 +56,7 @@ chk(len(MI['all_jobs']) == 76, 'master_index.all_jobs = 76 (실제 %d)' % len(MI
 chk(sum(v['file_count'] for v in MI['sites'].values()) == 76, 'sites file_count 합 = 76')
 chk(IR['total_jds_analyzed'] == 59 and IR['total_files'] == 76,
     'insights_raw_data: total_files=76 / total_jds_analyzed=59')
-chk(IR.get('_regenerated') == '2026-10-03', 'insights_raw_data._regenerated = 2026-10-03')
+chk(IR.get('_regenerated') == '2026-10-05', 'insights_raw_data._regenerated = 2026-10-05')
 
 print()
 print('=== 3. 복구 완전성 ===')
@@ -78,7 +78,7 @@ chk(sorted(um) == ['wanted/372675.json', 'wanted/376924.json', 'wanted/385904.js
 print()
 print('=== 4. 점수 분포 / 하한 없음 ===')
 mn, mx = min(r['match_pct'] for r in S), max(r['match_pct'] for r in S)
-chk(abs(mn - 5.9) < 0.05 and abs(mx - 95.7) < 0.05, '점수 범위 5.9 ~ 95.7 (실제 %.1f ~ %.1f)' % (mn, mx))
+chk(abs(mn - 6.0) < 0.05 and abs(mx - 95.0) < 0.05, '점수 범위 6.0 ~ 95.0 (실제 %.1f ~ %.1f)' % (mn, mx))
 old_mn = min(m['match_pct'] for m in UD['all_matches'])
 chk(abs(old_mn - 44.5) < 0.05, '구 하한 44.5 확인 (실제 %.1f)' % old_mn)
 chk(all('gate_multiplier' in r for r in S), '전 레코드 gate_multiplier 존재')
@@ -128,7 +128,7 @@ T = II['tier_recommendations']
 placed = sum(len(v) for k, v in T.items() if k.startswith('tier'))
 chk(T['_coverage_check']['companies_in_no_tier'] == 0, '어떤 티어에도 없는 기업 = 0')
 chk(placed == CR['total_companies'], '배치 기업 수 %d == total_companies %d' % (placed, CR['total_companies']))
-chk(len(T['tier1_strongly_recommended']) == 20, 'tier1 = 20개사 (실제 %d)' % len(T['tier1_strongly_recommended']))
+chk(len(T['tier1_strongly_recommended']) == 19, 'tier1 = 19개사 (실제 %d)' % len(T['tier1_strongly_recommended']))
 prev_missing = ['에너자이', '하이텔레서비스', 'Enhans', 'JYP', 'TVING', 'imweb', '넥서스커뮤니티',
                 '다겸', '신약개발', '지엔에이', '퀀텀에이아이', '현대카드']
 allnames = [c['company'] for k, v in T.items() if k.startswith('tier') for c in v]
@@ -151,12 +151,18 @@ chk(len(CR['_excluded_duplicate_files']) == 11, '제외 중복 파일 목록 11�
 
 print()
 print('=== 9. portfolio / gap ===')
-chk(PI.get('_regenerated') == '2026-10-03', 'portfolio_insights._regenerated')
+chk(PI.get('_regenerated') == '2026-10-05', 'portfolio_insights._regenerated')
 pm = PI['portfolio_match']
 bad_pm = [k for k, v in pm.items() if v['total_jds'] == len(v['lexicon_keys']) and v['total_jds'] > 1]
 chk(all('direct_required_jds' in v for v in pm.values()), 'direct/indirect 분리 표기')
 gpu = pm['GPU Optimization']
-chk(gpu['direct_required_jds'] == 3, 'GPU Optimization direct = 3 (구: keywords 길이 5를 수요로 오기재)')
+chk(gpu['direct_required_jds'] == 0, 'GPU Optimization direct = 0 (2026-10-03판 3건은 tech_stack 태그를 자격요건에 합산한 오류)')
+srv = pm['LLM Serving/Inference']
+chk(srv['direct_required_jds'] == 3 and '넥스트증권' in srv['direct_companies'],
+    'LLM Serving/Inference direct = 3, 넥스트증권(서술형 필수 문장) 포함 (실제 %d %s)' % (
+        srv['direct_required_jds'], srv['direct_companies']))
+chk('다키클라우드코리아' not in pm['Local LLM Hosting (AIRGAP)']['preferred_companies'],
+    "원티드 UI '우대 언어' 뒤 회사 소개를 우대사항으로 잡지 않음 (다키클라우드 AIRGAP 우대 제외)")
 chk(len(PI['gap_analysis']) == len(PI['gap_analysis_structured']),
     'gap_analysis 줄 수 == structured 수 (%d)' % len(PI['gap_analysis']))
 chk(all('corrected_total' in it and 'total' in it for it in GA['gap_ranking']),

@@ -27,7 +27,14 @@ WEIGHTS = {"skill": 0.35, "category": 0.25, "career": 0.20, "education": 0.10, "
 ZONE_W = {"must": 1.00, "nice": 0.50, "body": 0.30}
 USER_FACTOR = {3: 1.00, 2: 0.85, 1: 0.55, 0: 0.0}
 
-LINKEDIN_STACK_UNTRUSTED = True   # LinkedIn tech_stack 은 자동 추출 쓰레기값
+# tech_stack 은 사이트를 불문하고 '자격요건'이 아니다 (2026-10-05 교정).
+#   - LinkedIn: 자동 추출값 (인테리어 공고에 'GPT, Go, R' 이 붙는 수준)
+#   - incruit: 수집 스크립트(run.py)가 본문을 키워드 스캔해 만든 값
+#   - saramin/rocketpunch/jumpit 등: 기업이 고른 '사용 기술' 태그. 지원자 필수 조건과 다르다
+#     (예: 에너자이·다겸·복스에이아이는 CUDA/TensorRT/vLLM 이 원문상 '우대사항'인데
+#      태그에 있다는 이유로 자격요건으로 집계됐다)
+#   → 전부 body 구역(가중 0.30)으로 둔다. 자격/우대 판정은 원문 섹션으로만 한다.
+STACK_ZONE = 'body'
 
 
 # ==========================================================================
@@ -36,6 +43,28 @@ LINKEDIN_STACK_UNTRUSTED = True   # LinkedIn tech_stack 은 자동 추출 쓰레
 MUST_HEAD = r'(자격\s*요건|지원\s*자격|필수\s*(요건|사항|자격)|Requirements?|Qualifications?|Minimum|' \
             r'이런\s*분을\s*찾|이런\s*경험|About You|You might thrive|What you)'
 NICE_HEAD = r'(우대\s*사항|우대\s*조건|우대|Preferred|Nice to have|Bonus|플러스|Plus)'
+# 우대 섹션 '제목 줄'만 인정한다 (2026-10-05 교정).
+#   구 fallback 은 본문 어디든 '우대' 한 단어만 나오면 그 뒤 1,800자를 우대사항으로 잡았다.
+#   원티드 UI 의 '우대 언어 / 영어', '외국어 능통자 우대' 뒤에 오는 회사 소개 전체가
+#   우대사항으로 집계됐다 (다키클라우드코리아·딥파인 등).
+NICE_HEAD_LINE = r'(?m)^[ \t\[\(【<■●▶◆※#*\-]*(우대\s*사항|우대\s*조건|Preferred( [Qq]ualifications?)?|' \
+                 r'Nice to have|Bonus( [Pp]oints)?)[ \t\]\)】>:]*$'
+# 섹션 제목이 없는 서술형 공고(인크루트 AI 요약문 등)는 문장 단위로 판정한다 (2026-10-05 신설).
+#   예: 넥스트증권 '…모델 서빙 및 추론 성능·비용 최적화 경험 … 도 필수 조건에 포함된다.'
+#       / '… GPU 프로파일링 및 추론 최적화 경험 … 이 있는 지원자는 우대받을 수 있다.'
+PROSE_MUST = r'필수|요구된다|요구되며|요구됩니다'
+PROSE_NICE = r'우대'
+
+
+def prose_split(text):
+    """서술형 본문을 문장으로 나눠 '우대' 문장은 nice, '필수/요구' 문장은 must 로 돌려준다."""
+    must, nice = [], []
+    for s in re.split(r'(?<=다\.)\s+|\n+', text):
+        if re.search(PROSE_NICE, s):
+            nice.append(s)
+        elif re.search(PROSE_MUST, s):
+            must.append(s)
+    return '\n'.join(must), '\n'.join(nice)
 
 
 def split_zones(e):
@@ -50,25 +79,26 @@ def split_zones(e):
                       else (e.get('full_body') or '')])
 
     stack = e.get('tech_stack') or ''
-    # LinkedIn tech_stack 은 LinkedIn 자동 추출이라 신뢰 불가 → body 로 강등하고 교차검증만 담당
-    if site == 'linkedin' and LINKEDIN_STACK_UNTRUSTED:
-        body += '\n' + stack
-        stack_zone = 'body'
-    else:
-        must += '\n' + stack
-        stack_zone = 'must'
+    # tech_stack 은 자격요건이 아니다 (STACK_ZONE 주석 참조) → body 로 두고 교차검증만 담당
+    body += '\n' + stack
+    stack_zone = STACK_ZONE
 
-    # must/nice 가 비어 있으면 본문에서 섹션을 긁어본다
+    # must/nice 가 비어 있으면 본문에서 섹션을 긁어보고, 섹션 제목이 없으면 문장 단위로 판정한다
+    prose_must, prose_nice = prose_split(body)
     if not (e.get('qualifications') or '').strip():
         m = re.search(MUST_HEAD, body)
         if m:
             seg = body[m.end(): m.end() + 2500]
             end = re.search(NICE_HEAD, seg)
             must += '\n' + (seg[:end.start()] if end else seg)
+        else:
+            must += '\n' + prose_must
     if not (e.get('preferred') or '').strip():
-        m = re.search(NICE_HEAD, body)
+        m = re.search(NICE_HEAD_LINE, body)
         if m:
             nice += '\n' + body[m.end(): m.end() + 1800]
+        else:
+            nice += '\n' + prose_nice
 
     # jobkorea 는 요건 원문이 없다 → 제목·모집분야·스킬태그를 body 로 사용
     if site == 'jobkorea':

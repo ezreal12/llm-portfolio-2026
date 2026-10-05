@@ -122,9 +122,25 @@ LEXICON = [
     T("C/C++", [r"\bC\+\+", r"\bC\b(?![#+\w])"], 0),
     T("PHP", [r"\bPHP\b"], 0),
     T("Scala", [r"\bScala\b"], 0),
-    T("GPU 최적화 (CUDA/Triton/TensorRT)", [r"\bCUDA\b", r"Triton", r"TensorRT", r"\bvLLM\b",
-                                       r"GPU 최적화", r"커널 최적화", r"\bSGLang\b",
-                                       r"[Ii]nference [Ee]ngine", r"추론 엔진"], 0),
+    # 2026-10-05: 서빙 엔진(vLLM/SGLang/Triton Inference Server)·추론 엔진 패턴을 아래
+    #   'LLM 서빙/추론 최적화' 로 분리했다. 이 항목은 커널·저수준 최적화만 센다.
+    T("GPU 최적화 (CUDA/Triton/TensorRT)", [r"\bCUDA\b", r"Triton ?(커널|[Kk]ernel|언어|[Ll]ang)",
+                                       r"OpenAI Triton", r"TensorRT", r"GPU 최적화", r"커널 최적화"], 0),
+    # 2026-10-05 신설: 구 렉시콘에는 '모델 서빙 및 추론 성능·비용 최적화'(넥스트증권 필수) 같은
+    #   추론 서빙 수요를 담는 항목이 없었다. 단어 '추론'은 reasoning 뜻으로도 쓰이므로
+    #   뒤에 서빙·성능 관련 명사가 붙은 경우만 센다.
+    T("LLM 서빙/추론 최적화", [r"\bvLLM\b", r"\bSGLang\b", r"\bTGI\b", r"[Tt]ext [Gg]eneration [Ii]nference",
+                          r"Triton(?! ?(커널|[Kk]ernel|언어|[Ll]ang))", r"모델 ?서빙", r"[Mm]odel [Ss]erving",
+                          r"LLM [Ss]erving", r"추론 ?서빙", r"서빙 ?인프라",
+                          r"추론 ?(성능|최적화|가속|비용|엔진|서버|환경|클러스터)",
+                          r"[Ii]nference ([Ee]ngine|[Ss]erver|[Ss]erving|[Oo]ptimi|[Ff]ramework|[Cc]ontrol|[Aa]utopilot)",
+                          r"[Dd]isaggregated [Ii]nference", r"LLM [Ii]nference", r"[Pp]refix.?cache",
+                          r"KV ?[Cc]ache"], STAR1, src="inferred",
+      why="'AIRGAP 오프라인 로컬 LLM 호스팅 ★★★'은 모델 서빙 경험을 내포한다. 단 사용 엔진·동시성 규모·"
+          "추론 최적화 경험은 프로필에 없으므로 ★로 보수 산정 (사용자 확인 필요)"),
+    T("GPU 인프라 운영", [r"GPU ?(서버|클러스터|[Cc]luster|[Ww]orkload|워크로드|자원|리소스|인프라|환경|"
+                     r"프로파일링|[Pp]rofil|학습|추론)", r"GPUaaS", r"GPU as a Service", r"\bNCCL\b",
+                     r"\bSlurm\b", r"\bDCGM\b", r"\bMIG\b"], 0),
     T("Quantization/경량화", [r"[Qq]uantization", r"양자화", r"경량화", r"\bINT[48]\b",
                          r"\bGGUF\b", r"[Pp]runing", r"[Dd]istillation", r"증류"], 0),
     T("Ray/Spark/Kafka/Airflow", [r"\bRay\b", r"\bSpark\b", r"\bKafka\b", r"Airflow",
@@ -135,8 +151,8 @@ LEXICON = [
     T("TensorFlow/Keras", [r"TensorFlow", r"\bKeras\b"], 0),
     T("추천시스템", [r"추천 ?(시스템|엔진|모델)", r"[Rr]ecommend(er|ation)"], 0),
     T("Elasticsearch/OpenSearch", [r"Elasticsearch", r"OpenSearch", r"\bSolr\b", r"\bLucene\b"], 0),
-    T("MLOps/Kubeflow", [r"MLOps", r"Kubeflow", r"MLflow", r"[Ff]eature [Ss]tore",
-                         r"모델 ?서빙", r"[Mm]odel [Ss]erving"], 0),
+    # 2026-10-05: '모델 서빙' 패턴은 'LLM 서빙/추론 최적화' 로 이동
+    T("MLOps/Kubeflow", [r"MLOps", r"Kubeflow", r"MLflow", r"[Ff]eature [Ss]tore"], 0),
     T("NLP 전통기법", [r"\bNER\b", r"형태소", r"토크나이저", r"[Tt]okenizer", r"[Ww]ord2[Vv]ec",
                    r"클러스터링", r"[Cc]lustering", r"[Tt]opic [Mm]odel"], 0),
     T("Knowledge Graph/Ontology", [r"[Kk]nowledge [Gg]raph", r"지식 ?그래프", r"[Oo]ntology",
