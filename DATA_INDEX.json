@@ -573,22 +573,22 @@
     },
     "DATA_INDEX.json": {
       "trust": "CURRENT",
-      "bytes": 25160,
+      "bytes": 25168,
       "note": "이 파일."
     },
     "PORTFOLIO_PROJECTS.md": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 40718,
-      "note": "v2 (2026-10-05 재판정): Tier S 2(K-AgentEval·AgentLedger) / A 3(SharedGPU·MCP-Gate·AirgapStack) / B 3 + 기각 8건 + 16주 로드맵. 수요는 원문 섹션 대조(자격/우대/주요업무) + 사용자 게이트 표기, 장비는 RTX 5060 Ti 16GB·WSL2 실측 기준. v1은 git 31403be."
+      "bytes": 43337,
+      "note": "v2 (2026-10-05 재판정): Tier S 2(K-AgentEval·AgentLedger) / A 3(SharedGPU·MCP-Gate·AirgapStack) / B 3 + 기각 8건 + 18주 로드맵(2026-10-05 확정: S1·S2·A1 독립 개발 → 연동). 수요는 원문 섹션 대조(자격/우대/주요업무) + 사용자 게이트 표기, 장비는 RTX 5060 Ti 16GB·WSL2 실측 기준. v1은 git 31403be."
     },
     "PORTFOLIO_PROJECTS_EXPLAINED.md": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 67176,
+      "bytes": 68153,
       "note": "v2 판정 해설(2026-10-05). 용어 정리 + 판정 기준 + 기각·채택 근거(원문 섹션·사용자 게이트) + 이 PC 실행 가능성. v1은 git 6636284."
     },
     "WORKLOG.md": {
       "trust": "AUTHORITATIVE",
-      "bytes": 46130,
+      "bytes": 47261,
       "note": "작업 일지(최신 세션이 맨 위). 2026-10-05: 하드웨어 실측 · 집계 재교정 · v2 재판정 · 오류 7~10. 2026-10-03: 전수 재검토·교정·v1 설계(틀린 서술은 인라인 정정). runs/ 로그는 리댁션되어 이것이 유일한 과정 기록."
     },
     "HANDOFF_2026-10-03.md": {
@@ -598,7 +598,7 @@
     },
     "HANDOFF_2026-10-05.md": {
       "trust": "AUTHORITATIVE",
-      "bytes": 12516,
+      "bytes": 14891,
       "note": "2026-10-05 세션 인수인계서. 사용자 방침 · 대화 턴별 타임라인(사용자 발언 원문) · 마지막 보고 · 대기 중인 결정 4건 · 다음 할 일."
     },
     "INVESTIGATION_2026-10-05.md": {
