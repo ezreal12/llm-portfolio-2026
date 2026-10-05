@@ -20,6 +20,7 @@
 | 6 | `job_market_analysis/CORRECTIONS_2026-10-03.md` (**§0 = 2026-10-05 추가 교정, 본문보다 우선**) + `user_match_v2.json` | `DERIVED_CORRECTED` |
 | — | **`DATA_INDEX.json`** | 전 자산의 등급 색인. **파일을 열기 전에 여기서 등급 확인** |
 | — | **`PORTFOLIO_PROJECTS.md`** | 포트폴리오 프로젝트안 **v2 (2026-10-05 재판정, 정본)** |
+| — | **`projects/`** | 프로젝트별 착수 전 문서 일체(요구사항·아키텍처·ADR·명세·결과 양식) + 연동 계약. 안내는 `projects/README.md` |
 | — | **`HANDOFF_2026-10-05.md`** | **최신 세션 인수인계서 — 대기 중인 결정(§5)부터 읽을 것** |
 | — | **`WORKLOG.md`** | 작업 과정·오류·결정 기록 (최신 세션이 맨 위) |
 | — | `INVESTIGATION_2026-10-05.md` | 2026-10-05 조사 전문 — PC 실측·채용 수요 재조사·리서치 기반 실행 가능성·JD 인용 대조 |

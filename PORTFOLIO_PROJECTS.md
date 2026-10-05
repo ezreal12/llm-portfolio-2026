@@ -241,7 +241,7 @@ v1 A1의 "4090/5090 벤치 레퍼런스 전무"는 **과장이었습니다** —
 | 공유 방식 | ① 별도 프로세스 2개(`gpu_memory_utilization` 분할, 기본 time-slicing) ② 단일 프로세스 + multi-LoRA ③ 단일 프로세스 단일 모델 + 테넌트 라우팅 · (MPS는 WSL2에 바이너리 없음 — 실측) |
 | 정밀도 | FP8 / AWQ INT4 / GGUF Q4_K_M / NVFP4(가능 시) |
 | 부하 | burstiness 0.1(스트레스) · 1.0(Poisson), 공격 테넌트 vs 프로브 테넌트 |
-| 완화책 | 게이트웨이 admission 세마포어(`max_num_seqs`의 25~50%) · 테넌트별 `max_num_seqs`/`max_model_len` 예산 · 취소 → `abort(request_id)` → 슬롯 회수 (← v1 A3의 L2·L6) |
+| 완화책 | 게이트웨이 admission 세마포어(엔진 최대 동시성 `kv_cache_tokens / max_model_len`의 25~50%, INTEGRATION_MAP §8) · 테넌트별 `max_num_seqs`/`max_model_len` 예산 · 취소 → `abort(request_id)` → 슬롯 회수 (← v1 A3의 L2·L6) |
 | 측정 | 집계 tok/s · 프로브 TTFT/ITL p95 열화 배율 · 품질(per-task 정확도 + Correctness Agreement) · 테넌트별 VRAM·전력·$/1k tokens |
 
 **(다) 귀속 — 이미 재현된 출발점 (2026-10-05 실측)**
@@ -447,15 +447,23 @@ v1의 GPU Operator · DCGM · Cilium(eBPF) · Karpenter 온프레 구성은 **WS
 - 서빙: TTFT(p50/p95/p99) · **ITL과 TPOT 분리** · 처리량 · prefix cache hit · preemption rate
 - 통계: `"+0.4pp (95% CI: -0.3 to +1.1, n.s.)"`. <1~2pp 차이는 노이즈
 
-### 7-3. 레포 구성
-```
-<project>/
-├── README.md      ← 30초 요약 + 스크린샷/GIF
-├── BASELINE.md    ← 측정 프로토콜 + baseline JSON
-├── ADR/           ← 설계 결정 기록
-├── src/  tests/  bench/
-└── .github/workflows/  ← 회귀 게이트
-```
+### 7-3. 문서·레포 구성 (2026-10-05 확정 — 착수 전 문서 일체는 `projects/`)
+
+프로젝트별 디렉토리(`projects/A1_SharedGPU/` · `S1_K-AgentEval/` · `S2_AgentLedger/` · `A2_MCP-Gate/` · `A3_AirgapStack/` · `integration/`)에 아래 문서를 둔다. 안내는 `projects/README.md`.
+
+| 구분 | 문서 |
+|---|---|
+| 공통 | `README` · `REQUIREMENTS`(요구사항 명세, FR/NFR + 수용 기준) · `ARCHITECTURE` · `ADR/` · `BASELINE` · `RESULTS` · `RETROSPECTIVE` |
+| A1 | `API_SPEC` · `ENV_CHECK` · `EXPERIMENT_PLAN` · `ATTRIBUTION` · `MIG_COMPARISON`(선택) |
+| S2 | `API_SPEC` · `DATA_MODEL` · `GOVERNANCE_POLICY` · `THREAT_MODEL` · `TELEMETRY_SPEC`(SLO·알림 규칙 포함) · `COST_MODEL` |
+| S1 | `EVAL_PROTOCOL` · `DATASET_CARD` · `JUDGE_REPORT` · `COST` |
+| A2 | `API_SPEC` · `PROTOCOL_COMPLIANCE` · `SECURITY` · `KOREAN_STREAMING` |
+| A3 | `SUPPLY_CHAIN` · `PROPOSAL` · `PRESENTATION` · `ROI`(+`ROI_INPUTS.csv`) · 요구사항은 SI 요구사항정의서 형식 |
+| 연동 | `INTEGRATION_CONTRACT`(계약 v0) · `INTEGRATION_REPORT` |
+
+**만들지 않는 문서 (사용자 결정 2026-10-05)**: 일정·작업 분해, 위험 관리, 테스트 계획서·결과서, 운영 문서(런북, 설치·운영 매뉴얼).
+웹 확인이 필요한 곳은 `⏸ 보류(웹 리서치 필요)`로 표시하고 각 `README.md` 보류 목록에 모았다(웹 리서치는 나중에 일괄 수행).
+코드 레포는 문서 디렉토리 아래 `src/ · tests/ · bench/ · .github/workflows/`(회귀 게이트)를 둔다.
 
 ### 7-4. 라이선스
 EXAONE-4.5-33B는 NC 라이선스(포트폴리오 공개는 가능) · 상업 안전: Qwen3.8-27B/Qwen3.6-27B(Apache-2.0), Phi-4 14B(MIT), K-EXAONE-2.0(Apache-2.0) · Arize Phoenix = Elastic License 2.0 → Opik/Langfuse 권장

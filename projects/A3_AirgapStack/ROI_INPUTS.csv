@@ -1,0 +1,14 @@
+input_name,unit,value,source,note
+server_purchase_price,KRW,,,사용자 입력 (보류 B-11)
+useful_life_years,year,,,사용자 입력
+avg_power_kw,kW,,BASELINE M-06,미측정
+annual_operating_hours,hour,,,사용자 입력
+electricity_price_per_kwh,KRW/kWh,,,사용자 입력 (보류 B-11)
+ops_fte,person,,,사용자 입력
+annual_salary_per_fte,KRW,,,사용자 입력 (보류 B-11)
+commercial_license_cost,KRW,,,오픈소스 구성이면 0
+target_tasks_per_year,count,,,발주처 자료
+saved_hours_per_task,hour,,PoC 측정,미측정
+hourly_labor_cost,KRW/hour,,,사용자 입력 (보류 B-11)
+annual_tokens_processed,tokens,,관측 데이터,미측정
+initial_investment,KRW,,,사용자 입력

@@ -557,7 +557,7 @@ v1과 작업 일지의 "24GB: FP16 8B 1개 vs INT4 3~4개"는 RTX 4090 기준이
 | 공유 방식 | ① 별도 서빙 프로세스 2개(메모리 비율 분할, 기본 time-slicing) ② 단일 프로세스 + multi-LoRA ③ 단일 프로세스 단일 모델 + 테넌트 라우팅. MPS는 WSL2에 실행 파일이 없어 제외(실측) |
 | 정밀도 | FP8 / AWQ INT4 / GGUF Q4_K_M / NVFP4(가능 시) |
 | 부하 | burstiness 0.1(몰림이 심함) · 1.0(무작위 도착), 부하를 거는 테넌트 vs 프로브 테넌트 |
-| 완화책 | 게이트웨이 입장 제어 세마포어(엔진 `max_num_seqs`의 25~50%) · 테넌트별 `max_num_seqs`/`max_model_len` 예산 · 취소 → `abort(request_id)` → 자리 회수 (v1 StreamGate의 L2·L6 계층) |
+| 완화책 | 게이트웨이 입장 제어 세마포어(엔진이 계산한 최대 동시성 `kv_cache_tokens / max_model_len`의 25~50%, INTEGRATION_MAP §8) · 테넌트별 `max_num_seqs`/`max_model_len` 예산 · 취소 → `abort(request_id)` → 자리 회수 (v1 StreamGate의 L2·L6 계층) |
 | 측정 | 집계 tok/s · 프로브 TTFT/ITL p95 열화 배율 · 품질(문항별 정확도 + Correctness Agreement) · 테넌트별 VRAM·전력·1,000토큰당 비용 |
 
 ### (다) 귀속 — 이미 재현된 출발점 (2026-10-05 실측)
@@ -763,7 +763,7 @@ v1의 GPU Operator · DCGM · Cilium · Karpenter 온프레 구성은 **WSL2에�
 | 계층 | 역할 | 구현 |
 |---|---|---|
 | L1 입구 속도 제한 | API 키 단위 요청 수 제한 | token bucket / sliding window |
-| L2 GPU 입장 제어 | 동시에 GPU를 쓰는 요청 수를 엔진 설정과 맞춤 | `asyncio.Semaphore(= vllm max_num_seqs)` |
+| L2 GPU 입장 제어 | 동시에 GPU를 쓰는 요청 수를 엔진 용량에 맞춤 | `asyncio.Semaphore(N)`, N = 엔진 최대 동시성(`kv_cache_tokens / max_model_len`)의 25~50% (INTEGRATION_MAP §8 — 초판의 `= max_num_seqs`는 §8에서 이 방식으로 변경됨) |
 | L3 흐름 제어 | 크기가 정해진 대기열 | bounded `asyncio.Queue(maxsize)` |
 | L4 부분 실패 격리 | 하나가 실패해도 나머지 생존 | `asyncio.TaskGroup` + `except*` |
 | L5 연결 재사용 | HTTP 클라이언트 1개 공유 + 타임아웃 명시 | 단일 `httpx.AsyncClient` |
