@@ -433,24 +433,19 @@
 </head>
 <body>
 <div class="wrap">
-<div role="note" style="margin:24px 0 0;padding:16px 20px;border:2px solid var(--strike);background:var(--strike-soft);color:var(--ink);border-radius:6px;line-height:1.6">
-  <strong>⚠️ 2026-10-05 정정 — 이 보고서의 일부 수치는 낡았습니다.</strong><br>
-  채용공고 집계 결함 4건(기술스택 태그를 자격요건으로 합산 등)을 고쳐 재산출했습니다. 바뀐 대표 수치:
-  <b>GPU 커널 최적화 자격요건 0건</b>(이 보고서의 "직접 요구 0건"은 커널 기준으로는 맞음) ·
-  <b>LLM 추론 서빙 자격요건 3건 신규 확인</b>(넥스트증권·세종분석연구원·모레 — 셋 다 경력/언어 게이트) ·
-  <b>MCP 자격요건 1건</b>(신입 공고, 우대 2 · 주요업무 4) · <b>폐쇄망 자격요건 1건</b>(우대 1 · 주요업무 2) ·
-  <b>평가 자격요건 8건</b>(구성 변경) · Agent·RAG·FDE는 중복 합산이 아니라 <b>합집합 35건</b>.
-  정본: <code>job_market_analysis/CORRECTIONS_2026-10-03.md</code> §0 · 프로젝트 목록 v2: <code>PORTFOLIO_PROJECTS.md</code>
+<div role="note" style="margin:24px 0 0;padding:12px 16px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-soft);border-radius:6px;font-size:14px;line-height:1.6">
+  <strong style="color:var(--ink)">2026-10-05 개정</strong>: 채용 집계 결함 4건 교정 반영 (<code>job_market_analysis/CORRECTIONS_2026-10-03.md</code> §0), 포트폴리오는 <code>PORTFOLIO_PROJECTS.md</code> v2. 장비 기준은 실측한 RTX 5060 Ti 16GB(실가용 ~13GB) + WSL2.
 </div>
 
 <header class="masthead">
-  <p class="eyebrow">이직 리서치 · 전수 재검토 · 2026-10-03 · <span style="color:var(--go)">v2 교정 반영</span></p>
+  <p class="eyebrow">이직 리서치 · 전수 재검토 · 2026-10-03 · <span style="color:var(--go)">2026-10-05 개정</span></p>
   <h1>검증이 틀렸고, 전제가 뒤집혔다</h1>
   <p class="standfirst">
     LLM 포트폴리오 기술 리서치 64개 파일과 채용공고 76개 파일을 전수로 다시 읽었다.
     결론은 리서치 내용의 문제가 아니라 <b>리서치를 해석한 방식의 문제</b>였다.
-    가장 크게 믿어온 제약 네 개가 데이터상 성립하지 않고, 가장 공들여 설계한 포트폴리오 모듈 두 개는
-    시장이 직접 요구한 적이 없다. 반대로 희소 자산 세 개는 채용공고에 <b>단어 그대로</b> 적혀 있었다.
+    가장 크게 믿어온 제약 네 개가 데이터상 성립하지 않고, 가장 공들여 설계한 포트폴리오 모듈 두 개(양자화·GPU 커널)는
+    자격요건으로 요구된 적이 없다. 희소 자산 세 개(MCP·폐쇄망·하네스)는 채용공고에 <b>단어 그대로</b> 있지만,
+    대부분 자격요건이 아니라 <b>주요업무·우대</b>에 있었다.
   </p>
   <ul class="scope">
     <li>리서치 파일 <b>64</b></li>
@@ -461,7 +456,7 @@
   </ul>
 
   <div class="callout go" style="margin-top:28px">
-    <span class="k">2026-10-03 교정 반영 — 이 보고서 초판의 숫자 4개가 틀렸다</span>
+    <span class="k">교정 반영 (2026-10-03 · 2026-10-05) — 이 보고서 초판의 숫자가 틀린 곳</span>
     <p>
       초판 발행 후 데이터를 실제로 재산출한 결과, <strong>초판이 인용한 수치 중 네 개가 오염 또는 오해였음</strong>이 드러났다.
       정직하게 밝히고 고친다.
@@ -472,11 +467,15 @@
         절단 후 React/Frontend 17건과 Java 16건은 <strong>상위권에서 탈락</strong>했다. Go도 같은 오염 가능성이 높다.</li>
       <li><strong>“GPU 최적화 수요 5회”는 공고 수가 아니었다</strong> — <code>portfolio_insights.json</code>의
         <code>count</code>가 수요 공고 수가 아니라 <strong><code>keywords</code> 배열의 길이</strong>였다(19개 항목 전부 일치 확인).
-        실제 자격요건 요구는 <strong>3건</strong>이다. 초판이 지적한 “동일 건수에 반대 라벨” 모순의 근본 원인이 이것이었다.</li>
-      <li><strong>AIRGAP은 5건이 아니라 strong 3 + adjacent 2</strong> — 핀커스코리아는 <code>On-Premise</code>만,
-        다키클라우드는 <code>Private Cloud</code>/<code>소버린</code>만 적었고 <strong>‘폐쇄망/air-gap’ 단어가 없다.</strong></li>
-      <li><strong>Agent Harness는 4건이 아니라 5건</strong> — OpenAI Applied AI Engineer의
-        <code>evaluation harnesses</code>가 추가 확인됐다.</li>
+        초판이 지적한 “동일 건수에 반대 라벨” 모순의 근본 원인이 이것이었다. 10-03에 “실제 자격요건 3건”으로 고쳤으나 그것도
+        집계 결함(기술스택 태그를 자격요건으로 셈)이었고, 원문상 <strong>GPU 커널 최적화 자격요건은 0건</strong>(우대 3건)이다(2026-10-05).</li>
+      <li><strong>AIRGAP은 strong 3 + adjacent 2</strong> — 핀커스코리아는 <code>On-Premise</code>만,
+        다키클라우드는 <code>Private Cloud</code>/<code>소버린</code>만 적었고 <strong>‘폐쇄망/air-gap’ 단어가 없다.</strong>
+        섹션으로 보면 자격요건 1([주요SI업체]) · 우대 1(퀀텀에이아이) · 주요업무 2(애자일소다·핀커스) · 본문 1(다키).</li>
+      <li><strong>Agent Harness는 5건</strong> — 자격요건 1(OpenAI Applied AI Engineer) · 우대 3(KRAFTON·케인앤클루·넥스트증권) · 본문 1(누리미디어).</li>
+      <li><strong>(2026-10-05) 집계 결함 4건 추가 교정</strong> — 기술스택 태그를 자격요건으로 합산 · 원티드 UI “우대 언어” 뒤 회사 소개를 우대로 처리 ·
+        서술형 공고의 필수/우대 문장 미판정 · 자격요건 칸 안의 우대·업무 블록 혼입. 그 결과 <strong>LLM 추론 서빙 자격요건 3건</strong>이 새로 드러났다
+        (넥스트증권·세종분석연구원·모레 — 셋 다 사용자에게 경력/언어 게이트).</li>
     </ol>
   </div>
 </header>
@@ -520,12 +519,13 @@
     <div class="rev">
       <p class="rev-tag">자산 평가</p>
       <p class="rev-old">LLaMA·Stable Diffusion 파인튜닝이 핵심 강점이다</p>
-      <p class="rev-new">자격요건에 직접 요구한 공고 <b>1건</b>(Anthropic), 전체 언급 <b>4건</b>. Agent는 30건 — <b>비율 7:1</b>. 이력서 헤드라인에서 내려야 함</p>
+      <p class="rev-new">자격요건에 요구한 공고 <b>2건</b>(넥스트증권·케인앤클루 — 둘 다 경력 게이트), 전체 언급 <b>3건</b>. Agent는 자격요건 <b>12건</b>. 이력서 헤드라인에서 내려야 함</p>
     </div>
     <div class="rev">
       <p class="rev-tag">포트폴리오 설계</p>
       <p class="rev-old">양자화(P1)와 GPU 저수준 최적화(P2)가 포트폴리오의 기초다</p>
-      <p class="rev-new">두 영역 모두 공고 <b>직접 요구 0건</b>. 전원 “우대”이고, 요구한 곳은 온디바이스·컴파일러 특화 기업뿐</p>
+      <p class="rev-new">두 영역 모두 <b>자격요건 0건</b>. 전원 “우대”이고, 요구한 곳은 온디바이스·컴파일러 특화 기업뿐.
+        단 <b>LLM 추론 서빙</b>(모델 서빙·추론 비용 최적화·GPU 추론 환경 운영)은 자격요건 <b>3건</b> — 셋 다 사용자 게이트(ML 4년↑ / 5년↑ / Rust·Go)</p>
     </div>
     <div class="rev">
       <p class="rev-tag">매칭 결과</p>
@@ -570,7 +570,7 @@
     <caption>참조 우선순위</caption>
     <thead><tr><th>판정</th><th>파일</th><th>이유</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill go">신뢰</span></td><td><code>research_v2_*</code> / <code>research_v3_*</code> (25개)</td><td>2026-09 기준 최신. 버전·모델명이 교차검증됨</td></tr>
+      <tr><td><span class="pill go">신뢰</span></td><td><code>research_v2_*</code> / <code>research_v3_*</code> (35개)</td><td>2026-09 기준 최신. 버전·모델명이 교차검증됨</td></tr>
       <tr><td><span class="pill go">신뢰</span></td><td><code>P6_integration/INTEGRATION_MAP.md</code></td><td>유일한 실제 통합 아키텍처 문서 (단 결함 11건, 아래 참조)</td></tr>
       <tr><td><span class="pill go">신뢰</span></td><td><code>ERRATA_V4_1.md</code></td><td>최종 교정 지침. 모든 판단의 기준</td></tr>
       <tr><td><span class="pill go">신뢰</span></td><td><code>jd_backups/</code> 개별 JD 원문 + <code>master_index.json</code></td><td>유일한 1차 자료. 채용 판단은 전부 여기서</td></tr>
@@ -580,7 +580,7 @@
       <tr><td><span class="pill stop">폐기</span></td><td><code>tier_recommendations</code> / <code>company_recommendations</code></td><td>tier1 공란은 시장 사실이 아니라 파서 결함. <code>matched_skills</code> 전멸</td></tr>
       <tr><td><span class="pill stop">폐기</span></td><td><code>company_size_insights</code> / <code>portfolio_gap_analysis</code> 12줄 / <code>qual_skills_top</code></td><td>68% 미상 · 동일 건수에 반대 라벨 · 불용어 토큰(“경험 69, 이상 32”)</td></tr>
       <tr><td><span class="pill warn">참고</span></td><td><code>HANDOVER.md</code></td><td>설계 의도 파악용. 기술 결정에는 쓸 수 없음</td></tr>
-      <tr><td><span class="pill warn">참고</span></td><td><code>gap_analysis.json</code></td><td>direct/indirect 구분은 유용. 단 노이즈 공고가 근거로 섞임</td></tr>
+      <tr><td><span class="pill warn">참고</span></td><td><code>gap_analysis.json</code></td><td>direct/indirect 구분은 유용. 단 노이즈 공고가 근거로 섞임. 수요 집계의 정본은 <code>portfolio_insights.json</code> 10-05판</td></tr>
     </tbody>
   </table>
   </div>
@@ -602,7 +602,9 @@
         RAGAS 클래스명, LLMISvc YAML 중첩, vLLM custom op 이름 등)을 “검증된 것 / 검증되지 않은 것 / 대조 대상”으로 분리했다.
         <strong>초판 결함이 “검증 없이 그럴듯하게 쓰인 코드”에서 비롯됐으므로 같은 실수를 반복하지 않기 위한 조치다.</strong></li>
       <li><strong>채용시장 매칭 전면 재산출</strong> — 기술 가중치 35% 신설, 경력 2년 → 6년 정정, 코테 파서 연결,
-        원티드 11건·잡코리아 12건 복구, 본문 오염 절단. tier1 0 → 20개사.</li>
+        원티드 11건·잡코리아 12건 복구, 본문 오염 절단. tier1 0 → 20개사(10-05 재교정 후 19개사).</li>
+      <li><strong>(2026-10-05) 집계 결함 4건 교정 + 렉시콘 보강</strong> — <code>LLM 서빙/추론 최적화</code>·<code>GPU 인프라 운영</code> 항목 신설,
+        GPU 최적화는 커널만 세도록 축소, 평가 표현 보강. 자동 집계가 원문 수동 대조(평가 8건·MCP 1건)와 일치하게 됨.</li>
       <li><strong>버전 값 24개를 git 베이스라인과 대조</strong>해 에이전트가 만들어낸 값이 아님을 확인했다
         (원본 <code>research_v2_precise_versions_2026.json</code>에 이미 존재).</li>
     </ul>
@@ -631,8 +633,8 @@
     </p>
   </div>
   <p>
-    같은 종류의 누락이 데이터 인덱스에도 있다. <code>DATA_INDEX.json</code>은 v1 시점에 고정돼 있어
-    <strong>전체 자산의 36%만 커버</strong>한다 — 인덱스를 따라가면 구버전 데이터만 읽게 된다.
+    같은 종류의 누락이 데이터 인덱스에도 있었다. <code>DATA_INDEX.json</code>은 v1 시점에 고정돼 있어
+    <strong>전체 자산의 36%만 커버</strong>했다 — 2026-10-03에 9단계 신뢰 등급 색인으로 재생성했다.
   </p>
 </section>
 
@@ -641,26 +643,30 @@
   <p class="sec-label">공고 원문 전수</p>
   <h2>2026년 한국 LLM 채용시장의 모양</h2>
 
-  <h4>기술 수요 빈도 (공고 등장 수)</h4>
+  <h4>기술 수요 — 자격요건에 등장한 공고 수 (유효 59건, 2026-10-05 재산출)</h4>
   <div class="bars">
-    <div class="bar hl"><span class="lab">LLM</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">40</span></div>
-    <div class="bar"><span class="lab">Python</span><span class="track"><span class="fill" style="width:87.5%"></span></span><span class="val">35</span></div>
-    <div class="bar hl"><span class="lab">Agent / Agentic</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="val">30</span></div>
-    <div class="bar hl"><span class="lab">RAG</span><span class="track"><span class="fill" style="width:47.5%"></span></span><span class="val">19</span></div>
-    <div class="bar hl"><span class="lab">평가 / Benchmark</span><span class="track"><span class="fill" style="width:45%"></span></span><span class="val">18</span></div>
-    <div class="bar"><span class="lab">클라우드</span><span class="track"><span class="fill" style="width:45%"></span></span><span class="val">18</span></div>
-    <div class="bar hl"><span class="lab">고객대면 / FDE</span><span class="track"><span class="fill" style="width:37.5%"></span></span><span class="val">15</span></div>
-    <div class="bar"><span class="lab">Guardrail / 거버넌스</span><span class="track"><span class="fill" style="width:35%"></span></span><span class="val">14</span></div>
-    <div class="bar hl"><span class="lab">AI 코딩도구</span><span class="track"><span class="fill" style="width:32.5%"></span></span><span class="val">13</span></div>
-    <div class="bar"><span class="lab">프롬프트 엔지니어링</span><span class="track"><span class="fill" style="width:32.5%"></span></span><span class="val">13</span></div>
-    <div class="bar"><span class="lab">Kubernetes</span><span class="track"><span class="fill" style="width:27.5%"></span></span><span class="val">11</span></div>
-    <div class="bar"><span class="lab">Tool use / Function calling</span><span class="track"><span class="fill" style="width:27.5%"></span></span><span class="val">11</span></div>
-    <div class="bar"><span class="lab">Observability</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">10</span></div>
-    <div class="bar rare"><span class="lab">온프레미스 / AIRGAP</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="val">8</span></div>
-    <div class="bar rare"><span class="lab">MCP</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="val">6</span></div>
-    <div class="bar rare"><span class="lab">Agent Harness</span><span class="track"><span class="fill" style="width:10%"></span></span><span class="val">4</span></div>
-    <div class="bar"><span class="lab">파인튜닝</span><span class="track"><span class="fill" style="width:10%"></span></span><span class="val">4</span></div>
+    <div class="bar hl"><span class="lab">RAG</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">16</span></div>
+    <div class="bar"><span class="lab">Production Deploy</span><span class="track"><span class="fill" style="width:81.2%"></span></span><span class="val">13</span></div>
+    <div class="bar hl"><span class="lab">Agent / Agentic</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="val">12</span></div>
+    <div class="bar hl"><span class="lab">평가 / Benchmark</span><span class="track"><span class="fill" style="width:50%"></span></span><span class="val">8</span></div>
+    <div class="bar hl"><span class="lab">Claude / Anthropic</span><span class="track"><span class="fill" style="width:43.8%"></span></span><span class="val">7</span></div>
+    <div class="bar hl"><span class="lab">프롬프트 엔지니어링</span><span class="track"><span class="fill" style="width:37.5%"></span></span><span class="val">6</span></div>
+    <div class="bar hl"><span class="lab">FDE / 고객대면</span><span class="track"><span class="fill" style="width:37.5%"></span></span><span class="val">6</span></div>
+    <div class="bar hl"><span class="lab">Agent Orchestration</span><span class="track"><span class="fill" style="width:31.2%"></span></span><span class="val">5</span></div>
+    <div class="bar"><span class="lab">Observability</span><span class="track"><span class="fill" style="width:31.2%"></span></span><span class="val">5</span></div>
+    <div class="bar"><span class="lab">CI/CD</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">4</span></div>
+    <div class="bar"><span class="lab">Vector DB</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">4</span></div>
+    <div class="bar"><span class="lab">LLM 추론 서빙</span><span class="track"><span class="fill" style="width:18.8%"></span></span><span class="val">3</span></div>
+    <div class="bar hl"><span class="lab">LangChain / LangGraph</span><span class="track"><span class="fill" style="width:18.8%"></span></span><span class="val">3</span></div>
+    <div class="bar"><span class="lab">파인튜닝</span><span class="track"><span class="fill" style="width:12.5%"></span></span><span class="val">2</span></div>
+    <div class="bar rare"><span class="lab">MCP</span><span class="track"><span class="fill" style="width:6.2%"></span></span><span class="val">1</span></div>
+    <div class="bar rare"><span class="lab">온프레미스 / AIRGAP</span><span class="track"><span class="fill" style="width:6.2%"></span></span><span class="val">1</span></div>
+    <div class="bar rare"><span class="lab">Agent Harness</span><span class="track"><span class="fill" style="width:6.2%"></span></span><span class="val">1</span></div>
+    <div class="bar"><span class="lab">GPU 인프라 운영</span><span class="track"><span class="fill" style="width:6.2%"></span></span><span class="val">1</span></div>
+    <div class="bar"><span class="lab">양자화</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0</span></div>
+    <div class="bar"><span class="lab">GPU 커널 최적화</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0</span></div>
   </div>
+  <p style="font-size:13.5px;color:var(--ink-soft)">자격요건만 셌다(우대·주요업무 제외). 원티드 13건은 우대사항이 수집되지 않았고, 잡코리아 12건과 NHN은 이미지 공고라 요건 원문이 없다. 희소 자산은 자격요건보다 주요업무에 많다 — MCP 주요업무 4건, 폐쇄망 주요업무 2건.</p>
   <div class="legend">
     <span><i style="background:var(--accent)"></i> 사용자 강점과 겹침</span>
     <span><i style="background:var(--go)"></i> 희소 자산 — 사용자만 보유</span>
@@ -675,7 +681,7 @@
       <tr><td><strong>AI Product / Agent Engineer</strong></td><td class="n">14</td><td class="n">21%</td><td>최대 직군</td></tr>
       <tr><td><strong>Applied AI / FDE / 프리세일즈</strong></td><td class="n">13</td><td class="n">20%</td><td>1년 만에 하나의 직군으로 정착</td></tr>
       <tr><td>ML / LLM Engineer</td><td class="n">10</td><td class="n">15%</td><td></td></tr>
-      <tr><td>AI Infra / MLOps / 추론서빙</td><td class="n">6</td><td class="n">9%</td><td>Rust·Go·CUDA 영역</td></tr>
+      <tr><td>AI Infra / MLOps / 추론서빙</td><td class="n">6</td><td class="n">9%</td><td>Rust·Go·CUDA 영역. 추론 서빙을 자격요건에 적은 3건은 전부 사용자 게이트</td></tr>
       <tr><td>ML Researcher / 최적화·컴파일러</td><td class="n">5</td><td class="n">8%</td><td>3건이 단일 회사</td></tr>
       <tr><td>AI 기획 / PO (비개발)</td><td class="n">5</td><td class="n">8%</td><td></td></tr>
       <tr><td>일반 백엔드 / SI (AI는 우대 한 줄)</td><td class="n">5</td><td class="n">8%</td><td></td></tr>
@@ -690,38 +696,42 @@
     (잡코리아는 본문 추출이 12건 전멸이라 요건 판단 자체가 불가능하다.)
   </p>
 
-  <h3>능력과 프레임워크 사이의 5.7배 간극</h3>
+  <h3>능력과 프레임워크 사이의 간극</h3>
   <p>
-    시장은 <strong>“Agent를 만들 수 있는가”(30건)</strong>를 묻고, <strong>특정 프레임워크 이름(LangChain 7·LangGraph 6·MCP 6)</strong>은 거의 묻지 않는다.
-    같은 역량에 어떤 라벨을 붙이느냐로 공략 시장이 다섯 배 넘게 달라진다. 이것이 이 데이터 전체에서 나오는 가장 실행 가능한 결론이다.
+    시장은 <strong>“Agent를 만들 수 있는가”(자격요건 12건)</strong>를 묻고, <strong>특정 프레임워크 이름(LangChain/LangGraph 자격요건 3건 · MCP 1건)</strong>은 거의 묻지 않는다.
+    같은 역량에 어떤 라벨을 붙이느냐로 공략 시장이 몇 배씩 달라진다. 이것이 이 데이터 전체에서 나오는 가장 실행 가능한 결론이다.
   </p>
 
   <h3>새 병목은 성능이 아니라 신뢰다</h3>
-  <p>평가 18건 + Guardrail·감사로그 14건. 공고가 직접 그렇게 말한다.</p>
+  <p>평가 자격요건 <b>8건</b>(우대 3·주요업무 6) + 관측 자격요건 <b>5건</b> + 보안·감사·거버넌스 자격요건 <b>3~4건</b>(우대 4·주요업무 4). 공고가 직접 그렇게 말한다.</p>
   <blockquote>
     <p>“Agent의 성능과 한계를 체계적으로 측정하기 위한 Benchmark를 설계·구축하고, 이를 기반으로 Agent를 반복적으로 개선”</p>
-    <cite>KRAFTON · AI Agent Engineer</cite>
+    <cite>KRAFTON · AI Agent Engineer · 주요업무</cite>
+  </blockquote>
+  <blockquote>
+    <p>“보안 기본기 (secret redaction, 최소 권한, audit logging, replay protection, tenant 격리)”</p>
+    <cite>오토메타 · AI Agent Engineer · 자격요건</cite>
   </blockquote>
   <blockquote>
     <p>“정답이 하나로 정해지지 않는 학술 작업에서 평가 체계를 세우는 일은 이 분야의 가장 어려운 문제 중 하나입니다. ‘에이전트가 이 작업을 잘 해냈는가’를 판정하는 기준 자체를 만들어야 합니다.”</p>
-    <cite>누리미디어(DBpia) · AI Agent 개발자</cite>
+    <cite>누리미디어(DBpia) · AI Agent 개발자 · 본문 (석사+전문연구요원 게이트)</cite>
   </blockquote>
   <blockquote>
     <p>“자동화에서 어려운 건 실행이 아니라 신뢰이며, AI가 잘못했을 때 되돌릴 수 있게 만드는 것이 본질”</p>
-    <cite>TVING · AI Ops Platform</cite>
+    <cite>TVING · AI Ops Platform · 팀소개 (Kotlin/Java 게이트)</cite>
   </blockquote>
 
-  <h3>AI 코딩도구가 우대에서 자격요건으로 승격됐다 — 13건</h3>
+  <h3>AI 코딩도구가 우대에서 자격요건으로 승격됐다 — 자격요건 9건(8개사)</h3>
   <blockquote>
     <p>“AI(Claude Code·Codex 등)가 만든 코드를 실서비스에 배포하고 운영해 본 경험 <strong>(결과물·PR 링크 제출)</strong>”</p>
     <cite>더블유매치그룹 · 자격요건</cite>
   </blockquote>
   <blockquote>
     <p>“<strong>AI를 도구가 아니라 인력처럼 쓰는 사람</strong>… 챗봇에게 질문해 본 수준이 아니라, 반복 업무를 관찰해서 정형화하고, 프롬프트와 스크립트로 사람 손을 걷어낸 경험”</p>
-    <cite>파인우드리빙</cite>
+    <cite>파인우드리빙 · 자격요건 (데이터 분석가 직무)</cite>
   </blockquote>
   <p>
-    사용자의 <strong>“반복 업무를 자체 스킬 개발로 반자동화”</strong>가 이 13건에 정면으로 꽂힌다.
+    사용자의 <strong>“반복 업무를 자체 스킬 개발로 반자동화”</strong>가 이 9건에 정면으로 꽂힌다(일부는 비AI 직무·게이트 공고).
     그런데 현재 이력서 표현으로는 <strong>리더십 신호가 아니라 개인 생산성 도구로 읽힌다.</strong>
     “스킬 몇 개, 어떤 업무, 몇 명이 썼고, 무슨 시간을 줄였나”가 들어가야 한다.
   </p>
@@ -801,32 +811,35 @@
   <h2>금광과 낭비는 둘 다 예상 밖에 있었다</h2>
   <p>
     사용자 보유 역량의 자기평가 등급과 공고의 실제 요구를 교차시키면 세 구역으로 갈린다.
-    주목할 점은 <strong>★★★ 자산 중 일부가 낭비 구역에 있고, 등급조차 매겨지지 않은 영역이 최우선 보강 대상</strong>이라는 것이다.
+    주목할 점은 <strong>★★★ 자산 중 일부가 낭비 구역에 있고, 사용자 제공 목록에 없던 영역(평가)이 최우선 보강 대상</strong>이라는 것이다.
   </p>
 
   <div class="duo">
     <div class="card">
-      <h4 style="color:var(--go)">금광 — 희소하고, 공고에 단어 그대로 있다</h4>
+      <h4 style="color:var(--go)">희소 자산 — 공고에 단어 그대로 있다 (주로 주요업무·우대)</h4>
       <ul>
-        <li><strong>MCP (6건 — 전수 확인 일치)</strong> — 연합인포맥스(자격요건+우대, strong), 케인앤클루(자격요건 <strong>11회 언급</strong>, strong), TVING(우대+기술스택, strong), 마드라스체크·알프레드·Enhans(본문, medium)</li>
-        <li><strong>AIRGAP·폐쇄망 — strong 3 + adjacent 2</strong><br>
+        <li><strong>MCP (7건)</strong> — 자격요건 1: 연합인포맥스(신입·수습 6개월) / 우대 2: 케인앤클루(경력 10년↑), TVING(Kotlin/Java 게이트) /
+          <strong>주요업무 4: 알프레드(95.0)·마드라스체크(94.4)</strong>·Enhans·누리미디어(석사 게이트). 케인앤클루 본문의 MCP 언급은 3회</li>
+        <li><strong>AIRGAP·폐쇄망 — strong 3 + adjacent 2</strong> (자격요건 1 · 우대 1 · 주요업무 2 · 본문 1)<br>
           <strong>strong</strong>: 애자일소다 “온프레미스·<em>폐쇄망(air-gapped)</em> 환경에서 AI Agent를 개발하고 안정적으로 운영”, 퀀텀에이아이 “<em>폐쇄망(On-premise)</em> 시스템 아키텍처 설계 역량 보유자”, [주요SI업체] “팔란티어 apollo를 통해 클라우드·온프레미스·<em>폐쇄망</em> 어디서든 자동 배포”<br>
           <strong>adjacent</strong>(단어 없음): 핀커스코리아 <code>On-Premise</code>만 / 다키클라우드 <code>Private Cloud</code>·<code>소버린</code>만</li>
-        <li><strong>Agent Harness (5건, 단어 그대로)</strong> — KRAFTON <strong>10회</strong>(“Planning, Memory, Tool Use, Loop, Evaluation, Meta-Harness”), 케인앤클루 <strong>8회</strong>, 넥스트증권 2회, 누리미디어 1회, <strong>+ OpenAI Applied AI Engineer</strong> “build prototypes, <em>evaluation harnesses</em>, reference implementations”</li>
-        <li><strong>AI 코딩도구·반자동화 (13건)</strong> — 자격요건으로 승격. 이력서에서 가장 저평가된 항목</li>
+        <li><strong>Agent Harness (5건)</strong> — 자격요건 1: OpenAI Applied AI Engineer / 우대 3: KRAFTON(“Planning, Memory, Tool Use, Loop, Evaluation, Meta-Harness”)·케인앤클루·넥스트증권 / 본문 1: 누리미디어</li>
+        <li><strong>AI 코딩도구·반자동화 (자격요건 9건 · 우대 3건)</strong> — 이력서에서 가장 저평가된 항목</li>
       </ul>
     </div>
     <div class="card">
       <h4 style="color:var(--strike)">낭비 — ★★★인데 시장이 묻지 않는다</h4>
       <ul>
-        <li><strong>LLaMA·SD 파인튜닝 ★★★</strong> → 직접 요구 <strong>1건</strong></li>
+        <li><strong>LLaMA·SD 파인튜닝 ★★★</strong> → 자격요건 <strong>2건</strong> (넥스트증권·케인앤클루, 둘 다 경력 게이트)</li>
         <li><strong>Hugging Face 생태계 ★★★</strong> → 명시 수요 <strong>0건</strong></li>
-        <li><strong>Quantization / GGUF</strong> → 직접 요구 <strong>0건</strong> (우대 2건, 온디바이스 기업)</li>
-        <li><strong>CUDA / Triton 저수준</strong> → 직접 요구 <strong>0건</strong> (우대 3건)</li>
-        <li><strong>Ray · Triton Server</strong> → 수요 <strong>0~1건</strong></li>
+        <li><strong>Quantization / GGUF</strong> → 자격요건 <strong>0건</strong> (우대 4건 — 에너자이·다겸, 코테/석사 게이트)</li>
+        <li><strong>CUDA / Triton 커널</strong> → 자격요건 <strong>0건</strong> (우대 3건 — 에너자이·다겸)</li>
+        <li><strong>Ray · Triton Inference Server</strong> → 도구 지정은 복스에이아이 우대 1건(“vLLM, Triton 등 LLM 추론 서빙 인프라 운영 경험”)</li>
+        <li>단 <strong>LLM 추론 서빙 일반</strong>은 자격요건 <strong>3건</strong> — 넥스트증권(ML 4년↑)·세종분석연구원(5년↑)·모레(Rust/Go). 낭비는 아니지만 지금 바로 뚫을 좌석은 적다</li>
       </ul>
       <p style="font-size:13.5px;margin-top:12px;color:var(--ink-soft)">
-        단 <strong>AIRGAP과 MCP는 “낭비”가 아니다.</strong> 빈도는 낮지만 요구처가 전부 질 높은 고연봉 공고다 — 저빈도 고배당이다.
+        단 <strong>AIRGAP과 MCP는 “낭비”가 아니다.</strong> 자격요건은 각 1건뿐이지만, 점수 최상위 기업(알프레드·마드라스체크·애자일소다)의
+        <strong>주요업무</strong>에 있다 — 입사 후 하는 일을 증명하는 포트폴리오 소재다.
       </p>
     </div>
   </div>
@@ -836,44 +849,44 @@
   <table>
     <thead><tr><th>영역</th><th class="n">수요</th><th>사용자</th><th>판단</th></tr></thead>
     <tbody>
-      <tr><td class="co">Evaluation / Benchmark</td><td class="n">18 (실질 8+ 직접)</td><td>자기평가 등급 <strong>자체가 없음</strong></td><td><span class="pill go">최우선</span> 하드웨어 제약 0, 한국어 공개 데이터 전무</td></tr>
+      <tr><td class="co">Evaluation / Benchmark</td><td class="n">자격 8 · 우대 3 · 업무 6</td><td>제공 목록엔 없음 (하네스 ★★★에서 ★★ 추론)</td><td><span class="pill go">최우선</span> 하드웨어 제약 거의 없음(로컬 심판은 양자화), 한국어 공개 데이터 전무</td></tr>
       <tr><td class="co">Production Deploy·운영</td><td class="n">거의 전 공고</td><td>명시 등급 없음</td><td><span class="pill go">서술만으로 해결</span></td></tr>
-      <tr><td class="co">Observability (Langfuse)</td><td class="n">10</td><td>★</td><td><span class="pill go">저비용 고효과</span></td></tr>
+      <tr><td class="co">Observability · 보안·감사</td><td class="n">자격 5 · 자격 3~4</td><td>★ (추론)</td><td><span class="pill go">저비용 고효과</span> 오토메타 자격요건 “audit logging, tenant 격리”</td></tr>
       <tr><td class="co">Go</td><td class="n">오염 <span class="pill stop">정정</span></td><td>★</td><td><span class="pill warn">중기</span> 초판 “15건”은 추천 포지션 오염 수치. <strong>실제 필수 요구는 모레·다키클라우드 2곳</strong>이고 둘 다 연봉상위 2~5% → <strong>건수는 적지만 진입 가치는 유효</strong></td></tr>
       <tr><td class="co">Java / Spring</td><td class="n">오염 <span class="pill stop">정정</span></td><td>★</td><td><span class="pill stop">선택적 포기</span> 초판 “16/6건”은 오염. 절단 후 상위권 탈락. <strong>실제 필수는 TVING(Kotlin/Java/Spring) 등 소수</strong> → 포기 판단은 유지되나 근거는 “수요가 많아서”가 아니라 “스택이 안 맞아서”</td></tr>
-      <tr><td class="co">리더십 · 멘토링</td><td class="n">7 (최다 갭)</td><td>없음</td><td><span class="pill go">최저비용</span> 코드리뷰·온보딩 문서 이력으로 서술 가능</td></tr>
+      <tr><td class="co">리더십 · 멘토링</td><td class="n">자격 0 · 우대 5</td><td>없음</td><td><span class="pill go">최저비용</span> 코드리뷰·온보딩 문서 이력으로 서술 가능</td></tr>
       <tr><td class="co">비즈니스 임팩트 정량화</td><td class="n">FDE 전체 암묵 요건</td><td>없음</td><td><span class="pill go">비용 0</span> 기존 프로젝트 재서술</td></tr>
     </tbody>
   </table>
   </div>
 
   <div class="callout go">
-    <span class="k">두 분석이 독립적으로 같은 결론에 도달했다</span>
+    <span class="k">2026-10-05 재판정 — 최우선 투자는 평가로 바뀌었다</span>
     <p>
-      채용공고 분석은 희소 자산 1·2위로 <strong>MCP와 AIRGAP</strong>을 꼽았다.
-      기술 리서치 분석은 투자효율 1·2위로 <strong>“MCP Streamable HTTP 게이트웨이”</strong>와
-      <strong>“AIRGAP 온프레미스 K8s 번들”</strong>을 꼽았다. 서로 다른 데이터, 서로 모르는 분석,
-      같은 답. 여기에 투자하는 것이 가장 안전하다.
+      10-03에는 채용공고 분석과 기술 리서치 분석이 독립적으로 <strong>MCP와 AIRGAP</strong>을 투자효율 1·2위로 꼽았다.
+      그러나 원문 섹션을 대조하니 두 자산 모두 <strong>자격요건은 1건씩</strong>이었다. 희소 자산이라는 판단은 유효하지만,
+      최우선 투자는 자격요건 8건인 <strong>평가(S1 K-AgentEval)</strong>, 그다음은 관측·보안·감사가 자격요건에 반복되는
+      <strong>거버넌스(S2 AgentLedger)</strong>로 바뀌었다. 정본: <code>PORTFOLIO_PROJECTS.md</code> v2.
     </p>
   </div>
 </section>
 
 <!-- ============ 6 ============ -->
 <section id="targets">
-  <p class="sec-label">재랭킹 · 2026-10-03 재산출</p>
+  <p class="sec-label">재랭킹 · 2026-10-05 재산출</p>
   <h2>기업 타깃 — 매칭 점수를 버리고 다시 세운 순서</h2>
   <p>
     기존 매칭 점수는 형식 요건만 보고 기술을 전혀 보지 않았다. <strong>새 공식으로 76건 전체를 재계산</strong>했다
-    (기술스택 35% · 직무 25% · 경력 20% · 학력 10% · 전형 10% + 하드게이트 배수). 점수 범위는 <strong>5.9~95.7%</strong>로
+    (기술스택 35% · 직무 25% · 경력 20% · 학력 10% · 전형 10% + 하드게이트 배수). 점수 범위는 <strong>6.0~95.0%</strong>로
     하한이 사라졌고, 노이즈 6건·중복 11건·하드게이트 11건이 실제로 아래로 떨어졌다.
   </p>
 
   <div class="callout go">
     <span class="k">재산출이 바꾼 것</span>
     <p>
-      <strong>tier1(강력추천)이 0건 → 20개사</strong>로 복구됐다. 초판이 지적한 대로 공란의 원인은 시장 사실이 아니라 파서 결함이었다.
+      <strong>tier1(강력추천)이 0건 → 19개사</strong>(10-05 재교정 기준)로 복구됐다. 초판이 지적한 대로 공란의 원인은 시장 사실이 아니라 파서 결함이었다.
       그리고 <strong>현대카드가 52.0% → 89.9%로 올라 1순위가 됐다</strong> — 학력 파싱 실패로 최하위권에 묻혀 있던
-      <strong>데이터셋 내 유일한 국내 대기업 AI 엔지니어 좌석</strong>이다. 반대로 노이즈였던 팜스코는 87.5% → 17.5%,
+      <strong>데이터셋 내 유일한 국내 대기업 AI 엔지니어 좌석</strong>이다. 반대로 노이즈였던 팜스코는 87.5% → 14.1%,
       동일캔바스 87.5% → 13.0%로 정리됐다.
     </p>
   </div>
@@ -889,18 +902,18 @@
     <tbody>
       <tr><td class="n">1</td><td class="co">현대카드<br><span style="font-weight:400">AI Engineer</span></td><td class="n">89.9</td><td>대기업 (금액 미명시)</td><td>3년↑ ✓</td><td class="n">85</td><td><strong>필수 자격요건이 사용자 스택과 거의 완전 일치</strong> — “Prompt Engineering, RAG 구축 또는 Agent Framework(LangChain, LangGraph) 활용 경험” + Python/HiveQL·SQL. <strong>학사 이상(석박사는 우대만)</strong>. 기술매칭 90.5%. <span class="pill stop">구 52.0 → 89.9</span></td></tr>
       <tr><td class="n">2</td><td class="co">애자일소다<br><span style="font-weight:400">AI Agent Platform Engineer</span></td><td class="n">91.6</td><td><strong>연봉상위 6~10% + 스톡옵션</strong></td><td>3년↑ ✓</td><td class="n">75</td><td><strong>AIRGAP ★★★ 정면 매치</strong>. 자격요건 Python REST API·React·PostgreSQL·LLM/RAG <strong>4항목 전부 보유</strong>. KOSDAQ 상장. 희소역량 레버리지 최대</td></tr>
-      <tr><td class="n">3</td><td class="co">마드라스체크(플로우)<br><span style="font-weight:400">[AI Work Agent] FDE</span></td><td class="n">94.4</td><td><strong>연봉상위 6~10%</strong></td><td>4년↑ ✓</td><td class="n">75</td><td><strong>FDE ★★★ + MCP ★★★ 동시 매치.</strong> 사용자 ‘고객 제안서·PT’ 경력이 직무 정의 그 자체</td></tr>
-      <tr><td class="n">4</td><td class="co">알프레드<br><span style="font-weight:400">AI Agent Engineer (5년+)</span></td><td class="n">95.0</td><td>스톡옵션</td><td>5~11년 ✓</td><td class="n">75</td><td>MCP + A2A + RAG + FastAPI. <strong>“5년+” 요구라 연차 프리미엄 인정 가능.</strong> 점수 2위</td></tr>
+      <tr><td class="n">3</td><td class="co">마드라스체크(플로우)<br><span style="font-weight:400">[AI Work Agent] FDE</span></td><td class="n">94.4</td><td><strong>연봉상위 6~10%</strong></td><td>4년↑ ✓</td><td class="n">75</td><td><strong>FDE ★★★ + MCP ★★★ 동시 매치</strong>(MCP 서버 개발은 주요업무, 자격요건에 OAuth·권한). 사용자 ‘고객 제안서·PT’ 경력이 직무 정의 그 자체</td></tr>
+      <tr><td class="n">4</td><td class="co">알프레드<br><span style="font-weight:400">AI Agent Engineer (5년+)</span></td><td class="n">95.0</td><td>스톡옵션</td><td>5~11년 ✓</td><td class="n">75</td><td>MCP + A2A(주요업무) + RAG + FastAPI. <strong>“5년+” 요구라 연차 프리미엄 인정 가능.</strong> 점수 1위</td></tr>
       <tr><td class="n">5</td><td class="co">오토메타<br><span style="font-weight:400">AI Agent Engineer</span></td><td class="n">86.5</td><td><strong>연봉상위 6~10%</strong></td><td>3~10년 ✓</td><td class="n">75</td><td>연차 밴드가 6년을 정확히 포함. 순수 AI Agent 좌석, 재택</td></tr>
-      <tr><td class="n">6</td><td class="co">KRAFTON<br><span style="font-weight:400">AI Agent Engineer (2년 이상)</span></td><td class="n"><strong>95.7</strong></td><td>대기업 (평균 9,614만)</td><td>2년↑ ✓</td><td class="n">75 ⚠️</td><td><strong>데이터셋 최고 매칭</strong>(기술 95%). Agent Harness 10회. 학력무관. <span class="pill warn">리스크</span> <strong>전형절차가 JD에 없고 대형 게임사는 통상 코딩테스트를 운영한다</strong> — 사용자 최대 기피 요건이 숨어 있을 가능성</td></tr>
-      <tr><td class="n">7</td><td class="co">[주요SI업체]<br><span style="font-weight:400">Forward Deployed Engineer</span></td><td class="n">87.8</td><td>회사 내규</td><td>3~16년 ✓</td><td class="n"><strong>100</strong></td><td>폐쇄망 배포 역량을 <strong>지원자격에 명시</strong>. <strong>전형이 “서류→면접”으로 확인된 최상위 공고.</strong> 리스크: 기업명 미공개(헤드헌터 중개)</td></tr>
-      <tr><td class="n">8</td><td class="co">복스에이아이<br><span style="font-weight:400">Forward Deployed Engineer</span></td><td class="n">87.5</td><td>스톡옵션</td><td><strong>전 연차 오픈</strong></td><td class="n"><strong>100</strong></td><td>“서류 → 1차 → 2차 → 레퍼런스 체크”로 <strong>코테 없음 확인</strong>. 같은 회사 Agent Infrastructure Engineer(79.5) 동시 지원 가능</td></tr>
-      <tr><td class="n">9</td><td class="co">케인앤클루컨설팅<br><span style="font-weight:400">AI Research Engineer</span></td><td class="n">79.2</td><td><strong>7,000~9,000만원 (유일한 구체 금액)</strong></td><td>미명시</td><td class="n">75</td><td><strong>MCP + Agent Harness를 자격요건에 동시 명시한 유일한 공고</strong> + 파인튜닝까지 요구. 기술 demand 25.0으로 데이터셋 최대, 희소 가산 만점. 리스크: 소기업 36명</td></tr>
-      <tr><td class="n">10</td><td class="co">퀀텀에이아이<br><span style="font-weight:400">테크니컬 프리세일즈 엔지니어</span></td><td class="n">86.9</td><td>회사 내규</td><td>5년↑ ✓</td><td class="n">85</td><td><strong>폐쇄망 + FDE/프리세일즈 + sLLM</strong> — 사용자 ★★★ 두 개가 동시에 걸리는 희귀 좌석. “서류 → 1차 실무 → 2차 임원”</td></tr>
+      <tr><td class="n">6</td><td class="co">KRAFTON<br><span style="font-weight:400">AI Agent Engineer (2년 이상)</span></td><td class="n"><strong>94.8</strong></td><td>대기업 (평균 9,614만)</td><td>2년↑ ✓</td><td class="n">75 ⚠️</td><td><strong>점수 2위</strong>(1위 알프레드 95.0). Agent Harness·Benchmark 우대. 학력무관. <span class="pill warn">리스크</span> <strong>전형절차가 JD에 없고 대형 게임사는 통상 코딩테스트를 운영한다</strong> — 사용자 최대 기피 요건이 숨어 있을 가능성</td></tr>
+      <tr><td class="n">7</td><td class="co">[주요SI업체]<br><span style="font-weight:400">Forward Deployed Engineer</span></td><td class="n">85.7</td><td>회사 내규</td><td>3~16년 ✓</td><td class="n"><strong>100</strong></td><td>폐쇄망 배포 역량을 <strong>지원자격에 명시</strong>. <strong>전형이 “서류→면접”으로 확인된 최상위 공고.</strong> 리스크: 기업명 미공개(헤드헌터 중개)</td></tr>
+      <tr><td class="n">8</td><td class="co">복스에이아이<br><span style="font-weight:400">Forward Deployed Engineer</span></td><td class="n">89.6</td><td>스톡옵션</td><td><strong>전 연차 오픈</strong></td><td class="n"><strong>100</strong></td><td>“서류 → 1차 → 2차 → 레퍼런스 체크”로 <strong>코테 없음 확인</strong>. 자격요건 “LLM 프롬프팅과 출력 평가에 대한 노하우”. 같은 회사 Agent Infrastructure Engineer(80.5, vLLM 서빙 우대) 동시 지원 가능</td></tr>
+      <tr><td class="n">9</td><td class="co">케인앤클루컨설팅<br><span style="font-weight:400">AI Research Engineer</span></td><td class="n">79.0</td><td><strong>7,000~9,000만원 (유일한 구체 금액)</strong></td><td>10~20년 ✗</td><td class="n">75</td><td>MCP·Agent Harness·LLM 관측을 <strong>우대</strong>(자격요건 목록 안의 “…우대” 항목), 파인튜닝·LLM 출력 평가는 자격요건. <span class="pill warn">리스크</span> <strong>경력 10년 이상</strong>(헤드헌터 대리 공고), 소기업 36명</td></tr>
+      <tr><td class="n">10</td><td class="co">퀀텀에이아이<br><span style="font-weight:400">테크니컬 프리세일즈 엔지니어</span></td><td class="n">82.1</td><td>회사 내규</td><td>5년↑ ✓</td><td class="n">85</td><td><strong>폐쇄망(우대) + FDE/프리세일즈 + sLLM</strong> — 사용자 ★★★ 두 개가 동시에 걸리는 희귀 좌석. RFP·C-Level PT는 주요업무. “서류 → 1차 실무 → 2차 임원”</td></tr>
       <tr><td class="n">11</td><td class="co">어쎈드<br><span style="font-weight:400">AI Engineer ㅣ Research Agent Systems</span></td><td class="n">90.6</td><td>미명시</td><td>2~7년 ✓</td><td class="n">75</td><td>연차 밴드 정확 일치 + Agent 좌석. <span class="pill warn">리스크</span> 설립 3년 이하 — 연봉·안정성 신호 전무</td></tr>
-      <tr><td class="n">12</td><td class="co">Enhans<br><span style="font-weight:400">Product Engineer (AgentOS)</span></td><td class="n">86.5</td><td>미명시</td><td>5년↑ ✓</td><td class="n">75</td><td>자격요건에 <strong>FastAPI 명시</strong> + Multi-Agent + LangChain/LangGraph + MCP</td></tr>
+      <tr><td class="n">12</td><td class="co">Enhans<br><span style="font-weight:400">Product Engineer (AgentOS)</span></td><td class="n">84.5</td><td>미명시</td><td>5년↑ ✓</td><td class="n">75</td><td>자격요건에 <strong>FastAPI 명시</strong>(Spring Boot와 택일) + Spark/SparkSQL. 주요업무에 Multi-Agent·MCP 연동</td></tr>
       <tr><td class="n">13</td><td class="co">NHN<br><span style="font-weight:400">LLM 기술 개발 (LLM/Agent)</span></td><td class="n">85.2</td><td>회사 내규 (평균 11,122만)</td><td>2년↑ ✓</td><td class="n">75</td><td>중견 900명 코스피 + 학력무관 + 판교. <span class="pill warn">리스크</span> <strong>공고 본문이 이미지 1장이라 요건 원문이 없다</strong> — 기술매칭 신뢰도 <code>low</code>(상한 65% 적용). 점수 대부분이 직무·연차·학력에서 나온 값</td></tr>
-      <tr><td class="n">14</td><td class="co">베스핀글로벌(Bespin)<br><span style="font-weight:400">AI Agent 개발자</span></td><td class="n">81.1</td><td><strong>연봉상위 2~5% (최상위 밴드)</strong></td><td>9~16년 ✗</td><td class="n">75</td><td>연봉 밴드 최상위 + <strong>“학사 이상” 명시로 통과</strong>. <span class="pill warn">리스크</span> 요구 하한 9년 &gt; 전체 6년 — AI 전담 2년 + 하네스/AIRGAP 실적으로 메꿔야 함</td></tr>
+      <tr><td class="n">14</td><td class="co">베스핀글로벌(Bespin)<br><span style="font-weight:400">AI Agent 개발자</span></td><td class="n">80.5</td><td><strong>연봉상위 2~5% (최상위 밴드)</strong></td><td>9~16년 ✗</td><td class="n">75</td><td>연봉 밴드 최상위 + <strong>“학사 이상” 명시로 통과</strong>. <span class="pill warn">리스크</span> 요구 하한 9년 &gt; 전체 6년 — AI 전담 2년 + 하네스/AIRGAP 실적으로 메꿔야 함</td></tr>
       <tr><td class="n">15</td><td class="co">OpenAI<br><span style="font-weight:400">Forward Deployed Engineer — Seoul</span></td><td class="n">88.2</td><td>글로벌 최상위</td><td>5년+ ✓</td><td class="n">75</td><td>FDE + evaluation harness. <span class="pill stop">리스크</span> <strong>영어 업무 필수</strong>, 경쟁률 극단, “production-grade code across frontend and backend” 수준 요구</td></tr>
     </tbody>
   </table>
@@ -908,12 +921,13 @@
 
   <h4>차순위 (16~22위, 조건부)</h4>
   <p>
-    신약개발 AI/ML+LLM/Agent <span class="num">86.5</span>(단 경력 8~15년) · 데이원컴퍼니 AX Principal <span class="num">84.0</span> ·
+    신약개발 AI/ML+LLM/Agent <span class="num">78.2</span>(단 경력 8~15년) · 데이원컴퍼니 AX Principal <span class="num">84.0</span> ·
     BJAK AI Finance Agent <span class="num">83.7</span>(과제 전형) · Anthropic Applied AI Architect <span class="num">82.5</span>(영어) ·
-    하이텔레서비스 <span class="num">81.7</span>(기획 직무) · OpenAI Applied AI Engineer <span class="num">80.5</span>(Harness) ·
-    더블유매치그룹 AI 네이티브 PO <span class="num">80.0</span>(3일 유료 과제 + 2시간 라이브) ·
-    스페이스에이아이 오픈소스·Benchmark <span class="num">79.6</span> · 다키클라우드코리아 <span class="num">78.2</span>(7년↑) ·
-    누아 <span class="num">77.7</span> · 넥스트증권 <span class="num">77.3</span>(Harness) ·
+    하이텔레서비스 <span class="num">81.1</span>(기획 직무) · OpenAI Applied AI Engineer <span class="num">80.5</span>(Harness) ·
+    복스에이아이 Agent Infrastructure <span class="num">80.5</span>(vLLM 서빙 우대) ·
+    스페이스에이아이 오픈소스·Benchmark <span class="num">80.1</span> · 다키클라우드코리아 <span class="num">77.8</span>(Go·7년↑) ·
+    누아 <span class="num">77.7</span> · 넥스트증권 <span class="num">75.9</span>(평가·추론 서빙 필수, 단 ML 4년↑) ·
+    더블유매치그룹 AI 네이티브 PO <span class="num">73.0</span>(3일 유료 과제 + 2시간 라이브) ·
     메타넷글로벌 FDE <span class="num">77.0</span>(요건 원문 부재) · 핀커스코리아 <span class="num">76.4</span>(8년↑) ·
     아이에프에이 RAG 백엔드 <span class="num">74.9</span>(요건 원문 부재)
   </p>
@@ -923,11 +937,11 @@
   <table>
     <thead><tr><th>사유</th><th>대상 (괄호 = 재산출 점수)</th></tr></thead>
     <tbody>
-      <tr><td class="co">석사 필수</td><td>Mistral <span class="num">19.3</span> · 딥파인 <span class="num">20.5</span> · 누리미디어 <span class="num">6.4</span> · 다겸 <span class="num">5.9</span></td></tr>
-      <tr><td class="co">코딩테스트 명시</td><td>에너자이 3건 <span class="num">51.8 / 53.6 / 57.1</span> — 전형 원문 확인됨</td></tr>
-      <tr><td class="co">미보유 언어 필수</td><td>모레 Rust·Go <span class="num">42.9</span> · TVING Kotlin/Java/Spring <span class="num">42.0</span><br><span style="color:var(--ink-soft)">단 TVING은 MCP를 우대+기술스택에 명시 → 언어 학습 의지가 있다면 중기 후보</span></td></tr>
-      <tr><td class="co">고용형태</td><td>네오플 계약직 12개월 <span class="num">52.1</span> · 리팟 계약직 옵션 <span class="num">37.2</span> · micro1 2건 <span class="num">51.7 / 36.0</span>(실질 RL 환경 라벨링) · 연합인포맥스 신입+수습 6개월 <span class="num">51.7</span> · 비아이매트릭스 신입 <span class="num">23.2</span> · 케이앤에스엉클즈 3,000만원 <span class="num">54.8</span> · JYP 인턴 <span class="num">44.6</span></td></tr>
-      <tr><td class="co">노이즈 6건</td><td>팜스코 <span class="num">17.5</span> · WeWork India <span class="num">16.2</span> · 그린테크 <span class="num">13.1</span> · 동일캔바스 <span class="num">13.0</span> · 유인시스 <span class="num">11.9</span> · 뉴프린텍 <span class="num">11.0</span></td></tr>
+      <tr><td class="co">석사 필수</td><td>Mistral <span class="num">19.3</span> · 딥파인 <span class="num">20.6</span> · 누리미디어 <span class="num">6.4</span> · 다겸 <span class="num">6.0</span></td></tr>
+      <tr><td class="co">코딩테스트 명시</td><td>에너자이 3건 <span class="num">47.8 / 52.9 / 56.3</span> — 전형 원문 확인됨</td></tr>
+      <tr><td class="co">미보유 언어 필수</td><td>모레 Rust·Go <span class="num">43.8</span> · TVING Kotlin/Java/Spring <span class="num">42.0</span><br><span style="color:var(--ink-soft)">단 TVING은 MCP를 우대·주요업무에 명시 → 언어 학습 의지가 있다면 중기 후보</span></td></tr>
+      <tr><td class="co">고용형태</td><td>네오플 계약직 12개월 <span class="num">52.1</span> · 리팟 계약직 옵션 <span class="num">43.2</span> · micro1 2건 <span class="num">51.7 / 36.0</span>(실질 RL 환경 라벨링) · 연합인포맥스 신입+수습 6개월 <span class="num">51.7</span> · 비아이매트릭스 신입 <span class="num">23.2</span> · 케이앤에스엉클즈 3,000만원 <span class="num">50.7</span> · JYP 인턴 <span class="num">44.6</span></td></tr>
+      <tr><td class="co">노이즈 6건</td><td>팜스코 <span class="num">14.1</span> · WeWork India <span class="num">16.2</span> · 그린테크 <span class="num">13.1</span> · 동일캔바스 <span class="num">13.0</span> · 유인시스 <span class="num">11.9</span> · 뉴프린텍 <span class="num">11.0</span></td></tr>
       <tr><td class="co">의사결정 필요</td><td><strong>한국쓰리엠</strong> — 노이즈 규칙에는 해당하나(화학·소비재 전직군 공채) 확정 목록에 없어 <code>_noise_candidate</code>로만 표기. 승격 시 유효 JD 59 → 58</td></tr>
     </tbody>
   </table>
@@ -983,7 +997,7 @@
     <thead><tr><th>항목</th><th>설계서</th><th>실제</th></tr></thead>
     <tbody>
       <tr><td>기간</td><td>10~13주</td><td><strong>5인 팀 전제.</strong> 1인 직렬 16~24주 풀타임 / 재직 중 8~12개월</td></tr>
-      <tr><td>GPU</td><td>최소 RTX 4090 24GB</td><td>목표치는 <strong>H100 80GB × 2</strong> 기준. NVFP4는 Blackwell 필수라 4090으로 핵심 산출물 생성 불가</td></tr>
+      <tr><td>GPU</td><td>최소 RTX 4090 24GB</td><td>목표치는 <strong>H100 80GB × 2</strong> 기준. 사용자 실제 장비는 <strong>RTX 5060 Ti 16GB</strong>(sm_120, 데스크톱 점유 후 실가용 ~13GB) + WSL2 — MPS 없음, NVML 프로세스별 메모리 N/A(WDDM)</td></tr>
       <tr><td>오토스케일</td><td>Karpenter NodePool</td><td><strong>AWS EC2 spot 전제</strong> → 사용자 원 요구인 “로컬 MLOps”와 정면 충돌</td></tr>
       <tr><td>목표 수치</td><td>12,000 tok/s · N≤4096 · 99.5% uptime</td><td>1인이 증명 불가. 측정 방법에 답 못 하면 <strong>역풍</strong></td></tr>
     </tbody>
@@ -995,23 +1009,25 @@
   <table>
     <thead><tr><th>모듈</th><th>단일 GPU 가능성</th><th>시장 직접 수요</th><th>판정</th></tr></thead>
     <tbody>
-      <tr><td class="co">P3 평가</td><td>제약 사실상 <strong>0</strong></td><td>18건 (실질 8+ 직접)</td><td><span class="pill go">1순위</span> 한국어 LLM-as-judge 공개 데이터 전무 = 공백 최대</td></tr>
-      <tr><td class="co">P5 스트리밍</td><td>전부 가능</td><td>7건 + MCP 6건</td><td><span class="pill go">2순위</span> 사용자 FastAPI·MCP 자산 직결</td></tr>
-      <tr><td class="co">P4 MLOps</td><td>kind/k3s로 대부분</td><td>10건</td><td><span class="pill go">3순위</span> AIRGAP 번들로 재구성하면 희소성 최상</td></tr>
-      <tr><td class="co">P1 양자화</td><td>4090 가능 (NVFP4만 5090)</td><td><strong>0건</strong></td><td><span class="pill warn">축소</span> 한국어 열화 곡선 측정으로만 가치</td></tr>
-      <tr><td class="co">P6 통합</td><td>목표 하향 필요</td><td>—</td><td><span class="pill warn">재정의</span> “1 GPU 256 스트림”으로 내릴 것</td></tr>
-      <tr><td class="co">P2 GPU 저수준</td><td><strong>FA3=Hopper 전용, TensorRT-LLM은 4090 공식 미지원</strong></td><td><strong>0건</strong></td><td><span class="pill stop">범위 축소 필수</span> 넓히면 장비 없이 거짓말이 됨</td></tr>
+      <tr><td class="co">P3 평가</td><td>가능 (로컬 심판은 7B 양자화 또는 3B)</td><td>자격 8 · 우대 3 · 업무 6</td><td><span class="pill go">1순위</span> → S1 K-AgentEval. 한국어 LLM-as-judge 공개 데이터 전무 = 공백 최대</td></tr>
+      <tr><td class="co">P4 관측·거버넌스</td><td>가능 (DCGM 대신 <code>nvidia-smi power.draw</code>)</td><td>관측 자격 5 · 보안·감사 자격 3~4</td><td><span class="pill go">2순위</span> → S2 AgentLedger</td></tr>
+      <tr><td class="co">P6 통합 (멀티테넌트 서빙)</td><td>조건부 — vLLM의 sm_120 동작은 리서치 없음, 2~3일 환경 검증 선행</td><td>추론 서빙 자격 3 (전부 게이트) · GPU 인프라 자격 1</td><td><span class="pill warn">재정의</span> → A1 SharedGPU: 16GB 한 장의 밀도·간섭·귀속</td></tr>
+      <tr><td class="co">P5 스트리밍</td><td>전부 가능</td><td>실시간 자격 2 · MCP 자격 1(주요업무 4)</td><td><span class="pill warn">흡수</span> → A2 MCP-Gate에 SSE·재개를, A1에 admission·취소 회수를</td></tr>
+      <tr><td class="co">P4 MLOps (에어갭)</td><td>GPU Operator·DCGM·Cilium의 WSL2 동작은 리서치 없음</td><td>폐쇄망 자격 1 · 우대 1 · 업무 2</td><td><span class="pill warn">재설계</span> → A3 AirgapStack: Docker Compose 오프라인 번들</td></tr>
+      <tr><td class="co">P1 양자화</td><td>7–8B INT4/FP8 가능, FP16 8B는 13GB 초과</td><td><strong>자격 0</strong> (우대 4)</td><td><span class="pill warn">축소</span> A1의 밀도 축(수단)으로만</td></tr>
+      <tr><td class="co">P2 GPU 저수준</td><td><strong>FA3=Hopper 전용(sm_120 불가)</strong>. TensorRT-LLM은 sm120 공식 지원</td><td><strong>자격 0</strong> (우대 3)</td><td><span class="pill stop">기각</span> 커널 단위 수치는 리서치 전체가 H100/B200 기준</td></tr>
     </tbody>
   </table>
   </div>
 
   <h3>리서치 공백이 곧 기회다</h3>
-  <p>전수 조사 결과, <strong>공개 데이터가 아예 존재하지 않는 영역</strong>이 네 개 나왔다. 전부 한국 시장 직결이고 전부 단일 GPU로 가능하다.</p>
+  <p>전수 조사 결과, <strong>공개 데이터가 아예 존재하지 않는 영역</strong>이 다섯 개 나왔다. 전부 한국 시장 직결이고 전부 단일 GPU로 가능하다.</p>
   <ul>
     <li><strong>한국어 모델의 bit-width별 열화 곡선</strong> — EXAONE-4.5의 공식 FP8/AWQ 수치 2점뿐. GGUF 전 래더 × KMMLU/KoBEST 교차 측정 <strong>0건</strong></li>
     <li><strong>한국어 LLM-as-judge 정렬 데이터</strong> — KoBEST/KMMLU에 심판 정렬을 측정한 공개 데이터 <strong>0건</strong></li>
     <li><strong>한국어 토크나이저가 SSE 청크 경계에서 깨지는 문제</strong> — 리서치 전체에 단 한 줄도 없음. 국내 면접에서 매우 실무적인 차별 포인트</li>
     <li><strong>PII 마스킹이 스트리밍 청크 경계에 걸칠 때의 누출</strong> — 주민번호가 두 청크에 걸치면 새어 나간다. 슬라이딩 윈도우 + lookahead 지연이 필요하고, TTFT와 트레이드오프다</li>
+    <li><strong>한 GPU를 여러 테넌트가 나눠 쓸 때의 간섭 실측과 귀속 우회법</strong> — 간섭 열화 실측값 0건, “DCGM은 time-slicing 시 컨테이너별 귀속 불가”라는 제약만 있고 우회법 0건 (→ A1 SharedGPU)</li>
   </ul>
 
   <div class="callout">
@@ -1034,50 +1050,50 @@
   <h3>0. 포지셔닝 한 줄 — 즉시, 무료, 최대 효과</h3>
   <div class="revs">
     <div class="rev">
-      <p class="rev-old">“LangChain / LangGraph / MCP 전문가” — 공략 수요 <span class="num">6~7</span>건</p>
-      <p class="rev-new"><b>“프로덕션 Agent 시스템을 설계·배포·평가·운영하는 엔지니어 (폐쇄망 포함)”</b> — 공략 수요 Agent 30 + RAG 19 + FDE 15</p>
+      <p class="rev-old">“LangChain / LangGraph / MCP 전문가” — 자격요건 LangChain/LangGraph <span class="num">3</span>건 · MCP <span class="num">1</span>건</p>
+      <p class="rev-new"><b>“프로덕션 Agent 시스템을 설계·배포·평가·운영하는 엔지니어 (폐쇄망 포함)”</b> — Agent·RAG·FDE 합집합 <b>35건</b> (자격요건 수준 24건)</p>
     </div>
   </div>
   <p>
-    같은 역량, 다른 라벨. ★★★ 자산(Multi-Agent·MCP·AIRGAP)은 그 자체로는 수요 4~8건이지만,
-    <strong>“Agent / FDE / 폐쇄망 배포”라는 시장 언어로 재라벨링하면 수요 40건+ 영역</strong>이 된다.
+    같은 역량, 다른 라벨. ★★★ 자산(MCP·AIRGAP)은 그 자체로는 자격요건 각 1건이지만,
+    <strong>“Agent / FDE / 폐쇄망 배포”라는 시장 언어로 재라벨링하면 35건 영역</strong>이 된다.
   </p>
 
-  <h3>투자 우선순위</h3>
+  <h3>투자 우선순위 — <code>PORTFOLIO_PROJECTS.md</code> v2 (2026-10-05)</h3>
   <ol class="pri">
     <li>
-      <h5>Evaluation / Benchmark 하네스 1개 구축·공개</h5>
-      <p>KRAFTON·케인앤클루·스페이스에이아이·복스에이아이·어쎈드·딥파인·하이텔레서비스·OpenAI 등 <strong>8곳+를 동시에 커버하는 단일 최고 ROI.</strong> 사용자 자기평가에 등급조차 없는 유일한 최다 수요 영역이다. 한국어 벤치(KMMLU·KoBEST)를 lm-eval 커스텀 태스크로 통합하면 공개 레퍼런스가 없는 영역을 선점한다.</p>
-      <span class="meta">2~3주 · 비용 $0 · 하드웨어 제약 없음</span>
+      <h5>S1 · K-AgentEval — 한국어 에이전트 평가 하네스</h5>
+      <p>평가 자격요건 8건 — 게이트 없는 좌석(복스에이아이 FDE 89.6 · OpenAI · BJAK)에 직접 걸린다. 심판을 먼저 평가하는(κ·position consistency·캐스케이드) 하네스 + 한국어 벤치(KMMLU·KoBEST) lm-eval 커스텀 태스크. 한국어 LLM-as-judge 정렬 공개 데이터 0건. 로컬 심판은 13GB 안에 맞춰 7B 양자화 또는 3B.</p>
+      <span class="meta">2~3주 · ~$0 · 최우선</span>
     </li>
     <li>
-      <h5>기존 프로젝트 전부를 비즈니스 임팩트 숫자로 재서술</h5>
-      <p>절감 시간 · 처리량 · 비용 · 채택 인원. 특히 “반복업무 스킬 개발 반자동화”를 <strong>“스킬 N개, 대상 업무, 사용 인원, 절감 시간”</strong>으로 바꾸면 AI 코딩도구 자격요건 13건 + 리더십 갭 7건을 동시에 충족한다.</p>
-      <span class="meta">수일 · 비용 0 · FDE 직군 전체의 암묵 요건</span>
+      <h5>S2 · AgentLedger — 에이전트 거버넌스·관측·비용</h5>
+      <p>오토메타 자격요건 5개 항목(secret redaction · 최소 권한 · audit logging · replay protection · tenant 격리)을 그대로 구현하고, OTel GenAI 관측과 테넌트별 $/1k tokens를 붙인다. 관측 자격요건 5건 + 보안·감사 3~4건. S1 하네스 위에 올린다.</p>
+      <span class="meta">1~2주 · $0</span>
     </li>
     <li>
-      <h5>MCP Streamable HTTP 게이트웨이</h5>
-      <p>기존 Figma MCP(stdio)에 세션 관리(<code>Mcp-Session-Id</code>) · Last-Event-ID 재개 · OAuth 2.1 · Origin 검증 · progress 스트리밍 · 관측을 추가. <strong>대부분 지원자는 stdio 토이 서버에서 멈추므로 희소성 최상.</strong> 한국어 토크나이저 청크 경계와 PII 슬라이딩 윈도우 마스킹을 함께 구현하면 리서치 공백 2개를 직접 메운다.</p>
-      <span class="meta">3~4주 · 비용 $0 · 수요처 6건이 전부 고연봉</span>
+      <h5>A1 · SharedGPU — 16GB 한 장의 밀도·간섭·귀속</h5>
+      <p>MIG가 없는 소비자 GPU에서 “FP16으로는 한 개도 못 올리는 8B를 INT4로 두 테넌트에 나눠 준다” — 밀도·간섭(프로브 TTFT 열화)·귀속(WDDM에서 프로세스별 메모리 N/A 우회)을 숫자로 보고. 간섭 실측·귀속 우회법은 리서치 0건. 직접 타깃은 복스에이아이 Infra·스페이스에이아이 GPU, 넥스트증권·세종분석연구원은 경력 요건이 있는 도전 지원. vLLM의 sm_120 동작 등 2~3일 환경 검증 선행.</p>
+      <span class="meta">4~5주 · $0 (+선택 MIG 대조군 $10) · 벤치는 업무시간 외</span>
     </li>
     <li>
-      <h5>AIRGAP 온프레미스 번들 재구성</h5>
-      <p>기존 AIRGAP 호스팅을 k3s + GPU Operator + Cilium + MinIO + MLflow + Langfuse 셀프호스트 + Trivy 오프라인 + cosign 키 서명으로 재배포. <strong>MLOps · Observability · Production Deploy 세 갭을 한 번에 해소</strong>하고, FDE 제안서 경험과 결합하면 연봉 레버리지가 된다. 서버리스 GPU 업체들이 한국 리전·KRW 결제·한국어 문서가 없다는 사실이 그대로 시장 논거다.</p>
-      <span class="meta">2~3주 · 비용 $0 · 수요처 5건, 경쟁자 거의 없음</span>
+      <h5>A2 · MCP-Gate — MCP Streamable HTTP 게이트웨이</h5>
+      <p>기존 Figma MCP(stdio)에 세션·Last-Event-ID 재개·OAuth 2.1·Origin 검증·관측 + 🇰🇷 한글 청크 경계·PII 경계 마스킹. MCP 자격요건은 신입 공고 1건뿐이지만 <strong>점수 1·3위(알프레드·마드라스체크)의 주요업무</strong>다. StreamGate의 SSE·취소 부품을 여기로 흡수.</p>
+      <span class="meta">3주 · $0</span>
     </li>
     <li>
-      <h5>FastAPI 네이티브 SSE + 백프레셔 실측</h5>
-      <p>FastAPI 0.135+는 SSE가 1급 기능이라 외부 라이브러리가 필요 없다. 취소 전파(<code>anyio.sleep(0)</code> 유무 대조)와 AbortController → GPU 슬롯 반환을 메트릭으로 증명.</p>
-      <span class="meta">1주 · 실시간 시스템 갭 해소</span>
+      <h5>A3 · AirgapStack — 에어갭 오프라인 번들 (재설계)</h5>
+      <p>Docker Compose 오프라인 번들(weight 포함 이미지 · MLflow+MinIO · Trivy 오프라인 DB · cosign 키 서명 · Langfuse) + 제안서·PT. GPU Operator·DCGM·Cilium의 WSL2 동작은 리서치가 없어 K8s 경로는 선택. 폐쇄망 자격 1 · 우대 1 · 주요업무 2(애자일소다 91.6).</p>
+      <span class="meta">2~3주 · $0</span>
     </li>
     <li>
-      <h5>코드리뷰 · 멘토링 이력 생성</h5>
-      <p>오픈소스 PR 리뷰 + 사내 기술 문서 + 온보딩 문서 세 개면 서술이 가능해진다. <strong>최다 갭(7건)을 최저 비용으로</strong>.</p>
-      <span class="meta">상시 · 비용 0</span>
+      <h5>B1·B2 · 기존 프로젝트를 비즈니스 임팩트 숫자로 재서술 + 라이브 데모</h5>
+      <p>“반복업무 스킬 개발 반자동화”를 <strong>“스킬 N개, 대상 업무, 사용 인원, 절감 시간”</strong>으로 — AI 코딩도구 자격요건 9건에 대응. 리더십은 자격요건 0건·우대 5건이라 코드리뷰·온보딩 문서 이력이면 충분. FDE 자격요건(OpenAI·Anthropic·복스에이아이)에 대응하는 데모 + ROI 시트.</p>
+      <span class="meta">수일 · 비용 0 · 상시</span>
     </li>
     <li>
       <h5>Go 서비스 1개 — 중기</h5>
-      <p>연봉상위 2~5% 기업(모레·다키클라우드)의 유일한 진입 언어. 수요 15건.</p>
+      <p>모레·다키클라우드(연봉상위 2~5%)의 필수 언어. 초판의 “수요 15건”은 추천 포지션 오염 수치였고, 실제 필수 요구는 이 2곳이다.</p>
       <span class="meta">중기 과제</span>
     </li>
     <li>
@@ -1086,23 +1102,25 @@
       <span class="meta">의사결정 선행</span>
     </li>
   </ol>
+  <p style="font-size:14px;color:var(--ink-soft)">StreamGate(B3)는 단독 프로젝트보다 A2·A1·S2로 부품을 나눠 흡수하는 것을 권고한다(사용자 결정 대기).</p>
 
   <div class="callout stop">
     <span class="k">중단할 것</span>
     <p>
-      파인튜닝 심화 · Hugging Face 생태계 추가 학습 · Quantization/GGUF · CUDA·Triton 저수준 —
-      <strong>전부 공고 직접 요구 0~1건</strong>이다. 기존 자산은 폐기하지 말고
+      파인튜닝 심화 · Hugging Face 생태계 추가 학습 · Quantization/GGUF 단독 · CUDA·Triton 커널 —
+      <strong>자격요건 0~2건이고 그마저 전부 게이트 공고</strong>다. 양자화는 A1 SharedGPU의 수단으로만 쓴다. 기존 자산은 폐기하지 말고
       “PyTorch·모델 내부 이해의 증거”로 서브 불릿에 내려두면 된다.
     </p>
   </div>
 
-  <h3>부가: 데이터 교정 (반나절, 하지 않으면 다음 판단이 또 틀린다)</h3>
+  <h3>부가: 데이터 교정 — 완료 내역</h3>
   <ol>
-    <li><code>career_years</code>를 <strong>2 → 6</strong>으로 수정하고 재실행. 이것 하나로 3년+/5년+ 공고 16건 이상이 경력점수 0 → 100으로 이동하며 <strong>랭킹이 반전</strong>된다.</li>
-    <li><code>coding_test</code> 필드를 파서에 연결. 코테·과제 보유 공고가 현재 “코테 없음 90점”을 받고 상위권에 있다.</li>
-    <li>원티드 13건 <code>value</code> JSON 역직렬화 + 잡코리아 12건 본문에서 회사명 추출. <strong>최적합 공고 11개가 여기 있다.</strong></li>
-    <li>가중치 재설계 — <strong>기술·포트폴리오 스택 매칭 35~40%를 신설</strong>하고 로켓펀치·LinkedIn의 <code>tech_stack</code> 필드를 스킬 매처에 연결.</li>
-    <li>업종 기반 노이즈 필터 6건 하드 배제 (제조·건설·CAD·생산관리·식품영업·인테리어).</li>
+    <li>(10-03 완료) <code>career_years</code>를 <strong>2 → 6</strong>으로 수정하고 재실행. 이것 하나로 3년+/5년+ 공고 16건 이상이 경력점수 0 → 100으로 이동하며 <strong>랭킹이 반전</strong>된다.</li>
+    <li>(10-03 완료) <code>coding_test</code> 필드를 파서에 연결. 코테·과제 보유 공고가 현재 “코테 없음 90점”을 받고 상위권에 있다.</li>
+    <li>(10-03 완료) 원티드 13건 <code>value</code> JSON 역직렬화 + 잡코리아 12건 본문에서 회사명 추출. <strong>최적합 공고 11개가 여기 있다.</strong></li>
+    <li>(10-03 완료) 가중치 재설계 — <strong>기술·포트폴리오 스택 매칭 35%를 신설</strong>. 단 <code>tech_stack</code> 태그는 10-05부터 자격요건이 아니라 본문 구역(가중 0.30)으로만 반영한다.</li>
+    <li>(10-03 완료) 업종 기반 노이즈 필터 6건 하드 배제 (제조·건설·CAD·생산관리·식품영업·인테리어).</li>
+    <li>(10-05 완료) 집계 결함 4건 교정 — 기술스택 태그 자격요건 합산 · 우대 fallback 오작동 · 서술형 공고 필수/우대 미판정 · 자격요건 칸 안의 우대·업무 블록 혼입. 추론 서빙 렉시콘 신설.</li>
   </ol>
 </section>
 
@@ -1114,14 +1132,14 @@
     <b>근거</b> · 채용공고 원문 72개 파일(고유 66건, 유효 59건) 전수 · P1~P6 기술 리서치 64개 파일 전수 ·
     검증·감사 문서 10개 · 통합 설계서 <code>INTEGRATED_DESIGN.json</code> · <code>ERRATA_V4_1.md</code> ·
     <code>INTEGRATION_MAP.md</code> · 채용시장 인사이트 8개 파일<br>
-    <b>기준 시점</b> · 리서치 수집 2026-09-29 · 재검토 2026-10-03 · <b>교정 반영 2026-10-03 (v2)</b><br>
+    <b>기준 시점</b> · 리서치 수집 2026-09-29 · 재검토 2026-10-03 · 교정 반영 2026-10-03 · <b>재교정 2026-10-05</b>(집계 결함 4건, CORRECTIONS §0 · 장비 실측 RTX 5060 Ti 16GB + WSL2)<br>
     <b>재현</b> · <code>job_market_analysis/scripts/01~07_*.py</code> 로 매칭 재산출 전 과정 재현 가능 ·
     <code>07_validate.py</code> = JSON 93개 유효성 + 건수 산술 + 공식 재현 + 원본 무변경 검증 (ALL PASSED)<br>
     <b>확인 불가 (교정 후에도 남은 것)</b> · <code>runs/claude-code/</code> 세션 로그는 전 내용이 SHA-256 리댁션되어 작업 과정 복원 불가 ·
     NHN 공고 본문이 이미지 1장이라 요건 원문 없음 · <strong>잡코리아 12건 전원 주요업무·자격요건 원문 부재</strong>(상세요강이 이미지 — 회사명·업종·사원수만 복구) ·
-    원티드 우대사항 섹션 부재 · 회사 규모 29건 <code>INSUFFICIENT_DATA</code> · 전형 정보 44건 부재 · 연봉 금액 명시 5건뿐 ·
+    원티드 13건 우대사항 섹션 미수집 · 회사 규모 29건 <code>INSUFFICIENT_DATA</code> · 전형 정보 44건 부재 · 연봉 금액 명시 5건뿐 ·
     Helicone 현행 패키지명 <code>UNRESOLVED</code> · vLLM Korea Meetup 2026 행사 실재 미확인(인용 금지 표기)<br>
-    <b>추론으로 채운 값</b> · 기술 렉시콘 66토큰 중 10개(<code>src: "inferred"</code> 표기) · 전형 정보 없음 44건은 추정 75점 ·
+    <b>추론으로 채운 값</b> · 기술 렉시콘 68토큰 중 13개(<code>src: "inferred"</code> 표기 — 10-05 신설 <code>LLM 서빙/추론 최적화</code> ★ 포함, 사용자 확인 필요) · 전형 정보 없음 44건은 추정 75점 ·
     학력 불명 19건은 추정 85점 · Gemma 4 / GPTQModel 7.5.0은 <code>UNVERIFIED</code> 표기
   </p>
 </footer>

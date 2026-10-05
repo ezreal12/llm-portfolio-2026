@@ -322,10 +322,14 @@ RARE_MATCH = {
     "jumpit/54917021.json": [{"skill": "MCP", "zone": "자격요건+우대사항",
                               "quote": "자격요건 '에이전트·LLM 시스템 감각 (MCP·Function Calling·RAG)' / "
                                        "우대 '자체 에이전트·MCP 서버 설계·운영 경험'", "strength": "strong"}],
-    "incruit/2609170001053.json": [{"skill": "MCP", "zone": "자격요건",
-                                    "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함", "strength": "strong"},
-                                   {"skill": "Agent Harness", "zone": "자격요건",
-                                    "quote": "'harness' 8회, 자격요건에 포함", "strength": "strong"}],
+    # 2026-10-05 정정: 구 기술 'MCP 언급 11회, 자격요건' 은 JSON 필드 중복 집계였다. 본문 MCP 3회,
+    #   둘 다 자격요건 목록 안의 '…있으신 분 우대' 항목(8)·9))이다. 경력 10년 이상(10~20년) 공고.
+    "incruit/2609170001053.json": [{"skill": "MCP", "zone": "우대사항 8)",
+                                    "quote": "'MCP 서버 구축·운영 경험 (내부 시스템·데이터를 에이전트가 쓸 수 있는 "
+                                             "도구로 노출) 있으신 분 우대' — 본문 MCP 3회", "strength": "strong"},
+                                   {"skill": "Agent Harness", "zone": "우대사항 9)",
+                                    "quote": "'에이전트/오케스트레이션 프레임워크 실무 경험 (LangGraph, PydanticAI, "
+                                             "CrewAI 등 또는 자체 하네스 구축) 있으신 분 우대'", "strength": "strong"}],
     "wanted/379774.json": [{"skill": "MCP", "zone": "본문",
                             "quote": "MCP 2회 (포지션 상세 본문)", "strength": "medium"}],
     "linkedin/4468714389.json": [{"skill": "MCP", "zone": "우대사항+기술스택",

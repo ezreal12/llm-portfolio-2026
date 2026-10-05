@@ -97,14 +97,14 @@
      "_rare_match": [
       {
        "skill": "MCP",
-       "zone": "자격요건",
-       "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+       "zone": "우대사항 8)",
+       "quote": "'MCP 서버 구축·운영 경험 (내부 시스템·데이터를 에이전트가 쓸 수 있는 도구로 노출) 있으신 분 우대' — 본문 MCP 3회",
        "strength": "strong"
       },
       {
        "skill": "Agent Harness",
-       "zone": "자격요건",
-       "quote": "'harness' 8회, 자격요건에 포함",
+       "zone": "우대사항 9)",
+       "quote": "'에이전트/오케스트레이션 프레임워크 실무 경험 (LangGraph, PydanticAI, CrewAI 등 또는 자체 하네스 구축) 있으신 분 우대'",
        "strength": "strong"
       }
      ]
@@ -2391,14 +2391,14 @@
    "_rare_match": [
     {
      "skill": "MCP",
-     "zone": "자격요건",
-     "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+     "zone": "우대사항 8)",
+     "quote": "'MCP 서버 구축·운영 경험 (내부 시스템·데이터를 에이전트가 쓸 수 있는 도구로 노출) 있으신 분 우대' — 본문 MCP 3회",
      "strength": "strong"
     },
     {
      "skill": "Agent Harness",
-     "zone": "자격요건",
-     "quote": "'harness' 8회, 자격요건에 포함",
+     "zone": "우대사항 9)",
+     "quote": "'에이전트/오케스트레이션 프레임워크 실무 경험 (LangGraph, PydanticAI, CrewAI 등 또는 자체 하네스 구축) 있으신 분 우대'",
      "strength": "strong"
     }
    ]

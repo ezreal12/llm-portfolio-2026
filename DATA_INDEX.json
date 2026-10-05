@@ -27,16 +27,18 @@
   },
   "read_order": [
     "ERRATA_V4_1.md  (AUTHORITATIVE)",
+    "HANDOFF_2026-10-05.md  (최신 세션 인수인계서 — §5 대기 중인 결정부터 읽을 것)",
     "HANDOFF_2026-10-03.md  (2026-10-03 세션 인수인계서 — §7의 대기 질문은 2026-10-05에 답변·처리됨. 최신 상태는 WORKLOG.md 최상단)",
+    "INVESTIGATION_2026-10-05.md  (2026-10-05 조사 전문: PC 실측 · 채용 수요 재조사 · 리서치 기반 실행 가능성 · JD 인용 섹션 대조)",
     "WORKLOG.md  (작업 과정·오류·미결 사항 — 세션 시작 시 먼저 읽을 것)",
     "P*/research_v2_*.json, P*/research_v3_*.json  (CURRENT)",
     "P6_integration/INTEGRATION_MAP.md  (CURRENT_WITH_CAVEATS — 0.1절 미검증 항목 표를 먼저 읽을 것)",
     "P*/research_*.json  (PARTIALLY_SUPERSEDED — 각 파일 _staleness 확인)",
     "job_market_analysis/jd_backups/**  (PRIMARY_SOURCE)",
     "job_market_analysis/CORRECTIONS_2026-10-03.md (§0 = 2026-10-05 추가 교정, 본문보다 우선) + user_match_v2.json  (DERIVED_CORRECTED)",
-    "JOB_CHANGE_INSIGHTS_2026-10-03.html  (인사이트 보고서 — 일부 수치 낡음, 상단 정정 배너 참조)",
+    "JOB_CHANGE_INSIGHTS_2026-10-03.html  (인사이트 보고서, 2026-10-05 개정)",
     "PORTFOLIO_PROJECTS.md  (실행 계획 v2, 2026-10-05 재판정 — 정본)",
-    "PORTFOLIO_PROJECTS_EXPLAINED.md  (v1 판단 근거 해설 — 용어·기술 근거만 유효, 판정·수치는 v2가 우선)"
+    "PORTFOLIO_PROJECTS_EXPLAINED.md  (v2 판정 해설)"
   ],
   "modules": {
     "P1_quantization": {
@@ -546,32 +548,32 @@
   "root": {
     "ERRATA_V4_1.md": {
       "trust": "AUTHORITATIVE",
-      "bytes": 2694,
+      "bytes": 2718,
       "note": "최종 교정 기준. 25건(고유 14개)이 전부 실재로 확인되어 복원된 이력."
     },
     "INTEGRATED_DESIGN.json": {
       "trust": "CURRENT_WITH_CAVEATS",
-      "bytes": 115684,
+      "bytes": 116914,
       "note": "2026-10-03 기술스택 전면 갱신. metadata._correction.known_limitations 9항을 먼저 읽을 것. data_sources 430 URL 보존."
     },
     "HANDOVER.md": {
       "trust": "PARTIALLY_SUPERSEDED",
-      "bytes": 25622,
+      "bytes": 26695,
       "note": "v1 인수인계 문서. 최상단 경고 갱신됨. 설계 의도 파악용으로만 사용."
     },
     "JOB_CHANGE_INSIGHTS_2026-10-03.html": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 73222,
+      "bytes": 80737,
       "note": "최종 인사이트 보고서 (v2, 교정 반영). 로컬 독립 실행 HTML."
     },
     "README.md": {
       "trust": "AUTHORITATIVE",
-      "bytes": 5909,
+      "bytes": 8067,
       "note": "리포지토리 진입점. 참조 순서와 신뢰 등급 요약."
     },
     "DATA_INDEX.json": {
       "trust": "CURRENT",
-      "bytes": 22296,
+      "bytes": 25160,
       "note": "이 파일."
     },
     "PORTFOLIO_PROJECTS.md": {
@@ -580,30 +582,40 @@
       "note": "v2 (2026-10-05 재판정): Tier S 2(K-AgentEval·AgentLedger) / A 3(SharedGPU·MCP-Gate·AirgapStack) / B 3 + 기각 8건 + 16주 로드맵. 수요는 원문 섹션 대조(자격/우대/주요업무) + 사용자 게이트 표기, 장비는 RTX 5060 Ti 16GB·WSL2 실측 기준. v1은 git 31403be."
     },
     "PORTFOLIO_PROJECTS_EXPLAINED.md": {
-      "trust": "PARTIALLY_SUPERSEDED",
-      "bytes": 62610,
-      "note": "v1 판정 해설(2026-10-03). 용어 설명과 리서치 인용은 대부분 유효. 채용 수요 숫자·JD 섹션 표기·장비 전제·티어 배치는 PORTFOLIO_PROJECTS.md v2가 우선 (문서 상단 경고 참조)."
+      "trust": "DERIVED_CORRECTED",
+      "bytes": 67176,
+      "note": "v2 판정 해설(2026-10-05). 용어 정리 + 판정 기준 + 기각·채택 근거(원문 섹션·사용자 게이트) + 이 PC 실행 가능성. v1은 git 6636284."
     },
     "WORKLOG.md": {
       "trust": "AUTHORITATIVE",
-      "bytes": 30108,
-      "note": "작업 일지. 세션 과정 + 서브에이전트 13개 운용 내역 + 내가 틀린 것 6건과 교정 + 확인불가 13건 + 사용자 관심 표명 기록. runs/ 세션 로그가 리댁션되어 복원 불가하므로 이것이 유일한 과정 기록."
+      "bytes": 46130,
+      "note": "작업 일지(최신 세션이 맨 위). 2026-10-05: 하드웨어 실측 · 집계 재교정 · v2 재판정 · 오류 7~10. 2026-10-03: 전수 재검토·교정·v1 설계(틀린 서술은 인라인 정정). runs/ 로그는 리댁션되어 이것이 유일한 과정 기록."
     },
     "HANDOFF_2026-10-03.md": {
       "trust": "AUTHORITATIVE",
-      "bytes": 29027,
-      "note": "2026-10-03 세션 인수인계서. 대화 턴별 타임라인(사용자 발언 원문 포함) + 판단근거 압축 + 산출물 전체 목록 + 현재 답변 대기 중인 질문 4개. 다음 세션은 이 문서의 §7부터 읽을 것."
+      "bytes": 34502,
+      "note": "2026-10-03 세션 인수인계서(역사 기록). §7 대기 질문은 2026-10-05에 처리됨. 틀린 서술은 2026-10-05에 인라인 정정. 최신 상태는 HANDOFF_2026-10-05.md."
+    },
+    "HANDOFF_2026-10-05.md": {
+      "trust": "AUTHORITATIVE",
+      "bytes": 12516,
+      "note": "2026-10-05 세션 인수인계서. 사용자 방침 · 대화 턴별 타임라인(사용자 발언 원문) · 마지막 보고 · 대기 중인 결정 4건 · 다음 할 일."
+    },
+    "INVESTIGATION_2026-10-05.md": {
+      "trust": "AUTHORITATIVE",
+      "bytes": 25818,
+      "note": "2026-10-05 조사 전문. 이 PC 하드웨어 실측(MPS 없음·WDDM NVML 프로세스별 N/A) · '추론 분야 수요 0건인가' 재조사(서빙 자격 3건, 전부 게이트) · 집계 결함 4건 · 리서치 기반 sm_120/WSL2 실행 가능성 · 멀티테넌트 서빙 리서치 공백 · v1 JD 인용 섹션 전수 대조."
     }
   },
   "job_market_analysis": {
     "CORRECTIONS_2026-10-03.md": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 57434,
+      "bytes": 70920,
       "note": "교정 전/후 순위 비교, 복구 23건, 노이즈 6건, 중복 11건, 새 공식 근거, TOP 15, 미해결 13건."
     },
     "user_match_v2.json": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 159452,
+      "bytes": 160183,
       "note": "신 매칭 (기술 35 / 직무 25 / 경력 20 / 학력 10 / 전형 10 + 게이트 배수). 범위 5.9~95.7%."
     },
     "user_match_detailed.json": {
@@ -613,12 +625,12 @@
     },
     "insights_raw_data.json": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 24464,
+      "bytes": 25087,
       "note": "76건 / 유효 59 기준 재집계. 코테_명시 0 -> 3."
     },
     "portfolio_insights.json": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 27811,
+      "bytes": 29838,
       "note": "count가 keywords 배열 길이였던 버그 수정. direct / indirect / body 3분할."
     },
     "gap_analysis.json": {
@@ -628,12 +640,12 @@
     },
     "company_recommendations.json": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 271532,
+      "bytes": 273097,
       "note": "job_file / job_id 65건 복구, matched_skills 60/65, qual_skills_top 불용어 제거."
     },
     "INTEGRATED_INSIGHTS.json": {
       "trust": "DERIVED_CORRECTED",
-      "bytes": 151591,
+      "bytes": 156143,
       "note": "tier1 0 -> 20개사 복구, 56개사 전원 커버, company_size 미상 68% -> 44.6%."
     },
     "jd_backups": {

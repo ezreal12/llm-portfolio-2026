@@ -1212,14 +1212,14 @@
      "_rare_match": [
       {
        "skill": "MCP",
-       "zone": "자격요건",
-       "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+       "zone": "우대사항 8)",
+       "quote": "'MCP 서버 구축·운영 경험 (내부 시스템·데이터를 에이전트가 쓸 수 있는 도구로 노출) 있으신 분 우대' — 본문 MCP 3회",
        "strength": "strong"
       },
       {
        "skill": "Agent Harness",
-       "zone": "자격요건",
-       "quote": "'harness' 8회, 자격요건에 포함",
+       "zone": "우대사항 9)",
+       "quote": "'에이전트/오케스트레이션 프레임워크 실무 경험 (LangGraph, PydanticAI, CrewAI 등 또는 자체 하네스 구축) 있으신 분 우대'",
        "strength": "strong"
       }
      ]
@@ -2423,14 +2423,14 @@
      "_rare_match": [
       {
        "skill": "MCP",
-       "zone": "자격요건",
-       "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+       "zone": "우대사항 8)",
+       "quote": "'MCP 서버 구축·운영 경험 (내부 시스템·데이터를 에이전트가 쓸 수 있는 도구로 노출) 있으신 분 우대' — 본문 MCP 3회",
        "strength": "strong"
       },
       {
        "skill": "Agent Harness",
-       "zone": "자격요건",
-       "quote": "'harness' 8회, 자격요건에 포함",
+       "zone": "우대사항 9)",
+       "quote": "'에이전트/오케스트레이션 프레임워크 실무 경험 (LangGraph, PydanticAI, CrewAI 등 또는 자체 하네스 구축) 있으신 분 우대'",
        "strength": "strong"
       }
      ]
@@ -5484,14 +5484,14 @@
       "_rare_match": [
        {
         "skill": "MCP",
-        "zone": "자격요건",
-        "quote": "MCP 언급 11회, 자격요건 및 기술스택에 포함",
+        "zone": "우대사항 8)",
+        "quote": "'MCP 서버 구축·운영 경험 (내부 시스템·데이터를 에이전트가 쓸 수 있는 도구로 노출) 있으신 분 우대' — 본문 MCP 3회",
         "strength": "strong"
        },
        {
         "skill": "Agent Harness",
-        "zone": "자격요건",
-        "quote": "'harness' 8회, 자격요건에 포함",
+        "zone": "우대사항 9)",
+        "quote": "'에이전트/오케스트레이션 프레임워크 실무 경험 (LangGraph, PydanticAI, CrewAI 등 또는 자체 하네스 구축) 있으신 분 우대'",
         "strength": "strong"
        }
       ]
@@ -7367,8 +7367,8 @@
   "실제": 12,
   "구현": 12,
   "정보": 11,
-  "보기": 10,
   "엔지니어링": 10,
+  "보기": 10,
   "적용": 9,
   "Claude": 9,
   "도메인": 9,
@@ -7380,9 +7380,9 @@
   "자동화": 8,
   "모델": 8,
   "지식": 8,
-  "문서": 7,
   "이해하고": 7,
   "에이전트": 7,
+  "문서": 7,
   "백엔드": 7,
   "정의하고": 7,
   "학위": 7,
@@ -7392,11 +7392,11 @@
   "성능": 7,
   "석사": 7,
   "FastAPI": 6,
-  "빠르게": 6,
   "운영해": 6,
+  "빠르게": 6,
   "오픈소스": 6,
-  "Agent": 6,
-  "Code": 6
+  "Code": 6,
+  "Agent": 6
  },
  "_qual_skills_top_note": "유효 유니크 59건의 자격요건+우대사항 텍스트에서 공고 단위 등장 횟수(한 공고 내 중복은 1회). 한국어·영어 불용어 제거.",
  "_excluded_duplicate_files": [

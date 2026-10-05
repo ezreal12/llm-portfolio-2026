@@ -26,6 +26,11 @@
         "하드웨어/비용 조달 계획 없음",
         "채용 JD와의 연결 전무 (job/JD/채용/gap 관련 키가 하나도 없음)"
       ]
+    },
+    "_correction_2026_10_05": {
+      "corrected": "2026-10-05",
+      "note": "이 설계(P1~P6 6모듈)는 포트폴리오 실행 계획이 아니라 설계 의도 기록이다. 실행 계획의 정본은 PORTFOLIO_PROJECTS.md v2(2026-10-05). 채용 수요 근거는 job_market_analysis/CORRECTIONS_2026-10-03.md §0, 이 PC 조건은 INVESTIGATION_2026-10-05.md.",
+      "actual_hardware": "RTX 5060 Ti 16GB (Blackwell sm_120, 데스크톱 상시 ~2.8GB 점유 → 실가용 ~13GB) · Windows 11 + WSL2 Ubuntu 24.04 · RAM 32GB(싱글채널, WSL 16GB) · WSL에 MPS 바이너리 없음 · NVML 프로세스별 VRAM N/A(WDDM)"
     }
   },
   "project_architecture": {
@@ -451,7 +456,8 @@
       "estimated_budget": {
         "local_only": "GPU 구매 외 추가 비용 0 (RTX 5090 32GB 신규 구매 시 별도)",
         "optional_cloud": "H100×2 참조 측정 및 Karpenter 데모에 한해 10~20시간 ≈ $60~160. 사전 상한 설정 필수."
-      }
+      },
+      "_hardware_note_2026_10_05": "target_hardware(4090/5090)는 설계 당시 가정이다. 실제 장비는 RTX 5060 Ti 16GB(실가용 ~13GB)다. quantization_scope의 'NVFP4를 포트폴리오에 넣고 싶으면 5090이 필요하다'는 부정확하다 — 리서치 기준 NVFP4 요건은 Blackwell 아키텍처(RTX 50-series 포함)이고 5060 Ti도 Blackwell(sm_120)이다(P1/research_v2_deepseek_v4_quantization.json, research_quantization_techniques.json). 단 5060 Ti에서의 실동작은 미확인. 또 16GB에서는 7–8B FP16(가중치 ~14GB)이 올라가지 않는다."
     }
   },
   "data_sources": {
