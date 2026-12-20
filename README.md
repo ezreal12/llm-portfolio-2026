@@ -1,5 +1,7 @@
 # LLM 포트폴리오 · 이직 리서치
 
+**Last updated: 2026-12-20**
+
 **최종 교정**: 2026-10-05 (채용 집계 재교정 · 포트폴리오 v2) · **리서치 수집**: 2026-09-29
 **목적**: 한국 거주 개발자(풀스택 4년 + AI 에이전트 2년)의 LLM/AI 이직 준비
 
@@ -27,6 +29,22 @@
 | — | `PORTFOLIO_PROJECTS_EXPLAINED.md` | v2 판정 해설 (용어·근거·이 PC 실행 가능성) |
 | — | `JOB_CHANGE_INSIGHTS_2026-10-03.html` | 인사이트 보고서(브라우저에서 바로 열림, 2026-10-05 개정) |
 
+---
+
+## 포트폴리오 프로젝트 문서 (`projects/`)
+
+`PORTFOLIO_PROJECTS.md` v2를 바탕으로 개발 착수 전 문서(요구사항·아키텍처·ADR·명세·결과 양식)를 프로젝트별로 정리한 디렉토리입니다. 상세 안내는 `projects/README.md`.
+
+| 디렉토리 | 프로젝트 | 한 줄 |
+|---|---|---|
+| `projects/A1_SharedGPU/` | SharedGPU | RTX 5060 Ti 16GB 한 장을 여러 테넌트가 나눠 쓸 때의 밀도·간섭·귀속 |
+| `projects/S1_K-AgentEval/` | K-AgentEval | 채점 LLM을 먼저 검증하는 한국어 에이전트 평가 하네스 |
+| `projects/S2_AgentLedger/` | AgentLedger | 에이전트 거버넌스(권한·감사·테넌트 격리)·관측·비용 |
+| `projects/A2_MCP-Gate/` | MCP-Gate | 세션·재개·인증·관측을 갖춘 실서비스용 MCP 서버 |
+| `projects/A3_AirgapStack/` | AirgapStack | 인터넷 없는 환경용 LLM 플랫폼 설치 번들 + 제안서 |
+| `projects/integration/` | 연동 (S1·S2·A1) | 세 프로젝트를 개발 후 연결하기 위한 약속과 결과 |
+
+문서 기준 공통 계약: Python 3.12 · FastAPI · Docker Compose (WSL2 Ubuntu 24.04). 결과 문서의 수치는 전부 `미측정` 틀 상태입니다.
 ### ⛔ 사용 금지
 
 | 대상 | 사유 |
@@ -84,7 +102,7 @@ v4가 GitHub API·공식 문서로 직접 교차검증해 **전부 실재(날조
 
 ---
 
-## 현재 상태 한 줄 요약 (2026-10-05)
+## 현재 상태 요약 (2026-10-05 기준)
 
 - **리서치·설계는 완료, 코드 구현은 0%** — P1~P6 어디에도 `.py`/`Dockerfile`/`.yaml` 없음
 - **GPU 커널 최적화(CUDA/Triton)·양자화는 채용 자격요건 0건** (전부 우대, 게이트 기업). 단 **LLM 추론 서빙은 자격요건 3건**(넥스트증권·세종분석연구원·모레) — 셋 다 사용자에게 경력/언어 게이트
@@ -119,3 +137,13 @@ EOF
 ```
 
 교정 내역 전체는 `git log` 와 베이스라인 커밋(`chore: 교정 전 베이스라인`) 대비 diff로 검토할 수 있습니다.
+
+---
+
+## 요구사항 및 주의사항
+
+- **재현 스크립트**: `job_market_analysis/scripts/01~07_*.py`는 Python 3 표준 라이브러리만 import합니다. 별도 패키지 설치 없이 실행할 수 있습니다.
+- **얕은 clone 주의**: `--depth 1` clone에서는 `bf71f92` 같은 과거 베이스라인 커밋이 보이지 않을 수 있습니다. 베이스라인 복원이 필요하면 전체 이력을 받은 뒤 실행하십시오.
+- **문서 중심 저장소**: P1~P6 및 `projects/`는 리서치·설계 문서이며, 실행 가능한 애플리케이션 코드는 아직 포함되어 있지 않습니다.
+- **신뢰 등급 우선**: 파일을 열기 전에 `DATA_INDEX.json`과 `ERRATA_V4_1.md`를 먼저 확인하고, `archive/verification_history_v1_v4/` 및 위 사용 금지 목록은 판단 근거로 쓰지 마십시오.
+- **원본 보존**: `job_market_analysis/jd_backups/**`는 채용 판단의 원본 근거이므로 수정하지 마십시오.
